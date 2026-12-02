@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { SERVABLE_IMAGE_SQL } from "../db/showable.js";
 import { isCategory } from "../shared/categories.js";
 import { isClue, isGuess } from "../shared/questions.js";
+import { createConstellation } from "./constellation.js";
 import { createQuiz } from "./quiz.js";
 
 /** Content types of the files `public/` serves, by extension. */
@@ -54,7 +55,10 @@ const MAX_LIST = 200;
  */
 export function createApp({ publicDir, db = null, imagesDir, random }) {
   const root = path.resolve(publicDir);
-  const quiz = db && createQuiz(db, { random });
+  const api = db && {
+    quiz: createQuiz(db, { random }),
+    constellation: createConstellation(db),
+  };
   const servable = db?.prepare(
     `SELECT file FROM image WHERE file = ? AND ${SERVABLE_IMAGE_SQL}`,
   );
@@ -71,9 +75,9 @@ export function createApp({ publicDir, db = null, imagesDir, random }) {
     if (pathname === "/api/health") {
       return send(res, 200, { ok: true });
     }
-    if (Object.hasOwn(QUIZ_ROUTES, pathname)) {
-      if (!quiz) return send(res, 503, { error: "no-database" });
-      const [status, body] = QUIZ_ROUTES[pathname](quiz, searchParams);
+    if (Object.hasOwn(API_ROUTES, pathname)) {
+      if (!api) return send(res, 503, { error: "no-database" });
+      const [status, body] = API_ROUTES[pathname](api, searchParams);
       return send(res, status, body, { "cache-control": "no-store" });
     }
     if (pathname.startsWith("/api/")) {
@@ -138,20 +142,21 @@ async function serveFile(req, res, file, headers = {}) {
 }
 
 /**
- * The quiz's routes (docs/API.md), each answering a query with a status and
- * a JSON body.
+ * The API's routes (docs/API.md), each answering a query with a status and
+ * a JSON body, from the quiz or the constellation over the database.
  *
- * @type {Record<string, (quiz: ReturnType<typeof createQuiz>,
+ * @type {Record<string, (api: { quiz: ReturnType<typeof createQuiz>,
+ *   constellation: ReturnType<typeof createConstellation> },
  *   params: URLSearchParams) => [number, unknown]>}
  */
-const QUIZ_ROUTES = {
-  "/api/catalog": (quiz) => [200, quiz.catalog()],
-  "/api/pool-size": (quiz, params) => {
+const API_ROUTES = {
+  "/api/catalog": ({ quiz }) => [200, quiz.catalog()],
+  "/api/pool-size": ({ quiz }, params) => {
     const filters = filtersFrom(params);
     if ("error" in filters) return [400, filters];
     return [200, { available: quiz.poolSize(filters) }];
   },
-  "/api/questions": (quiz, params) => {
+  "/api/questions": ({ quiz }, params) => {
     const filters = filtersFrom(params);
     if ("error" in filters) return [400, filters];
     const asked = Number(params.get("count") ?? GAME_LENGTH.default);
@@ -168,7 +173,7 @@ const QUIZ_ROUTES = {
       { questions, requested: count, delivered: questions.length, recycled },
     ];
   },
-  "/api/answer": (quiz, params) => {
+  "/api/answer": ({ quiz }, params) => {
     const possession = params.get("possession");
     const fortune = params.get("fortune");
     const among = listOf(params, "among");
@@ -178,6 +183,13 @@ const QUIZ_ROUTES = {
       answer = quiz.answer({ fortune, among });
     } else return [400, { error: "bad-request", param: "possession" }];
     return answer ? [200, answer] : [404, { error: "not-found" }];
+  },
+  "/api/constellation": ({ constellation }) => [200, constellation.overview()],
+  "/api/constellation/fortune": ({ constellation }, params) => {
+    const ref = params.get("ref");
+    if (!ref) return [400, { error: "bad-request", param: "ref" }];
+    const graph = constellation.fortune(ref);
+    return graph ? [200, graph] : [404, { error: "not-found" }];
   },
 };
 

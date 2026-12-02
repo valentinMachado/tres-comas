@@ -124,10 +124,38 @@ test("GET /api/answer answers either way, and refuses a question it cannot make 
   assert.equal((await get("/api/answer")).status, 400);
 });
 
+test("GET /api/constellation gives the fortunes, never cached", async () => {
+  const { status, headers, body } = await get("/api/constellation");
+  assert.equal(status, 200);
+  assert.equal(headers.get("cache-control"), "no-store");
+  assert.equal(body.nodes.length, 5);
+  assert.ok(body.nodes.every((node) => node.fortune));
+});
+
+test("GET /api/constellation/fortune gives a fortune's constellation, or says why not", async () => {
+  const { status, body } = await get("/api/constellation/fortune?ref=Q4");
+  assert.equal(status, 200);
+  assert.equal(body.fortune, "Q4");
+  assert.equal(body.edges.length, 5);
+
+  const missing = await get("/api/constellation/fortune");
+  assert.equal(missing.status, 400);
+  assert.deepEqual(missing.body, { error: "bad-request", param: "ref" });
+  const unknown = await get("/api/constellation/fortune?ref=Q11");
+  assert.equal(unknown.status, 404);
+  assert.deepEqual(unknown.body, { error: "not-found" });
+});
+
 test("without a database, the quiz answers 503 and the page is still served", async () => {
   const [bare, url] = await listen(createApp({ publicDir }));
   try {
-    for (const path of ["/api/questions", "/api/catalog", "/api/answer"]) {
+    for (const path of [
+      "/api/questions",
+      "/api/catalog",
+      "/api/answer",
+      "/api/constellation",
+      "/api/constellation/fortune?ref=Q1",
+    ]) {
       const { status, body } = await get(path, url);
       assert.equal(status, 503, path);
       assert.deepEqual(body, { error: "no-database" });

@@ -23,12 +23,25 @@ draws. In particular:
   « Quitter » mid-question.
 - The sounds (Web Audio), and the switch that turns them off.
 - `prefers-reduced-motion`: fades instead of motion.
+- « Les coulisses » (`js/backstage.js`), never drawn: the constellation's
+  first frame and whether `fit` frames it; the force layout's feel (its
+  constants in `FORCES` were tuned by numbers, not by eye) and whether ~30
+  fortunes, then several unfolded, stay readable; the labels' overlap; the
+  arrows touching the rims; the colours by category and the line styles
+  against the legend; the dimming of the source filter; the panel and its
+  links; pan, wheel zoom, pinch on a real phone (`touch-action: none`),
+  and a pan not taken for a click; keyboard focus on SVG nodes and edges;
+  the « voir dans les coulisses » link of the end screen and the way back
+  to it; `prefers-reduced-motion` (the layout jumps to rest).
 - `npm run demo` was only queried with curl: its data has no image files, so
   no image is ever drawn, and its few possessions make short games.
 
 ## Quiz API
 
-- Called by the page, but no browser has yet run a game against it.
+- Called by the page, but no browser has yet run a game against it, nor
+  opened « Les coulisses ».
+- The constellation's linked walk runs once per entity on every request,
+  as the quiz's does: fast on test data, unmeasured on a real crawl.
 - Never run on a database a real crawl filled: drawn from test data only.
   How many possessions are askable once `OWNS_DEPTH` reaches deep groups, how
   many are left out as ambiguous, and whether the wrong answers feel fair,

@@ -1,6 +1,7 @@
-# The quiz API
+# The API
 
-The HTTP contract of `src/server/`, as the code has it. Every route is `GET`,
+The HTTP contract of `src/server/`, as the code has it: the quiz, and the
+constellation of « Les coulisses ». Every route is `GET`,
 answers JSON, reads only the database (CLAUDE.md rule 5) and is never cached
 (`cache-control: no-store`). Without a database, each answers
 `503 { "error": "no-database" }`.
@@ -12,6 +13,9 @@ fortune it links from being offered as a wrong answer.
 
 The draw follows `management/design-donnees.md` § « Tirer une question »; the
 code is `src/server/quiz.js`, the walk up the graph `src/shared/ownership.js`.
+The constellation follows § « Mode exploration »; its code is
+`src/server/constellation.js`. Both read the rows through
+`src/server/graph.js`.
 
 ## References
 
@@ -168,3 +172,83 @@ The possession comes in full, unmasked. `chain` goes from the possession up to
 the fortune, each link with its source and the date it was checked. Neither
 parameter answers 400; a possession that cannot be asked about (unknown,
 without a category, ambiguous) answers 404.
+
+## `GET /api/constellation`
+
+The starting view of « Les coulisses »: every fortune, as a node, in the
+order of their labels.
+
+```json
+{
+  "nodes": [
+    {
+      "ref": "Q1",
+      "label": "Personne Un",
+      "kind": "person",
+      "category": null,
+      "description": null,
+      "image": null,
+      "fortune": {
+        "label": "Personne Un et sa famille",
+        "foreign": false,
+        "possessions": 3,
+        "estimate": {
+          "ranking": "challenges",
+          "year": 2026,
+          "amount_eur": 100000000000,
+          "rank": 1,
+          "source_url": "https://example.org/2026",
+          "checked_on": "2026-07-01"
+        },
+        "source_url": "https://example.org/ranking",
+        "checked_on": "2026-11-01"
+      }
+    }
+  ]
+}
+```
+
+- A **node** is an entity: `label` is its own name, `description` comes in
+  full (nothing is masked here), `image` is a card's (logo first, with its
+  credit). `fortune` is null unless the entity is one.
+- **`possessions`** counts the things with a category in the fortune's
+  constellation (below), minority shares included.
+- **`estimate`** is the fortune's latest (`fortune_estimate`, the highest
+  year), with its source; null when none was entered.
+
+## `GET /api/constellation/fortune?ref=<ref>`
+
+A fortune's constellation: its nodes (the fortune first) and the edges
+between them.
+
+```json
+{
+  "fortune": "Q4",
+  "nodes": [{ "ref": "Q4", "label": "Personne Quatre", "fortune": {} }],
+  "edges": [
+    {
+      "from": "Q5",
+      "to": "Q14",
+      "kind": "owns",
+      "share_pct": 49,
+      "controls": false,
+      "start_on": null,
+      "source_url": "https://example.org/article",
+      "checked_on": "2026-12-01"
+    }
+  ]
+}
+```
+
+- **What belongs** to a fortune's constellation: everything the linked walk
+  (`fortunesOf` with `linked`) leads up to it from, over the showable edges
+  still current: what it owns at any depth and any share, its members and
+  relatives, the companies a member's board seat links it to. The quiz's
+  walk read the other way, so the two agree.
+- **Edges** are the showable, current ones touching it, minority shares and
+  board seats included; an edge from another fortune comes too (a minority
+  share it holds in one of these possessions), with that fortune among the
+  nodes, so the page links the two constellations. A candidate, rejected or
+  ended edge is never sent.
+- Without `ref`, `400 { "error": "bad-request", "param": "ref" }`; a
+  reference naming no fortune, `404 { "error": "not-found" }`.

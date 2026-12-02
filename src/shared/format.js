@@ -64,3 +64,27 @@ export function sourceSite(url) {
   const match = /^https?:\/\/(?:www\.)?([^/:?#@\s]+)(?=[/:?#]|$)/i.exec(url);
   return match ? match[1].toLowerCase() : null;
 }
+
+/**
+ * An amount in euros as a ranking words it: « 12,3 Md€ » from a billion
+ * up, « 850 M€ » below.
+ *
+ * @param {number} eur
+ * @returns {string}
+ */
+export function frenchAmount(eur) {
+  const [value, unit] = eur >= 1e9 ? [eur / 1e9, "Md€"] : [eur / 1e6, "M€"];
+  const rounded = Math.round(value * 10) / 10;
+  return `${String(rounded).replace(".", ",")}${NNBSP}${unit}`;
+}
+
+/**
+ * The Wikidata page of an entity named by its QID, or null for one named by
+ * a slug (Wikidata lacks it).
+ *
+ * @param {string} ref
+ * @returns {string | null}
+ */
+export function wikidataUrl(ref) {
+  return /^Q\d+$/.test(ref) ? `https://www.wikidata.org/wiki/${ref}` : null;
+}

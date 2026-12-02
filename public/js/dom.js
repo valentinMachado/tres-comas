@@ -1,4 +1,8 @@
 import { sourceSite } from "/shared/format.js";
+import { IMAGE_KINDS } from "/shared/image-kinds.js";
+
+/** The namespace of SVG elements. */
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**
  * Builds an element. Every text goes in as a text node, never as HTML: the
@@ -11,7 +15,31 @@ import { sourceSite } from "/shared/format.js";
  * @returns {HTMLElement}
  */
 export function h(tag, attributes = {}, ...children) {
-  const element = document.createElement(tag);
+  return fill(document.createElement(tag), attributes, children);
+}
+
+/**
+ * Builds an SVG element, as `h` builds an HTML one.
+ *
+ * @param {string} tag
+ * @param {Record<string, unknown>} [attributes]
+ * @param {...(Node | string | number | null | undefined | false)} children
+ * @returns {SVGElement}
+ */
+export function svg(tag, attributes = {}, ...children) {
+  return fill(document.createElementNS(SVG_NS, tag), attributes, children);
+}
+
+/**
+ * Sets an element's attributes and appends its children, text as text.
+ *
+ * @template {Element} E
+ * @param {E} element
+ * @param {Record<string, unknown>} attributes
+ * @param {Array<Node | string | number | null | undefined | false>} children
+ * @returns {E}
+ */
+function fill(element, attributes, children) {
   for (const [name, value] of Object.entries(attributes)) {
     if (value == null || value === false) continue;
     if (name.startsWith("on") && typeof value === "function") {
@@ -41,6 +69,29 @@ export function outLink(url, text) {
     "a",
     { href: url, target: "_blank", rel: "noopener noreferrer" },
     text,
+  );
+}
+
+/** A source as a link named by its site. */
+export function sourceLink(url) {
+  return outLink(url, sourceSite(url) ?? url);
+}
+
+/**
+ * What a Commons image's licence asks to show with it: author, licence, and
+ * the file's page, which carries the licence's text.
+ *
+ * @param {{ kind: string, license: string, author: string | null,
+ *   commons_url: string }} image
+ */
+export function creditView(image) {
+  return h(
+    "small",
+    { class: "credit" },
+    `${IMAGE_KINDS[image.kind]?.label ?? "Image"} : `,
+    [image.author, image.license].filter(Boolean).join(", "),
+    " — ",
+    outLink(image.commons_url, "Wikimedia Commons"),
   );
 }
 

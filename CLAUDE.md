@@ -129,13 +129,15 @@ Git and workflow
 ```
 src/server/app.js      createApp({ publicDir, db }): the request handler, without listening; src/shared/ under /shared/
 src/server/quiz.js     the quiz: questions under filters, pool size, catalog, answers (docs/API.md)
+src/server/constellation.js  « Les coulisses »: the fortunes, a fortune's subgraph (docs/API.md)
+src/server/graph.js    the rows both read: entities, fortunes, current edges, servable images
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
 src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
-src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats
+src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, the mindmap's graph and force layout
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
-public/                the page, served as it is: rules, game and end screens (js/), the studio's look (css/)
+public/                the page, served as it is: rules, game, end and « Les coulisses » screens (js/), the studio's look (css/)
 test/                  mirrors src/
 docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
 management/            backlog and plans, French, gitignored
@@ -146,14 +148,16 @@ management/            backlog and plans, French, gitignored
 **Where it stands.** The four-choice game in `public/`: the rules screen
 (way, clue, categories, fortunes, with the questions available), ten
 questions against the clock with the host's lines, each answer with its
-sourced chain and its image's credit, and the end screen; never yet opened
-in a browser (`docs/UNVERIFIED.md`). Behind it, the quiz's API
+sourced chain and its image's credit, and the end screen; « Les coulisses »,
+the mindmap (constellation, unfolding, sourced edges, source filter, pan
+and zoom), reached from the rules and from each answer of the end screen;
+none of it yet opened in a browser (`docs/UNVERIFIED.md`). Behind it, the quiz's API
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI, none yet run against the real Wikidata or Commons.
 `curation/fortunes.json` is empty: the ~30 fortunes of v1 are for the user to
-enter; until then `npm run demo` plays on test data. Next: the mindmap
-(P5b). The plan is in `management/README.md`, the data model in
+enter; until then `npm run demo` plays on test data. Next: the
+deployment (P6). The plan is in `management/README.md`, the data model in
 `management/design-donnees.md`.
 
 **Deployment.** Planned on a subdomain of `mache.lol`

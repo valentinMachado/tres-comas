@@ -22,6 +22,26 @@
   --wrong: #e5484d;
   --link: #9ecbff;
 
+  /* Les coulisses: a colour per category, per kind of line, and the map. */
+  --category-media: #ff6b8b;
+  --category-luxury: #c78bff;
+  --category-retail: #4fd1c5;
+  --category-sport: #6ee36e;
+  --category-wine: #b3364f;
+  --category-art: #ffa94d;
+  --category-prestige: #e0c3fc;
+  --category-industry: #7ea6ff;
+  --category-food: #c3e65c;
+  --category-finance: #3ccfa0;
+  --category-family: #ff8fd8;
+  --holding: #6f6a9e;
+  --line-control: #d9d4ff;
+  --line-minority: #ffb86b;
+  --line-family: #ff8fd8;
+  --line-board: #7ea6ff;
+  --map-height: min(70vh, 40rem);
+  --dim: 0.15;
+
   --font: system-ui, "Segoe UI", Roboto, sans-serif;
   --font-show: "Arial Black", "Helvetica Neue", Impact, sans-serif;
   --size-small: 0.85rem;
@@ -634,6 +654,328 @@ button:disabled {
   color: var(--right);
 }
 
+/* Les coulisses */
+
+.rules-head,
+.backstage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.rules-head h2,
+.backstage-head h2 {
+  margin: 0;
+  font-family: var(--font-show);
+  color: var(--gold);
+}
+
+.backstage-head .note {
+  flex-basis: 100%;
+}
+
+.map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.source-filter select {
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-chip);
+  background: var(--tile);
+  color: var(--ink);
+  font: inherit;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.legend-line {
+  width: 2.5rem;
+  height: 0.75rem;
+}
+
+.map-frame {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: var(--map-height);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.map:active {
+  cursor: grabbing;
+}
+
+.map-zoom {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.map-zoom button {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: var(--panel);
+  font-size: var(--size-large);
+}
+
+.node {
+  cursor: pointer;
+  transition: opacity var(--fast);
+  animation: fade var(--slow);
+}
+
+.node circle {
+  fill: var(--holding);
+  stroke: var(--stage);
+  stroke-width: 2;
+}
+
+.node.is-fortune circle {
+  fill: var(--gold);
+  stroke: var(--panel-edge);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 0.5rem var(--glow));
+}
+
+.node.is-fortune.unfolded circle {
+  stroke: var(--ink);
+}
+
+.node.loading circle {
+  animation: suspense var(--suspense) ease-in-out infinite;
+}
+
+.category-media circle {
+  fill: var(--category-media);
+}
+.category-luxury circle {
+  fill: var(--category-luxury);
+}
+.category-retail circle {
+  fill: var(--category-retail);
+}
+.category-sport circle {
+  fill: var(--category-sport);
+}
+.category-wine circle {
+  fill: var(--category-wine);
+}
+.category-art circle {
+  fill: var(--category-art);
+}
+.category-prestige circle {
+  fill: var(--category-prestige);
+}
+.category-industry circle {
+  fill: var(--category-industry);
+}
+.category-food circle {
+  fill: var(--category-food);
+}
+.category-finance circle {
+  fill: var(--category-finance);
+}
+.category-family circle {
+  fill: var(--category-family);
+}
+
+.node-label {
+  fill: var(--ink);
+  font-size: 11px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--stage);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.node.is-fortune .node-label {
+  font-weight: 700;
+  font-size: 13px;
+  fill: var(--gold);
+}
+
+.node.selected circle,
+.node:focus-visible circle {
+  stroke: var(--gold);
+  stroke-width: 4;
+}
+
+.node:focus-visible,
+.edge:focus-visible {
+  outline: none;
+}
+
+.node.focus circle {
+  animation: suspense var(--suspense) ease-in-out 3;
+}
+
+.edge {
+  cursor: pointer;
+  transition: opacity var(--fast);
+}
+
+.edge-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.edge-hit {
+  stroke: transparent;
+  stroke-width: 16;
+}
+
+.stroke-control {
+  stroke: var(--line-control);
+}
+
+.stroke-minority {
+  stroke: var(--line-minority);
+  stroke-dasharray: 6 4;
+}
+
+.stroke-family {
+  stroke: var(--line-family);
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+
+.stroke-board {
+  stroke: var(--line-board);
+  stroke-dasharray: 8 3 2 3;
+}
+
+.arrow-control {
+  fill: var(--line-control);
+}
+.arrow-minority {
+  fill: var(--line-minority);
+}
+.arrow-family {
+  fill: var(--line-family);
+}
+.arrow-board {
+  fill: var(--line-board);
+}
+
+.edge-share {
+  fill: var(--line-minority);
+  font-size: 10px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--stage);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.edge.selected .edge-line,
+.edge:focus-visible .edge-line,
+.edge:hover .edge-line {
+  stroke-width: 4;
+}
+
+.filtering .edge:not(.lit),
+.filtering .node:not(.lit) {
+  opacity: var(--dim);
+}
+
+.filtering .edge.lit .edge-line {
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+
+.map-panel {
+  position: relative;
+  animation: rise var(--slow) ease-out;
+}
+
+.panel-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.map-card h3 {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--size-large);
+}
+
+.map-card h4 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--size-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.map-card figure {
+  margin: 0 0 var(--space-2);
+}
+
+.map-card img {
+  display: block;
+  max-height: var(--image-height);
+  max-width: 100%;
+  border-radius: calc(var(--radius) / 2);
+  background: var(--ink);
+}
+
+.map-links {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.link-button,
+.explore-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-align: left;
+  text-decoration: underline;
+}
+
+.explore-link {
+  margin-left: var(--space-2);
+  font-size: var(--size-small);
+}
+
 @keyframes suspense {
   0%,
   100% {
@@ -684,7 +1026,13 @@ button:disabled {
     animation: fade var(--fast);
   }
 
-  .reveal {
+  .reveal,
+  .map-panel {
+    animation: fade var(--slow);
+  }
+
+  .node.focus circle,
+  .node.loading circle {
     animation: fade var(--slow);
   }
 }

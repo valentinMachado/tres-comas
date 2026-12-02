@@ -66,8 +66,9 @@ export function savedFilters() {
  *   options.catalog From `/api/catalog`.
  * @param {Filters} options.filters The rules to start from.
  * @param {(filters: Filters) => void} options.onStart
+ * @param {() => void} options.onBackstage Opens « Les coulisses ».
  */
-export function showFilters(stage, { catalog, filters, onStart }) {
+export function showFilters(stage, { catalog, filters, onStart, onBackstage }) {
   /** @type {AbortController | null} */
   let pending = null;
   const pool = h("p", { class: "pool", "aria-live": "polite" });
@@ -132,7 +133,16 @@ export function showFilters(stage, { catalog, filters, onStart }) {
   const form = h(
     "form",
     { class: "rules panel" },
-    h("h2", {}, "Les règles du jeu"),
+    h(
+      "div",
+      { class: "rules-head" },
+      h("h2", {}, "Les règles du jeu"),
+      h(
+        "button",
+        { type: "button", class: "quiet", onclick: onBackstage },
+        "Les coulisses : qui détient quoi",
+      ),
+    ),
     h(
       "fieldset",
       {},

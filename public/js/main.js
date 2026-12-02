@@ -1,12 +1,13 @@
 import { getJson } from "./api.js";
+import { showBackstage } from "./backstage.js";
 import { h, show } from "./dom.js";
 import { savedFilters, showFilters } from "./filters.js";
 import { playGame, showEnd } from "./game.js";
 import { createSound } from "./sound.js";
 
 /**
- * The page's entry point: the rules screen, a game, its end, and back. Each
- * screen replaces the stage's content.
+ * The page's entry point: the rules screen, a game, its end, « Les
+ * coulisses », and back. Each screen replaces the stage's content.
  */
 
 const stage = /** @type {HTMLElement} */ (document.getElementById("stage"));
@@ -46,7 +47,12 @@ async function rules() {
     );
     return;
   }
-  showFilters(stage, { catalog: body, filters: savedFilters(), onStart: play });
+  showFilters(stage, {
+    catalog: body,
+    filters: savedFilters(),
+    onStart: play,
+    onBackstage: () => showBackstage(stage, { onBack: rules }),
+  });
 }
 
 /** @param {import("./filters.js").Filters} filters */
@@ -55,12 +61,16 @@ function play(filters) {
     filters,
     sound,
     onQuit: rules,
-    onEnd: (played) =>
+    onEnd: function end(played) {
       showEnd(stage, {
         played,
         onReplay: () => play(filters),
         onRules: rules,
-      }),
+        // Back from « Les coulisses », the end of the game again.
+        onExplore: (focus) =>
+          showBackstage(stage, { focus, onBack: () => end(played) }),
+      });
+    },
   });
 }
 

@@ -1,7 +1,8 @@
 # Design
 
 The look and the voice of the site. The four-choice game follows it
-(`public/`, docs/ARCHITECTURE.md § Page); the mindmap will too.
+(`public/`, docs/ARCHITECTURE.md § Page), and so does « Les coulisses », the
+mindmap.
 
 ## A TV quiz show
 
@@ -30,6 +31,24 @@ the studio.
 - **Sound**: a tick in the last seconds, a pick, a right-answer chime, a
   wrong-answer sting, a time-out buzzer, all short tones made in the
   browser, all switchable off.
+
+## « Les coulisses »
+
+Behind the set, where the player sees who holds what. Same studio: the map
+is a lit panel on the stage.
+
+- **The constellation**: the fortunes are gold discs, sized by what they
+  are worth when every fortune has an estimate, otherwise by how many
+  possessions the database shows of them. A click unfolds one: its holdings
+  (grey), its possessions (a colour per category, `--category-*`), its
+  relatives.
+- **The lines**: solid for control, dashed with its % for a minority share,
+  dotted for family, dash-dot for a board seat; an arrow points at what is
+  held. The legend says so.
+- **The panel**: under the map, the node or the line clicked, every fact
+  with its source as a link and the date it was checked. A source chosen
+  lights what it established; the rest dims.
+- **On a phone**: one finger pans, two zoom; the buttons zoom too.
 
 It takes the _genre_ of the TV quiz, not any one show: no name, logo, set
 design, music or catchphrase of an existing programme.

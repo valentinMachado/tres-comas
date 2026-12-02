@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  frenchAmount,
   frenchDate,
   frenchShare,
   sourceSite,
+  wikidataUrl,
 } from "../../src/shared/format.js";
 
 test("a date reads as a day, a month or a year", () => {
@@ -27,4 +29,16 @@ test("a source is named by its site, and only http or https is one", () => {
   assert.equal(sourceSite("javascript:alert(1)"), null);
   assert.equal(sourceSite("https://user@evil.example/"), null);
   assert.equal(sourceSite("ftp://example.org/"), null);
+});
+
+test("an amount reads in billions or millions of euros", () => {
+  assert.equal(frenchAmount(12_345_000_000), "12,3 Md€");
+  assert.equal(frenchAmount(1_000_000_000), "1 Md€");
+  assert.equal(frenchAmount(850_000_000), "850 M€");
+});
+
+test("only an entity named by its QID has a Wikidata page", () => {
+  assert.equal(wikidataUrl("Q90"), "https://www.wikidata.org/wiki/Q90");
+  assert.equal(wikidataUrl("chateau-sans-qid"), null);
+  assert.equal(wikidataUrl("Q90/../x"), null);
 });

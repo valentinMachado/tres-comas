@@ -38,7 +38,7 @@ ownership chain, richer-than, the date of a purchase) are in
   handler without listening, so the tests drive it on a free port.
   `index.js` only boots: it opens the database read-only when the file
   exists. It serves `public/`, `src/shared/` under `/shared/` (for the page
-  to import), `GET /api/health`, the quiz's API, and the
+  to import), `GET /api/health`, the quiz's API, the constellation's, and the
   thumbnails under `/images/<image.file>`: only a file an `image` row names
   and gives a licence (`SERVABLE_IMAGE_SQL`), read from the disk and cached
   for good (a new upload gets a new name). Without a database, no image is
@@ -54,6 +54,13 @@ ownership chain, richer-than, the date of a purchase) are in
   description has its owners' names masked (`redact`, `src/shared/text.js`),
   and a name that would itself be masked (« Groupe Arnault », a relative
   bearing the family's name) is never shown in a question, either way.
+- **Constellation** (`src/server/constellation.js`, same contract): the
+  fortunes, and each fortune's constellation, everything the linked walk
+  (`fortunesOf` with `linked`) leads up to it from over the showable,
+  current edges, minority shares and board seats included. The quiz and the
+  constellation read the rows through one module, `src/server/graph.js`
+  (the entities, fortunes, current edges, servable images, and the image a
+  node shows).
 - **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
   network. See below.
 - **Curation** (`src/curation/`, `curation/`): what people decided, kept in
@@ -184,6 +191,22 @@ same files the server runs, and calls the quiz's API (`js/api.js`).
   kept beside them. The refs asked are kept in `localStorage` and sent as
   `exclude`.
 - **End** (`showEnd`): the score, the host's verdict, each answer again.
+- **End** links each answer to « Les coulisses », its fortune unfolded and
+  the possession marked; back from there, the end again.
+- **« Les coulisses »** (`js/backstage.js`): the mindmap, opened from the
+  rules screen or the end. An SVG drawn by hand: the fortunes from
+  `/api/constellation`, a click unfolding one (`/api/constellation/fortune`,
+  asked once) or folding it. What is on screen, how a line is drawn
+  (`STROKES`: control, minority share with its %, family, board seat), how
+  big a fortune is and which sites the visible edges cite are
+  `src/shared/constellation.js`; the layout is `src/shared/forces.js`, a
+  force simulation of its own (repulsion, links, gravity, no overlap),
+  ticked once per frame until it rests, run to rest at once under
+  `prefers-reduced-motion`. A click on a node or an edge opens the panel
+  (name, description, image and credit, a fortune's facts, its links; an
+  edge's fact, since when, its source and date), and a source chosen
+  lights the edges it establishes. The view pans and zooms with the mouse,
+  the wheel, one finger or two, and three buttons.
 - **Sound** (`js/sound.js`): tones made with the Web Audio API, switchable
   off.
 - **Look**: `css/studio.css`, every colour, size and duration a custom

@@ -1,12 +1,12 @@
 import { CATEGORIES } from "/shared/categories.js";
 import { EDGE_KINDS } from "/shared/edge-kinds.js";
-import { frenchDate, frenchShare, sourceSite } from "/shared/format.js";
+import { frenchDate, frenchShare } from "/shared/format.js";
 import { factsOf, hostLines, verdictOf } from "/shared/host.js";
 import { IMAGE_KINDS } from "/shared/image-kinds.js";
 import { GUESSES } from "/shared/questions.js";
 import { GAME, tally } from "/shared/score.js";
 import { getJson, queryOf } from "./api.js";
-import { durationOf, h, outLink, show, wait } from "./dom.js";
+import { creditView, durationOf, h, show, sourceLink, wait } from "./dom.js";
 
 /** The letters of the four tiles. */
 const LETTERS = ["A", "B", "C", "D"];
@@ -359,8 +359,10 @@ export async function playGame(stage, { filters, sound, onEnd, onQuit }) {
  * @param {Played[]} options.played
  * @param {() => void} options.onReplay
  * @param {() => void} options.onRules
+ * @param {(focus: { fortune: string, possession: string }) => void}
+ *   options.onExplore Opens « Les coulisses » on an answer's fortune.
  */
-export function showEnd(stage, { played, onReplay, onRules }) {
+export function showEnd(stage, { played, onReplay, onRules, onExplore }) {
   const { score, right, best, points } = tally(played);
   show(
     stage,
@@ -397,6 +399,20 @@ export function showEnd(stage, { played, onReplay, onRules }) {
               ? [p.answer.possession.label, " → ", p.answer.fortune.label]
               : "réponse indisponible",
             points[i] > 0 && h("small", {}, ` +${points[i]}`),
+            p.answer &&
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: "explore-link",
+                  onclick: () =>
+                    onExplore({
+                      fortune: p.answer.fortune.ref,
+                      possession: p.answer.possession.ref,
+                    }),
+                },
+                "voir dans les coulisses",
+              ),
           ),
         ),
       ),
@@ -471,24 +487,6 @@ function fortuneView(fortune, { large = false } = {}) {
 }
 
 /**
- * What a Commons image's licence asks to show with it: author, licence, and
- * the file's page, which carries the licence's text.
- *
- * @param {{ kind: string, license: string, author: string | null,
- *   commons_url: string }} image
- */
-function creditView(image) {
-  return h(
-    "small",
-    { class: "credit" },
-    `${IMAGE_KINDS[image.kind]?.label ?? "Image"} : `,
-    [image.author, image.license].filter(Boolean).join(", "),
-    " — ",
-    outLink(image.commons_url, "Wikimedia Commons"),
-  );
-}
-
-/**
  * The answer, every fact with its source and the date it was checked:
  * the possession in full, its fortune, and the chain from the fortune down.
  *
@@ -559,11 +557,6 @@ function linkView(link) {
       `, vérifiée le ${frenchDate(link.checked_on)}`,
     ),
   );
-}
-
-/** A source as a link named by its site. */
-function sourceLink(url) {
-  return outLink(url, sourceSite(url) ?? url);
 }
 
 /** @returns {string[]} */

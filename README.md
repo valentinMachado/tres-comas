@@ -26,6 +26,7 @@ npm run review   # confirms or rejects what the crawl suggested
 The game with four choices (its rules screen, ten questions against the
 clock, each answer with its sourced chain of ownership), the server and its
 API, the database, and the crawl that fills it from Wikidata and the
-hand-kept files of [curation/](curation/README.md). The exploration of the
-data as a mindmap comes next. How the code is laid out:
+hand-kept files of [curation/](curation/README.md). « Les coulisses », the
+data as a mindmap: the fortunes as a constellation, each unfolding into what
+it holds, every link with its source. How the code is laid out:
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

@@ -1,8 +1,8 @@
-import { SERVABLE_IMAGE_SQL, SHOWABLE_EDGE_SQL } from "../db/showable.js";
 import { IMAGE_KINDS } from "../shared/image-kinds.js";
 import { fortunesOf } from "../shared/ownership.js";
 import { CLUES } from "../shared/questions.js";
 import { redact } from "../shared/text.js";
+import { createGraphReader, imageOf } from "./graph.js";
 
 /** How many answers a question offers: the right one and the decoys. */
 export const CHOICES = 4;
@@ -54,18 +54,7 @@ export const CHOICES = 4;
  * @property {string} category A code of `CATEGORIES`.
  * @property {string | null} label
  * @property {string | null} description
- * @property {Image | null} image
- */
-
-/**
- * A thumbnail with what its licence asks to show along with it.
- *
- * @typedef {object} Image
- * @property {string} url Where the server serves it.
- * @property {string} kind A code of `IMAGE_KINDS`.
- * @property {string} license
- * @property {string | null} author
- * @property {string} commons_url Its page on Commons, which carries the licence.
+ * @property {import("./graph.js").Image | null} image
  */
 
 /**
@@ -115,40 +104,16 @@ export const CHOICES = 4;
  *   the tests give their own.
  */
 export function createQuiz(db, { random = Math.random } = {}) {
-  const entitiesQuery = db.prepare(
-    "SELECT id, coalesce(qid, slug) AS ref, category, label, description FROM entity",
-  );
-  const fortunesQuery = db.prepare(
-    "SELECT entity_id, label, is_foreign, source_url, checked_on FROM fortune ORDER BY label",
-  );
-  // A rejected edge links nothing; an ended one no longer holds.
-  const edgesQuery = db.prepare(
-    `SELECT from_id AS "from", to_id AS "to", kind, controls, share_pct,
-            start_on, source_url, checked_on, (${SHOWABLE_EDGE_SQL}) AS showable
-     FROM edge WHERE status <> 'rejected' AND end_on IS NULL ORDER BY id`,
-  );
-  const imagesQuery = db.prepare(
-    `SELECT entity_id, kind, file, commons_url, license, author FROM image
-     WHERE ${SERVABLE_IMAGE_SQL}`,
-  );
+  const readGraph = createGraphReader(db);
 
   /**
    * The database as it is now, and what follows from it: each possession
    * that can be asked about, with its fortune and the chain to it.
    */
   function snapshot() {
-    const entities = new Map(entitiesQuery.all().map((e) => [e.id, e]));
-    const fortunes = new Map(fortunesQuery.all().map((f) => [f.entity_id, f]));
-    const edges = edgesQuery.all();
+    const graph = readGraph();
+    const { entities, fortunes, edges, images, isFortune } = graph;
     const showable = edges.filter((edge) => edge.showable);
-    const isFortune = (id) => fortunes.has(id);
-
-    /** @type {Map<number, Map<string, any>>} */
-    const images = new Map();
-    for (const image of imagesQuery.all()) {
-      if (!images.has(image.entity_id)) images.set(image.entity_id, new Map());
-      images.get(image.entity_id).set(image.kind, image);
-    }
 
     /** @type {Map<number, { fortune: number, chain: any[] }>} */
     const askable = new Map();
@@ -201,6 +166,7 @@ export function createQuiz(db, { random = Math.random } = {}) {
 
     const byRef = new Map([...entities.values()].map((e) => [e.ref, e.id]));
     return {
+      graph,
       entities,
       fortunes,
       images,
@@ -279,24 +245,12 @@ export function createQuiz(db, { random = Math.random } = {}) {
       if (masked && !shows.includes("label")) names.push(entity.label);
       description = redact(entity.description, names);
     }
-    const kind = Object.keys(IMAGE_KINDS).find(
-      (k) => shows.includes(k) && data.images.get(id)?.has(k),
-    );
-    const image = kind && data.images.get(id).get(kind);
     return {
       ref: entity.ref,
       category: entity.category,
       label: shows.includes("label") ? entity.label : null,
       description,
-      image: image
-        ? {
-            url: `/images/${image.file}`,
-            kind,
-            license: image.license,
-            author: image.author,
-            commons_url: image.commons_url,
-          }
-        : null,
+      image: imageOf(data.graph, id, shows),
     };
   }
 
