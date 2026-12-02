@@ -1545,5 +1545,63 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3159949",
+    "to": "Q3438372",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.cmacgm-group.com/en/group/governance/rodolphe-saade",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q135434861",
+    "to": "Q28494638",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026",
+    "source_url": "https://fr.themedialeader.com/cma-media-camille-andrieu-imprime-son-empreinte/",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q136163074",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2005",
+    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q138001677",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q20967159",
+    "to": "Q28494638",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q42508924",
+    "to": "Q28494638",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3339193",
+    "to": "Q28494638",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
