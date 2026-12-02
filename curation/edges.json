@@ -46,5 +46,31 @@
     "status": "confirmed",
     "source_url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
     "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q32055",
+    "to": "Q3117322",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307616509_20260302.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q2866000",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "famille-hermes",
+    "to": "Q123863060",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+    "checked_on": "2026-12-02"
   }
 ]
