@@ -82,6 +82,23 @@ test("each candidate carries the fortunes it leads up to", () => {
   db.close();
 });
 
+test("an edge to a patent is never a candidate", () => {
+  const db = crawled();
+  db.exec(`
+    INSERT INTO entity (id, qid, kind, label) VALUES (20, 'Q20', 'patent', 'Brevet');
+    INSERT INTO edge (from_id, to_id, kind, origin) VALUES (2, 20, 'owns', 'wikidata');
+  `);
+  assert.equal(
+    listCandidates(db, EMPTY).some((c) => c.to === "Q20"),
+    false,
+  );
+  assert.equal(
+    candidatesReport(db, EMPTY).fortunes.find((f) => f.ref === "Q1").candidates,
+    4,
+  );
+  db.close();
+});
+
 test("a fortune keeps its own candidates, and the decided ones go", () => {
   const db = crawled();
   const curation = {

@@ -56,10 +56,10 @@ draws. In particular:
 Not a browser matter, but the same gap: what only a simulated network and a
 scripted curator have exercised.
 
-- The crawl (`npm run crawl`) has never run against the real Wikidata: the
-  request shapes (`wbgetentities`, the SPARQL query), the classes of
-  `KIND_BY_CLASS`, and how many entities `OWNS_DEPTH` reaches from a large
-  group are checked against fakes only.
+- The crawl ran once against the real Wikidata (2026-12-02), before the walk
+  followed the `owns` confirmed by hand and stopped at rejected ones, and
+  before patents were ignored: those three are checked against fakes only,
+  until the next crawl.
 - The review (`npm run review`) has never been used by a person in a
   terminal, Ctrl-C included, nor `--fortune` or `--json` run on a real
   database: how many candidates a large group's batch holds, and how long

@@ -58,6 +58,10 @@ Look at the state, then go to the first step not done:
 5. A family is walked from its members (`seedsOf` in `src/crawl/crawl.js`):
    a family fortune without a confirmed `member_of` from a QID gets no
    possessions from the crawl.
+6. When a fortune's flagship holdings are missing from its batch (Wikidata
+   lacks the link from the person or family to the holding at the top of
+   the group: Arnault over Agache, above LVMH), confirm that `owns` by hand
+   with its source: the next crawl walks down from it.
 
 ## 2. Stop: the user runs the crawl
 
@@ -97,7 +101,11 @@ Then end the turn. Resume at 3 when the user says it is done.
      an intermediate holding nobody should be asked about.
    - **Reject** (`status: "rejected"`, `checked_on`, no source needed) only
      when a page read shows the edge wrong or over (a holding sold, a
-     namesake), and say which page in the summary.
+     namesake), and say which page in the summary; or when the holding is
+     out of scope (docs/SOURCES.md rule 8): a foreign intermediate
+     subsidiary no player would be asked about. The next crawl walks no
+     further below a rejected `owns`, so rejecting the top of an
+     out-of-scope branch prunes all of it; say each pruning in the summary.
    - **Leave it a candidate** in every other case: no page found, a page
      that cannot be read, sources that disagree, a sale announced but not
      closed, a rule of docs/SOURCES.md not met. Nothing is written for it;

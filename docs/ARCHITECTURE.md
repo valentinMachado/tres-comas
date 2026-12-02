@@ -121,11 +121,15 @@ discover, refreshing everything.
    and their members confirmed in `edges.json` (Wikidata has no statement
    from a family to its members to follow),
    down what they own (`OWNS_DEPTH` levels: P1830 and P355 on the holder,
-   P127 and P749 pointing at it, found by SPARQL; current holdings only) and
+   P127 and P749 pointing at it, found by SPARQL; current holdings only; and
+   the `owns` confirmed in `edges.json`, for a link Wikidata lacks, such as a
+   person over the holding at the top of their group; never an `owns` it
+   rejects, so rejecting an out-of-scope subsidiary prunes what it holds) and
    to their relatives (`KIN_DEPTH`: P22, P25, P40, P26, P3373). Every other
    QID the curation names is fetched too, without walking from it. Writes
    each entity's identity (`claims.js`: label and description in French,
-   else `mul`, else English, kind from P31,
+   else `mul`, else English, kind from P31 (`KIND_BY_CLASS`; a kind in
+   `IGNORED_KINDS`, a patent, is stored but never proposed for review),
    inception), with `curation/entities.json`'s corrections applied.
 2. **edges**: the statements of every entity in the database read again, and
    the candidate edges whose two ends are both there written

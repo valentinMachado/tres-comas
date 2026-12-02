@@ -23,7 +23,7 @@ import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { canonicalEnds } from "../shared/edge-kinds.js";
 import { IMAGE_KINDS } from "../shared/image-kinds.js";
-import { isQid, validateCuration } from "../curation/files.js";
+import { edgeKey, isQid, validateCuration } from "../curation/files.js";
 import {
   excludedImagesOf,
   importCuration,
@@ -50,12 +50,15 @@ export const KIN_DEPTH = 1;
 
 /**
  * Where the walk starts: each fortune with a QID, and each confirmed member
- * of a fortune, with the full depth; every other QID the curation names,
- * with none, so its identity is fetched and its edges found.
+ * of a fortune, with the full depth; each holding a confirmed `owns` leads
+ * to from those, one level less; every other QID the curation names, with
+ * none, so its identity is fetched and its edges found.
  *
  * A family's holdings are its members' on Wikidata, which has no statement
  * from a family to its members the walk could follow (and often no family
  * at all): a member confirmed by hand is where the family's walk starts.
+ * Likewise an ownership Wikidata lacks (Bernard Arnault over Agache, the top
+ * of LVMH) is walked from once confirmed by hand, even from a family slug.
  *
  * @param {import("../curation/files.js").Curation} curation
  * @returns {Seed[]}
@@ -70,12 +73,28 @@ export function seedsOf(curation) {
         fortunes.has(e.to),
     )
     .map((e) => e.from);
-  const seeds = new Map();
-  for (const ref of [...fortunes, ...members]) {
-    if (isQid(ref) && !seeds.has(ref)) {
-      seeds.set(ref, { qid: ref, owns: OWNS_DEPTH, kin: KIN_DEPTH });
+  const owned = confirmedOwnership(curation);
+  /** @type {Map<string, Seed>} */
+  const depths = new Map();
+  const queue = [...fortunes, ...members].map((ref) => ({
+    qid: ref,
+    owns: OWNS_DEPTH,
+    kin: KIN_DEPTH,
+  }));
+  while (queue.length > 0) {
+    const seed = queue.shift();
+    if ((depths.get(seed.qid)?.owns ?? -1) >= seed.owns) continue;
+    depths.set(seed.qid, seed);
+    if (seed.owns === 0) continue;
+    for (const to of owned.get(seed.qid) ?? []) {
+      queue.push({ qid: to, owns: seed.owns - 1, kin: 0 });
     }
   }
+  const seeds = new Map(
+    [...depths.values()]
+      .filter((seed) => isQid(seed.qid))
+      .map((seed) => [seed.qid, seed]),
+  );
   const named = [
     ...curation.entities.map((e) => e.ref),
     ...curation.edges.flatMap((e) => [e.from, e.to]),
@@ -86,6 +105,22 @@ export function seedsOf(curation) {
     }
   }
   return [...seeds.values()];
+}
+
+/**
+ * The holdings each holder is confirmed to own in `curation/edges.json`, by
+ * reference: the walk follows them as it follows Wikidata's.
+ *
+ * @param {import("../curation/files.js").Curation} curation
+ * @returns {Map<string, string[]>}
+ */
+function confirmedOwnership(curation) {
+  const owned = new Map();
+  for (const edge of curation.edges) {
+    if (edge.kind !== "owns" || edge.status !== "confirmed") continue;
+    owned.set(edge.from, [...(owned.get(edge.from) ?? []), edge.to]);
+  }
+  return owned;
 }
 
 /**
@@ -143,7 +178,10 @@ export async function runCrawl(db, sources, curation, options) {
  * the next pass walks again from the fortunes, refreshing every identity.
  *
  * An entity is walked from with the largest depth it was reached with: one
- * met first as a relative and later as a holding is walked again.
+ * met first as a relative and later as a holding is walked again. The walk
+ * down ownership follows Wikidata and the ownerships confirmed by hand, and
+ * never an ownership `curation/edges.json` rejects: rejecting the edge to an
+ * out-of-scope subsidiary prunes everything it holds.
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {import("./wikidata.js").Wikidata} wikidata
@@ -153,6 +191,12 @@ export async function runCrawl(db, sources, curation, options) {
 export async function discover(db, wikidata, curation, options = {}) {
   const { log = () => {}, now = () => new Date().toISOString() } = options;
   const overrides = overridesOf(curation);
+  const owned = confirmedOwnership(curation);
+  const rejected = new Set(
+    curation.edges.filter((e) => e.status === "rejected").map(edgeKey),
+  );
+  const walks = (from, to) =>
+    !rejected.has(edgeKey({ from, to, kind: "owns" }));
   /** @type {{ queue: Seed[], seen: Record<string, [number, number]> }} */
   const state = readCheckpoint(db, "discover") ?? { queue: [], seen: {} };
   if (state.queue.length === 0) {
@@ -179,12 +223,21 @@ export async function discover(db, wikidata, curation, options = {}) {
         const other = edge.from === entity.id ? edge.to : edge.from;
         if (edge.kind === "owns") {
           // Down only: an owner of a holding is out of scope.
-          if (seed.owns > 0 && edge.from === entity.id && !edge.end_on) {
+          if (
+            seed.owns > 0 &&
+            edge.from === entity.id &&
+            !edge.end_on &&
+            walks(edge.from, other)
+          ) {
             next.push({ qid: other, owns: seed.owns - 1, kin: 0 });
           }
         } else if (seed.kin > 0) {
           next.push({ qid: other, owns: 0, kin: seed.kin - 1 });
         }
+      }
+      if (seed.owns === 0) continue;
+      for (const to of owned.get(seed.qid) ?? []) {
+        if (isQid(to)) next.push({ qid: to, owns: seed.owns - 1, kin: 0 });
       }
     }
     const owners = batch.filter((seed) => seed.owns > 0);
@@ -192,7 +245,9 @@ export async function discover(db, wikidata, curation, options = {}) {
     for (const { item, owner } of await wikidata.ownedBy(
       owners.map((seed) => seed.qid),
     )) {
-      next.push({ qid: item, owns: budget.get(owner) - 1, kin: 0 });
+      if (walks(owner, item)) {
+        next.push({ qid: item, owns: budget.get(owner) - 1, kin: 0 });
+      }
     }
 
     transaction(db, () => {

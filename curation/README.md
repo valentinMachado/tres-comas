@@ -32,7 +32,11 @@ The answers of the game: who the possessions belong to.
 
 The crawl walks Wikidata from each fortune with a QID, and from each member
 of a fortune confirmed in `edges.json` (`member_of`): a family's holdings are
-its members' on Wikidata, so a family is walked from its members.
+its members' on Wikidata, so a family is walked from its members. It walks
+down Wikidata's ownerships and the `owns` confirmed in `edges.json` (a link
+Wikidata lacks, from a QID or a slug), and never below an `owns` rejected
+there: rejecting a subsidiary out of scope removes what it holds from the
+next crawl's candidates.
 
 ## entities.json
 

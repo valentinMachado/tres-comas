@@ -44,6 +44,13 @@ export const KIND_BY_CLASS = Object.freeze({
   Q1002697: "media", // periodical
   Q1616075: "media", // television station
   Q15265344: "media", // broadcaster
+  Q2001305: "media", // television channel
+  Q561068: "media", // specialty channel
+  Q1254874: "media", // television network
+  Q14350: "media", // radio station
+  Q1153191: "media", // online newspaper
+  Q1076968: "media", // digital media
+  Q340169: "media", // mass media
   Q476028: "club", // association football club
   Q4830453: "company", // business
   Q783794: "company",
@@ -58,8 +65,24 @@ export const KIND_BY_CLASS = Object.freeze({
   Q156362: "estate", // winery
   Q23413: "property", // castle
   Q751876: "property", // château
+  Q27686: "property", // hotel
+  Q455403: "property", // palace
+  Q1365179: "property", // hôtel particulier
+  Q3950: "property", // villa
   Q170173: "vessel", // yacht
+  Q3305213: "artwork", // painting
+  Q253623: "patent",
+  Q43305660: "patent", // United States patent
 });
+
+/**
+ * The kinds the review never proposes, though the crawl stores them: Wikidata
+ * says a patent is "owned by" its applicant, by the hundred for L'Oréal or
+ * ArcelorMittal, and no player is ever asked about one.
+ *
+ * @type {readonly string[]}
+ */
+export const IGNORED_KINDS = Object.freeze(["patent"]);
 
 const START = "P580";
 const END = "P582";

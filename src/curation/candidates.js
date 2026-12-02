@@ -6,6 +6,7 @@
  * review can take one fortune at a time.
  */
 
+import { IGNORED_KINDS } from "../crawl/claims.js";
 import { EDGE_KINDS } from "../shared/edge-kinds.js";
 import { fortunesOf } from "../shared/ownership.js";
 import { edgeKey } from "./files.js";
@@ -22,6 +23,7 @@ export const CATEGORY_BY_KIND = Object.freeze({
   estate: "wine",
   foundation: "art",
   collection: "art",
+  artwork: "art",
   property: "prestige",
   vessel: "prestige",
   person: "family",
@@ -53,7 +55,8 @@ export const CATEGORY_BY_KIND = Object.freeze({
 
 /**
  * The candidates not yet decided in `curation/edges.json`, ownership first,
- * then by the holder's name; with `fortune`, only those leading up to it.
+ * then by the holder's name; with `fortune`, only those leading up to it. An
+ * edge with an end of a kind in `IGNORED_KINDS` is never one.
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {import("./files.js").Curation} curation
@@ -76,9 +79,11 @@ export function listCandidates(db, curation, { fortune = null } = {}) {
          e.share_pct, e.start_on, e.end_on, e.wikidata_statement AS statement
        FROM edge e JOIN entity f ON f.id = e.from_id JOIN entity t ON t.id = e.to_id
        WHERE e.status = 'candidate'
+         AND f.kind NOT IN (SELECT value FROM json_each(:ignored))
+         AND t.kind NOT IN (SELECT value FROM json_each(:ignored))
        ORDER BY e.kind <> 'owns', f.label, t.label, e.kind`,
     )
-    .all()
+    .all({ ignored: JSON.stringify(IGNORED_KINDS) })
     .filter((row) => !decided.has(edgeKey(row)))
     .map((row) => ({
       from: row.from,

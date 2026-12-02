@@ -163,6 +163,76 @@ test("a confirmed member of a fortune seeds the full depth, as the fortune does"
   ]);
 });
 
+test("a confirmed ownership seeds its holding one level less, from a slug too", () => {
+  const owns = (from, to, status = "confirmed") => ({
+    from,
+    to,
+    kind: "owns",
+    status,
+    source_url: SOURCE,
+    checked_on: DAY,
+  });
+  const seeds = seedsOf(
+    curation({
+      fortunes: [
+        {
+          entity: "famille-x",
+          label: "Famille X",
+          source_url: SOURCE,
+          checked_on: DAY,
+        },
+      ],
+      entities: [
+        { ref: "famille-x", kind: "family", label: "X" },
+        { ref: "holding-x", kind: "company", label: "Holding X" },
+      ],
+      edges: [
+        owns("famille-x", "holding-x"),
+        owns("holding-x", "Q40"),
+        owns("Q40", "Q41", "rejected"),
+      ],
+    }),
+  );
+  assert.deepEqual(seeds, [
+    { qid: "Q40", owns: OWNS_DEPTH - 2, kin: 0 },
+    { qid: "Q41", owns: 0, kin: 0 },
+  ]);
+});
+
+test("discover follows an ownership confirmed by hand, never a rejected one", async () => {
+  const db = openDatabase(":memory:");
+  const wikidata = fakeWikidata([
+    ...world(),
+    entity("Q50", "Holding sans lien", { P1830: [statement("Q51")] }),
+    entity("Q51", "Groupe"),
+  ]);
+  await discover(
+    db,
+    wikidata,
+    curation({
+      edges: [
+        {
+          from: "Q2",
+          to: "Q50",
+          kind: "owns",
+          status: "confirmed",
+          source_url: SOURCE,
+          checked_on: DAY,
+        },
+        {
+          from: "Q2",
+          to: "Q3",
+          kind: "owns",
+          status: "rejected",
+          checked_on: DAY,
+        },
+      ],
+    }),
+  );
+  assert.deepEqual(qids(db), ["Q1", "Q2", "Q3", "Q50", "Q51", "Q6"]);
+  db.close();
+});
+
 test("discover walks down ownership and to relatives, within their depths", async () => {
   const db = openDatabase(":memory:");
   const wikidata = fakeWikidata(world());
@@ -253,7 +323,6 @@ test("a decided edge is never changed by the crawl, nor proposed again", async (
     "Q1 owns Q2 (confirmed)",
     "Q1 parent_of Q6 (candidate)",
     "Q2 owns Q3 (rejected)",
-    "Q3 owns Q4 (candidate)",
   ]);
   const confirmed = db
     .prepare("SELECT * FROM edge WHERE status = 'confirmed'")
