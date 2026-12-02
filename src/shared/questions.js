@@ -25,8 +25,10 @@ export const GUESSES = Object.freeze({
  * What of a possession a question shows, the clue it is guessed with.
  * `shows` lists the fields sent to the page (any of `label`, `description`,
  * and the image kinds of `IMAGE_KINDS`); `needs` those a possession must have
- * to be shown with this clue. A field not shown is not sent: the name of a
- * possession guessed by its logo is learnt with the answer.
+ * to be shown with this clue, beside having at least one field to show. A
+ * field not shown is not sent: the name of a possession guessed by its logo
+ * is learnt with the answer, and so is a name that gives its owner away
+ * (`src/server/quiz.js`), which `all` then does without.
  *
  * @type {Readonly<Record<string, Readonly<{ label: string,
  *   shows: ReadonlyArray<string>, needs: ReadonlyArray<string> }>>>}
@@ -35,7 +37,7 @@ export const CLUES = Object.freeze({
   all: Object.freeze({
     label: "Tout",
     shows: Object.freeze(["label", "description", "logo", "picture"]),
-    needs: Object.freeze(["label"]),
+    needs: Object.freeze([]),
   }),
   label: Object.freeze({
     label: "Le nom",

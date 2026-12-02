@@ -4,14 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les sources du ruissellement</title>
+    <meta
+      name="description"
+      content="Le quiz qui remonte le ruissellement jusqu'à sa source : à quelle fortune française appartient ce média, cette marque, ce club ou ce château ?"
+    />
+    <link rel="stylesheet" href="/css/studio.css" />
+    <script type="module" src="/js/main.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Les sources du ruissellement</h1>
-      <p>
-        Ça ruisselle, paraît-il. On remonte à la source : bientôt ici, à qui
-        appartient quoi.
-      </p>
-    </main>
+    <div class="studio">
+      <header class="marquee">
+        <h1>Les sources du ruissellement</h1>
+        <p class="tagline">
+          Ça ruisselle, paraît-il. Ce soir, on remonte à la source.
+        </p>
+        <button id="sound" type="button" class="quiet" aria-pressed="true">
+          Son
+        </button>
+      </header>
+      <main id="stage">
+        <noscript>
+          <p class="panel">Le plateau a besoin de JavaScript pour s'allumer.</p>
+        </noscript>
+      </main>
+      <footer class="colophon">
+        <p>
+          Satire dans le ton, jamais dans les faits : chaque détention vient
+          avec sa source et la date de sa vérification. Données de Wikidata,
+          vérifiées à la main ; images de Wikimedia Commons, avec leur licence.
+        </p>
+      </footer>
+    </div>
   </body>
 </html>

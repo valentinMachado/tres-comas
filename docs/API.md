@@ -111,6 +111,11 @@ asked is not an error (`delivered < requested`); none answers
   possession lacks it.
 - A **description** has the names of the possession's owners masked (`[…]`,
   `MASK` in `src/shared/text.js`), and its own name when the clue hides it.
+- A **name that gives the owner away**, one the masking would cut (« Groupe
+  Arnault », a relative bearing the family's name), is never sent in a
+  question, whichever way it goes: the card's `label` is `null` and its own
+  name is masked in its description. With `clue=label`, or with nothing else
+  to show, such a possession is not asked. The answer names it.
 - An **image** comes with its licence, author and Commons page, to be shown
   with it.
 - A fortune (each choice when `guess=fortune`, `shown` when

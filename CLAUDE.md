@@ -30,6 +30,7 @@ bug: fix the document in the same change.
 
 ```bash
 npm start              # src/server/index.js on PORT (default 3000): reads only, never the network
+npm run demo           # the page over the tests' made-up database, in memory
 npm run crawl          # Wikidata + curation/ into data/ruissellement.sqlite: the user runs it, never you
 npm run import         # curation/ into the database, no network
 npm run review         # the review CLI: candidates one by one, writes curation/
@@ -126,15 +127,15 @@ Git and workflow
 ## Where things live
 
 ```
-src/server/app.js      createApp({ publicDir, db }): the request handler, without listening
+src/server/app.js      createApp({ publicDir, db }): the request handler, without listening; src/shared/ under /shared/
 src/server/quiz.js     the quiz: questions under filters, pool size, catalog, answers (docs/API.md)
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
 src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
-src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking
+src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
-public/                the page, served as it is
+public/                the page, served as it is: rules, game and end screens (js/), the studio's look (css/)
 test/                  mirrors src/
 docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
 management/            backlog and plans, French, gitignored
@@ -142,15 +143,18 @@ management/            backlog and plans, French, gitignored
 
 ## Current state
 
-**Where it stands.** A server with `/api/health`, the quiz's API
-(`docs/API.md`: questions either way, filtered by clue, category and fortune,
-and their sourced answers), the Commons thumbnails under `/images/` and a
-placeholder page; the SQLite schema
-(`src/db/`); the crawl from Wikidata and Commons (thumbnails in `data/images/`),
-the import of `curation/` and the review CLI, never yet run against the real
-Wikidata or Commons. `curation/fortunes.json` is empty: the ~30 fortunes of v1
-are for the user to enter. The API is tested on test data only; no game screen yet. The plan is in `management/README.md`, the
-data model in `management/design-donnees.md`.
+**Where it stands.** The four-choice game in `public/`: the rules screen
+(way, clue, categories, fortunes, with the questions available), ten
+questions against the clock with the host's lines, each answer with its
+sourced chain and its image's credit, and the end screen; never yet opened
+in a browser (`docs/UNVERIFIED.md`). Behind it, the quiz's API
+(`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
+(`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
+and the review CLI, none yet run against the real Wikidata or Commons.
+`curation/fortunes.json` is empty: the ~30 fortunes of v1 are for the user to
+enter; until then `npm run demo` plays on test data. Next: the mindmap
+(P5b). The plan is in `management/README.md`, the data model in
+`management/design-donnees.md`.
 
 **Deployment.** Planned on a subdomain of `mache.lol`
 (`les-sources-du-ruissellement.mache.lol`, to be confirmed), on the same VM

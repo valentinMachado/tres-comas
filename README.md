@@ -14,6 +14,7 @@ Node 24 or later.
 ```bash
 npm install
 npm start        # http://localhost:3000/ (PORT to change it)
+npm run demo     # the same page over the tests' made-up data, no crawl needed
 npm test
 
 npm run crawl    # fills data/ruissellement.sqlite from Wikidata and curation/
@@ -22,6 +23,9 @@ npm run review   # confirms or rejects what the crawl suggested
 
 ## Status
 
-The server with a placeholder page, the database, and the crawl that fills it
-from Wikidata and the hand-kept files of [curation/](curation/README.md). The
-game comes next. How the code is laid out: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The game with four choices (its rules screen, ten questions against the
+clock, each answer with its sourced chain of ownership), the server and its
+API, the database, and the crawl that fills it from Wikidata and the
+hand-kept files of [curation/](curation/README.md). The exploration of the
+data as a mindmap comes next. How the code is laid out:
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

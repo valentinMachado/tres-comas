@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/server/index.js",
+    "demo": "node test/helpers/demo.js",
     "crawl": "node src/crawl/index.js",
     "import": "node src/crawl/index.js --import-only",
     "review": "node src/curation/cli.js",

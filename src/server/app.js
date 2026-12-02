@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { SERVABLE_IMAGE_SQL } from "../db/showable.js";
 import { isCategory } from "../shared/categories.js";
 import { isClue, isGuess } from "../shared/questions.js";
@@ -21,6 +22,13 @@ const CONTENT_TYPES = {
 
 /** The path images are served under: `/images/<image.file>`. */
 const IMAGES_PATH = "/images/";
+
+/**
+ * The path `src/shared/` is served under, so the page imports the same pure
+ * modules as the server (CLAUDE.md rule 6) without a build step.
+ */
+const SHARED_PATH = "/shared/";
+const SHARED_DIR = fileURLToPath(new URL("../shared/", import.meta.url));
 
 /** How many questions a game asks unless told, and the most it may ask. */
 const GAME_LENGTH = Object.freeze({ default: 10, max: 50 });
@@ -82,16 +90,29 @@ export function createApp({ publicDir, db = null, imagesDir, random }) {
       });
     }
 
-    const file = path.resolve(
-      root,
-      "." + (pathname.endsWith("/") ? pathname + "index.html" : pathname),
-    );
-    // A path walking out of public/ (`/../package.json`) is refused, not served.
-    if (file !== root && !file.startsWith(root + path.sep)) {
-      return send(res, 404, { error: "not-found" });
-    }
+    const file = pathname.startsWith(SHARED_PATH)
+      ? inside(SHARED_DIR, pathname.slice(SHARED_PATH.length - 1))
+      : inside(
+          root,
+          pathname.endsWith("/") ? pathname + "index.html" : pathname,
+        );
+    if (!file) return send(res, 404, { error: "not-found" });
     return serveFile(req, res, file);
   };
+}
+
+/**
+ * The file a URL path names under a folder, or null when the path walks out
+ * of it (`/../package.json`): refused, never served.
+ *
+ * @param {string} dir
+ * @param {string} pathname Starting with `/`.
+ * @returns {string | null}
+ */
+function inside(dir, pathname) {
+  const root = path.resolve(dir);
+  const file = path.resolve(root, "." + pathname);
+  return file === root || file.startsWith(root + path.sep) ? file : null;
 }
 
 /**

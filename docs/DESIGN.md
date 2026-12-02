@@ -1,7 +1,7 @@
 # Design
 
-The look and the voice of the site. Nothing is built yet: this is the
-direction the first screens follow, refined here as they are made.
+The look and the voice of the site. The four-choice game follows it
+(`public/`, docs/ARCHITECTURE.md § Page); the mindmap will too.
 
 ## A TV quiz show
 
@@ -18,9 +18,18 @@ the studio.
 - **The score**: a running total in a studio counter, with a streak.
 - **The host**: one line of satirical commentary after each answer, in the
   voice of a game show host (CONVENTIONS §2: the joke is in the tone, the fact
-  under it is exact, with its source a tap away).
-- **Sound**: a buzzer, a right-answer jingle, a wrong-answer sting, all short,
-  all switchable off.
+  under it is exact, with its source a tap away). The lines are
+  `src/shared/host.js`, by category and outcome (right, wrong, time out),
+  with a line for a streak and a verdict at the end. A line names no fact but
+  the answer's own (the possession, the fortune, the date a fortune got it
+  directly); a joke never claims anything of the person named.
+- **The reveal**: after each answer, the chain of ownership from the fortune
+  down, every link with its source as a link (named by its site) and the date
+  it was checked, and the image with its author, licence and Commons page.
+  The player moves on when done reading; the next question waits.
+- **Sound**: a tick in the last seconds, a pick, a right-answer chime, a
+  wrong-answer sting, a time-out buzzer, all short tones made in the
+  browser, all switchable off.
 
 It takes the _genre_ of the TV quiz, not any one show: no name, logo, set
 design, music or catchphrase of an existing programme.

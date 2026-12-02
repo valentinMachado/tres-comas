@@ -6,12 +6,29 @@ gets its entry here; one a person has checked leaves it.
 
 ## Page
 
-- The placeholder page (`public/index.html`): served and matched by a test,
-  never opened in a browser.
+The whole page (`public/`) has never been opened in a browser: the tests
+check that it is served and that every module it imports is, nothing it
+draws. In particular:
+
+- The rules screen: the chips, the legends changing with the way the question
+  goes, the count of `/api/pool-size` as the rules change, the start button
+  disabled at zero, the rules remembered from one visit to the next.
+- The board: the tiles in two rows, one column on a phone; the clock's bar,
+  its red last seconds, and the keys A–D and 1–4; the suspense beat, the
+  right and wrong colours; the score's bump and the streak.
+- The reveal: the host's lines read in context, the chain of ownership and
+  its links, the Commons credit under an image, the scroll to the next
+  button.
+- The end screen, « Rejouer » drawing questions not yet seen, and
+  « Quitter » mid-question.
+- The sounds (Web Audio), and the switch that turns them off.
+- `prefers-reduced-motion`: fades instead of motion.
+- `npm run demo` was only queried with curl: its data has no image files, so
+  no image is ever drawn, and its few possessions make short games.
 
 ## Quiz API
 
-- No page calls it yet: `docs/API.md` is checked by the tests only.
+- Called by the page, but no browser has yet run a game against it.
 - Never run on a database a real crawl filled: drawn from test data only.
   How many possessions are askable once `OWNS_DEPTH` reaches deep groups, how
   many are left out as ambiguous, and whether the wrong answers feel fair,

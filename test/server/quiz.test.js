@@ -277,3 +277,67 @@ test("too few fortunes to offer four answers: no question", () => {
     small.close();
   }
 });
+
+test("a name giving its owner away is never shown in a question, either way", () => {
+  const betrayed = quizDatabase();
+  const source = "'https://example.org/article', '2026-12-01'";
+  betrayed.exec(`
+    INSERT INTO entity (id, qid, kind, category, label, description) VALUES
+      (22, 'Q22', 'person', 'family', 'Benjamin Quatre', 'héritier de Personne Quatre'),
+      (23, 'Q23', 'company', 'industry', 'Groupe Quatre', NULL);
+    INSERT INTO edge (from_id, to_id, kind, share_pct, controls, start_on, end_on,
+                      status, origin, source_url, checked_on) VALUES
+      (4, 22, 'parent_of', NULL, 0, NULL, NULL, 'confirmed', 'curation', ${source}),
+      (4, 23, 'owns', 100, 1, NULL, NULL, 'confirmed', 'curation', ${source});
+  `);
+  try {
+    const own = createQuiz(betrayed, { random: seededRandom() });
+    const shown = (filters) =>
+      own
+        .questions(filters, { count: 100 })
+        .questions.map((q) => q.shown)
+        .filter((card) => ["Q22", "Q23"].includes(card.ref));
+
+    // Shown by what is left: its description, both names masked.
+    assert.deepEqual(shown({}), [
+      {
+        ref: "Q22",
+        category: "family",
+        label: null,
+        description: `héritier de ${MASK}`,
+        image: null,
+      },
+    ]);
+    // Asked by its name, or with nothing else to show: not asked.
+    assert.deepEqual(shown({ clue: "label" }), []);
+    assert.deepEqual(
+      shown({ clue: "description" }).map((c) => c.ref),
+      ["Q22"],
+    );
+
+    // Offered among four, the name is hidden all the same.
+    const offered = own
+      .questions({ guess: "possession" }, { count: 100 })
+      .questions.flatMap((q) => q.choices)
+      .filter((card) => card.ref === "Q22");
+    assert.ok(offered.length > 0);
+    for (const card of offered) assert.equal(card.label, null);
+    assert.ok(
+      !own
+        .questions({ guess: "possession" }, { count: 100 })
+        .questions.some((q) => q.choices.some((c) => c.ref === "Q23")),
+    );
+
+    // The answer names it.
+    assert.equal(
+      own.answer({ possession: "Q22" }).possession.label,
+      "Benjamin Quatre",
+    );
+    assert.equal(
+      own.answer({ possession: "Q23" }).possession.label,
+      "Groupe Quatre",
+    );
+  } finally {
+    betrayed.close();
+  }
+});

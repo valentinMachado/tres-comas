@@ -37,7 +37,8 @@ ownership chain, richer-than, the date of a purchase) are in
 - **Server** (`src/server/`): `createApp({ publicDir })` builds the request
   handler without listening, so the tests drive it on a free port.
   `index.js` only boots: it opens the database read-only when the file
-  exists. It serves `public/`, `GET /api/health`, the quiz's API, and the
+  exists. It serves `public/`, `src/shared/` under `/shared/` (for the page
+  to import), `GET /api/health`, the quiz's API, and the
   thumbnails under `/images/<image.file>`: only a file an `image` row names
   and gives a licence (`SERVABLE_IMAGE_SQL`), read from the disk and cached
   for good (a new upload gets a new name). Without a database, no image is
@@ -50,14 +51,16 @@ ownership chain, richer-than, the date of a purchase) are in
   (`fortunesOf`): through the edges whose kind makes a thing belong
   (`holder` and `belongs` in `EDGE_KINDS`), stopping at the first fortune;
   a possession reaching two is ambiguous and never asked. A shown
-  description has its owners' names masked (`redact`, `src/shared/text.js`).
+  description has its owners' names masked (`redact`, `src/shared/text.js`),
+  and a name that would itself be masked (« Groupe Arnault », a relative
+  bearing the family's name) is never shown in a question, either way.
 - **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
   network. See below.
 - **Curation** (`src/curation/`, `curation/`): what people decided, kept in
   git and imported into the database; `npm run review` adds to it. See below.
 - **Database** (`src/db/`): SQLite in `data/` (gitignored), through Node's
   built-in `node:sqlite`. See below.
-- **Page** (`public/`): served as it is, ES modules, no build.
+- **Page** (`public/`): served as it is, ES modules, no build. See below.
 
 ## Database
 
@@ -158,6 +161,36 @@ is named by its QID, or by a slug for one Wikidata lacks.
   category; `n` rejects. Each answer is written to `curation/` at once; the
   database changes only through the import at the end. Its prompts are
   French, read by the curator.
+
+## Page
+
+`public/`, one page whose screens replace each other in `#stage`
+(`js/main.js`). It imports the shared tables and rules from `/shared/`, the
+same files the server runs, and calls the quiz's API (`js/api.js`).
+
+- **Rules** (`js/filters.js`): which way the question goes, the clue, the
+  categories and the fortunes, from `/api/catalog`, with the count of
+  `/api/pool-size` as they change; the last rules are kept in
+  `localStorage`.
+- **Game** (`js/game.js`): `GAME.questions` questions of `GAME.seconds` each
+  (`src/shared/score.js`). What differs with the way a question goes (what is
+  shown, what a tile holds, how the answer is asked) is the table `BY_GUESS`.
+  A pick holds a beat (`--suspense`), then `/api/answer` says which tile is
+  right. The reveal shows the host's line (`src/shared/host.js`: lines by
+  category and outcome, filled only with the answer's facts) and the answer:
+  the chain of ownership from the fortune down, each link with its source as
+  a link and the date it was checked, the image with its licence, author and
+  Commons page. The score is worked out from the answers (`tally`), never
+  kept beside them. The refs asked are kept in `localStorage` and sent as
+  `exclude`.
+- **End** (`showEnd`): the score, the host's verdict, each answer again.
+- **Sound** (`js/sound.js`): tones made with the Web Audio API, switchable
+  off.
+- **Look**: `css/studio.css`, every colour, size and duration a custom
+  property of `:root` (docs/DESIGN.md).
+
+`npm run demo` serves the page over the tests' database (`quizDatabase`,
+made-up data) before a real crawl has filled `data/`.
 
 ## Deployment _(planned)_
 

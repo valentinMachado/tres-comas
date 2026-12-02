@@ -105,6 +105,11 @@ export const CHOICES = 4;
  * confirmed or still a candidate: a minority owner offered as a wrong answer
  * would be a right one.
  *
+ * A possession whose name gives its owner away (what `redact` would mask in
+ * it: « Groupe Arnault ») never shows that name in a question, whichever way
+ * it goes: its card shows the clue's other fields, and a clue left with
+ * nothing to show does not ask it.
+ *
  * @param {import("node:sqlite").DatabaseSync} db Opened read-only.
  * @param {{ random?: () => number }} [options] `random` as `Math.random`,
  *   the tests give their own.
@@ -166,23 +171,92 @@ export function createQuiz(db, { random = Math.random } = {}) {
       return linkedCache.get(id);
     }
 
+    /**
+     * The names that would give an askable possession's owner away: every
+     * entity of its chain but itself, and its fortune's answer.
+     *
+     * @param {number} id
+     * @returns {string[]}
+     */
+    function ownerNames(id) {
+      const { chain, fortune } = askable.get(id);
+      const label = entities.get(id).label;
+      return [
+        ...chain.flatMap((edge) => [
+          entities.get(edge.from).label,
+          entities.get(edge.to).label,
+        ]),
+        fortunes.get(fortune).label,
+      ].filter((name) => name !== label);
+    }
+
+    // « Delphine Arnault », « Groupe Arnault »: a name the masking would cut
+    // is the answer in plain sight, so a question never shows it.
+    const betraying = new Set(
+      [...askable.keys()].filter((id) => {
+        const { label } = entities.get(id);
+        return redact(label, ownerNames(id)) !== label;
+      }),
+    );
+
     const byRef = new Map([...entities.values()].map((e) => [e.ref, e.id]));
-    return { entities, fortunes, images, askable, linked, byRef };
+    return {
+      entities,
+      fortunes,
+      images,
+      askable,
+      linked,
+      ownerNames,
+      betraying,
+      byRef,
+    };
   }
 
   /**
-   * Whether a possession has every field a clue needs.
+   * The fields of a possession a clue shows in a question: the clue's
+   * `shows`, without the name when it gives the owner away.
+   *
+   * @param {ReturnType<typeof snapshot>} data
+   * @param {number} id
+   * @param {string} clue
+   * @returns {ReadonlyArray<string>}
+   */
+  function shownFields(data, id, clue) {
+    const { shows } = CLUES[clue];
+    return data.betraying.has(id)
+      ? shows.filter((field) => field !== "label")
+      : shows;
+  }
+
+  /**
+   * Whether a possession has a field, as a question would show it.
+   *
+   * @param {ReturnType<typeof snapshot>} data
+   * @param {number} id
+   * @param {string} field `label`, `description`, or a code of `IMAGE_KINDS`.
+   */
+  function hasField(data, id, field) {
+    return Object.hasOwn(IMAGE_KINDS, field)
+      ? (data.images.get(id)?.has(field) ?? false)
+      : Boolean(data.entities.get(id)[field]);
+  }
+
+  /**
+   * Whether a possession can be shown with a clue: every field the clue
+   * needs is there and may be shown, and at least one field is left to show.
+   * A name that gives the owner away counts as missing.
    *
    * @param {ReturnType<typeof snapshot>} data
    * @param {number} id
    * @param {string} clue
    */
   function hasClue(data, id, clue) {
-    const entity = data.entities.get(id);
-    return CLUES[clue].needs.every((field) =>
-      Object.hasOwn(IMAGE_KINDS, field)
-        ? (data.images.get(id)?.has(field) ?? false)
-        : Boolean(entity[field]),
+    const shown = shownFields(data, id, clue).filter((field) =>
+      hasField(data, id, field),
+    );
+    return (
+      shown.length > 0 &&
+      CLUES[clue].needs.every((field) => shown.includes(field))
     );
   }
 
@@ -193,25 +267,15 @@ export function createQuiz(db, { random = Math.random } = {}) {
    * @param {number} id
    * @param {string} clue
    * @param {{ masked?: boolean }} [options] `masked: false` for the answer,
-   *   which names the owners anyway.
+   *   which names the owners anyway, and shows every field of the clue.
    * @returns {Card}
    */
   function cardOf(data, id, clue, { masked = true } = {}) {
     const entity = data.entities.get(id);
-    const { shows } = CLUES[clue];
+    const shows = masked ? shownFields(data, id, clue) : CLUES[clue].shows;
     let description = null;
     if (shows.includes("description") && entity.description) {
-      const owner = data.askable.get(id);
-      const names =
-        masked && owner
-          ? [
-              ...owner.chain.flatMap((edge) => [
-                data.entities.get(edge.from).label,
-                data.entities.get(edge.to).label,
-              ]),
-              data.fortunes.get(owner.fortune).label,
-            ].filter((name) => name !== entity.label)
-          : [];
+      const names = masked && data.askable.has(id) ? data.ownerNames(id) : [];
       if (masked && !shows.includes("label")) names.push(entity.label);
       description = redact(entity.description, names);
     }
