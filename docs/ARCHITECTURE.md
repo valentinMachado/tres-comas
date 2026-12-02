@@ -26,24 +26,27 @@ ownership chain, richer-than, the date of a purchase) are in
 
 ```
             network                                 no network
- sources ──────────▶ crawl (planned) ──▶ data/*.sqlite ──▶ server ──▶ page
- Wikidata, Wikipedia,  writes, resumes      one file         reads only   public/
- rankings, hand-kept   can run for hours                     src/server/
+ Wikidata ─────────▶ crawl ─────────────▶ data/*.sqlite ──▶ server ──▶ page
+ curation/*.json ──▶ src/crawl/           one file          reads only   public/
+ (hand-kept, git)    writes, resumes  ▲                     src/server/
+                                      │
+                     review CLI ──────┘ writes curation/, then imports
 ```
 
 - **Server** (`src/server/`): `createApp({ publicDir })` builds the request
   handler without listening, so the tests drive it on a free port.
   `index.js` only boots. Today it serves `public/` and `GET /api/health`.
-- **Crawl** _(planned)_: the only process calling the network. Writes
-  possessions, owners and relations, each with its source and the date it was
-  checked (CONVENTIONS §9).
+- **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
+  network. See below.
+- **Curation** (`src/curation/`, `curation/`): what people decided, kept in
+  git and imported into the database; `npm run review` adds to it. See below.
 - **Database** (`src/db/`): SQLite in `data/` (gitignored), through Node's
   built-in `node:sqlite`. See below.
 - **Page** (`public/`): served as it is, ES modules, no build.
 
 ## Database
 
-`src/db/` is used by the crawl and the server alike, never by the page (it
+`src/db/` is used by the crawl, the review and the server alike, never by the page (it
 imports `node:sqlite`).
 
 - **The model** is a graph (`management/design-donnees.md`): `entity`
@@ -67,6 +70,58 @@ imports `node:sqlite`).
   `src/shared/categories.js`, not a database table: the page reads it too.
   The schema does not check `entity.category`; whatever writes it asks
   `isCategory` first.
+
+- **Edge kinds** (owns, member_of, parent_of, spouse_of, sibling_of,
+  board_of) are a fixed table too, `src/shared/edge-kinds.js`, with
+  `isEdgeKind`. A symmetric kind (spouses, siblings) is stored once, its ends
+  in a fixed order (`canonicalEnds`).
+- **The file** is `data/ruissellement.sqlite` (`DATABASE_FILE`), or the one
+  the `DATABASE` environment variable names.
+
+## Crawl
+
+`runCrawl` in `src/crawl/crawl.js`: one pass in three steps, each resumable
+from `crawl_checkpoint` when a run is interrupted (a finished step clears its
+cursor, so the next pass starts it over and refreshes everything).
+
+1. **discover**: breadth first from the fortunes of `curation/fortunes.json`,
+   down what they own (`OWNS_DEPTH` levels: P1830 and P355 on the holder,
+   P127 and P749 pointing at it, found by SPARQL; current holdings only) and
+   to their relatives (`KIN_DEPTH`: P22, P25, P40, P26, P3373). Every other
+   QID the curation names is fetched too, without walking from it. Writes
+   each entity's identity (`claims.js`: label, description, kind from P31,
+   inception), with `curation/entities.json`'s corrections applied.
+2. **edges**: the statements of every entity in the database read again, and
+   the candidate edges whose two ends are both there written
+   (`EDGE_PROPERTIES`, keyed by property). A candidate takes Wikidata's latest
+   share and dates; a decided edge is never touched, so a rejected one is
+   never proposed again.
+3. **import** `curation/` (below).
+
+`src/crawl/wikidata.js` is the only module that calls the network: `fetch`
+and `sleep` are injected (the tests simulate Wikidata), one request at a time
+with a pause, `maxlag`, retries with back-off on 429, 5xx and network errors.
+The `CRAWL_USER_AGENT` environment variable should name a contact, as
+Wikimedia asks.
+
+## Curation
+
+`curation/*.json`, versioned, its format in `curation/README.md`. An entity
+is named by its QID, or by a slug for one Wikidata lacks.
+
+- **`importCuration`** (`src/curation/import.js`) is the only writer of edge
+  decisions, of `entity.category`, of `fortune` and `fortune_estimate`. It
+  validates first (`validateCuration`: every error with its file and entry),
+  then writes in one transaction, and leaves the database saying exactly what
+  the files say: a decision removed from `edges.json` puts its edge back
+  among the candidates (or removes it, if it was added by hand). The crawl
+  runs it at the end of every pass; `npm run import` runs it alone.
+- **The review** (`src/curation/review.js`, `npm run review`) shows the
+  candidates one at a time: `o` asks a source (http, not Wikidata), and for
+  ownership whether it gives control, the share, and the held entity's
+  category; `n` rejects. Each answer is written to `curation/` at once; the
+  database changes only through the import at the end. Its prompts are
+  French, read by the curator.
 
 ## Deployment _(planned)_
 

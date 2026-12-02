@@ -1,0 +1,232 @@
+/**
+ * Reading Wikidata entities, as `wbgetentities` returns them
+ * (`formatversion=2`), into what the database stores: an entity's identity,
+ * and the candidate edges its statements suggest. Pure: no network, no
+ * database.
+ */
+
+/**
+ * The Wikidata properties the crawl turns into candidate edges, keyed by
+ * property (CLAUDE.md rule 7). `holder` says which end the edge starts from:
+ * `subject` when the entity carrying the statement holds the value ("Q1 owner
+ * of Q2"), `value` when the value holds the subject ("Q2 owned by Q1"). A
+ * symmetric kind has no holder.
+ *
+ * @type {Readonly<Record<string, Readonly<{ kind: string, holder: "subject" | "value" | null }>>>}
+ */
+export const EDGE_PROPERTIES = Object.freeze({
+  P127: Object.freeze({ kind: "owns", holder: "value" }), // owned by
+  P749: Object.freeze({ kind: "owns", holder: "value" }), // parent organization
+  P355: Object.freeze({ kind: "owns", holder: "subject" }), // subsidiary
+  P1830: Object.freeze({ kind: "owns", holder: "subject" }), // owner of
+  P22: Object.freeze({ kind: "parent_of", holder: "value" }), // father
+  P25: Object.freeze({ kind: "parent_of", holder: "value" }), // mother
+  P40: Object.freeze({ kind: "parent_of", holder: "subject" }), // child
+  P26: Object.freeze({ kind: "spouse_of", holder: null }), // spouse
+  P3373: Object.freeze({ kind: "sibling_of", holder: null }), // sibling
+});
+
+/**
+ * The `entity.kind` for a Wikidata class (P31, "instance of"). An entity whose
+ * classes are all missing here is `other`; its kind only helps the review
+ * suggest a category, and `curation/entities.json` can set it.
+ *
+ * @type {Readonly<Record<string, string>>}
+ */
+export const KIND_BY_CLASS = Object.freeze({
+  Q5: "person", // human
+  Q8436: "family",
+  Q11032: "media", // newspaper
+  Q1110794: "media", // daily newspaper
+  Q41298: "media", // magazine
+  Q1002697: "media", // periodical
+  Q1616075: "media", // television station
+  Q15265344: "media", // broadcaster
+  Q476028: "club", // association football club
+  Q4830453: "company", // business
+  Q783794: "company",
+  Q891723: "company", // public company
+  Q6881511: "company", // enterprise
+  Q219577: "company", // holding company
+  Q2085381: "company", // publisher
+  Q431289: "brand",
+  Q167270: "brand", // trademark
+  Q157031: "foundation",
+  Q2668072: "collection",
+  Q156362: "estate", // winery
+  Q23413: "property", // castle
+  Q751876: "property", // château
+  Q170173: "vessel", // yacht
+});
+
+const START = "P580";
+const END = "P582";
+const PROPORTION = "P1107";
+const INCEPTION = "P571";
+const INSTANCE_OF = "P31";
+const PERCENT_UNIT = "http://www.wikidata.org/entity/Q11229";
+
+/**
+ * @typedef {object} Identity What the crawl writes into `entity`.
+ * @property {string} qid
+ * @property {string} kind
+ * @property {string} label
+ * @property {string | null} description
+ * @property {string | null} inception
+ */
+
+/**
+ * An entity's identity: its French label and description (English when
+ * French is missing, its QID when both are), its kind from its classes, and
+ * its inception date.
+ *
+ * @param {any} entity A `wbgetentities` entity.
+ * @returns {Identity}
+ */
+export function identityOf(entity) {
+  const classes = statementsOf(entity, INSTANCE_OF).map(itemOf);
+  const kindClass = classes.find((qid) => Object.hasOwn(KIND_BY_CLASS, qid));
+  const [inception] = statementsOf(entity, INCEPTION)
+    .map((statement) => timeOf(statement.mainsnak))
+    .filter(Boolean);
+  return {
+    qid: entity.id,
+    kind: kindClass ? KIND_BY_CLASS[kindClass] : "other",
+    label: textOf(entity.labels) ?? entity.id,
+    description: textOf(entity.descriptions),
+    inception: inception ?? null,
+  };
+}
+
+/**
+ * @typedef {object} CandidateEdge An edge as Wikidata suggests it, its ends
+ *   by QID.
+ * @property {string} from
+ * @property {string} to
+ * @property {string} kind
+ * @property {number | null} share_pct
+ * @property {string | null} start_on
+ * @property {string | null} end_on
+ * @property {string} statement The Wikidata statement id.
+ * @property {string} property
+ */
+
+/**
+ * The candidate edges an entity's statements suggest, one per statement of a
+ * property in `EDGE_PROPERTIES` whose value is an item. Deprecated statements
+ * are skipped: Wikidata itself marks them wrong.
+ *
+ * @param {any} entity A `wbgetentities` entity.
+ * @returns {CandidateEdge[]}
+ */
+export function edgesOf(entity) {
+  const edges = [];
+  for (const [property, { kind, holder }] of Object.entries(EDGE_PROPERTIES)) {
+    for (const statement of statementsOf(entity, property)) {
+      const value = itemOf(statement);
+      if (!value || value === entity.id) continue;
+      const [from, to] =
+        holder === "value" ? [value, entity.id] : [entity.id, value];
+      edges.push({
+        from,
+        to,
+        kind,
+        share_pct: shareOf(statement),
+        start_on: qualifierTime(statement, START),
+        end_on: qualifierTime(statement, END),
+        statement: statement.id,
+        property,
+      });
+    }
+  }
+  return edges;
+}
+
+/**
+ * The statements of one property that are not deprecated.
+ *
+ * @param {any} entity
+ * @param {string} property
+ * @returns {any[]}
+ */
+function statementsOf(entity, property) {
+  return (entity.claims?.[property] ?? []).filter(
+    (statement) => statement.rank !== "deprecated",
+  );
+}
+
+/**
+ * The QID a statement's value names, or null for a value that is not an item
+ * ("unknown value", "no value", a string).
+ *
+ * @param {any} statement
+ * @returns {string | null}
+ */
+function itemOf(statement) {
+  const snak = statement.mainsnak;
+  if (snak?.snaktype !== "value") return null;
+  const id = snak.datavalue?.value?.id;
+  return typeof id === "string" && /^Q\d+$/.test(id) ? id : null;
+}
+
+/**
+ * A text in French, else English, from a `labels` or `descriptions` map.
+ *
+ * @param {Record<string, { value: string }> | undefined} texts
+ * @returns {string | null}
+ */
+function textOf(texts) {
+  return texts?.fr?.value ?? texts?.en?.value ?? null;
+}
+
+/**
+ * A Wikidata time as an ISO date cut at its precision: `1984` (year),
+ * `1984-05` (month) or `1984-05-12` (day). Null for a vaguer precision, a
+ * year before the common era, or a snak without a value.
+ *
+ * @param {any} snak
+ * @returns {string | null}
+ */
+export function timeOf(snak) {
+  if (snak?.snaktype !== "value") return null;
+  const { time, precision } = snak.datavalue?.value ?? {};
+  const match = /^\+(\d{4,})-(\d{2})-(\d{2})T/.exec(time ?? "");
+  if (!match || precision < 9) return null;
+  const [, year, month, day] = match;
+  if (precision === 9) return year;
+  if (precision === 10) return `${year}-${month}`;
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * The first dated value of a statement's qualifier.
+ *
+ * @param {any} statement
+ * @param {string} property
+ * @returns {string | null}
+ */
+function qualifierTime(statement, property) {
+  for (const snak of statement.qualifiers?.[property] ?? []) {
+    const time = timeOf(snak);
+    if (time) return time;
+  }
+  return null;
+}
+
+/**
+ * The share a statement's "proportion" qualifier gives, as a percentage:
+ * Wikidata stores a fraction (0.47), or a number with the unit "percent".
+ * Null when absent or out of range.
+ *
+ * @param {any} statement
+ * @returns {number | null}
+ */
+function shareOf(statement) {
+  const snak = statement.qualifiers?.[PROPORTION]?.[0];
+  if (snak?.snaktype !== "value") return null;
+  const { amount, unit } = snak.datavalue?.value ?? {};
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return null;
+  const pct = unit === PERCENT_UNIT ? value : value * 100;
+  return pct >= 0 && pct <= 100 ? Math.round(pct * 100) / 100 : null;
+}

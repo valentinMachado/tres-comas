@@ -29,6 +29,9 @@ bug: fix the document in the same change.
 
 ```bash
 npm start              # src/server/index.js on PORT (default 3000): reads only, never the network
+npm run crawl          # Wikidata + curation/ into data/ruissellement.sqlite: the user runs it, never you
+npm run import         # curation/ into the database, no network
+npm run review         # the review CLI: candidates one by one, writes curation/
 npm test               # node --test over test/**/*.test.js
 npm run lint           # eslint . — must be clean
 npm run format:check   # prettier — must be clean (npm run format to fix)
@@ -42,8 +45,9 @@ Language, tone and style
 
 1. Everything tracked by git is in **English**: code, JSDoc, comments, commit
    messages, docs. The user writes in French and every chat reply is in
-   French. Two exceptions: `management/` (French, gitignored) and the text
-   the site shows its players, which is **French**.
+   French. Exceptions: `management/` (French, gitignored), and the text
+   people read: the site's players, the curator in `npm run review`, the
+   texts of `curation/`, all **French**.
 2. **Satire in the tone, never in the facts.** Labels, feedback and
    commentary are satirical; who owns what, since when, and how much are
    exact. A fact shown carries its source and the date it was checked
@@ -57,7 +61,7 @@ Language, tone and style
 
 Code
 
-5. **Two processes, one SQLite file.** The crawl (to come) is the only
+5. **Two processes, one SQLite file.** The crawl is the only
    process that calls the network; it writes `data/*.sqlite`. The server
    only reads that file: no request it answers ever reaches the network.
    Data a feature needs is added to the crawl, never fetched by the server.
@@ -124,7 +128,10 @@ Git and workflow
 src/server/app.js      createApp({ publicDir }): the request handler, without listening
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
-src/shared/            pure code shared by server and page: the categories of possession
+src/crawl/             the crawl: Wikidata client (the only network code), statements to edges, the pass
+src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
+src/shared/            pure code shared by server and page: categories, edge kinds
+curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
 public/                the page, served as it is
 test/                  mirrors src/
 docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
@@ -134,8 +141,10 @@ management/            backlog and plans, French, gitignored
 ## Current state
 
 **Where it stands.** A static server with `/api/health` and a placeholder
-page, and the SQLite schema with its migrations (`src/db/`), not yet filled:
-no crawl, no API, no game yet. The plan is in `management/README.md`, the
+page; the SQLite schema (`src/db/`); the crawl from Wikidata, the import of
+`curation/` and the review CLI, never yet run against the real Wikidata.
+`curation/fortunes.json` is empty: the ~30 fortunes of v1 are for the user to
+enter. No images, no API, no game yet. The plan is in `management/README.md`, the
 data model in `management/design-donnees.md`.
 
 **Deployment.** Planned on a subdomain of `mache.lol`

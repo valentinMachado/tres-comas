@@ -6,6 +6,9 @@
   "type": "module",
   "scripts": {
     "start": "node src/server/index.js",
+    "crawl": "node src/crawl/index.js",
+    "import": "node src/crawl/index.js --import-only",
+    "review": "node src/curation/cli.js",
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "eslint .",
     "format": "prettier --write .",

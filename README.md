@@ -15,9 +15,13 @@ Node 24 or later.
 npm install
 npm start        # http://localhost:3000/ (PORT to change it)
 npm test
+
+npm run crawl    # fills data/ruissellement.sqlite from Wikidata and curation/
+npm run review   # confirms or rejects what the crawl suggested
 ```
 
 ## Status
 
-A skeleton: the server and a placeholder page. The data model, the crawl and
-the game come next. How the code is laid out: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The server with a placeholder page, the database, and the crawl that fills it
+from Wikidata and the hand-kept files of [curation/](curation/README.md). The
+game comes next. How the code is laid out: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

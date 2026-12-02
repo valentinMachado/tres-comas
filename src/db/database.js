@@ -1,5 +1,14 @@
 import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
 import { MIGRATIONS } from "./migrations.js";
+
+/**
+ * The database the crawl writes and the server reads, unless the `DATABASE`
+ * environment variable names another file.
+ */
+export const DATABASE_FILE =
+  process.env.DATABASE ??
+  fileURLToPath(new URL("../../data/ruissellement.sqlite", import.meta.url));
 
 /** The schema version this code reads and writes: one per migration step. */
 export const SCHEMA_VERSION = MIGRATIONS.length;

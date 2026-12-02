@@ -1,0 +1,321 @@
+/**
+ * The files of `curation/`: what people decided by hand, versioned in git
+ * (management's design, "JSON versionné"). The crawl imports them into SQLite
+ * on every run, so a rebuilt database finds every decision again; the review
+ * CLI writes them. Keys are English, texts French.
+ *
+ * An entity is referred to by a **reference**: its QID (`Q90`), or for an
+ * entity Wikidata lacks, the slug `curation/entities.json` gives it.
+ */
+
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { isCategory } from "../shared/categories.js";
+import { canonicalEnds, isEdgeKind } from "../shared/edge-kinds.js";
+
+/** The repository's `curation/` folder. */
+export const CURATION_DIR = fileURLToPath(
+  new URL("../../curation/", import.meta.url),
+);
+
+/**
+ * The files, keyed by the name the code uses for their list.
+ *
+ * @type {Readonly<{ fortunes: string, entities: string, edges: string, estimates: string }>}
+ */
+export const CURATION_FILES = Object.freeze({
+  fortunes: "fortunes.json",
+  entities: "entities.json",
+  edges: "edges.json",
+  estimates: "estimates.json",
+});
+
+/**
+ * @typedef {object} Curation
+ * @property {any[]} fortunes
+ * @property {any[]} entities
+ * @property {any[]} edges
+ * @property {any[]} estimates
+ */
+
+/**
+ * Reads the four files of a curation folder; a missing file is an empty
+ * list. Not validated: see `validateCuration`.
+ *
+ * @param {string} [dir]
+ * @returns {Promise<Curation>}
+ */
+export async function readCuration(dir = CURATION_DIR) {
+  const curation = /** @type {Curation} */ ({});
+  for (const [name, file] of Object.entries(CURATION_FILES)) {
+    let text;
+    try {
+      text = await readFile(path.join(dir, file), "utf8");
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      text = "[]";
+    }
+    try {
+      curation[name] = JSON.parse(text);
+    } catch (error) {
+      throw new Error(`curation/${file}: ${error.message}`, { cause: error });
+    }
+  }
+  return curation;
+}
+
+/**
+ * Writes one file of a curation folder, as Prettier would format it.
+ *
+ * @param {string} dir
+ * @param {keyof typeof CURATION_FILES} name
+ * @param {any[]} list
+ */
+export async function writeCurationFile(dir, name, list) {
+  await writeFile(
+    path.join(dir, CURATION_FILES[name]),
+    `${JSON.stringify(list, null, 2)}\n`,
+  );
+}
+
+/**
+ * Whether a reference is a QID rather than a slug.
+ *
+ * @param {string} ref
+ * @returns {boolean}
+ */
+export function isQid(ref) {
+  return /^Q[1-9]\d*$/.test(ref);
+}
+
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const PARTIAL_DATE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
+
+/**
+ * Whether a text is a full day, `YYYY-MM-DD`, as `checked_on` requires.
+ *
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isDay(value) {
+  return typeof value === "string" && DAY.test(value);
+}
+
+/**
+ * Whether a URL may stand as a source: http(s), and not Wikidata, which is
+ * where the candidates come from and so cannot confirm them.
+ *
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isSourceUrl(value) {
+  if (typeof value !== "string") return false;
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  return (
+    (url.protocol === "https:" || url.protocol === "http:") &&
+    url.hostname !== "www.wikidata.org" &&
+    url.hostname !== "wikidata.org"
+  );
+}
+
+/**
+ * The key of an edge decision, its ends canonical: two entries with the same
+ * key are one edge.
+ *
+ * @param {{ from: string, to: string, kind: string }} edge
+ * @returns {string}
+ */
+export function edgeKey({ from, to, kind }) {
+  const [a, b] = canonicalEnds(kind, from, to);
+  return `${a} ${kind} ${b}`;
+}
+
+const SOURCE = "an http(s) URL other than Wikidata";
+
+/**
+ * The fields each file's entries may carry, and how each is checked. A field
+ * missing here is refused, so a typo is caught rather than ignored.
+ */
+const FIELDS = {
+  fortunes: {
+    entity: { required: true, check: isRef, expect: "a QID or a slug" },
+    label: { required: true, check: isText, expect: "a text" },
+    foreign: { check: isBoolean, expect: "true or false" },
+    source_url: { required: true, check: isSourceUrl, expect: SOURCE },
+    checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },
+  },
+  entities: {
+    ref: { required: true, check: isRef, expect: "a QID or a slug" },
+    kind: { check: isText, expect: "a text" },
+    label: { check: isText, expect: "a text" },
+    description: { check: isText, expect: "a text" },
+    category: { check: isCategoryOrNull, expect: "a category code or null" },
+    inception: { check: isPartialDate, expect: "YYYY, YYYY-MM or YYYY-MM-DD" },
+  },
+  edges: {
+    from: { required: true, check: isRef, expect: "a QID or a slug" },
+    to: { required: true, check: isRef, expect: "a QID or a slug" },
+    kind: { required: true, check: isEdgeKind, expect: "an edge kind" },
+    status: {
+      required: true,
+      check: isDecision,
+      expect: "confirmed or rejected",
+    },
+    controls: { check: isBoolean, expect: "true or false" },
+    share_pct: { check: isShare, expect: "a number from 0 to 100" },
+    start_on: { check: isPartialDateOrNull, expect: "a date or null" },
+    end_on: { check: isPartialDateOrNull, expect: "a date or null" },
+    source_url: { check: isSourceUrl, expect: SOURCE },
+    checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },
+  },
+  estimates: {
+    fortune: { required: true, check: isRef, expect: "a QID or a slug" },
+    ranking: { required: true, check: isText, expect: "a text" },
+    year: { required: true, check: Number.isInteger, expect: "a year" },
+    amount_eur: { check: Number.isInteger, expect: "a whole number" },
+    rank: { check: Number.isInteger, expect: "a whole number" },
+    source_url: { required: true, check: isSourceUrl, expect: SOURCE },
+    checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },
+  },
+};
+
+/**
+ * Every error in a curation, each prefixed with the file and entry it is in:
+ * fields missing, unknown or malformed, duplicates, a confirmed edge without
+ * its source, an estimate for an entity that is not a fortune, a slug entity
+ * without a kind and a label. Empty when the curation can be imported.
+ *
+ * @param {Curation} curation
+ * @returns {string[]}
+ */
+export function validateCuration(curation) {
+  const errors = [];
+  for (const [name, fields] of Object.entries(FIELDS)) {
+    const file = CURATION_FILES[name];
+    const list = curation[name];
+    if (!Array.isArray(list)) {
+      errors.push(`${file}: a list is expected`);
+      continue;
+    }
+    list.forEach((entry, index) => {
+      const at = `${file}[${index}]`;
+      if (entry === null || typeof entry !== "object" || Array.isArray(entry)) {
+        errors.push(`${at}: an object is expected`);
+        return;
+      }
+      for (const key of Object.keys(entry)) {
+        if (!Object.hasOwn(fields, key)) errors.push(`${at}.${key}: unknown`);
+      }
+      for (const [key, { required, check, expect }] of Object.entries(fields)) {
+        if (!Object.hasOwn(entry, key)) {
+          if (required) errors.push(`${at}.${key}: missing`);
+        } else if (!check(entry[key])) {
+          errors.push(`${at}.${key}: ${expect} is expected`);
+        }
+      }
+    });
+  }
+  if (errors.length > 0) return errors;
+
+  duplicates(curation.fortunes, (f) => f.entity, "fortunes.json", errors);
+  duplicates(curation.entities, (e) => e.ref, "entities.json", errors);
+  duplicates(curation.edges, edgeKey, "edges.json", errors);
+  duplicates(
+    curation.estimates,
+    (e) => `${e.fortune} ${e.ranking} ${e.year}`,
+    "estimates.json",
+    errors,
+  );
+
+  curation.entities.forEach((entity, index) => {
+    if (!isQid(entity.ref) && (entity.kind == null || entity.label == null)) {
+      errors.push(
+        `entities.json[${index}]: an entity without a QID needs a kind and a label`,
+      );
+    }
+  });
+  curation.edges.forEach((edge, index) => {
+    if (edge.from === edge.to) {
+      errors.push(`edges.json[${index}]: an edge joins two entities`);
+    }
+    if (edge.status === "confirmed" && edge.source_url == null) {
+      errors.push(`edges.json[${index}]: a confirmed edge needs a source_url`);
+    }
+  });
+  const fortunes = new Set(curation.fortunes.map((f) => f.entity));
+  curation.estimates.forEach((estimate, index) => {
+    if (!fortunes.has(estimate.fortune)) {
+      errors.push(
+        `estimates.json[${index}].fortune: ${estimate.fortune} is not in fortunes.json`,
+      );
+    }
+  });
+  return errors;
+}
+
+/**
+ * Records an error for each entry whose key an earlier entry already has.
+ *
+ * @param {any[]} list
+ * @param {(entry: any) => string} keyOf
+ * @param {string} file
+ * @param {string[]} errors
+ */
+function duplicates(list, keyOf, file, errors) {
+  const seen = new Map();
+  list.forEach((entry, index) => {
+    const key = keyOf(entry);
+    if (seen.has(key)) {
+      errors.push(`${file}[${index}]: same as entry ${seen.get(key)}`);
+    } else {
+      seen.set(key, index);
+    }
+  });
+}
+
+/** @param {unknown} value */
+function isRef(value) {
+  return typeof value === "string" && (isQid(value) || SLUG.test(value));
+}
+
+/** @param {unknown} value */
+function isText(value) {
+  return typeof value === "string" && value.trim() !== "";
+}
+
+/** @param {unknown} value */
+function isBoolean(value) {
+  return typeof value === "boolean";
+}
+
+/** @param {unknown} value */
+function isCategoryOrNull(value) {
+  return value === null || isCategory(value);
+}
+
+/** @param {unknown} value */
+function isDecision(value) {
+  return value === "confirmed" || value === "rejected";
+}
+
+/** @param {unknown} value */
+function isShare(value) {
+  return typeof value === "number" && value >= 0 && value <= 100;
+}
+
+/** @param {unknown} value */
+function isPartialDate(value) {
+  return typeof value === "string" && PARTIAL_DATE.test(value);
+}
+
+/** @param {unknown} value */
+function isPartialDateOrNull(value) {
+  return value === null || isPartialDate(value);
+}
