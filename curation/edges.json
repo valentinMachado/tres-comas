@@ -674,5 +674,67 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q2826408",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2826408",
+    "to": "Q3389501",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2826408",
+    "to": "Q141087815",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2826408",
+    "to": "Q629326",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.franchise-magazine.com/franchise/franchise-flunch",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q104600739",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://fr.fashionnetwork.com/news/Grain-de-malice-l-affaire-est-conclue-entre-la-galaxie-mulliez-et-un-consortium-d-investisseurs,1529288.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1415359",
+    "to": "Q109657998",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2014/11/26/arnaud-mulliez-quitte-la-direction-d-auchan-france_4529751_3234.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q3127207",
+    "to": "Q66757157",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q7531813",
+    "to": "Q131135072",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
   }
 ]

@@ -221,5 +221,25 @@
   {
     "ref": "Q3150686",
     "category": "sport"
+  },
+  {
+    "ref": "Q2826408",
+    "category": null
+  },
+  {
+    "ref": "Q3389501",
+    "category": "food"
+  },
+  {
+    "ref": "Q141087815",
+    "category": "food"
+  },
+  {
+    "ref": "Q629326",
+    "category": "food"
+  },
+  {
+    "ref": "Q104600739",
+    "category": "luxury"
   }
 ]
