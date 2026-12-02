@@ -53,5 +53,105 @@
     "kind": "company",
     "label": "Association familiale Mulliez",
     "category": null
+  },
+  {
+    "ref": "Q460487",
+    "category": "industry"
+  },
+  {
+    "ref": "Q4889486",
+    "category": null
+  },
+  {
+    "ref": "Q17625587",
+    "category": null
+  },
+  {
+    "ref": "Q1161666",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1172038",
+    "category": "industry"
+  },
+  {
+    "ref": "Q70442343",
+    "category": null
+  },
+  {
+    "ref": "Q13359824",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q2864808",
+    "category": "art"
+  },
+  {
+    "ref": "Q216047",
+    "category": "media"
+  },
+  {
+    "ref": "Q141120333",
+    "category": null
+  },
+  {
+    "ref": "Q2816475",
+    "category": null
+  },
+  {
+    "ref": "Q4672315",
+    "category": null
+  },
+  {
+    "ref": "Q467731",
+    "category": "industry"
+  },
+  {
+    "ref": "Q141119929",
+    "category": null
+  },
+  {
+    "ref": "Q316333",
+    "category": null
+  },
+  {
+    "ref": "Q3045997",
+    "category": null
+  },
+  {
+    "ref": "Q24893639",
+    "category": null
+  },
+  {
+    "ref": "Q6806791",
+    "category": "industry"
+  },
+  {
+    "ref": "Q21427728",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3459626",
+    "category": null
+  },
+  {
+    "ref": "Q751281",
+    "category": "industry"
+  },
+  {
+    "ref": "Q2931134",
+    "category": null
+  },
+  {
+    "ref": "Q138839625",
+    "category": "industry"
+  },
+  {
+    "ref": "Q139501098",
+    "category": "industry"
+  },
+  {
+    "ref": "Q60846001",
+    "category": "media"
   }
 ]

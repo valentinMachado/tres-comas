@@ -105,5 +105,242 @@
     "status": "confirmed",
     "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
     "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q460487",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 67.31,
+    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q460487",
+    "to": "Q4889486",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q460487",
+    "to": "Q17625587",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q460487",
+    "to": "Q1161666",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 27,
+    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q1172038",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://dassault.fr/organigramme",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q70442343",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://dassault.fr/organigramme",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q13359824",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://dassault.fr/organigramme",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q2864808",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://dassault.fr/organigramme",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q216047",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2004",
+    "source_url": "https://www.senat.fr/rap/r21-593-1/r21-593-115.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q141120333",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q2816475",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q4672315",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q467731",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q141119929",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q316333",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q3045997",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q24893639",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q6806791",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q21427728",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q3459626",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q751281",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.3ds.com/fr/products",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q2931134",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://dassault.fr/filiale/groupe-figaro",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q138839625",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://dassault.fr/filiale/groupe-figaro",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q139501098",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://dassault.fr/filiale/groupe-figaro",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2931134",
+    "to": "Q60846001",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.ccmbenchmark.com/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q30712837",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q30712827",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q140605825",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2864808",
+    "to": "Q137738021",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
   }
 ]
