@@ -1,15 +1,29 @@
-import { test } from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { openDatabase } from "../../src/db/database.js";
+import { SERVABLE_IMAGE_SQL } from "../../src/db/showable.js";
+import { importCuration } from "../../src/curation/import.js";
 import {
   KIN_DEPTH,
   OWNS_DEPTH,
   collectEdges,
+  collectImages,
   discover,
   runCrawl,
   seedsOf,
+  thumbName,
 } from "../../src/crawl/crawl.js";
-import { entity, fakeWikidata, statement } from "../helpers/wikidata.js";
+import {
+  entity,
+  fakeCommons,
+  fakeWikidata,
+  fileStatement,
+  statement,
+} from "../helpers/wikidata.js";
 
 const SOURCE = "https://www.example.org/article";
 const DAY = "2026-12-02";
@@ -58,6 +72,19 @@ function curation(overrides = {}) {
     estimates: [],
     ...overrides,
   };
+}
+
+/** Temporary image folders, removed once the tests are done. */
+const folders = [];
+after(() =>
+  Promise.all(folders.map((dir) => rm(dir, { recursive: true, force: true }))),
+);
+
+/** A new, empty images folder in the system's temporary directory. */
+async function imagesDir() {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "ruissellement-images-"));
+  folders.push(dir);
+  return dir;
 }
 
 const qids = (db) =>
@@ -183,8 +210,10 @@ test("a decided edge is never changed by the crawl, nor proposed again", async (
       },
     ],
   });
-  await runCrawl(db, wikidata, decided);
-  await runCrawl(db, wikidata, decided);
+  const sources = { wikidata, commons: fakeCommons({}) };
+  const options = { imagesDir: await imagesDir() };
+  await runCrawl(db, sources, decided, options);
+  await runCrawl(db, sources, decided, options);
   assert.deepEqual(edges(db), [
     "Q1 owns Q2 (confirmed)",
     "Q1 parent_of Q6 (candidate)",
@@ -216,7 +245,250 @@ test("an invalid curation stops the crawl before any request", async () => {
   const db = openDatabase(":memory:");
   const wikidata = fakeWikidata(world());
   const broken = curation({ edges: [{ from: "Q1", to: "Q2", kind: "owns" }] });
-  await assert.rejects(runCrawl(db, wikidata, broken), /status: missing/);
+  await assert.rejects(
+    runCrawl(db, { wikidata, commons: fakeCommons({}) }, broken, {
+      imagesDir: await imagesDir(),
+    }),
+    /status: missing/,
+  );
   assert.deepEqual(wikidata.asked, []);
   db.close();
+});
+
+/**
+ * A world with images: Q1 has a picture, Q2 a logo (preferred over an older
+ * one) and a picture without a licence, Q3 a logo Commons lacks.
+ */
+function illustrated() {
+  return [
+    entity("Q1", "Fortune", { P18: [fileStatement("Portrait.jpg")] }),
+    entity("Q2", "Holding", {
+      P154: [
+        fileStatement("Old logo.svg"),
+        fileStatement("Logo.svg", { rank: "preferred" }),
+      ],
+      P18: [fileStatement("Siege.jpg")],
+    }),
+    entity("Q3", "Le Journal", { P154: [fileStatement("Missing.png")] }),
+  ];
+}
+
+/** What Commons holds for `illustrated()`. */
+function commonsFiles() {
+  return {
+    "Portrait.jpg": { license: "CC BY-SA 4.0", author: "Jean Dupont" },
+    "Logo.svg": { license: "Public domain" },
+    "Old logo.svg": { license: "Public domain" },
+    "Siege.jpg": { license: null, author: "Inconnu" },
+  };
+}
+
+/** A database holding the entities of `illustrated()`. */
+function withEntities() {
+  const db = openDatabase(":memory:");
+  db.exec(`INSERT INTO entity (id, qid, kind, label) VALUES
+    (1, 'Q1', 'person', 'Fortune'), (2, 'Q2', 'company', 'Holding'),
+    (3, 'Q3', 'media', 'Le Journal')`);
+  return db;
+}
+
+const images = (db) =>
+  db
+    .prepare(
+      `SELECT e.qid || ' ' || i.kind AS image, i.file, i.commons_url, i.license,
+         i.author, i.retrieved_on
+       FROM image i JOIN entity e ON e.id = i.entity_id ORDER BY image`,
+    )
+    .all()
+    .map((row) => ({ ...row }));
+
+test("the images step stores each thumbnail with its licence and author", async () => {
+  const db = withEntities();
+  const dir = await imagesDir();
+  const files = commonsFiles();
+  const commons = fakeCommons(files);
+  const sources = { wikidata: fakeWikidata(illustrated()), commons };
+  await collectImages(db, sources, curation(), {
+    imagesDir: dir,
+    now: () => "2026-12-02T10:00:00Z",
+  });
+
+  const rows = images(db);
+  assert.deepEqual(
+    rows.map((row) => row.image),
+    ["Q1 picture", "Q2 logo", "Q2 picture"],
+    "a file Commons lacks gives no image",
+  );
+  const [portrait, logo, siege] = rows;
+  assert.equal(portrait.license, "CC BY-SA 4.0");
+  assert.equal(portrait.author, "Jean Dupont");
+  assert.equal(portrait.retrieved_on, "2026-12-02");
+  assert.match(portrait.commons_url, /^https:\/\/commons\.wikimedia\.org\//);
+  assert.match(portrait.file, /^Q1-picture-[0-9a-f]{12}\.jpg$/);
+  assert.match(logo.file, /^Q2-logo-[0-9a-f]{12}\.png$/, "an SVG comes as PNG");
+  assert.match(logo.commons_url, /File:Logo\.svg$/, "the preferred one wins");
+  assert.equal(siege.license, null, "stored without a licence…");
+  const servable = db
+    .prepare(`SELECT count(*) AS n FROM image WHERE ${SERVABLE_IMAGE_SQL}`)
+    .get().n;
+  assert.equal(servable, 2, "…and never served");
+
+  assert.deepEqual(
+    (await readdir(dir)).sort(),
+    rows.map((row) => row.file).sort(),
+  );
+  assert.equal(
+    await readFile(path.join(dir, portrait.file), "utf8"),
+    "bytes of Portrait.jpg",
+  );
+  const checkpoint = db
+    .prepare("SELECT cursor FROM crawl_checkpoint WHERE step = 'images'")
+    .get();
+  assert.equal(checkpoint.cursor, null, "a finished step leaves no cursor");
+
+  commons.downloads.length = 0;
+  files["Portrait.jpg"].author = "Jean Dupont-Durand";
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+  assert.deepEqual(commons.downloads, [], "an unchanged file is not fetched");
+  assert.equal(images(db)[0].author, "Jean Dupont-Durand", "its author is");
+  db.close();
+});
+
+test("a new upload replaces the file; an image gone from Wikidata goes", async () => {
+  const db = withEntities();
+  const dir = await imagesDir();
+  const world = illustrated();
+  const files = commonsFiles();
+  const sources = {
+    wikidata: fakeWikidata(world),
+    commons: fakeCommons(files),
+  };
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+  const [portrait, logo] = images(db);
+
+  files["Logo.svg"].uploaded_at = "2026-01-01T00:00:00Z";
+  delete world[0].claims.P18;
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+  const rows = images(db);
+  assert.deepEqual(
+    rows.map((row) => row.image),
+    ["Q2 logo", "Q2 picture"],
+  );
+  assert.notEqual(rows[0].file, logo.file, "a new upload, a new name");
+  const onDisk = await readdir(dir);
+  assert.equal(onDisk.includes(logo.file), false, "the old upload is deleted");
+  assert.equal(onDisk.includes(portrait.file), false, "the removed image too");
+  assert.equal(onDisk.length, 2);
+  db.close();
+});
+
+test("a missing file is fetched again, a failed download keeps the image", async () => {
+  const db = withEntities();
+  const dir = await imagesDir();
+  const commons = fakeCommons(commonsFiles());
+  const sources = { wikidata: fakeWikidata(illustrated()), commons };
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+  const [portrait] = images(db);
+
+  await rm(path.join(dir, portrait.file));
+  commons.downloads.length = 0;
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+  assert.deepEqual(commons.downloads, ["Portrait.jpg"]);
+
+  await rm(path.join(dir, portrait.file));
+  commons.failing.add("Portrait.jpg");
+  const lines = [];
+  await collectImages(db, sources, curation(), {
+    imagesDir: dir,
+    log: (line) => lines.push(line),
+    now: () => "2027-01-01T00:00:00Z",
+  });
+  assert.deepEqual(images(db)[0], portrait, "the row is kept as it was");
+  assert.ok(lines.some((line) => /Q1 picture .*skipped: HTTP 404/.test(line)));
+  db.close();
+});
+
+test("an image the curation excludes is never fetched, and the import removes it", async () => {
+  const db = withEntities();
+  const dir = await imagesDir();
+  const commons = fakeCommons(commonsFiles());
+  const sources = { wikidata: fakeWikidata(illustrated()), commons };
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+  assert.equal(images(db).length, 3);
+
+  const excluding = curation({
+    entities: [{ ref: "Q2", exclude_images: ["picture"] }],
+  });
+  importCuration(db, excluding);
+  assert.deepEqual(
+    images(db).map((row) => row.image),
+    ["Q1 picture", "Q2 logo"],
+    "the import removes the row at once",
+  );
+
+  commons.downloads.length = 0;
+  await collectImages(db, sources, excluding, { imagesDir: dir });
+  assert.deepEqual(commons.downloads, []);
+  assert.deepEqual(
+    images(db).map((row) => row.image),
+    ["Q1 picture", "Q2 logo"],
+  );
+  assert.equal((await readdir(dir)).length, 2, "the crawl deletes its file");
+  db.close();
+});
+
+test("an interrupted images step resumes from its checkpoint", async () => {
+  const db = withEntities();
+  const dir = await imagesDir();
+  const insert = db.prepare(
+    "INSERT INTO entity (id, qid, kind, label) VALUES (?, ?, 'other', 'x')",
+  );
+  for (let id = 4; id <= 60; id++) insert.run(id, `Q${id}`);
+  const wikidata = fakeWikidata(illustrated());
+  const sources = { wikidata, commons: fakeCommons(commonsFiles()) };
+  wikidata.failAfter = 50;
+  await assert.rejects(
+    collectImages(db, sources, curation(), { imagesDir: dir }),
+    /network down/,
+  );
+  const { cursor } = db
+    .prepare("SELECT cursor FROM crawl_checkpoint WHERE step = 'images'")
+    .get();
+  assert.equal(cursor, "50", "the first page is done");
+  assert.equal(images(db).length, 3);
+
+  wikidata.failAfter = Infinity;
+  wikidata.asked.length = 0;
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+  assert.equal(wikidata.asked[0], "Q51", "the next pass starts after it");
+  db.close();
+});
+
+test("only the files the images step names are ever deleted", async () => {
+  const db = withEntities();
+  const dir = await imagesDir();
+  await writeFile(path.join(dir, "README.txt"), "kept");
+  await writeFile(path.join(dir, "Q9-logo-0123456789ab.png"), "stale");
+  await collectImages(
+    db,
+    { wikidata: fakeWikidata([]), commons: fakeCommons({}) },
+    curation(),
+    { imagesDir: dir },
+  );
+  assert.ok(existsSync(path.join(dir, "README.txt")));
+  assert.equal(existsSync(path.join(dir, "Q9-logo-0123456789ab.png")), false);
+  db.close();
+});
+
+test("a thumbnail of a type the server does not serve gets no name", () => {
+  const info = {
+    commons_url: "https://commons.wikimedia.org/wiki/File:A.tif",
+    thumb_url: "https://upload.wikimedia.org/a/A.tif",
+    uploaded_at: null,
+    license: "CC0",
+    author: null,
+  };
+  assert.equal(thumbName("Q1", "logo", info), null);
+  const jpeg = { ...info, thumb_url: "https://upload.wikimedia.org/a/A.JPEG" };
+  assert.match(thumbName("Q1", "logo", jpeg), /^Q1-logo-[0-9a-f]{12}\.jpg$/);
 });

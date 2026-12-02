@@ -37,16 +37,19 @@ The crawl walks Wikidata from each fortune with a QID.
 Entities Wikidata lacks (a slug, with `kind` and `label`), and corrections to
 those it has (a QID, with only the fields to change).
 
-| Key           | Meaning                                                            |
-| ------------- | ------------------------------------------------------------------ |
-| `ref`         | the reference (required)                                           |
-| `kind`        | `person`, `family`, `company`, `brand`, `media`, `club`, `estate`… |
-| `label`       | the name shown                                                     |
-| `description` | a short description shown                                          |
-| `category`    | the game category (`src/shared/categories.js`), or `null` for none |
-| `inception`   | when it was founded                                                |
+| Key              | Meaning                                                            |
+| ---------------- | ------------------------------------------------------------------ |
+| `ref`            | the reference (required)                                           |
+| `kind`           | `person`, `family`, `company`, `brand`, `media`, `club`, `estate`… |
+| `label`          | the name shown                                                     |
+| `description`    | a short description shown                                          |
+| `category`       | the game category (`src/shared/categories.js`), or `null` for none |
+| `inception`      | when it was founded                                                |
+| `exclude_images` | the kinds of image never to show: `["logo"]`, `["picture"]`, both  |
 
 An entity without a category is never asked about (an intermediate holding).
+An excluded image is removed by the import and never downloaded again by the
+crawl; removing the exclusion brings it back at the next crawl.
 
 ## edges.json
 

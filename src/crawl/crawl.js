@@ -1,5 +1,5 @@
 /**
- * One pass of the crawl, in three steps, each resumable from
+ * One pass of the crawl, in four steps, each resumable from
  * `crawl_checkpoint` when a run is interrupted:
  *
  * 1. **discover**: from the fortunes of `curation/fortunes.json`, walk
@@ -8,20 +8,30 @@
  * 2. **edges**: read again the statements of every entity in the database and
  *    write the candidate edges whose two ends are both there. A separate step
  *    because an edge can only be written once both its ends are known;
- * 3. **import** `curation/`, which confirms and rejects (no network).
+ * 3. **images**: read again every entity's logo (P154) and picture (P18),
+ *    ask Commons for each file's licence and author, and download its
+ *    thumbnail next to the database;
+ * 4. **import** `curation/`, which confirms and rejects (no network).
  *
  * The crawl never changes a decided edge: a rejected edge stays rejected, so
  * it is never proposed again, and a confirmed one keeps what the review set.
  */
 
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { canonicalEnds } from "../shared/edge-kinds.js";
+import { IMAGE_KINDS } from "../shared/image-kinds.js";
 import { isQid, validateCuration } from "../curation/files.js";
 import {
+  excludedImagesOf,
   importCuration,
   overridesOf,
   withOverride,
 } from "../curation/import.js";
-import { edgesOf, identityOf } from "./claims.js";
+import { edgesOf, identityOf, imagesOf } from "./claims.js";
+import { FILES_PER_REQUEST } from "./commons.js";
 import { ENTITIES_PER_REQUEST } from "./wikidata.js";
 
 /** Levels of ownership walked down from a fortune. */
@@ -66,22 +76,36 @@ export function seedsOf(curation) {
 }
 
 /**
- * Runs a whole pass: discover, edges, import. The curation is checked before
- * the first request, so a typo in it costs no network time.
+ * @typedef {object} Sources What the crawl reads from the network.
+ * @property {import("./wikidata.js").Wikidata} wikidata
+ * @property {import("./commons.js").Commons} commons
+ */
+
+/**
+ * @typedef {object} CrawlOptions
+ * @property {(line: string) => void} [log]
+ * @property {() => string} [now] The time, ISO 8601.
+ */
+
+/**
+ * Runs a whole pass: discover, edges, images, import. The curation is checked
+ * before the first request, so a typo in it costs no network time.
  *
  * @param {import("node:sqlite").DatabaseSync} db
- * @param {import("./wikidata.js").Wikidata} wikidata
+ * @param {Sources} sources
  * @param {import("../curation/files.js").Curation} curation
- * @param {{ log?: (line: string) => void, now?: () => string }} [options]
+ * @param {CrawlOptions & { imagesDir: string }} options `imagesDir`: where
+ *   thumbnails are stored, next to the database.
  * @returns {Promise<import("../curation/import.js").ImportCounts>}
  */
-export async function runCrawl(db, wikidata, curation, options = {}) {
+export async function runCrawl(db, sources, curation, options) {
   const errors = validateCuration(curation);
   if (errors.length > 0) {
     throw new Error(`curation/ is invalid:\n  ${errors.join("\n  ")}`);
   }
-  await discover(db, wikidata, curation, options);
-  await collectEdges(db, wikidata, options);
+  await discover(db, sources.wikidata, curation, options);
+  await collectEdges(db, sources.wikidata, options);
+  await collectImages(db, sources, curation, options);
   return importCuration(db, curation);
 }
 
@@ -96,7 +120,7 @@ export async function runCrawl(db, wikidata, curation, options = {}) {
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {import("./wikidata.js").Wikidata} wikidata
  * @param {import("../curation/files.js").Curation} curation
- * @param {{ log?: (line: string) => void, now?: () => string }} [options]
+ * @param {CrawlOptions} [options]
  */
 export async function discover(db, wikidata, curation, options = {}) {
   const { log = () => {}, now = () => new Date().toISOString() } = options;
@@ -188,7 +212,7 @@ function enqueue(state, seed) {
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {import("./wikidata.js").Wikidata} wikidata
- * @param {{ log?: (line: string) => void, now?: () => string }} [options]
+ * @param {CrawlOptions} [options]
  */
 export async function collectEdges(db, wikidata, options = {}) {
   const { log = () => {}, now = () => new Date().toISOString() } = options;
@@ -240,6 +264,217 @@ export async function collectEdges(db, wikidata, options = {}) {
     log(`edges: up to entity ${after}, ${written} statements read`);
   }
   writeCheckpoint(db, "edges", null, now());
+}
+
+/** The extensions a thumbnail may have, and the one it is stored with. */
+const THUMB_EXTENSIONS = {
+  ".png": ".png",
+  ".jpg": ".jpg",
+  ".jpeg": ".jpg",
+  ".gif": ".gif",
+  ".webp": ".webp",
+};
+
+/**
+ * The names the images step gives the files it stores (with `.part` while one
+ * is being written): only these are ever deleted from the folder.
+ */
+const IMAGE_FILE = /^Q\d+-[a-z]+-[0-9a-f]{12}\.(png|jpg|gif|webp)(\.part)?$/;
+
+/**
+ * The images step: every entity with a QID, in id order, its logo (P154) and
+ * picture (P18) read again, their licence and author asked of Commons, and
+ * their thumbnails downloaded into `imagesDir`. Its checkpoint is the last
+ * entity done.
+ *
+ * A thumbnail is downloaded again only when the Commons file or its upload
+ * changed (the stored name carries a hash of both) or the file is missing;
+ * the licence and author are refreshed on every pass. An image Wikidata no
+ * longer gives, Commons no longer has, or `curation/entities.json` excludes
+ * loses its row; one whose download fails keeps the row it had. A finished
+ * step deletes the files no row names any more.
+ *
+ * An image is stored even without a licence, so the step knows it has it;
+ * it is never served (`isServableImage`).
+ *
+ * @param {import("node:sqlite").DatabaseSync} db
+ * @param {Sources} sources
+ * @param {import("../curation/files.js").Curation} curation
+ * @param {CrawlOptions & { imagesDir: string }} options
+ */
+export async function collectImages(
+  db,
+  { wikidata, commons },
+  curation,
+  options,
+) {
+  const {
+    imagesDir,
+    log = () => {},
+    now = () => new Date().toISOString(),
+  } = options;
+  await mkdir(imagesDir, { recursive: true });
+  const excluded = excludedImagesOf(curation);
+  let after = readCheckpoint(db, "images") ?? 0;
+  const page = db.prepare(
+    `SELECT id, qid FROM entity WHERE qid IS NOT NULL AND id > ? ORDER BY id LIMIT ${ENTITIES_PER_REQUEST}`,
+  );
+  const stored = db.prepare(
+    "SELECT file FROM image WHERE entity_id = ? AND kind = ?",
+  );
+  const remove = db.prepare(
+    "DELETE FROM image WHERE entity_id = ? AND kind = ?",
+  );
+  const upsert = db.prepare(
+    `INSERT INTO image (entity_id, kind, file, commons_url, license, author, retrieved_on)
+     VALUES (:entity_id, :kind, :file, :commons_url, :license, :author, :retrieved_on)
+     ON CONFLICT (entity_id, kind) DO UPDATE SET file = excluded.file,
+       commons_url = excluded.commons_url, license = excluded.license,
+       author = excluded.author, retrieved_on = excluded.retrieved_on`,
+  );
+
+  let downloaded = 0;
+  for (;;) {
+    const rows = page.all(after);
+    if (rows.length === 0) break;
+    const entities = await wikidata.entities(rows.map((row) => row.qid));
+    const wanted = [];
+    for (const row of rows) {
+      const entity = entities.get(row.qid);
+      if (!entity) continue;
+      const claims = imagesOf(entity).filter(
+        ({ kind }) => !excluded.get(row.qid)?.has(kind),
+      );
+      wanted.push({ row, claims });
+    }
+    const infos = await imageInfos(
+      commons,
+      wanted.flatMap(({ claims }) => claims.map((claim) => claim.file)),
+    );
+    const day = now().slice(0, 10);
+
+    const writes = [];
+    const kept = new Set();
+    for (const { row, claims } of wanted) {
+      for (const { kind, file } of claims) {
+        const info = infos.get(file);
+        const name = info && thumbName(row.qid, kind, info);
+        if (!name) continue;
+        const target = path.join(imagesDir, name);
+        if (stored.get(row.id, kind)?.file !== name || !existsSync(target)) {
+          try {
+            const bytes = await commons.thumbnail(info.thumb_url);
+            await writeAtomically(target, bytes);
+            downloaded++;
+          } catch (error) {
+            log(
+              `images: ${row.qid} ${kind} (${file}) skipped: ${error.message}`,
+            );
+            kept.add(`${row.id} ${kind}`);
+            continue;
+          }
+        }
+        writes.push({
+          entity_id: row.id,
+          kind,
+          file: name,
+          commons_url: info.commons_url,
+          license: info.license,
+          author: info.author,
+          retrieved_on: day,
+        });
+      }
+    }
+
+    transaction(db, () => {
+      for (const { row } of wanted) {
+        for (const kind of Object.keys(IMAGE_KINDS)) {
+          if (!kept.has(`${row.id} ${kind}`)) remove.run(row.id, kind);
+        }
+      }
+      for (const image of writes) upsert.run(image);
+      after = Number(rows.at(-1).id);
+      writeCheckpoint(db, "images", after, now());
+    });
+    log(`images: up to entity ${after}, ${downloaded} downloaded`);
+  }
+  writeCheckpoint(db, "images", null, now());
+  await sweepImages(db, imagesDir);
+}
+
+/**
+ * What Commons says of each file, asked in as few requests as it allows.
+ *
+ * @param {import("./commons.js").Commons} commons
+ * @param {string[]} files
+ * @returns {Promise<Map<string, import("./commons.js").ImageInfo>>}
+ */
+async function imageInfos(commons, files) {
+  const unique = [...new Set(files)];
+  const infos = new Map();
+  for (let i = 0; i < unique.length; i += FILES_PER_REQUEST) {
+    const chunk = unique.slice(i, i + FILES_PER_REQUEST);
+    for (const [file, info] of await commons.imageInfo(chunk)) {
+      infos.set(file, info);
+    }
+  }
+  return infos;
+}
+
+/**
+ * The name a thumbnail is stored under: the entity, the kind, and a hash of
+ * the thumbnail's URL and upload time, so a new upload gets a new name and a
+ * browser's cached copy is never stale. Null for a type the server does not
+ * serve.
+ *
+ * @param {string} qid
+ * @param {string} kind
+ * @param {import("./commons.js").ImageInfo} info
+ * @returns {string | null}
+ */
+export function thumbName(qid, kind, info) {
+  const { pathname } = new URL(info.thumb_url);
+  const extension = THUMB_EXTENSIONS[path.extname(pathname).toLowerCase()];
+  if (!extension) return null;
+  const hash = createHash("sha1")
+    .update(`${info.thumb_url} ${info.uploaded_at ?? ""}`)
+    .digest("hex")
+    .slice(0, 12);
+  return `${qid}-${kind}-${hash}${extension}`;
+}
+
+/**
+ * Writes a file whole or not at all: an interrupted download never leaves a
+ * truncated image under its final name.
+ *
+ * @param {string} file
+ * @param {Uint8Array} bytes
+ */
+async function writeAtomically(file, bytes) {
+  await writeFile(`${file}.part`, bytes);
+  await rename(`${file}.part`, file);
+}
+
+/**
+ * Deletes the stored thumbnails no `image` row names: replaced by a new
+ * upload, gone from Wikidata, or excluded by the curation. Only files named
+ * as the images step names them are touched.
+ *
+ * @param {import("node:sqlite").DatabaseSync} db
+ * @param {string} imagesDir
+ */
+async function sweepImages(db, imagesDir) {
+  const named = new Set(
+    db
+      .prepare("SELECT file FROM image")
+      .all()
+      .map((row) => row.file),
+  );
+  for (const file of await readdir(imagesDir)) {
+    if (IMAGE_FILE.test(file) && !named.has(file)) {
+      await rm(path.join(imagesDir, file), { force: true });
+    }
+  }
 }
 
 /**

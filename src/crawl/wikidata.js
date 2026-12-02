@@ -1,7 +1,6 @@
 /**
- * The crawl's only door to the network (CLAUDE.md rule 5): Wikidata's API and
- * its SPARQL endpoint. `fetch` and `sleep` are given, so the tests run it on a
- * simulated network.
+ * Wikidata's API and its SPARQL endpoint, reached through the crawl's HTTP
+ * client (`http.js`).
  */
 
 const API = "https://www.wikidata.org/w/api.php";
@@ -21,64 +20,13 @@ export const ENTITIES_PER_REQUEST = 50;
  */
 
 /**
- * A Wikidata client, polite by construction: one request at a time with a
- * pause between them, `maxlag` on the API, and a retry with back-off on a
- * network error, an HTTP 429 or 5xx, or a lagged server, honouring
- * `Retry-After`.
+ * A Wikidata client over the crawl's polite HTTP client, which it shares with
+ * Commons so that one pause spaces every request of the crawl.
  *
- * @param {object} options
- * @param {string} options.userAgent Wikimedia asks for one naming the tool
- *   and a contact.
- * @param {typeof globalThis.fetch} [options.fetch]
- * @param {(ms: number) => Promise<void>} [options.sleep]
- * @param {number} [options.pauseMs] The pause before every request.
- * @param {number} [options.retries] Retries after a first failed attempt.
+ * @param {{ http: import("./http.js").Http }} options
  * @returns {Wikidata}
  */
-export function createWikidata({
-  userAgent,
-  fetch = globalThis.fetch,
-  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-  pauseMs = 500,
-  retries = 4,
-}) {
-  /**
-   * @param {URL} url
-   * @returns {Promise<any>}
-   */
-  async function getJson(url) {
-    for (let attempt = 0; ; attempt++) {
-      await sleep(pauseMs);
-      const last = attempt === retries;
-      const backoff = 2000 * 2 ** attempt;
-      let response;
-      try {
-        response = await fetch(url, {
-          headers: { "User-Agent": userAgent, Accept: "application/json" },
-        });
-      } catch (error) {
-        if (last) throw error;
-        await sleep(backoff);
-        continue;
-      }
-      if (response.status === 429 || response.status >= 500) {
-        if (last) throw new Error(`${url}: HTTP ${response.status}`);
-        await sleep(retryAfterMs(response) ?? backoff);
-        continue;
-      }
-      if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-      const body = await response.json();
-      if (body.error?.code === "maxlag" && !last) {
-        await sleep(retryAfterMs(response) ?? backoff);
-        continue;
-      }
-      if (body.error) {
-        throw new Error(`${url}: ${body.error.code}: ${body.error.info}`);
-      }
-      return body;
-    }
-  }
-
+export function createWikidata({ http }) {
   return {
     async entities(qids) {
       if (qids.length > ENTITIES_PER_REQUEST) {
@@ -96,7 +44,7 @@ export function createWikidata({
         formatversion: "2",
         maxlag: "5",
       }).toString();
-      const body = await getJson(url);
+      const body = await http.json(url);
       for (const [asked, entity] of Object.entries(body.entities ?? {})) {
         if (entity && !("missing" in entity)) result.set(asked, entity);
       }
@@ -116,7 +64,7 @@ export function createWikidata({
 }`;
       const url = new URL(SPARQL);
       url.search = new URLSearchParams({ query, format: "json" }).toString();
-      const body = await getJson(url);
+      const body = await http.json(url);
       const pairs = [];
       for (const row of body.results?.bindings ?? []) {
         const item = qidOf(row.item?.value);
@@ -137,15 +85,4 @@ export function createWikidata({
 function qidOf(uri) {
   const match = /\/entity\/(Q\d+)$/.exec(uri ?? "");
   return match ? match[1] : null;
-}
-
-/**
- * The delay a `Retry-After` header asks for, in seconds only.
- *
- * @param {Response} response
- * @returns {number | null}
- */
-function retryAfterMs(response) {
-  const seconds = Number(response.headers?.get?.("retry-after"));
-  return Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : null;
 }

@@ -6,6 +6,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import {
   SCHEMA_VERSION,
+  imagesDirOf,
   migrate,
   openDatabase,
   schemaVersion,
@@ -203,4 +204,9 @@ test("a step may be a function given the database", () => {
   assert.equal(migrate(db, steps), 1);
   assert.equal(migrate(db, steps), 1);
   db.close();
+});
+
+test("a database's images are in images/ next to it", () => {
+  const file = path.join(dir, "base.sqlite");
+  assert.equal(imagesDirOf(file), path.join(dir, "images"));
 });

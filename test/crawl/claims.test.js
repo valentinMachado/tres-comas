@@ -4,10 +4,16 @@ import {
   EDGE_PROPERTIES,
   edgesOf,
   identityOf,
+  imagesOf,
   timeOf,
 } from "../../src/crawl/claims.js";
 import { isEdgeKind } from "../../src/shared/edge-kinds.js";
-import { entity, statement, timeSnak } from "../helpers/wikidata.js";
+import {
+  entity,
+  fileStatement,
+  statement,
+  timeSnak,
+} from "../helpers/wikidata.js";
 
 test("every property maps to a known edge kind", () => {
   for (const { kind } of Object.values(EDGE_PROPERTIES)) {
@@ -104,4 +110,25 @@ test("a share in percent is kept, one out of range dropped", () => {
     )[0].share_pct;
   assert.equal(share("+40", "http://www.wikidata.org/entity/Q11229"), 40);
   assert.equal(share("+1.5", "1"), null);
+});
+
+test("an entity's images: one per kind, the preferred statement first", () => {
+  const images = imagesOf(
+    entity("Q1", "Le Journal", {
+      P154: [
+        fileStatement("Ancien logo.svg"),
+        fileStatement("Logo.svg", { rank: "preferred" }),
+      ],
+      P18: [
+        fileStatement("Faux.jpg", { rank: "deprecated" }),
+        { rank: "normal", mainsnak: { snaktype: "novalue" } },
+        fileStatement("Siege.jpg"),
+      ],
+    }),
+  );
+  assert.deepEqual(images, [
+    { kind: "logo", file: "Logo.svg" },
+    { kind: "picture", file: "Siege.jpg" },
+  ]);
+  assert.deepEqual(imagesOf(entity("Q2", "Sans image")), []);
 });

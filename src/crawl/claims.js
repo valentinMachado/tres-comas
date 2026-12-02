@@ -1,7 +1,9 @@
+import { IMAGE_KINDS } from "../shared/image-kinds.js";
+
 /**
  * Reading Wikidata entities, as `wbgetentities` returns them
  * (`formatversion=2`), into what the database stores: an entity's identity,
- * and the candidate edges its statements suggest. Pure: no network, no
+ * the candidate edges its statements suggest, and its Commons images. Pure: no network, no
  * database.
  */
 
@@ -140,6 +142,37 @@ export function edgesOf(entity) {
     }
   }
   return edges;
+}
+
+/**
+ * @typedef {object} ImageClaim
+ * @property {string} kind An `IMAGE_KINDS` code.
+ * @property {string} file The Commons file name, as Wikidata gives it
+ *   (`Le Monde logo.svg`, without `File:`).
+ */
+
+/**
+ * The Commons file of each kind of image an entity has: one per kind, from
+ * the statement Wikidata ranks preferred, else the first one.
+ *
+ * @param {any} entity A `wbgetentities` entity.
+ * @returns {ImageClaim[]}
+ */
+export function imagesOf(entity) {
+  const images = [];
+  for (const [kind, { property }] of Object.entries(IMAGE_KINDS)) {
+    const files = statementsOf(entity, property)
+      .toSorted(
+        (a, b) =>
+          Number(b.rank === "preferred") - Number(a.rank === "preferred"),
+      )
+      .map((statement) => statement.mainsnak)
+      .filter((snak) => snak?.snaktype === "value")
+      .map((snak) => snak.datavalue?.value)
+      .filter((value) => typeof value === "string" && value.trim() !== "");
+    if (files.length > 0) images.push({ kind, file: files[0] });
+  }
+  return images;
 }
 
 /**

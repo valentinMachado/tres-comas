@@ -1,3 +1,4 @@
+import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { MIGRATIONS } from "./migrations.js";
@@ -9,6 +10,17 @@ import { MIGRATIONS } from "./migrations.js";
 export const DATABASE_FILE =
   process.env.DATABASE ??
   fileURLToPath(new URL("../../data/ruissellement.sqlite", import.meta.url));
+
+/**
+ * The folder of a database's images: `images/` next to the file, so a
+ * database and its thumbnails travel together.
+ *
+ * @param {string} databaseFile
+ * @returns {string}
+ */
+export function imagesDirOf(databaseFile) {
+  return path.join(path.dirname(databaseFile), "images");
+}
 
 /** The schema version this code reads and writes: one per migration step. */
 export const SCHEMA_VERSION = MIGRATIONS.length;

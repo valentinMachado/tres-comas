@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHttp } from "../../src/crawl/http.js";
 import { createWikidata } from "../../src/crawl/wikidata.js";
 
 /** A fetch answering from a list of responses, recording each request. */
@@ -21,13 +22,14 @@ function scriptedFetch(responses) {
 }
 
 function client(fetch, sleeps = []) {
-  return createWikidata({
+  const http = createHttp({
     userAgent: "test-agent/1",
     fetch,
     sleep: async (ms) => {
       sleeps.push(ms);
     },
   });
+  return createWikidata({ http });
 }
 
 test("entities are asked in one request, with the user agent and maxlag", async () => {

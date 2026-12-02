@@ -97,3 +97,60 @@ export function fakeWikidata(entities) {
     },
   };
 }
+
+/**
+ * A statement whose value is a Commons file name, as P154 and P18 hold.
+ *
+ * @param {string} file
+ * @param {{ rank?: string }} [options]
+ */
+export function fileStatement(file, options = {}) {
+  return {
+    id: `${file}$stmt`,
+    rank: options.rank ?? "normal",
+    mainsnak: {
+      snaktype: "value",
+      datavalue: { type: "string", value: file },
+    },
+  };
+}
+
+/**
+ * A Commons client over a table of files, keyed by name: each with its
+ * licence, author and upload time. A thumbnail's bytes are its name's; it
+ * counts the thumbnails downloaded, and fails those named in `failing`.
+ *
+ * @param {Record<string, { license?: string | null, author?: string | null,
+ *   uploaded_at?: string }>} files
+ */
+export function fakeCommons(files) {
+  const downloads = [];
+  const failing = new Set();
+  const thumbOf = (file) =>
+    `https://upload.wikimedia.org/thumb/${encodeURIComponent(file)}/400px-${encodeURIComponent(file)}${file.endsWith(".svg") ? ".png" : ""}`;
+  return {
+    downloads,
+    failing,
+    async imageInfo(names) {
+      const result = new Map();
+      for (const name of names) {
+        const file = files[name];
+        if (!file) continue;
+        result.set(name, {
+          commons_url: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name)}`,
+          thumb_url: thumbOf(name),
+          uploaded_at: file.uploaded_at ?? "2020-01-01T00:00:00Z",
+          license: file.license ?? null,
+          author: file.author ?? null,
+        });
+      }
+      return result;
+    },
+    async thumbnail(url) {
+      const name = Object.keys(files).find((file) => thumbOf(file) === url);
+      if (failing.has(name)) throw new Error("HTTP 404");
+      downloads.push(name);
+      return new TextEncoder().encode(`bytes of ${name}`);
+    },
+  };
+}

@@ -13,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isCategory } from "../shared/categories.js";
 import { canonicalEnds, isEdgeKind } from "../shared/edge-kinds.js";
+import { isImageKind } from "../shared/image-kinds.js";
 
 /** The repository's `curation/` folder. */
 export const CURATION_DIR = fileURLToPath(
@@ -158,6 +159,10 @@ const FIELDS = {
     description: { check: isText, expect: "a text" },
     category: { check: isCategoryOrNull, expect: "a category code or null" },
     inception: { check: isPartialDate, expect: "YYYY, YYYY-MM or YYYY-MM-DD" },
+    exclude_images: {
+      check: isImageKindList,
+      expect: "a list of image kinds (logo, picture), each once",
+    },
   },
   edges: {
     from: { required: true, check: isRef, expect: "a QID or a slug" },
@@ -298,6 +303,15 @@ function isBoolean(value) {
 /** @param {unknown} value */
 function isCategoryOrNull(value) {
   return value === null || isCategory(value);
+}
+
+/** @param {unknown} value */
+function isImageKindList(value) {
+  return (
+    Array.isArray(value) &&
+    value.every(isImageKind) &&
+    new Set(value).size === value.length
+  );
 }
 
 /** @param {unknown} value */

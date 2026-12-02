@@ -128,7 +128,7 @@ Git and workflow
 src/server/app.js      createApp({ publicDir }): the request handler, without listening
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
-src/crawl/             the crawl: Wikidata client (the only network code), statements to edges, the pass
+src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
 src/shared/            pure code shared by server and page: categories, edge kinds
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
@@ -140,11 +140,12 @@ management/            backlog and plans, French, gitignored
 
 ## Current state
 
-**Where it stands.** A static server with `/api/health` and a placeholder
-page; the SQLite schema (`src/db/`); the crawl from Wikidata, the import of
-`curation/` and the review CLI, never yet run against the real Wikidata.
-`curation/fortunes.json` is empty: the ~30 fortunes of v1 are for the user to
-enter. No images, no API, no game yet. The plan is in `management/README.md`, the
+**Where it stands.** A static server with `/api/health`, the Commons
+thumbnails under `/images/` and a placeholder page; the SQLite schema
+(`src/db/`); the crawl from Wikidata and Commons (thumbnails in `data/images/`),
+the import of `curation/` and the review CLI, never yet run against the real
+Wikidata or Commons. `curation/fortunes.json` is empty: the ~30 fortunes of v1
+are for the user to enter. No API, no game yet. The plan is in `management/README.md`, the
 data model in `management/design-donnees.md`.
 
 **Deployment.** Planned on a subdomain of `mache.lol`

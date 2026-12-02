@@ -1,7 +1,7 @@
 /**
  * Importing `curation/` into SQLite: the only place an edge becomes
  * confirmed or rejected, and the only writer of `entity.category`, `fortune`
- * and `fortune_estimate`. After an import the database says exactly what the
+ * and `fortune_estimate`; it also removes the images the curation excludes. After an import the database says exactly what the
  * files say: a decision removed from `edges.json` puts its edge back among
  * the candidates, a fortune removed from `fortunes.json` is no longer one.
  * Run by the crawl at the end of every pass, and by the review CLI.
@@ -43,6 +43,20 @@ export function overridesOf(curation) {
 }
 
 /**
+ * The kinds of image `entities.json` excludes, keyed by reference.
+ *
+ * @param {import("./files.js").Curation} curation
+ * @returns {Map<string, Set<string>>}
+ */
+export function excludedImagesOf(curation) {
+  return new Map(
+    curation.entities
+      .filter((entry) => entry.exclude_images?.length > 0)
+      .map((entry) => [entry.ref, new Set(entry.exclude_images)]),
+  );
+}
+
+/**
  * @typedef {object} ImportCounts
  * @property {number} fortunes
  * @property {number} confirmed
@@ -68,6 +82,7 @@ export function importCuration(db, curation) {
   try {
     const errors = [];
     writeEntities(db, curation.entities);
+    removeExcludedImages(db, curation);
     const idOf = resolver(db, errors);
     writeFortunes(db, curation, idOf);
     const counts = writeEdges(db, curation.edges, idOf);
@@ -129,6 +144,25 @@ function writeEntities(db, entries) {
         category,
       );
     }
+  }
+}
+
+/**
+ * Deletes the image rows `entities.json` excludes, so an exclusion holds as
+ * soon as it is imported; the crawl's images step then deletes their files
+ * and never downloads them again. Removing an exclusion brings the image back
+ * at the next crawl.
+ *
+ * @param {import("node:sqlite").DatabaseSync} db
+ * @param {import("./files.js").Curation} curation
+ */
+function removeExcludedImages(db, curation) {
+  const remove = db.prepare(
+    `DELETE FROM image WHERE kind = ? AND entity_id =
+       (SELECT id FROM entity WHERE qid = ? OR slug = ?)`,
+  );
+  for (const [ref, kinds] of excludedImagesOf(curation)) {
+    for (const kind of kinds) remove.run(kind, ref, ref);
   }
 }
 

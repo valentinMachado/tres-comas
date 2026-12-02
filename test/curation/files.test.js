@@ -169,3 +169,23 @@ test("a list is expected in each file", () => {
     "edges.json: a list is expected",
   ]);
 });
+
+test("an entity may exclude its images by kind, each kind once", () => {
+  const errors = validateCuration({
+    ...empty(),
+    entities: [
+      { ref: "Q1", exclude_images: ["picture"] },
+      { ref: "Q2", exclude_images: ["logo", "picture"] },
+      { ref: "Q3", exclude_images: ["banner"] },
+      { ref: "Q4", exclude_images: ["logo", "logo"] },
+      { ref: "Q5", exclude_images: "logo" },
+    ],
+  });
+  const expected =
+    "a list of image kinds (logo, picture), each once is expected";
+  assert.deepEqual(errors, [
+    `entities.json[2].exclude_images: ${expected}`,
+    `entities.json[3].exclude_images: ${expected}`,
+    `entities.json[4].exclude_images: ${expected}`,
+  ]);
+});

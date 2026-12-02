@@ -20,3 +20,9 @@ scripted curator have exercised.
   group are checked against fakes only.
 - The review (`npm run review`) has never been used by a person in a
   terminal, Ctrl-C included.
+- The images step has never run against the real Commons: the `imageinfo`
+  request and its `extmetadata` (licence, author), title normalisation and
+  redirects, the thumbnail URLs and their extensions (an SVG rendered to
+  PNG), Commons' rate limits on thumbnails, are checked against fakes only.
+- No thumbnail has been looked at in a browser, `/images/…` included, and
+  no licence or author text read by a person.

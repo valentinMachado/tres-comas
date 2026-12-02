@@ -27,15 +27,20 @@ ownership chain, richer-than, the date of a purchase) are in
 ```
             network                                 no network
  Wikidata ─────────▶ crawl ─────────────▶ data/*.sqlite ──▶ server ──▶ page
- curation/*.json ──▶ src/crawl/           one file          reads only   public/
- (hand-kept, git)    writes, resumes  ▲                     src/server/
+ Commons ──────────▶ src/crawl/           data/images/      reads only   public/
+ curation/*.json ──▶ writes, resumes  ▲                     src/server/
+ (hand-kept, git)
                                       │
                      review CLI ──────┘ writes curation/, then imports
 ```
 
 - **Server** (`src/server/`): `createApp({ publicDir })` builds the request
   handler without listening, so the tests drive it on a free port.
-  `index.js` only boots. Today it serves `public/` and `GET /api/health`.
+  `index.js` only boots: it opens the database read-only when the file
+  exists. Today it serves `public/`, `GET /api/health`, and the thumbnails
+  under `/images/<image.file>`: only a file an `image` row names and gives a
+  licence (`SERVABLE_IMAGE_SQL`), read from the disk and cached for good
+  (a new upload gets a new name). Without a database, no image is served.
 - **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
   network. See below.
 - **Curation** (`src/curation/`, `curation/`): what people decided, kept in
@@ -76,11 +81,12 @@ imports `node:sqlite`).
   `isEdgeKind`. A symmetric kind (spouses, siblings) is stored once, its ends
   in a fixed order (`canonicalEnds`).
 - **The file** is `data/ruissellement.sqlite` (`DATABASE_FILE`), or the one
-  the `DATABASE` environment variable names.
+  the `DATABASE` environment variable names. Its thumbnails are in `images/`
+  next to it (`imagesDirOf`), so the two travel together.
 
 ## Crawl
 
-`runCrawl` in `src/crawl/crawl.js`: one pass in three steps, each resumable
+`runCrawl` in `src/crawl/crawl.js`: one pass in four steps, each resumable
 from `crawl_checkpoint` when a run is interrupted (a finished step clears its
 cursor, so the next pass starts it over and refreshes everything).
 
@@ -96,11 +102,25 @@ cursor, so the next pass starts it over and refreshes everything).
    (`EDGE_PROPERTIES`, keyed by property). A candidate takes Wikidata's latest
    share and dates; a decided edge is never touched, so a rejected one is
    never proposed again.
-3. **import** `curation/` (below).
+3. **images**: the logo (P154) and picture (P18) of every entity read again
+   (`imagesOf`: one per kind, the preferred statement first, the kinds in
+   `src/shared/image-kinds.js`), their licence, author and Commons page asked
+   of Commons (`commons.js`), and a thumbnail `THUMB_WIDTH` pixels wide
+   downloaded into `images/`, written whole or not at all. The stored name is
+   `<QID>-<kind>-<hash>.<ext>`, the hash of the thumbnail's URL and upload
+   time: a thumbnail is downloaded again only when it changed or its file is
+   missing, while licence and author are refreshed on every pass. An image
+   without a licence is stored, never served. An image gone from Wikidata or
+   Commons, or excluded by `curation/entities.json`, loses its row; a failed
+   download keeps the one it had. The finished step deletes the files no row
+   names (only files named as it names them).
+4. **import** `curation/` (below).
 
-`src/crawl/wikidata.js` is the only module that calls the network: `fetch`
-and `sleep` are injected (the tests simulate Wikidata), one request at a time
-with a pause, `maxlag`, retries with back-off on 429, 5xx and network errors.
+`src/crawl/http.js` is the only module that calls the network, and
+`wikidata.js` and `commons.js` share one client of it: `fetch` and `sleep`
+are injected (the tests simulate Wikidata and Commons), one request at a time
+with a pause, `maxlag`, retries with back-off on 429, 5xx and network errors,
+thumbnails from `upload.wikimedia.org` only and 5 MiB at most.
 The `CRAWL_USER_AGENT` environment variable should name a contact, as
 Wikimedia asks.
 
@@ -114,7 +134,9 @@ is named by its QID, or by a slug for one Wikidata lacks.
   validates first (`validateCuration`: every error with its file and entry),
   then writes in one transaction, and leaves the database saying exactly what
   the files say: a decision removed from `edges.json` puts its edge back
-  among the candidates (or removes it, if it was added by hand). The crawl
+  among the candidates (or removes it, if it was added by hand), and an image
+  `exclude_images` names loses its row at once (the next crawl deletes its
+  file). The crawl
   runs it at the end of every pass; `npm run import` runs it alone.
 - **The review** (`src/curation/review.js`, `npm run review`) shows the
   candidates one at a time: `o` asks a source (http, not Wikidata), and for

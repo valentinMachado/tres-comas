@@ -1,9 +1,11 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { DATABASE_FILE, openDatabase } from "../db/database.js";
+import { DATABASE_FILE, imagesDirOf, openDatabase } from "../db/database.js";
 import { readCuration } from "../curation/files.js";
 import { importCuration } from "../curation/import.js";
+import { createCommons } from "./commons.js";
 import { runCrawl } from "./crawl.js";
+import { createHttp } from "./http.js";
 import { createWikidata } from "./wikidata.js";
 
 const importOnly = process.argv.includes("--import-only");
@@ -13,12 +15,22 @@ const userAgent =
 mkdirSync(path.dirname(DATABASE_FILE), { recursive: true });
 const curation = await readCuration();
 const db = openDatabase(DATABASE_FILE);
+const http = createHttp({ userAgent });
 try {
   const counts = importOnly
     ? importCuration(db, curation)
-    : await runCrawl(db, createWikidata({ userAgent }), curation, {
-        log: (line) => console.log(line),
-      });
+    : await runCrawl(
+        db,
+        {
+          wikidata: createWikidata({ http }),
+          commons: createCommons({ http }),
+        },
+        curation,
+        {
+          imagesDir: imagesDirOf(DATABASE_FILE),
+          log: (line) => console.log(line),
+        },
+      );
   console.log(
     `${DATABASE_FILE}: ${counts.fortunes} fortunes, ${counts.confirmed} confirmed and ${counts.rejected} rejected edges, ${counts.estimates} estimates`,
   );
