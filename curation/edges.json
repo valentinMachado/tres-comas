@@ -736,5 +736,49 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q2876584",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://sustainability.decathlon.com/passion-sports-sports-passion",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q3192162",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q16010781",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q105099543",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q30262408",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1415359",
+    "to": "Q30262408",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.lagazettefrance.fr/article/macopharma-innove-et-performe-sur-un-marche-de-niche",
+    "checked_on": "2026-12-02"
   }
 ]
