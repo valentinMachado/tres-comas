@@ -1733,5 +1733,161 @@
     "share_pct": 100,
     "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q1032540",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3083542",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q1952735",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q3083542",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q106189405",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2832372",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q4845890",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3035625",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3200200",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q1032458",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2935863",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3144086",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3314997",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3517345",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2935852",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q48754648",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q55391931",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q85798415",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1032540",
+    "to": "Q2055774",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q2055774",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q4845890",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
