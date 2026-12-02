@@ -165,5 +165,61 @@
   {
     "ref": "Q3056132",
     "category": "luxury"
+  },
+  {
+    "ref": "Q2941497",
+    "category": null
+  },
+  {
+    "ref": "Q758603",
+    "category": "retail"
+  },
+  {
+    "ref": "Q2921695",
+    "category": "retail"
+  },
+  {
+    "ref": "Q509349",
+    "category": "retail"
+  },
+  {
+    "ref": "Q57593821",
+    "category": "industry"
+  },
+  {
+    "ref": "Q889624",
+    "category": "retail"
+  },
+  {
+    "ref": "Q16683226",
+    "category": "retail"
+  },
+  {
+    "ref": "Q111716870",
+    "category": "retail"
+  },
+  {
+    "ref": "Q2882877",
+    "category": "finance"
+  },
+  {
+    "ref": "Q2966828",
+    "category": "retail"
+  },
+  {
+    "ref": "Q2759606",
+    "category": "sport"
+  },
+  {
+    "ref": "Q3197283",
+    "category": "sport"
+  },
+  {
+    "ref": "Q3538765",
+    "category": "sport"
+  },
+  {
+    "ref": "Q3150686",
+    "category": "sport"
   }
 ]

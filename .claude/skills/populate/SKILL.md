@@ -106,6 +106,8 @@ Then end the turn. Resume at 3 when the user says it is done.
      subsidiary no player would be asked about. The next crawl walks no
      further below a rejected `owns`, so rejecting the top of an
      out-of-scope branch prunes all of it; say each pruning in the summary.
+     Reject as well a direct holding that repeats a confirmed chain
+     (docs/SOURCES.md rule 9), once the chain's edges are confirmed.
    - **Leave it a candidate** in every other case: no page found, a page
      that cannot be read, sources that disagree, a sale announced but not
      closed, a rule of docs/SOURCES.md not met. Nothing is written for it;

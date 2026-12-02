@@ -37,6 +37,11 @@ from memory and are **to be checked** before relying on them.
    read: the edge stays a candidate and the case is reported to the user.
 8. A rejection needs no source: it says the edge is wrong or out of scope
    (an ownership already ended, a namesake). It is still dated.
+9. **A direct holding that repeats a confirmed chain is rejected.** When the
+   holder already reaches the held through a confirmed holding (the AFM
+   through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to
+   château Canon), the direct edge only draws the same fact twice; the
+   chain says who holds it, and how.
 
 ## The sources
 

@@ -376,5 +376,303 @@
     "start_on": "1996",
     "source_url": "https://fashionunited.fr/actualite/mode/ce-qu-il-faut-savoir-sur-eres/2021122328648",
     "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q2941497",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.adeo.com/wp-content/uploads/2026/04/40-ans-de-lactionnariat-salarie.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q758603",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q2921695",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q509349",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q57593821",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q2837066",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q3378886",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q7439439",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q889624",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q16683226",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q111716870",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q3644563",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q2925142",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q122811093",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q130148633",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q2882877",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 49.9,
+    "source_url": "https://newsroom-en.groupebpce.fr/assets/20230522-pr-oney-nomination-pdf-d4e3-53927.html?dl=1",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q2966828",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.retaildetail.eu/news/food/auchans-chronodrive-teams-up-with-amazon-for-same-day-delivery/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q3600292",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q2832081",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q84668943",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q4073419",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q3678405",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q3042224",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q15534494",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q135829437",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q2759606",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q3197283",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q3538765",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q3150686",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q509349",
+    "to": "Q3322418",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q3127207",
+    "to": "Q883245",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q3127207",
+    "to": "Q1758066",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q57593821",
+    "to": "Q116902714",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q57593821",
+    "to": "Q138747680",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q889624",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q2759606",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q557074",
+    "to": "Q2967855",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q557074",
+    "to": "Q1090652",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q732167",
+    "to": "Q2967855",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q732167",
+    "to": "Q1090652",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-02"
   }
 ]
