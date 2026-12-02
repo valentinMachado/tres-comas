@@ -163,3 +163,26 @@ test("quitting keeps what was decided, and the next review skips it", async () =
   );
   db.close();
 });
+
+test("with a fortune, the review asks only what leads up to it", async () => {
+  const { dir, db } = await setUp();
+  db.exec(`
+    INSERT INTO fortune (entity_id, label, source_url, checked_on)
+      VALUES (1, 'Famille Fortune', '${SOURCE}', '${DAY}');
+    INSERT INTO entity (id, qid, kind, label) VALUES
+      (5, 'Q5', 'company', 'Ailleurs'), (6, 'Q6', 'company', 'Filiale');
+    INSERT INTO edge (from_id, to_id, kind, origin) VALUES (5, 6, 'owns', 'wikidata');
+  `);
+  const { io, printed } = scripted(["n", "n", "n"]);
+  assert.deepEqual(await review(db, dir, io, { fortune: "Q1" }), {
+    confirmed: 0,
+    rejected: 3,
+    left: 0,
+  });
+  assert.match(printed[0], /^3 arête/);
+  assert.equal(
+    db.prepare("SELECT status FROM edge WHERE from_id = 5").get().status,
+    "candidate",
+  );
+  db.close();
+});

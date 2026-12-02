@@ -1,0 +1,82 @@
+# The sources of an edge
+
+What may confirm an edge (an ownership, a membership, a kinship, a board
+seat) in `curation/edges.json`, and what may not. It holds for a person
+running `npm run review` and for Claude following the `populate` skill
+alike. Settled on 2026-12-02; the sites' access and owners below were given
+from memory and are **to be checked** before relying on them.
+
+## Rules
+
+1. **The page states the fact itself**: who holds what, and since when if
+   the edge says so. A page that only mentions the two names together does
+   not confirm anything. Whoever confirms has read it: never a fact from
+   memory, never a page only seen in a search result.
+2. **Never Wikidata, never Wikipedia.** Wikidata is where the candidates
+   come from, so it cannot confirm them (`isSourceUrl` refuses it).
+   Wikipedia is no better: it is a way to find the source it cites, which is
+   then read and cited itself.
+3. **A primary source for control and share**: the AMF, a group's annual
+   report or universal registration document, BODACC, the registers. The
+   press is enough for the fact of a holding; the exact share and who
+   controls come from the primary source when one exists.
+4. **Free before paid.** A player who clicks a paywalled source sees the
+   paywall. When the same fact is in a free source, cite the free one; keep
+   the paid one when it alone establishes the fact. An article read through
+   a subscription still cites the free source when there is one.
+5. **One fact repeated is one source.** An AFP dispatch carried by several
+   papers is one source: cite the freest title. A fact read on the
+   Acrimed / Monde diplomatique map cites the map; a fact read in an
+   article cites the article.
+6. **A medium owned by a fortune does not alone confirm a fact about that
+   fortune.** Prefer a primary or independent source. (Les Échos and Le
+   Parisien belong to LVMH, Le Figaro to the Dassault family, from memory;
+   see the table.)
+7. **Doubt is reported, never settled.** Sources that disagree, a share
+   that changed, a sale announced but not closed, a page that cannot be
+   read: the edge stays a candidate and the case is reported to the user.
+8. A rejection needs no source: it says the edge is wrong or out of scope
+   (an ownership already ended, a namesake). It is still dated.
+
+## The sources
+
+Role: _primary_ (the holder's or the State's own record), _press_, _map_,
+_ranking_ (amounts only), _lead_ (to follow to a citable page), _none_.
+
+| Source                                               | Role    | Access     | Mostly for                                          | Notes                                                                                   |
+| ---------------------------------------------------- | ------- | ---------- | --------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| AMF                                                  | primary | free       | listed companies: exact share, control              | threshold crossings, universal registration documents                                   |
+| Groups' annual reports                               | primary | free       | organisation chart, declared shareholding           | investor sites                                                                          |
+| Senate inquiry on media concentration (2022)         | primary | free       | media                                               | owners' hearings included                                                               |
+| Arcom                                                | primary | free       | licensed channels and radios                        |                                                                                         |
+| BODACC                                               | primary | free       | sales, mergers, changes of control                  | bodacc.fr; the exact date of an operation; needs JavaScript                             |
+| National business register (INPI, data.inpi.fr)      | primary | free       | articles, filed accounts, officers                  | shareholding not always there; beneficial owners no longer public; needs JavaScript     |
+| Annuaire des entreprises (data.gouv)                 | primary | free       | officers: `board_of` edges                          | not the shareholding                                                                    |
+| Acrimed / Monde diplomatique map « Médias français » | map     | free       | media, each with its final owner                    | monde-diplomatique.fr/cartes/PPA; data on GitHub `mdiplo/Medias_francais` and data.gouv |
+| Agone / Le Vent se Lève, map of publishing (2025)    | map     | to check   | publishing                                          |                                                                                         |
+| Observatoire des multinationales                     | press   | free       | CAC 40, subsidiaries, controlling families          | multinationales.org; close to Basta! (rule 5)                                           |
+| Basta!                                               | press   | free       | groups, industry                                    | basta.media                                                                             |
+| Acrimed (articles)                                   | press   | free       | media: sales between two versions of the map        | acrimed.org                                                                             |
+| Disclose                                             | press   | free       | investigations, industry                            |                                                                                         |
+| Reporterre                                           | press   | free       | industry, food, retail, land, estates               |                                                                                         |
+| Radio France / franceinfo                            | press   | free       | investigations, every category                      | public service: a good free replacement                                                 |
+| Blast, Le Média, Off Investigation                   | press   | free       | investigations on fortunes, media                   | mostly video: a video may confirm if it states the fact; prefer a written page          |
+| Monde diplomatique (articles)                        | press   | partial    | fortunes, groups, purchases                         |                                                                                         |
+| Alternatives économiques                             | press   | partial    | groups, finance, family holdings                    |                                                                                         |
+| Les Échos                                            | press   | partial    | purchases, sales, structures, shares                | owned by LVMH (from memory): not alone for a fact about Arnault or LVMH                 |
+| Le Monde                                             | press   | partial    | every category                                      | shareholding around Xavier Niel (to check): same caution for a fact about Niel          |
+| Le Figaro                                            | press   | partial    | economy, purchases                                  | owned by the Dassault family: same caution for Dassault                                 |
+| Le Parisien                                          | press   | partial    | local facts, clubs, property                        | LVMH: as Les Échos                                                                      |
+| Libération                                           | press   | partial    | investigations, media                               | shareholding to check (Patrick Drahi, through a fund, from memory)                      |
+| L'Humanité                                           | press   | partial    | fortunes, tax                                       | independent of a fortune, from memory                                                   |
+| Ouest-France                                         | press   | partial    | the West: estates, clubs, companies                 | owned by an association, from memory                                                    |
+| Challenges                                           | press   | partial    | the fortunes ranking, transactions                  | the ranking's source; its own shareholding to check                                     |
+| Mediacités                                           | press   | to check   | local: regional press, clubs                        |                                                                                         |
+| Mediapart, Les Jours, Arrêt sur images, L'Informé    | press   | paid       | investigations; media (Les Jours, Arrêt sur images) | kept only when alone to establish the fact (rule 4)                                     |
+| AFP                                                  | press   | via papers | dispatches on purchases                             | cite the freest title carrying it (rule 5)                                              |
+| Forbes (ranking)                                     | ranking | free       | amounts in `estimates.json`                         | not a source of an edge                                                                 |
+| Le Canard enchaîné                                   | lead    | paper      | every category                                      | little online: follow to a citable page (an archive, another medium carrying it)        |
+| Wikipedia                                            | none    | free       | —                                                   | find the source it cites, read it, cite that (rule 2)                                   |
+
+A research work (Oxfam, the Observatoire des inégalités, the Pinçon-Charlots)
+confirms an edge only when it establishes a precise holding itself.

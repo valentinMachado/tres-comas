@@ -18,7 +18,7 @@ npm run demo     # the same page over the tests' made-up data, no crawl needed
 npm test
 
 npm run crawl    # fills data/ruissellement.sqlite from Wikidata and curation/
-npm run review   # confirms or rejects what the crawl suggested
+npm run review   # confirms or rejects what the crawl suggested (--fortune <ref>, --json)
 npm run pack     # data/ + images into one archive for the VM (docs/ARCHITECTURE.md § Deployment)
 ```
 

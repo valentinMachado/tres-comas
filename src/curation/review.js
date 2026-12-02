@@ -10,30 +10,9 @@
 
 import { CATEGORIES, isCategory } from "../shared/categories.js";
 import { EDGE_KINDS } from "../shared/edge-kinds.js";
-import {
-  edgeKey,
-  isSourceUrl,
-  readCuration,
-  writeCurationFile,
-} from "./files.js";
+import { CATEGORY_BY_KIND, listCandidates, wikidataUrl } from "./candidates.js";
+import { isSourceUrl, readCuration, writeCurationFile } from "./files.js";
 import { importCuration } from "./import.js";
-
-/**
- * The category the review suggests for an entity of a kind, accepted with
- * Enter; a kind missing here suggests none.
- *
- * @type {Readonly<Record<string, string>>}
- */
-export const CATEGORY_BY_KIND = Object.freeze({
-  media: "media",
-  club: "sport",
-  estate: "wine",
-  foundation: "art",
-  collection: "art",
-  property: "prestige",
-  vessel: "prestige",
-  person: "family",
-});
 
 /**
  * @typedef {object} ReviewIo
@@ -45,19 +24,18 @@ export const CATEGORY_BY_KIND = Object.freeze({
 
 /**
  * Runs a review over the candidates of a database, writing the decisions to
- * the curation folder `dir`, then imports it into the database.
+ * the curation folder `dir`, then imports it into the database. With
+ * `fortune`, only the candidates leading up to that fortune.
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {string} dir
  * @param {ReviewIo} io
+ * @param {{ fortune?: string | null }} [options]
  * @returns {Promise<{ confirmed: number, rejected: number, left: number }>}
  */
-export async function review(db, dir, { ask, print, today }) {
+export async function review(db, dir, { ask, print, today }, options = {}) {
   const curation = await readCuration(dir);
-  const decided = new Set(curation.edges.map(edgeKey));
-  const candidates = candidatesOf(db).filter(
-    (candidate) => !decided.has(edgeKey(candidate)),
-  );
+  const candidates = listCandidates(db, curation, options);
   const tally = { confirmed: 0, rejected: 0, left: candidates.length };
   const prompt = async (question) => {
     try {
@@ -101,43 +79,10 @@ export async function review(db, dir, { ask, print, today }) {
 }
 
 /**
- * @typedef {object} Candidate
- * @property {string} from The holder's reference.
- * @property {string} to
- * @property {string} kind
- * @property {string} fromLabel
- * @property {string} toLabel
- * @property {string | null} toKind
- * @property {number | null} share_pct
- * @property {string | null} start_on
- * @property {string | null} end_on
- * @property {string | null} statement
- */
-
-/**
- * The candidate edges, ownership first, then by the holder's name.
- *
- * @param {import("node:sqlite").DatabaseSync} db
- * @returns {Candidate[]}
- */
-function candidatesOf(db) {
-  return db
-    .prepare(
-      `SELECT coalesce(f.qid, f.slug) AS "from", coalesce(t.qid, t.slug) AS "to",
-         e.kind, f.label AS fromLabel, t.label AS toLabel, t.kind AS toKind,
-         e.share_pct, e.start_on, e.end_on, e.wikidata_statement AS statement
-       FROM edge e JOIN entity f ON f.id = e.from_id JOIN entity t ON t.id = e.to_id
-       WHERE e.status = 'candidate'
-       ORDER BY e.kind <> 'owns', f.label, t.label`,
-    )
-    .all();
-}
-
-/**
  * A candidate in two lines: who, what, whom; then what Wikidata says and
  * where.
  *
- * @param {Candidate} candidate
+ * @param {import("./candidates.js").Candidate} candidate
  * @returns {string}
  */
 function describe(candidate) {
@@ -146,18 +91,15 @@ function describe(candidate) {
     details.push(`part ${candidate.share_pct} %`);
   if (candidate.start_on) details.push(`depuis ${candidate.start_on}`);
   if (candidate.end_on) details.push(`jusqu'en ${candidate.end_on}`);
-  if (candidate.statement) {
-    const subject = candidate.statement.split("$")[0];
-    details.push(`https://www.wikidata.org/wiki/${subject}`);
-  }
+  if (candidate.statement) details.push(wikidataUrl(candidate.statement));
   return (
-    `${candidate.fromLabel} — ${EDGE_KINDS[candidate.kind].label} → ${candidate.toLabel}\n` +
+    `${candidate.ends.from.label} — ${EDGE_KINDS[candidate.kind].label} → ${candidate.ends.to.label}\n` +
     `    ${details.join(" · ")}`
   );
 }
 
 /**
- * @param {Candidate} candidate
+ * @param {import("./candidates.js").Candidate} candidate
  * @param {string} day
  */
 function rejection(candidate, day) {
@@ -170,7 +112,7 @@ function rejection(candidate, day) {
  * gives control, the share, and the held entity's category when none was
  * decided yet. Null when the curator quits on the way.
  *
- * @param {Candidate} candidate
+ * @param {import("./candidates.js").Candidate} candidate
  * @param {import("./files.js").Curation} curation
  * @param {(question: string) => Promise<string | null>} prompt
  * @param {string} day
@@ -211,7 +153,7 @@ async function confirmation(candidate, curation, prompt, day) {
  * intermediate holding nobody is asked about). Resolves to null when the
  * curator quits, else to true.
  *
- * @param {Candidate} candidate
+ * @param {import("./candidates.js").Candidate} candidate
  * @param {import("./files.js").Curation} curation
  * @param {(question: string) => Promise<string | null>} prompt
  * @returns {Promise<true | null>}
@@ -219,12 +161,12 @@ async function confirmation(candidate, curation, prompt, day) {
 async function askCategory(candidate, curation, prompt) {
   let entry = curation.entities.find((e) => e.ref === candidate.to);
   if (entry && Object.hasOwn(entry, "category")) return true;
-  const suggested = CATEGORY_BY_KIND[candidate.toKind] ?? "";
+  const suggested = CATEGORY_BY_KIND[candidate.ends.to.kind] ?? "";
   const codes = Object.keys(CATEGORIES).join(", ");
   let answer;
   do {
     answer = await prompt(
-      `Catégorie de « ${candidate.toLabel} » (${codes}, - = aucune) [${suggested}] : `,
+      `Catégorie de « ${candidate.ends.to.label} » (${codes}, - = aucune) [${suggested}] : `,
     );
     if (answer === null) return null;
     if (answer === "") answer = suggested;

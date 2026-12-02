@@ -60,7 +60,12 @@ scripted curator have exercised.
   `KIND_BY_CLASS`, and how many entities `OWNS_DEPTH` reaches from a large
   group are checked against fakes only.
 - The review (`npm run review`) has never been used by a person in a
-  terminal, Ctrl-C included.
+  terminal, Ctrl-C included, nor `--fortune` or `--json` run on a real
+  database: how many candidates a large group's batch holds, and how long
+  the walk to the fortunes takes, are unknown.
+- The `populate` skill (`.claude/skills/populate/SKILL.md`) has never run:
+  neither its reading of the web (web-fetch, then Claude in Chrome) nor a
+  batch carried to its import.
 - The images step has never run against the real Commons: the `imageinfo`
   request and its `extmetadata` (licence, author), title normalisation and
   redirects, the thumbnail URLs and their extensions (an SVG rendered to

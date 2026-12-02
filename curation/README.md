@@ -70,6 +70,66 @@ and `sibling_of` the order does not matter.
 | `source_url` | when confirmed | the source                                                              |
 | `checked_on` | yes            | when it was checked                                                     |
 
+### The candidates, as JSON
+
+`npm run --silent review -- --json` prints the candidates not yet decided,
+and asks nothing and writes nothing (`--silent` keeps npm's banner out of the
+JSON). `--fortune <ref>` keeps those leading up to one fortune; it works for
+the interactive review too. This is what the `populate` skill
+(`.claude/skills/populate/SKILL.md`) reads.
+
+```json
+{
+  "fortune": "Q10",
+  "fortunes": [{ "ref": "Q10", "label": "Autre", "candidates": 3 }],
+  "unattached": 1,
+  "candidates": [
+    {
+      "from": "Q10",
+      "to": "Q11",
+      "kind": "owns",
+      "says": "Autre — possède → Le Club",
+      "ends": {
+        "from": {
+          "label": "Autre",
+          "kind": "person",
+          "description": null,
+          "category": null
+        },
+        "to": {
+          "label": "Le Club",
+          "kind": "club",
+          "description": null,
+          "category": null
+        }
+      },
+      "wikidata": {
+        "share_pct": null,
+        "start_on": null,
+        "end_on": null,
+        "url": "https://www.wikidata.org/wiki/Q11"
+      },
+      "suggested_category": "sport",
+      "fortunes": ["Q10"]
+    }
+  ]
+}
+```
+
+| Key                  | Meaning                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| `fortune`            | the `--fortune` asked, or `null`                                                         |
+| `fortunes`           | every fortune, with how many candidates lead up to it (the filter aside)                 |
+| `unattached`         | how many candidates lead up to no fortune                                                |
+| `from`, `to`, `kind` | the key of the decision `edges.json` awaits                                              |
+| `ends`               | both ends as the database has them, with the category decided, if any                    |
+| `wikidata`           | what Wikidata says: its share and dates, and the item's page (never a source)            |
+| `suggested_category` | for ownership of an entity with no category yet, the one its kind suggests (else `null`) |
+| `fortunes`           | the fortunes the candidate leads up to, by the linked walk over every edge not rejected  |
+
+A candidate may lead up to several fortunes (a paper two of them hold
+shares in): it is in each one's batch, and decided once.
+
 ## estimates.json
 
 What a fortune is worth in a ranking, for "richer than?" later.

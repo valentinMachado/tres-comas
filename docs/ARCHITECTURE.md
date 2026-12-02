@@ -168,6 +168,19 @@ is named by its QID, or by a slug for one Wikidata lacks.
   category; `n` rejects. Each answer is written to `curation/` at once; the
   database changes only through the import at the end. Its prompts are
   French, read by the curator.
+- **The candidates** (`src/curation/candidates.js`) are those still
+  `candidate` in the database and not yet decided in `edges.json`, each with
+  the fortunes it leads up to: the linked walk (`fortunesOf`) over every edge
+  not rejected, so a candidate counts towards the fortune it would link a
+  possession to. `--fortune <ref>` keeps one fortune's batch, in the review
+  as in `--json`, which prints them (`candidatesReport`, its shape in
+  `curation/README.md`) from a database opened read-only, asking nothing.
+- **The `populate` skill** (`.claude/skills/populate/SKILL.md`) is how Claude
+  fills `curation/`: the fortunes and their estimates, then, after the user
+  has run the crawl, the candidates one fortune at a time from `--json`,
+  each confirmed only by a page read that states it
+  ([SOURCES.md](SOURCES.md)), then `npm run import`. The user validates
+  each batch by reading `git diff`.
 
 ## Page
 
