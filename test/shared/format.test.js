@@ -31,6 +31,14 @@ test("a source is named by its site, and only http or https is one", () => {
   assert.equal(sourceSite("ftp://example.org/"), null);
 });
 
+test("an amount in dollars keeps its currency", () => {
+  assert.equal(
+    frenchAmount(171_000_000_000, "$"),
+    frenchAmount(171e9).replace("€", "$"),
+  );
+  assert.match(frenchAmount(171_000_000_000, "$"), /^171.Md\$$/);
+});
+
 test("an amount reads in billions or millions of euros", () => {
   assert.equal(frenchAmount(12_345_000_000), "12,3 Md€");
   assert.equal(frenchAmount(1_000_000_000), "1 Md€");

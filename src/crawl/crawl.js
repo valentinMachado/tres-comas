@@ -49,18 +49,31 @@ export const KIN_DEPTH = 1;
  */
 
 /**
- * Where the walk starts: each fortune with a QID, with the full depth; every
- * other QID the curation names, with none, so its identity is fetched and
- * its edges found.
+ * Where the walk starts: each fortune with a QID, and each confirmed member
+ * of a fortune, with the full depth; every other QID the curation names,
+ * with none, so its identity is fetched and its edges found.
+ *
+ * A family's holdings are its members' on Wikidata, which has no statement
+ * from a family to its members the walk could follow (and often no family
+ * at all): a member confirmed by hand is where the family's walk starts.
  *
  * @param {import("../curation/files.js").Curation} curation
  * @returns {Seed[]}
  */
 export function seedsOf(curation) {
+  const fortunes = new Set(curation.fortunes.map((f) => f.entity));
+  const members = curation.edges
+    .filter(
+      (e) =>
+        e.kind === "member_of" &&
+        e.status === "confirmed" &&
+        fortunes.has(e.to),
+    )
+    .map((e) => e.from);
   const seeds = new Map();
-  for (const { entity } of curation.fortunes) {
-    if (isQid(entity)) {
-      seeds.set(entity, { qid: entity, owns: OWNS_DEPTH, kin: KIN_DEPTH });
+  for (const ref of [...fortunes, ...members]) {
+    if (isQid(ref) && !seeds.has(ref)) {
+      seeds.set(ref, { qid: ref, owns: OWNS_DEPTH, kin: KIN_DEPTH });
     }
   }
   const named = [

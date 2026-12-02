@@ -114,7 +114,9 @@ imports `node:sqlite`).
 from `crawl_checkpoint` when a run is interrupted (a finished step clears its
 cursor, so the next pass starts it over and refreshes everything).
 
-1. **discover**: breadth first from the fortunes of `curation/fortunes.json`,
+1. **discover**: breadth first from the fortunes of `curation/fortunes.json`
+   and their members confirmed in `edges.json` (Wikidata has no statement
+   from a family to its members to follow),
    down what they own (`OWNS_DEPTH` levels: P1830 and P355 on the holder,
    P127 and P749 pointing at it, found by SPARQL; current holdings only) and
    to their relatives (`KIN_DEPTH`: P22, P25, P40, P26, P3373). Every other

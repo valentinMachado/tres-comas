@@ -175,6 +175,15 @@ test("the database ends as the files say: a removed decision is undone", () => {
           source_url: SOURCE,
           checked_on: DAY,
         },
+        {
+          fortune: "Q1",
+          ranking: "forbes",
+          year: 2026,
+          amount_usd: 1200000000,
+          rank: 900,
+          source_url: SOURCE,
+          checked_on: DAY,
+        },
       ],
     }),
   );
@@ -190,9 +199,17 @@ test("the database ends as the files say: a removed decision is undone", () => {
       .n,
     1,
   );
-  assert.equal(
-    db.prepare("SELECT count(*) AS n FROM fortune_estimate").get().n,
-    1,
+  assert.deepEqual(
+    db
+      .prepare(
+        "SELECT ranking, amount_eur, amount_usd FROM fortune_estimate ORDER BY ranking",
+      )
+      .all()
+      .map((row) => ({ ...row })),
+    [
+      { ranking: "challenges", amount_eur: 1000000000, amount_usd: null },
+      { ranking: "forbes", amount_eur: null, amount_usd: 1200000000 },
+    ],
   );
 
   importCuration(db, curation({ entities: [family], fortunes: [], edges: [] }));

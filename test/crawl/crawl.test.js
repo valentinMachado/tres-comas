@@ -128,6 +128,41 @@ test("a fortune seeds the full depth, any other named QID none", () => {
   ]);
 });
 
+test("a confirmed member of a fortune seeds the full depth, as the fortune does", () => {
+  const member = (from, to, status = "confirmed") => ({
+    from,
+    to,
+    kind: "member_of",
+    status,
+    source_url: SOURCE,
+    checked_on: DAY,
+  });
+  const seeds = seedsOf(
+    curation({
+      fortunes: [
+        {
+          entity: "famille-x",
+          label: "Famille X",
+          source_url: SOURCE,
+          checked_on: DAY,
+        },
+      ],
+      entities: [{ ref: "famille-x", kind: "family", label: "X" }],
+      edges: [
+        member("Q30", "famille-x"),
+        member("Q31", "famille-x", "rejected"),
+        member("Q32", "Q99"),
+      ],
+    }),
+  );
+  assert.deepEqual(seeds, [
+    { qid: "Q30", owns: OWNS_DEPTH, kin: KIN_DEPTH },
+    { qid: "Q31", owns: 0, kin: 0 },
+    { qid: "Q32", owns: 0, kin: 0 },
+    { qid: "Q99", owns: 0, kin: 0 },
+  ]);
+});
+
 test("discover walks down ownership and to relatives, within their depths", async () => {
   const db = openDatabase(":memory:");
   const wikidata = fakeWikidata(world());

@@ -47,10 +47,17 @@ Look at the state, then go to the first step not done:
    own source.
 3. Write `fortunes.json` (`source_url`: the ranking's page read;
    `checked_on`: today) and `estimates.json` (`ranking`: `challenges`,
-   `forbes`…; `year`; `amount_eur` in euros, as an integer; `rank`). An
+   `forbes`…; `year`; `amount_eur` in euros, as an integer, or `amount_usd`
+   when the ranking gives dollars only, never converted; `rank`). An
    amount or rank not read on the page is left out, never guessed.
 4. `npm run import` (it validates and says every error with its entry),
-   `npx prettier --write curation/`, then go to 2.
+   `npx prettier --write curation/`, then go to 2. Before a fortune's first
+   crawl, the import refuses its QID as « not in the database »: expected,
+   since the crawl fetches it and imports `curation/` at its end. Any other
+   error is fixed first.
+5. A family is walked from its members (`seedsOf` in `src/crawl/crawl.js`):
+   a family fortune without a confirmed `member_of` from a QID gets no
+   possessions from the crawl.
 
 ## 2. Stop: the user runs the crawl
 

@@ -89,3 +89,10 @@ Opus »), and the block's first line says it again. The block must stand alone:
 - the instruction to follow this skill (`phased-delivery`) for that phase.
 
 Write it in the language the user writes to you in.
+
+**Make it easy to copy.** A block copied from the terminal comes with its
+wrapping and indentation, so the prompt is also written to
+`management/prochaine-session.md` (replaced each time) and put on the
+clipboard (`Get-Content -Raw -Encoding utf8 <file> | Set-Clipboard` on
+Windows, `pbcopy` or `xclip` elsewhere). The last message says it is on the
+clipboard and in that file, and still shows the block.

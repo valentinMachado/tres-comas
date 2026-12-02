@@ -671,11 +671,11 @@ export async function showBackstage(stage, { focus = null, onBack }) {
           h("strong", {}, fortune.label),
           fortune.foreign && h("em", { class: "badge" }, "étranger"),
         ),
-        fortune.estimate?.amount_eur > 0 &&
+        amountOf(fortune.estimate) &&
           h(
             "p",
             {},
-            `Estimée à ${frenchAmount(fortune.estimate.amount_eur)} (${rankingOf(fortune.estimate)}). `,
+            `Estimée à ${amountOf(fortune.estimate)} (${rankingOf(fortune.estimate)}). `,
             h(
               "span",
               { class: "source" },
@@ -815,6 +815,19 @@ export async function showBackstage(stage, { focus = null, onBack }) {
       edge.share_pct != null ? ` ${frenchShare(edge.share_pct)} de` : "";
     return `${name(edge.from)} ${kind}${share} ${name(edge.to)}`;
   }
+}
+
+/**
+ * An estimate's amount as read: in euros, else in dollars (never converted),
+ * or null when the ranking gave only a rank.
+ *
+ * @param {{ amount_eur: number | null, amount_usd: number | null } | null} estimate
+ * @returns {string | null}
+ */
+function amountOf(estimate) {
+  if (estimate?.amount_eur > 0) return frenchAmount(estimate.amount_eur);
+  if (estimate?.amount_usd > 0) return frenchAmount(estimate.amount_usd, "$");
+  return null;
 }
 
 /**

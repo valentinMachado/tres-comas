@@ -1,1 +1,176 @@
-[]
+[
+  {
+    "entity": "Q32055",
+    "label": "Bernard Arnault et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "famille-hermes",
+    "label": "Famille Hermès",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "famille-wertheimer",
+    "label": "Alain et Gérard Wertheimer et leur famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q516720",
+    "label": "Françoise Bettencourt Meyers et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q3438372",
+    "label": "Rodolphe Saadé et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q1450891",
+    "label": "Xavier Niel et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "famille-dassault",
+    "label": "Laurent, Marie-Hélène et Thierry Dassault et leur famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q1415359",
+    "label": "Gérard Mulliez et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q1451167",
+    "label": "François Pinault et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q1338183",
+    "label": "Emmanuel Besnier et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q16216719",
+    "label": "François Perrodo et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/francois-perrodo-et-sa-famille_26547",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q2830125",
+    "label": "Alain Mérieux et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/alain-merieux-et-sa-famille_26552",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q8078105",
+    "label": "Edouard Carmignac et sa famille",
+    "source_url": "https://www.challenges.fr/classements/fortune/edouard-carmignac-et-sa-famille_26625",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q721491",
+    "label": "Vincent Bolloré et sa famille",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q15714038",
+    "label": "Patrick Drahi",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q680669",
+    "label": "Martin Bouygues",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q3288164",
+    "label": "Marc Ladreit de Lacharrière",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q3501685",
+    "label": "Stéphane Courbit",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q3319121",
+    "label": "Mohed Altrad",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q23682658",
+    "label": "Michel Leclercq et sa famille",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "danielle-bellon",
+    "label": "Danielle Bellon et sa famille",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q3262464",
+    "label": "Louis Le Duff",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q125938434",
+    "label": "Norbert Dentressangle et sa famille",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q95953232",
+    "label": "Gilles Martin",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q2965400",
+    "label": "Christian Latouche et sa famille",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q2830303",
+    "label": "Alain Taravella",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q33104406",
+    "label": "Bris Rocher",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q19903780",
+    "label": "Jean-Pierre Cayard et sa famille",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q452136",
+    "label": "Christian Louboutin",
+    "source_url": "https://www.forbes.com/billionaires/",
+    "checked_on": "2026-12-02"
+  }
+]

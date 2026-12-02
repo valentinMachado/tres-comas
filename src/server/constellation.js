@@ -35,8 +35,11 @@ import { createGraphReader, imageOf } from "./graph.js";
  * @property {number} possessions How many things with a category its
  *   constellation shows.
  * @property {{ ranking: string, year: number, amount_eur: number | null,
- *   rank: number | null, source_url: string, checked_on: string } | null}
- *   estimate Its latest estimate, when one was entered.
+ *   amount_usd: number | null, rank: number | null, source_url: string,
+ *   checked_on: string } | null} estimate Its latest estimate, when one was
+ *   entered: of a year's rankings, one with an amount in euros first, then
+ *   one in dollars, so a ranking that gives only a rank does not hide an
+ *   amount another gives.
  * @property {string} source_url Where its inclusion comes from.
  * @property {string} checked_on
  */
@@ -61,8 +64,10 @@ import { createGraphReader, imageOf } from "./graph.js";
 export function createConstellation(db) {
   const readGraph = createGraphReader(db);
   const estimatesQuery = db.prepare(
-    `SELECT fortune_id, ranking, year, amount_eur, rank, source_url, checked_on
-     FROM fortune_estimate ORDER BY year DESC, ranking`,
+    `SELECT fortune_id, ranking, year, amount_eur, amount_usd, rank, source_url,
+            checked_on
+     FROM fortune_estimate
+     ORDER BY year DESC, amount_eur IS NULL, amount_usd IS NULL, ranking`,
   );
 
   /** The graph as it is now, and each fortune's constellation. */

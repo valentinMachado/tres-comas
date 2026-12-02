@@ -30,7 +30,9 @@ The answers of the game: who the possessions belong to.
 | `source_url` | yes      | where its inclusion comes from (the ranking)               |
 | `checked_on` | yes      | when it was checked                                        |
 
-The crawl walks Wikidata from each fortune with a QID.
+The crawl walks Wikidata from each fortune with a QID, and from each member
+of a fortune confirmed in `edges.json` (`member_of`): a family's holdings are
+its members' on Wikidata, so a family is walked from its members.
 
 ## entities.json
 
@@ -132,7 +134,9 @@ shares in): it is in each one's batch, and decided once.
 
 ## estimates.json
 
-What a fortune is worth in a ranking, for "richer than?" later.
+What a fortune is worth in a ranking, for "richer than?" later. An amount is
+written as the ranking states it: `amount_usd` when it gives dollars only
+(Forbes), never converted, since a converted figure is one no source states.
 
 | Key          | Required | Meaning                          |
 | ------------ | -------- | -------------------------------- |
@@ -140,6 +144,7 @@ What a fortune is worth in a ranking, for "richer than?" later.
 | `ranking`    | yes      | `challenges`, `forbes`…          |
 | `year`       | yes      | the ranking's year               |
 | `amount_eur` |          | the amount, in euros             |
+| `amount_usd` |          | the amount, in dollars           |
 | `rank`       |          | the rank                         |
 | `source_url` | yes      | the source                       |
 | `checked_on` | yes      | when it was checked              |

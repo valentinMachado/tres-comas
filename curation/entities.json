@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "ref": "famille-hermes",
+    "kind": "family",
+    "label": "Famille Hermès"
+  },
+  {
+    "ref": "famille-wertheimer",
+    "kind": "family",
+    "label": "Famille Wertheimer"
+  },
+  {
+    "ref": "famille-dassault",
+    "kind": "family",
+    "label": "Famille Dassault"
+  },
+  {
+    "ref": "danielle-bellon",
+    "kind": "person",
+    "label": "Danielle Bellon"
+  }
+]

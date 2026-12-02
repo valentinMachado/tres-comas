@@ -215,8 +215,9 @@ function writeFortunes(db, curation, idOf) {
   });
   const estimate = db.prepare(
     `INSERT INTO fortune_estimate
-       (fortune_id, ranking, year, amount_eur, rank, source_url, checked_on)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+       (fortune_id, ranking, year, amount_eur, amount_usd, rank, source_url,
+        checked_on)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   curation.estimates.forEach((entry, index) => {
     const id = idOf(entry.fortune, `estimates.json[${index}]`);
@@ -226,6 +227,7 @@ function writeFortunes(db, curation, idOf) {
       entry.ranking,
       entry.year,
       entry.amount_eur ?? null,
+      entry.amount_usd ?? null,
       entry.rank ?? null,
       entry.source_url,
       entry.checked_on,

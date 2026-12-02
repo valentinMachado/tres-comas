@@ -185,6 +185,7 @@ const FIELDS = {
     ranking: { required: true, check: isText, expect: "a text" },
     year: { required: true, check: Number.isInteger, expect: "a year" },
     amount_eur: { check: Number.isInteger, expect: "a whole number" },
+    amount_usd: { check: Number.isInteger, expect: "a whole number" },
     rank: { check: Number.isInteger, expect: "a whole number" },
     source_url: { required: true, check: isSourceUrl, expect: SOURCE },
     checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },

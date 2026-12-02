@@ -108,4 +108,9 @@ export const MIGRATIONS = Object.freeze([
     updated_at TEXT NOT NULL
   ) STRICT;
   `,
+  `
+  -- An amount read only in dollars (Forbes), kept as read rather than
+  -- converted: a converted figure would be one no source states.
+  ALTER TABLE fortune_estimate ADD COLUMN amount_usd INTEGER;
+  `,
 ]);

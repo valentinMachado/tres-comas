@@ -196,6 +196,7 @@ order of their labels.
           "ranking": "challenges",
           "year": 2026,
           "amount_eur": 100000000000,
+          "amount_usd": null,
           "rank": 1,
           "source_url": "https://example.org/2026",
           "checked_on": "2026-07-01"
@@ -214,7 +215,9 @@ order of their labels.
 - **`possessions`** counts the things with a category in the fortune's
   constellation (below), minority shares included.
 - **`estimate`** is the fortune's latest (`fortune_estimate`, the highest
-  year), with its source; null when none was entered.
+  year), with its source; null when none was entered. Of a year's rankings,
+  one with an amount in euros comes first, then one in dollars
+  (`amount_usd`, as read, never converted), then one with a rank only.
 
 ## `GET /api/constellation/fortune?ref=<ref>`
 

@@ -5,9 +5,12 @@ import { quizDatabase } from "../helpers/quiz.js";
 
 const db = quizDatabase();
 db.exec(`
-  INSERT INTO fortune_estimate (fortune_id, ranking, year, amount_eur, rank, source_url, checked_on) VALUES
-    (1, 'challenges', 2025, 90000000000, 1, 'https://example.org/2025', '2025-07-01'),
-    (1, 'challenges', 2026, 100000000000, 1, 'https://example.org/2026', '2026-07-01');
+  INSERT INTO fortune_estimate (fortune_id, ranking, year, amount_eur, amount_usd, rank, source_url, checked_on) VALUES
+    (1, 'challenges', 2025, 90000000000, NULL, 1, 'https://example.org/2025', '2025-07-01'),
+    (1, 'challenges', 2026, 100000000000, NULL, 1, 'https://example.org/2026', '2026-07-01'),
+    (1, 'forbes', 2026, NULL, 171000000000, 7, 'https://example.org/forbes', '2026-03-10'),
+    (3, 'challenges', 2026, NULL, NULL, 23, 'https://example.org/fiche', '2026-07-06'),
+    (3, 'forbes', 2026, NULL, 7300000000, 528, 'https://example.org/forbes', '2026-03-10');
 `);
 const constellation = createConstellation(db);
 after(() => db.close());
@@ -54,12 +57,21 @@ test("a fortune carries its latest estimate, with its source", () => {
     ranking: "challenges",
     year: 2026,
     amount_eur: 100000000000,
+    amount_usd: null,
     rank: 1,
     source_url: "https://example.org/2026",
     checked_on: "2026-07-01",
   });
   assert.equal(byRef.get("Q2").estimate, null);
   assert.equal(byRef.get("Q5").foreign, true);
+});
+
+test("a ranking that gives only a rank does not hide another's amount in dollars", () => {
+  const q3 = constellation.overview().nodes.find((n) => n.ref === "Q3")
+    .fortune.estimate;
+  assert.equal(q3.ranking, "forbes");
+  assert.equal(q3.amount_eur, null);
+  assert.equal(q3.amount_usd, 7300000000);
 });
 
 test("a fortune's constellation goes down through its holdings and to its relatives", () => {

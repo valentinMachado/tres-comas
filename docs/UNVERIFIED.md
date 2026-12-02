@@ -32,7 +32,8 @@ draws. In particular:
   links; pan, wheel zoom, pinch on a real phone (`touch-action: none`),
   and a pan not taken for a click; keyboard focus on SVG nodes and edges;
   the « voir dans les coulisses » link of the end screen and the way back
-  to it; `prefers-reduced-motion` (the layout jumps to rest).
+  to it; `prefers-reduced-motion` (the layout jumps to rest); a fortune's
+  card with an amount in dollars (« Estimée à 9,8 Md$ (Forbes 2026, 353e) »).
 - `npm run demo` was only queried with curl: its data has no image files, so
   no image is ever drawn, and its few possessions make short games.
 

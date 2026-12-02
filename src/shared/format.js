@@ -66,16 +66,18 @@ export function sourceSite(url) {
 }
 
 /**
- * An amount in euros as a ranking words it: « 12,3 Md€ » from a billion
- * up, « 850 M€ » below.
+ * An amount as a ranking words it: « 12,3 Md€ » from a billion up,
+ * « 850 M€ » below; « 171 Md$ » in dollars.
  *
- * @param {number} eur
+ * @param {number} amount
+ * @param {"€" | "$"} [currency]
  * @returns {string}
  */
-export function frenchAmount(eur) {
-  const [value, unit] = eur >= 1e9 ? [eur / 1e9, "Md€"] : [eur / 1e6, "M€"];
+export function frenchAmount(amount, currency = "€") {
+  const [value, unit] =
+    amount >= 1e9 ? [amount / 1e9, "Md"] : [amount / 1e6, "M"];
   const rounded = Math.round(value * 10) / 10;
-  return `${String(rounded).replace(".", ",")}${NNBSP}${unit}`;
+  return `${String(rounded).replace(".", ",")}${NNBSP}${unit}${currency}`;
 }
 
 /**

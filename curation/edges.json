@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "from": "Q16034569",
+    "to": "famille-hermes",
+    "kind": "member_of",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/famille-hermes_26534",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q557074",
+    "to": "famille-wertheimer",
+    "kind": "member_of",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q732167",
+    "to": "famille-wertheimer",
+    "kind": "member_of",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q3219157",
+    "to": "famille-dassault",
+    "kind": "member_of",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q17434850",
+    "to": "famille-dassault",
+    "kind": "member_of",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q11984920",
+    "to": "famille-dassault",
+    "kind": "member_of",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+    "checked_on": "2026-12-02"
+  }
+]
