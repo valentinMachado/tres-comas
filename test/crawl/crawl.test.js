@@ -264,6 +264,39 @@ test("a decided edge is never changed by the crawl, nor proposed again", async (
   db.close();
 });
 
+test("an interrupted pass resumes at its step, without redoing the finished ones", async () => {
+  const sources = { wikidata: fakeWikidata(world()), commons: fakeCommons({}) };
+  const options = { imagesDir: await imagesDir() };
+  const walked = openDatabase(":memory:");
+  await discover(walked, sources.wikidata, curation());
+  const walk = sources.wikidata.asked.length;
+  const known = qids(walked).length;
+  walked.close();
+
+  const db = openDatabase(":memory:");
+  sources.wikidata.asked.length = 0;
+  sources.wikidata.failAfter = walk + known;
+  await assert.rejects(
+    runCrawl(db, sources, curation(), options),
+    /network down/,
+    "stopped at the images step's first request",
+  );
+
+  sources.wikidata.failAfter = Infinity;
+  sources.wikidata.asked.length = 0;
+  await runCrawl(db, sources, curation(), options);
+  assert.equal(sources.wikidata.asked.length, known, "the images step only");
+
+  sources.wikidata.asked.length = 0;
+  await runCrawl(db, sources, curation(), options);
+  assert.equal(
+    sources.wikidata.asked.length,
+    walk + 2 * known,
+    "a finished pass is followed by a whole new one",
+  );
+  db.close();
+});
+
 test("an identity corrected by hand survives the fetch", async () => {
   const db = openDatabase(":memory:");
   const wikidata = fakeWikidata(world());

@@ -36,6 +36,17 @@ test("a time is cut at its precision", () => {
   );
 });
 
+test("a label for every language (mul) comes after French, before English", () => {
+  const person = {
+    id: "Q3",
+    labels: { mul: { value: "Jean Dupont" }, en: { value: "John Dupont" } },
+    claims: {},
+  };
+  assert.equal(identityOf(person).label, "Jean Dupont");
+  person.labels.fr = { value: "Jean Dupond" };
+  assert.equal(identityOf(person).label, "Jean Dupond");
+});
+
 test("an identity takes French, else English, else the QID", () => {
   const newspaper = entity("Q1", "Le Journal", {
     P31: [statement("Q999"), statement("Q11032")],

@@ -39,7 +39,7 @@ export function createWikidata({ http }) {
         action: "wbgetentities",
         ids: qids.join("|"),
         props: "labels|descriptions|claims",
-        languages: "fr|en",
+        languages: "fr|mul|en",
         format: "json",
         formatversion: "2",
         maxlag: "5",

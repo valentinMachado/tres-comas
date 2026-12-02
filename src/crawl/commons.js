@@ -5,8 +5,11 @@
 
 const API = "https://commons.wikimedia.org/w/api.php";
 
-/** The host thumbnails are downloaded from; any other is refused. */
-const UPLOADS = "upload.wikimedia.org";
+/**
+ * The hosts thumbnails are downloaded from; any other is refused. Commons
+ * answered with `upload.wikimedia.org`, and now with `thumb.wikimedia.org`.
+ */
+const UPLOADS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org"]);
 
 /** The most titles the API accepts in one query. */
 export const FILES_PER_REQUEST = 50;
@@ -36,7 +39,7 @@ export const MAX_THUMB_BYTES = 5 * 1024 * 1024;
  *   The files asked for (names without `File:`, as Wikidata gives them),
  *   keyed by the name asked; a missing file is left out.
  * @property {(url: string) => Promise<Uint8Array>} thumbnail A thumbnail's
- *   bytes, from Commons' upload host only.
+ *   bytes, from Commons' upload hosts only.
  */
 
 /**
@@ -98,7 +101,7 @@ export function createCommons({ http }) {
 
     async thumbnail(url) {
       const parsed = new URL(url);
-      if (parsed.protocol !== "https:" || parsed.hostname !== UPLOADS) {
+      if (parsed.protocol !== "https:" || !UPLOADS.has(parsed.hostname)) {
         throw new Error(`${url}: not a Commons upload`);
       }
       return http.bytes(parsed, MAX_THUMB_BYTES);

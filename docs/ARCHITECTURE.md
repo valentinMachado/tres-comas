@@ -111,8 +111,11 @@ imports `node:sqlite`).
 ## Crawl
 
 `runCrawl` in `src/crawl/crawl.js`: one pass in four steps, each resumable
-from `crawl_checkpoint` when a run is interrupted (a finished step clears its
-cursor, so the next pass starts it over and refreshes everything).
+from `crawl_checkpoint` when a run is interrupted. A finished step clears its
+cursor and gives the next one its starting cursor, so a run resumes at the
+last step with a cursor and never redoes a finished step of the same pass;
+once images is done, no step has a cursor and the next pass starts over from
+discover, refreshing everything.
 
 1. **discover**: breadth first from the fortunes of `curation/fortunes.json`
    and their members confirmed in `edges.json` (Wikidata has no statement
@@ -121,7 +124,8 @@ cursor, so the next pass starts it over and refreshes everything).
    P127 and P749 pointing at it, found by SPARQL; current holdings only) and
    to their relatives (`KIN_DEPTH`: P22, P25, P40, P26, P3373). Every other
    QID the curation names is fetched too, without walking from it. Writes
-   each entity's identity (`claims.js`: label, description, kind from P31,
+   each entity's identity (`claims.js`: label and description in French,
+   else `mul`, else English, kind from P31,
    inception), with `curation/entities.json`'s corrections applied.
 2. **edges**: the statements of every entity in the database read again, and
    the candidate edges whose two ends are both there written
@@ -146,7 +150,8 @@ cursor, so the next pass starts it over and refreshes everything).
 `wikidata.js` and `commons.js` share one client of it: `fetch` and `sleep`
 are injected (the tests simulate Wikidata and Commons), one request at a time
 with a pause, `maxlag`, retries with back-off on 429, 5xx and network errors,
-thumbnails from `upload.wikimedia.org` only and 5 MiB at most.
+thumbnails from `upload.wikimedia.org` and `thumb.wikimedia.org` only and
+5 MiB at most.
 The `CRAWL_USER_AGENT` environment variable should name a contact, as
 Wikimedia asks.
 

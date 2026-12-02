@@ -78,8 +78,8 @@ const PERCENT_UNIT = "http://www.wikidata.org/entity/Q11229";
  */
 
 /**
- * An entity's identity: its French label and description (English when
- * French is missing, its QID when both are), its kind from its classes, and
+ * An entity's identity: its French label and description (else `mul`, else
+ * English, else its QID: `textOf`), its kind from its classes, and
  * its inception date.
  *
  * @param {any} entity A `wbgetentities` entity.
@@ -203,13 +203,15 @@ function itemOf(statement) {
 }
 
 /**
- * A text in French, else English, from a `labels` or `descriptions` map.
+ * A text in French, else the one for every language (`mul`, where Wikidata
+ * keeps most people's names), else English, from a `labels` or
+ * `descriptions` map.
  *
  * @param {Record<string, { value: string }> | undefined} texts
  * @returns {string | null}
  */
 function textOf(texts) {
-  return texts?.fr?.value ?? texts?.en?.value ?? null;
+  return texts?.fr?.value ?? texts?.mul?.value ?? texts?.en?.value ?? null;
 }
 
 /**

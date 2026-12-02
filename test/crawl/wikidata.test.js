@@ -50,6 +50,7 @@ test("entities are asked in one request, with the user agent and maxlag", async 
   const [{ url, init }] = requests;
   assert.equal(url.searchParams.get("ids"), "Q1|Q2|Q3");
   assert.equal(url.searchParams.get("maxlag"), "5");
+  assert.equal(url.searchParams.get("languages"), "fr|mul|en");
   assert.equal(init.headers["User-Agent"], "test-agent/1");
 });
 

@@ -100,9 +100,16 @@ export function seedsOf(curation) {
  * @property {() => string} [now] The time, ISO 8601.
  */
 
+/** The steps of a pass that read the network, in order. */
+const STEPS = ["discover", "edges", "images"];
+
 /**
  * Runs a whole pass: discover, edges, images, import. The curation is checked
  * before the first request, so a typo in it costs no network time.
+ *
+ * A pass resumes at the last step with a cursor: a finished step hands over
+ * to the next by giving it its starting cursor, so a run stopped at edges or
+ * images never walks Wikidata again from the fortunes.
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {Sources} sources
@@ -116,9 +123,17 @@ export async function runCrawl(db, sources, curation, options) {
   if (errors.length > 0) {
     throw new Error(`curation/ is invalid:\n  ${errors.join("\n  ")}`);
   }
-  await discover(db, sources.wikidata, curation, options);
-  await collectEdges(db, sources.wikidata, options);
-  await collectImages(db, sources, curation, options);
+  const { now = () => new Date().toISOString() } = options;
+  const run = {
+    discover: () => discover(db, sources.wikidata, curation, options),
+    edges: () => collectEdges(db, sources.wikidata, options),
+    images: () => collectImages(db, sources, curation, options),
+  };
+  const at = STEPS.findLastIndex((step) => readCheckpoint(db, step) != null);
+  for (let i = Math.max(at, 0); i < STEPS.length; i++) {
+    await run[STEPS[i]]();
+    if (i + 1 < STEPS.length) writeCheckpoint(db, STEPS[i + 1], 0, now());
+  }
   return importCuration(db, curation);
 }
 

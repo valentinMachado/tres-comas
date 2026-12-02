@@ -110,9 +110,10 @@ test("more than fifty files at once are refused, none asks nothing", async () =>
   assert.equal(requests.length, 0);
 });
 
-test("a thumbnail comes from Commons' upload host only, and not too large", async () => {
+test("a thumbnail comes from Commons' upload hosts only, and not too large", async () => {
   const bytes = new Uint8Array([1, 2, 3]);
   const { fetch, requests } = scriptedFetch([
+    { bytes },
     { bytes },
     { headers: { "content-length": String(MAX_THUMB_BYTES + 1) } },
   ]);
@@ -120,6 +121,13 @@ test("a thumbnail comes from Commons' upload host only, and not too large", asyn
   assert.deepEqual(
     await commons.thumbnail("https://upload.wikimedia.org/a/b.png"),
     bytes,
+  );
+  assert.deepEqual(
+    await commons.thumbnail(
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/B.jpg/500px-B.jpg?utm_source=commons.wikimedia.org",
+    ),
+    bytes,
+    "the thumbnail host Commons now answers with",
   );
   await assert.rejects(
     commons.thumbnail("https://upload.wikimedia.org/a/big.png"),
@@ -133,7 +141,7 @@ test("a thumbnail comes from Commons' upload host only, and not too large", asyn
     commons.thumbnail("http://upload.wikimedia.org/a/b.png"),
     /not a Commons upload/,
   );
-  assert.equal(requests.length, 2, "a refused host is never asked");
+  assert.equal(requests.length, 3, "a refused host is never asked");
 });
 
 test("Commons' HTML metadata becomes plain text", () => {
