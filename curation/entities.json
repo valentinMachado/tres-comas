@@ -297,5 +297,25 @@
   {
     "ref": "Q3346328",
     "category": "media"
+  },
+  {
+    "ref": "Q2136905",
+    "category": "industry"
+  },
+  {
+    "ref": "Q25245624",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3093177",
+    "category": "industry"
+  },
+  {
+    "ref": "Q111212527",
+    "category": null
+  },
+  {
+    "ref": "Q1184506",
+    "category": "industry"
   }
 ]

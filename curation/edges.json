@@ -976,5 +976,260 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q2136905",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 97.89,
+    "start_on": "2019-04",
+    "source_url": "https://cmacgm-group.com/en/news-media/cma-cgm-successfully-completes-its-public-tender-offer-acquire-ceva-logistics-and",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q25245624",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2024-02-29",
+    "source_url": "https://www.cmacgm-group.com/en/news-media/bollore-group-and-cma-cgm-group-announce-successful-sale-bollore-logistics",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q3093177",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2022",
+    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q111212527",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2021-02",
+    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q1184506",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2005",
+    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q25245624",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q14467396",
+    "to": "Q25245624",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q445651",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q2990217",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q138792895",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q5785050",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q5785050",
+    "to": "Q117069957",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3093177",
+    "to": "Q115135618",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q25245624",
+    "to": "Q1031741",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q14467396",
+    "to": "Q21052029",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q5012846",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q2931715",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q22248113",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q21008053",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q1023858",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q1593454",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q21512813",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q19922161",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q2116458",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q5012850",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q5012849",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q761593",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q21168542",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q21657725",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q84261992",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q246771",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q2659868",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1184506",
+    "to": "Q136219386",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1184506",
+    "to": "Q136295488",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
