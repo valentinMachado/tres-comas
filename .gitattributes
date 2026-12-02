@@ -1,0 +1,9 @@
+# One line ending everywhere: Prettier writes LF, and a Windows clone with
+# core.autocrlf would otherwise show every file as changed.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.svg text
+*.sqlite binary

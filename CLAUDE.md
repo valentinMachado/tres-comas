@@ -1,0 +1,141 @@
+# CLAUDE.md
+
+Working notes for an AI assistant (or any new contributor) on this repository.
+Read it once; then read [docs/CONVENTIONS.md](docs/CONVENTIONS.md), which holds
+every rule below with the reason behind it.
+
+## What this is
+
+**Les sources du ruissellement**: a satirical quiz about what France's
+billionaires own. The game shows a thing (a newspaper, a brand, a football
+club, a vineyard, a foundation, a relative) and the player guesses whose it is:
+among four answers, among the whole list, or blind. It looks like a TV quiz
+show. The tone is satire; the facts are exact and sourced. See [README.md](README.md).
+
+## Read before editing
+
+| Area                                         | Document                                     |
+| -------------------------------------------- | -------------------------------------------- |
+| Anything (start here)                        | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| A screen's look and the site's voice         | [docs/DESIGN.md](docs/DESIGN.md)             |
+| **Every rule below, with the reason behind** | [docs/CONVENTIONS.md](docs/CONVENTIONS.md)   |
+| What nobody has yet seen in a browser        | [docs/UNVERIFIED.md](docs/UNVERIFIED.md)     |
+| Backlog, plans, ideas (French, gitignored)   | `management/README.md`                       |
+
+When code and a document disagree, the code is the truth and the document is a
+bug: fix the document in the same change.
+
+## Commands
+
+```bash
+npm start              # src/server/index.js on PORT (default 3000): reads only, never the network
+npm test               # node --test over test/**/*.test.js
+npm run lint           # eslint . — must be clean
+npm run format:check   # prettier — must be clean (npm run format to fix)
+```
+
+Run one test file while iterating: `node --test test/server/app.test.js`.
+
+## Non-negotiable rules
+
+Language, tone and style
+
+1. Everything tracked by git is in **English**: code, JSDoc, comments, commit
+   messages, docs. The user writes in French and every chat reply is in
+   French. Two exceptions: `management/` (French, gitignored) and the text
+   the site shows its players, which is **French**.
+2. **Satire in the tone, never in the facts.** Labels, feedback and
+   commentary are satirical; who owns what, since when, and how much are
+   exact. A fact shown carries its source and the date it was checked
+   (rule 8). Never a made-up quote, figure or event presented as real.
+3. Document with **JSDoc blocks** above declarations. Inside a function body,
+   comment only a genuinely non-obvious line, in one line. Explain _why_,
+   never restate _what_.
+4. Prettier and ESLint are the style guide. Do not reformat files you did not
+   otherwise touch. No `debugger`, no leftover `console.log` outside a
+   process's entry point.
+
+Code
+
+5. **Two processes, one SQLite file.** The crawl (to come) is the only
+   process that calls the network; it writes `data/*.sqlite`. The server
+   only reads that file: no request it answers ever reaches the network.
+   Data a feature needs is added to the crawl, never fetched by the server.
+6. Everything is **ESM**, Node 24, no build step: `public/` is served as it
+   is. `src/shared/` is pure (no DOM, no `node:` module), so the server, the
+   page and the tests all run it.
+7. Prefer the general mechanism over the local patch: one source of truth
+   over a sync step, a table keyed by kind over a `switch` repeated in
+   several places. A knowingly narrow fix is said out loud before it ships.
+8. **A class holds the least state it can.** A field is kept for what
+   somebody set, a resource to release, or an edge to detect; what can be
+   worked out from another field is a method.
+
+Data
+
+9. **Every fact is sourced and dated.** An ownership, a relation or a fortune
+   is stored with its source URL and the date it was checked; a row without
+   both is not shown. Holdings change hands: the page says when a fact was
+   last checked.
+10. **The database is never deleted or emptied** to absorb a change. An
+    added column is an `ALTER TABLE … ADD COLUMN` in the migration step; a
+    rename, drop or type change is a SQL rebuild in one transaction (create
+    the new table, `INSERT … SELECT`, drop, rename), never a dump to JSON
+    and back. Say so before a change needs one.
+11. **Never run the crawl yourself**: the user runs it. Tests and checks use
+    an isolated database (a temporary file), never `data/`.
+
+Testing and delivery
+
+12. Tests mirror `src/` under `test/`, use `node:test`, and exercise the
+    public API. A feature ships with its tests in the same change. A bug
+    starts from a trace: a failing test reproducing it, kept afterwards.
+13. What only a browser shows is said explicitly as **not** verified, and
+    listed in `docs/UNVERIFIED.md` until a person has seen it.
+14. Before reporting done: `npm test`, `npm run lint`, `npm run format:check`
+    all clean, docs updated.
+
+Git and workflow
+
+15. **Stage files explicitly.** Never `git add -A` or `git add .`. If
+    `git status` shows edits you did not make, ask before including them —
+    except a file whose only difference is its line endings
+    (`git diff --ignore-cr-at-eol` shows nothing): `git restore` it. Never
+    `git stash`: compare with `git show HEAD:<path>`.
+16. Commit only when asked. Short imperative English subject; a body
+    explaining _why_ for anything non-trivial. Never commit `.env`, `data/`
+    or `management/`.
+17. Adding a dependency is a decision for the user, not a side effect of a
+    fix.
+18. **A task in phases follows the `phased-delivery` skill**: one phase per
+    session, carried to the commit, then a hand-off prompt for the next,
+    unasked.
+19. **A change on one item follows the `fix-across` skill**: the same change
+    lands on its siblings (other game modes, other kinds of possession, the
+    server and the page), unasked.
+20. **A done item leaves the backlog.** Delete the entry, never tick it: git
+    history is the record of what was done.
+21. **The _Current state_ below says what is true now.** Replace a line when
+    it stops being true; never append a dated account of a change.
+
+## Where things live
+
+```
+src/server/app.js      createApp({ publicDir }): the request handler, without listening
+src/server/index.js    boots: PORT, listens
+src/shared/            pure code shared by server and page (made with its first file)
+public/                the page, served as it is
+test/                  mirrors src/
+docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
+management/            backlog and plans, French, gitignored
+```
+
+## Current state
+
+**Where it stands.** A skeleton: a static server with `/api/health` and a
+placeholder page. No data model, no crawl, no game yet; the plan is in
+`management/README.md`.
+
+**Deployment.** Planned on a subdomain of `mache.lol`
+(`les-sources-du-ruissellement.mache.lol`, to be confirmed), on the same VM
+as the user's other apps. Nothing is deployed yet.

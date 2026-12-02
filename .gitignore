@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env*.local
+
+# The SQLite database the crawl builds (docs/ARCHITECTURE.md): data, not code.
+data/
+
+# Backlog, plans, design notes: local only, in French (management/README.md).
+management/
