@@ -1231,5 +1231,319 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q117649",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q612022",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q2459910",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3546890",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272582",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q24933902",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q21083996",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3488561",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q16009884",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q1235679",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q932969",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q279925",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272794",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3415169",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3479793",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3479793",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3090860",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q2389593",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q16639391",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3117482",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q98669451",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q55597183",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3207317",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q56666057",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272574",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q105152367",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272583",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272584",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q69529331",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272586",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272588",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272590",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272592",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272594",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q3272793",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q39075149",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q1479851",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117482",
+    "to": "Q279925",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117482",
+    "to": "Q3272793",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
