@@ -822,5 +822,159 @@
     "controls": true,
     "source_url": "https://www.lagazettefrance.fr/article/macopharma-innove-et-performe-sur-un-marche-de-niche",
     "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q3438372",
+    "to": "Q1023867",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 73,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q3117481",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 10.27,
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q135434861",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://fr.themedialeader.com/cma-media-met-en-vente-les-bfm-locales-dans-un-plan-deconomies-de-20-millions-deuros/",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q135434861",
+    "to": "Q3339193",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2024-07",
+    "source_url": "https://www.cmacgm-group.com/en/news-media/2024-annual-financial-results",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q135434861",
+    "to": "Q28485754",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2025-09-12",
+    "source_url": "https://www.cmacgm-group.com/en/news-media/cma-media-finalise-lacquisition-de-brut",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q135434861",
+    "to": "Q2972055",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2025-10",
+    "source_url": "https://www.cmacgm-group.com/en/news-media/annual-financial-results-2025",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q1799045",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3339193",
+    "to": "Q517444",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3339193",
+    "to": "Q686375",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3339193",
+    "to": "Q2877016",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3339193",
+    "to": "Q3415244",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3339193",
+    "to": "Q3346328",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q3339193",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q20967159",
+    "to": "Q3339193",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q28485754",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3438372",
+    "to": "Q1799045",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3339193",
+    "to": "Q27783974",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q27783974",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]

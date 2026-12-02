@@ -249,5 +249,53 @@
   {
     "ref": "Q30262408",
     "category": "industry"
+  },
+  {
+    "ref": "Q1023867",
+    "category": "industry"
+  },
+  {
+    "ref": "Q135434861",
+    "category": null
+  },
+  {
+    "ref": "Q3339193",
+    "category": null
+  },
+  {
+    "ref": "Q3117481",
+    "category": "media"
+  },
+  {
+    "ref": "Q28485754",
+    "category": "media"
+  },
+  {
+    "ref": "Q2972055",
+    "category": "media"
+  },
+  {
+    "ref": "Q1799045",
+    "category": "media"
+  },
+  {
+    "ref": "Q517444",
+    "category": "media"
+  },
+  {
+    "ref": "Q686375",
+    "category": "media"
+  },
+  {
+    "ref": "Q2877016",
+    "category": "media"
+  },
+  {
+    "ref": "Q3415244",
+    "category": "media"
+  },
+  {
+    "ref": "Q3346328",
+    "category": "media"
   }
 ]
