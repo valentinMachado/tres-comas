@@ -1,0 +1,111 @@
+/**
+ * The schema, as the ordered list of steps that build it. Step `n` (counted
+ * from 1) brings a database from version `n - 1` to `n`; `migrate()` runs the
+ * steps a database has not had yet, each in a transaction of its own.
+ *
+ * A shipped step is never edited: a change is a new step at the end
+ * (CLAUDE.md rule 10). An added column is `ALTER TABLE … ADD COLUMN`; a
+ * rename, drop or type change rebuilds the table inside the step (create
+ * `x_new`, `INSERT … SELECT`, drop `x`, rename `x_new` to `x`). Foreign keys
+ * are off while a step runs and checked before it commits, so a rebuild may
+ * drop a table others point at.
+ *
+ * The model is `management/design-donnees.md`'s: a graph of entities and
+ * edges, from which the answer to a question is worked out, never stored.
+ * Dates are ISO 8601 text; `start_on`, `end_on` and `inception` may stop at
+ * the year or the month, as Wikidata often does, while `checked_on` and
+ * `retrieved_on` are full days.
+ *
+ * A step is SQL text, or a function given the database for a change SQL alone
+ * cannot express.
+ *
+ * @type {ReadonlyArray<string | ((db: import("node:sqlite").DatabaseSync) => void)>}
+ */
+export const MIGRATIONS = Object.freeze([
+  `
+  -- Anything that can be shown or can own: a person, a family, a company, a
+  -- brand, a media outlet, a club, an estate, a foundation… An entity with a
+  -- category can be asked about; one without (an intermediate holding) cannot.
+  CREATE TABLE entity (
+    id          INTEGER PRIMARY KEY,
+    qid         TEXT UNIQUE CHECK (qid GLOB 'Q[0-9]*'),
+    slug        TEXT UNIQUE,
+    kind        TEXT NOT NULL,
+    category    TEXT,
+    label       TEXT NOT NULL,
+    description TEXT,
+    inception   TEXT,
+    -- curation/ names an entity by its QID or, without one, by its slug.
+    CHECK (qid IS NOT NULL OR slug IS NOT NULL)
+  ) STRICT;
+
+  -- An entity (a family or a person) that can be an answer.
+  -- is_foreign: a foreign billionaire kept for key assets in France.
+  CREATE TABLE fortune (
+    entity_id  INTEGER PRIMARY KEY REFERENCES entity (id),
+    label      TEXT NOT NULL,
+    is_foreign INTEGER NOT NULL DEFAULT 0 CHECK (is_foreign IN (0, 1)),
+    source_url TEXT NOT NULL,
+    checked_on TEXT NOT NULL CHECK (checked_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+  ) STRICT;
+
+  -- A link between two entities: holder to held for owns and board_of, person
+  -- to family for member_of, person to person for kinship. A rejected edge is
+  -- kept so the crawl does not propose it again.
+  CREATE TABLE edge (
+    id                 INTEGER PRIMARY KEY,
+    from_id            INTEGER NOT NULL REFERENCES entity (id),
+    to_id              INTEGER NOT NULL REFERENCES entity (id),
+    kind               TEXT NOT NULL,
+    share_pct          REAL CHECK (share_pct BETWEEN 0 AND 100),
+    controls           INTEGER NOT NULL DEFAULT 0 CHECK (controls IN (0, 1)),
+    start_on           TEXT,
+    end_on             TEXT,
+    status             TEXT NOT NULL DEFAULT 'candidate'
+                       CHECK (status IN ('candidate', 'confirmed', 'rejected')),
+    origin             TEXT NOT NULL CHECK (origin IN ('wikidata', 'curation')),
+    wikidata_statement TEXT,
+    source_url         TEXT,
+    checked_on         TEXT CHECK (checked_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    CHECK (from_id <> to_id),
+    -- A review confirms with a source other than Wikidata, and its date.
+    CHECK (status <> 'confirmed' OR (source_url IS NOT NULL AND checked_on IS NOT NULL)),
+    -- curation/edges.json keys a decision by from, to and kind.
+    UNIQUE (from_id, to_id, kind)
+  ) STRICT;
+  CREATE INDEX edge_to ON edge (to_id);
+
+  -- What a fortune is worth in a ranking, by year: entered by hand.
+  CREATE TABLE fortune_estimate (
+    id         INTEGER PRIMARY KEY,
+    fortune_id INTEGER NOT NULL REFERENCES fortune (entity_id),
+    ranking    TEXT NOT NULL,
+    year       INTEGER NOT NULL,
+    amount_eur INTEGER,
+    rank       INTEGER,
+    source_url TEXT NOT NULL,
+    checked_on TEXT NOT NULL CHECK (checked_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    UNIQUE (fortune_id, ranking, year)
+  ) STRICT;
+
+  -- A thumbnail downloaded from Commons, stored next to the database.
+  CREATE TABLE image (
+    id           INTEGER PRIMARY KEY,
+    entity_id    INTEGER NOT NULL REFERENCES entity (id),
+    file         TEXT NOT NULL UNIQUE,
+    kind         TEXT NOT NULL CHECK (kind IN ('logo', 'picture')),
+    commons_url  TEXT NOT NULL,
+    license      TEXT,
+    author       TEXT,
+    retrieved_on TEXT NOT NULL CHECK (retrieved_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    UNIQUE (entity_id, kind)
+  ) STRICT;
+
+  -- Where each step of the crawl stopped, so an interrupted run resumes.
+  CREATE TABLE crawl_checkpoint (
+    step       TEXT PRIMARY KEY,
+    cursor     TEXT,
+    updated_at TEXT NOT NULL
+  ) STRICT;
+  `,
+]);

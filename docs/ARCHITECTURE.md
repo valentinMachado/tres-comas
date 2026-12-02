@@ -37,9 +37,36 @@ ownership chain, richer-than, the date of a purchase) are in
 - **Crawl** _(planned)_: the only process calling the network. Writes
   possessions, owners and relations, each with its source and the date it was
   checked (CONVENTIONS §9).
-- **Database** _(planned)_: SQLite in `data/` (gitignored), most likely through
-  Node's built-in `node:sqlite`, which needs no dependency.
+- **Database** (`src/db/`): SQLite in `data/` (gitignored), through Node's
+  built-in `node:sqlite`. See below.
 - **Page** (`public/`): served as it is, ES modules, no build.
+
+## Database
+
+`src/db/` is used by the crawl and the server alike, never by the page (it
+imports `node:sqlite`).
+
+- **The model** is a graph (`management/design-donnees.md`): `entity`
+  (anything shown or owning), `edge` (owns, member_of, kinship, board_of;
+  each with its status, origin, source and date), `fortune` (an entity that
+  can be an answer), `fortune_estimate` (hand-entered amounts), `image`
+  (Commons thumbnails) and `crawl_checkpoint`. The answer to a question is
+  worked out by walking the edges, never stored.
+- **The schema** is `MIGRATIONS` in `migrations.js`: an ordered list of steps,
+  never edited once shipped. `migrate(db)` runs the steps a file has not had,
+  each in one transaction with the version it reaches (SQLite's
+  `user_version`), foreign keys off during the step and checked before it
+  commits, so a step may rebuild a table (CLAUDE.md rule 10).
+- **`openDatabase(file)`** migrates (the crawl); with `{ readOnly: true }` (the
+  server) it refuses a file that is not at the code's `SCHEMA_VERSION`.
+- **What may be shown** is `showable.js`: `isShowableEdge` (confirmed, with a
+  source and the date it was checked) and `isServableImage` (with its
+  licence), each beside the SQL condition selecting the same rows; a test
+  holds each pair to agreement.
+- **Categories** of possession are a fixed table keyed by code,
+  `src/shared/categories.js`, not a database table: the page reads it too.
+  The schema does not check `entity.category`; whatever writes it asks
+  `isCategory` first.
 
 ## Deployment _(planned)_
 

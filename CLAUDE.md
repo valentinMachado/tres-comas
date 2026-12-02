@@ -123,7 +123,8 @@ Git and workflow
 ```
 src/server/app.js      createApp({ publicDir }): the request handler, without listening
 src/server/index.js    boots: PORT, listens
-src/shared/            pure code shared by server and page (made with its first file)
+src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
+src/shared/            pure code shared by server and page: the categories of possession
 public/                the page, served as it is
 test/                  mirrors src/
 docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
@@ -132,9 +133,10 @@ management/            backlog and plans, French, gitignored
 
 ## Current state
 
-**Where it stands.** A skeleton: a static server with `/api/health` and a
-placeholder page. No data model, no crawl, no game yet; the plan is in
-`management/README.md`.
+**Where it stands.** A static server with `/api/health` and a placeholder
+page, and the SQLite schema with its migrations (`src/db/`), not yet filled:
+no crawl, no API, no game yet. The plan is in `management/README.md`, the
+data model in `management/design-donnees.md`.
 
 **Deployment.** Planned on a subdomain of `mache.lol`
 (`les-sources-du-ruissellement.mache.lol`, to be confirmed), on the same VM
