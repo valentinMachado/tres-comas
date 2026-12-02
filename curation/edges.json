@@ -2071,5 +2071,106 @@
     "share_pct": 18.4,
     "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2450848",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q125936151",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q1992956",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3150867",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q28493748",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2596455",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q124323643",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3011095",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2935848",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q769222",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q124323643",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q134234523",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
