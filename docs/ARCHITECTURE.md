@@ -156,8 +156,9 @@ are injected (the tests simulate Wikidata and Commons), one request at a time
 with a pause, `maxlag`, retries with back-off on 429, 5xx and network errors,
 thumbnails from `upload.wikimedia.org` and `thumb.wikimedia.org` only and
 5 MiB at most.
-The `CRAWL_USER_AGENT` environment variable should name a contact, as
-Wikimedia asks.
+The user agent names a contact, as Wikimedia asks: the project's GitHub
+repository by default, replaced by the `CRAWL_USER_AGENT` environment
+variable when set.
 
 ## Curation
 

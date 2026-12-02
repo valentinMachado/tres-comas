@@ -67,13 +67,13 @@ Look at the state, then go to the first step not done:
 
 Never run `npm run crawl` (CLAUDE.md rule 11): it calls Wikidata and Commons
 for a long time and writes the real data. Stop and ask the user, in French,
-to run it with a `CRAWL_USER_AGENT` naming a contact:
+to run it. Its user agent names the project's GitHub repository as the
+contact Wikimedia asks for (`src/crawl/index.js`; `CRAWL_USER_AGENT`
+replaces it):
 
 ```powershell
-$env:CRAWL_USER_AGENT = "les-sources-du-ruissellement/0.1 (<contact>)"; npm run crawl
+npm run crawl
 ```
-
-(In a POSIX shell: `CRAWL_USER_AGENT="…" npm run crawl`.)
 
 Then end the turn. Resume at 3 when the user says it is done.
 

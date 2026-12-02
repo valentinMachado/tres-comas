@@ -9,8 +9,10 @@ import { createHttp } from "./http.js";
 import { createWikidata } from "./wikidata.js";
 
 const importOnly = process.argv.includes("--import-only");
+/** Wikimedia asks a client to name a contact: the project's repository. */
 const userAgent =
-  process.env.CRAWL_USER_AGENT ?? "les-sources-du-ruissellement-crawl/0.1";
+  process.env.CRAWL_USER_AGENT ??
+  "les-sources-du-ruissellement-crawl/0.1 (https://github.com/valentinMachado/les-sources-du-ruissellement)";
 
 mkdirSync(path.dirname(DATABASE_FILE), { recursive: true });
 const curation = await readCuration();
