@@ -1,0 +1,165 @@
+# The quiz API
+
+The HTTP contract of `src/server/`, as the code has it. Every route is `GET`,
+answers JSON, reads only the database (CLAUDE.md rule 5) and is never cached
+(`cache-control: no-store`). Without a database, each answers
+`503 { "error": "no-database" }`.
+
+Only what may be shown leaves the server: confirmed edges with their source
+and date (`SHOWABLE_EDGE_SQL`), images with their licence
+(`SERVABLE_IMAGE_SQL`). A candidate edge is never sent; it only keeps a
+fortune it links from being offered as a wrong answer.
+
+The draw follows `management/design-donnees.md` § « Tirer une question »; the
+code is `src/server/quiz.js`, the walk up the graph `src/shared/ownership.js`.
+
+## References
+
+An entity is named by its `ref`: its Wikidata QID (`Q90`), or its slug for one
+Wikidata lacks. Lists in a query string are comma-separated.
+
+## Filters
+
+`/api/questions` and `/api/pool-size` read the same filters. Within a list any
+value matches (OR); between the parameters, all must (AND). A missing or empty
+parameter filters nothing. An unknown value answers
+`400 { "error": "bad-request", "param": "<name>" }`.
+
+| Parameter    | Values                                                     | Default   |
+| ------------ | ---------------------------------------------------------- | --------- |
+| `guess`      | `fortune` or `possession` (`GUESSES`)                      | `fortune` |
+| `clue`       | `all`, `label`, `description`, `logo`, `picture` (`CLUES`) | `all`     |
+| `categories` | codes of `CATEGORIES`                                      | all       |
+| `fortunes`   | references of fortunes                                     | all       |
+
+- **`guess=fortune`**: a possession is shown, the four choices are fortunes.
+  `categories` filters the possessions shown; `fortunes` the right answers,
+  and the chosen fortunes come first among the wrong ones (then fortunes with
+  a possession of the same category, then any).
+- **`guess=possession`**: a fortune is shown (one of `fortunes`), the four
+  choices are possessions (of `categories`), one of them the fortune's; the
+  wrong ones of the same category as the right one first.
+- **`clue`** says what of a possession is sent (`CLUES[clue].shows`), and only
+  possessions having what it needs are asked: by `logo`, only those with a
+  servable logo. It bears on the possession shown, or on the four offered.
+
+## `GET /api/catalog`
+
+What the database holds, for the page to build its filters: the number of
+possessions that can be asked about, by category and by fortune. The labels of
+categories, guesses and clues are in `src/shared/`, which the page imports.
+
+```json
+{
+  "categories": { "media": 4, "retail": 1 },
+  "fortunes": [
+    {
+      "ref": "Q1",
+      "label": "Personne Un et sa famille",
+      "foreign": false,
+      "categories": { "media": 2, "family": 1 }
+    }
+  ]
+}
+```
+
+## `GET /api/pool-size`
+
+How many different questions the filters allow: `{ "available": 42 }`.
+
+## `GET /api/questions`
+
+A game's questions, all different. `count` (default 10) is brought between 1
+and 50. `exclude` lists the `shown.ref` of earlier games' questions; when too
+few would be left, it is dropped and `recycled` is `true`. Fewer questions than
+asked is not an error (`delivered < requested`); none answers
+`404 { "error": "no-question" }`.
+
+```json
+{
+  "questions": [
+    {
+      "guess": "fortune",
+      "clue": "all",
+      "shown": {
+        "ref": "Q11",
+        "category": "media",
+        "label": "Le Quotidien",
+        "description": "quotidien économique de […]",
+        "image": {
+          "url": "/images/Q11-logo-0123456789ab.png",
+          "kind": "logo",
+          "license": "Public domain",
+          "author": null,
+          "commons_url": "https://commons.wikimedia.org/wiki/File:A.svg"
+        }
+      },
+      "choices": [
+        { "ref": "Q1", "label": "Personne Un et sa famille", "foreign": false }
+      ]
+    }
+  ],
+  "requested": 10,
+  "delivered": 7,
+  "recycled": false
+}
+```
+
+- A possession (`shown` when `guess=fortune`, each choice when
+  `guess=possession`) is a **card**: `ref`, `category`, and `label`,
+  `description`, `image`, each `null` when the clue does not show it or the
+  possession lacks it.
+- A **description** has the names of the possession's owners masked (`[…]`,
+  `MASK` in `src/shared/text.js`), and its own name when the clue hides it.
+- An **image** comes with its licence, author and Commons page, to be shown
+  with it.
+- A fortune (each choice when `guess=fortune`, `shown` when
+  `guess=possession`) is `ref`, `label` (the answer as the ranking words it)
+  and `foreign`.
+- The right answer is not marked: ask `/api/answer` once the player has
+  chosen.
+
+## `GET /api/answer`
+
+The answer to a question, after the player has chosen:
+
+- `?possession=<ref>`, for `guess=fortune`: the possession shown;
+- `?fortune=<ref>&among=<ref>,<ref>,…`, for `guess=possession`: the fortune
+  shown and the possessions offered; the answer is about the one that is the
+  fortune's.
+
+```json
+{
+  "possession": {
+    "ref": "Q11",
+    "category": "media",
+    "label": "Le Quotidien",
+    "description": "quotidien économique de Holdingco",
+    "image": null
+  },
+  "fortune": {
+    "ref": "Q1",
+    "label": "Personne Un et sa famille",
+    "foreign": false,
+    "source_url": "https://example.org/ranking",
+    "checked_on": "2026-11-01"
+  },
+  "chain": [
+    {
+      "from": { "ref": "Q10", "label": "Holdingco" },
+      "to": { "ref": "Q11", "label": "Le Quotidien" },
+      "kind": "owns",
+      "share_pct": 100,
+      "controls": true,
+      "start_on": "2007",
+      "source_url": "https://example.org/article",
+      "checked_on": "2026-12-01"
+    }
+  ]
+}
+```
+
+The possession comes in full, unmasked. `chain` goes from the possession up to
+the fortune, each link with its source and the date it was checked. Neither
+parameter answers 400; a possession that cannot be asked about (unknown,
+without a category, ambiguous) answers 404.

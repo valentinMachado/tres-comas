@@ -37,10 +37,20 @@ ownership chain, richer-than, the date of a purchase) are in
 - **Server** (`src/server/`): `createApp({ publicDir })` builds the request
   handler without listening, so the tests drive it on a free port.
   `index.js` only boots: it opens the database read-only when the file
-  exists. Today it serves `public/`, `GET /api/health`, and the thumbnails
-  under `/images/<image.file>`: only a file an `image` row names and gives a
-  licence (`SERVABLE_IMAGE_SQL`), read from the disk and cached for good
-  (a new upload gets a new name). Without a database, no image is served.
+  exists. It serves `public/`, `GET /api/health`, the quiz's API, and the
+  thumbnails under `/images/<image.file>`: only a file an `image` row names
+  and gives a licence (`SERVABLE_IMAGE_SQL`), read from the disk and cached
+  for good (a new upload gets a new name). Without a database, no image is
+  served and the quiz answers 503.
+- **Quiz** (`src/server/quiz.js`, contract in [API.md](API.md)): draws a
+  game's questions under the player's filters (which way the question goes,
+  the clue, categories, fortunes), counts what the filters allow, and gives
+  the answer with its chain of sourced edges. It reads the database on every
+  call. The answer is the walk up the graph of `src/shared/ownership.js`
+  (`fortunesOf`): through the edges whose kind makes a thing belong
+  (`holder` and `belongs` in `EDGE_KINDS`), stopping at the first fortune;
+  a possession reaching two is ambiguous and never asked. A shown
+  description has its owners' names masked (`redact`, `src/shared/text.js`).
 - **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
   network. See below.
 - **Curation** (`src/curation/`, `curation/`): what people decided, kept in
@@ -79,7 +89,11 @@ imports `node:sqlite`).
 - **Edge kinds** (owns, member_of, parent_of, spouse_of, sibling_of,
   board_of) are a fixed table too, `src/shared/edge-kinds.js`, with
   `isEdgeKind`. A symmetric kind (spouses, siblings) is stored once, its ends
-  in a fixed order (`canonicalEnds`).
+  in a fixed order (`canonicalEnds`). Each kind also says which end the other
+  belongs to and whether it makes the answer to a question.
+- **Guesses and clues**, the ways a question goes and what of a possession it
+  shows, are fixed tables in `src/shared/questions.js`, read by the server
+  and the page.
 - **The file** is `data/ruissellement.sqlite` (`DATABASE_FILE`), or the one
   the `DATABASE` environment variable names. Its thumbnails are in `images/`
   next to it (`imagesDirOf`), so the two travel together.

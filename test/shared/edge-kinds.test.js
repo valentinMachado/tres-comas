@@ -11,6 +11,8 @@ test("every kind has a French label and says whether it is symmetric", () => {
     assert.ok(isEdgeKind(code));
     assert.equal(typeof kind.label, "string");
     assert.equal(typeof kind.symmetric, "boolean");
+    assert.ok(["from", "to", "kin"].includes(kind.holder), code);
+    assert.ok(["always", "controls", "never"].includes(kind.belongs), code);
   }
   assert.equal(isEdgeKind("friend_of"), false);
   assert.equal(isEdgeKind("toString"), false);

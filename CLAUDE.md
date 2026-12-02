@@ -20,6 +20,7 @@ show. The tone is satire; the facts are exact and sourced. See [README.md](READM
 | A screen's look and the site's voice         | [docs/DESIGN.md](docs/DESIGN.md)             |
 | **Every rule below, with the reason behind** | [docs/CONVENTIONS.md](docs/CONVENTIONS.md)   |
 | What nobody has yet seen in a browser        | [docs/UNVERIFIED.md](docs/UNVERIFIED.md)     |
+| The quiz's HTTP contract                     | [docs/API.md](docs/API.md)                   |
 | Backlog, plans, ideas (French, gitignored)   | `management/README.md`                       |
 
 When code and a document disagree, the code is the truth and the document is a
@@ -125,12 +126,13 @@ Git and workflow
 ## Where things live
 
 ```
-src/server/app.js      createApp({ publicDir }): the request handler, without listening
+src/server/app.js      createApp({ publicDir, db }): the request handler, without listening
+src/server/quiz.js     the quiz: questions under filters, pool size, catalog, answers (docs/API.md)
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
 src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
-src/shared/            pure code shared by server and page: categories, edge kinds
+src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
 public/                the page, served as it is
 test/                  mirrors src/
@@ -140,12 +142,14 @@ management/            backlog and plans, French, gitignored
 
 ## Current state
 
-**Where it stands.** A static server with `/api/health`, the Commons
-thumbnails under `/images/` and a placeholder page; the SQLite schema
+**Where it stands.** A server with `/api/health`, the quiz's API
+(`docs/API.md`: questions either way, filtered by clue, category and fortune,
+and their sourced answers), the Commons thumbnails under `/images/` and a
+placeholder page; the SQLite schema
 (`src/db/`); the crawl from Wikidata and Commons (thumbnails in `data/images/`),
 the import of `curation/` and the review CLI, never yet run against the real
 Wikidata or Commons. `curation/fortunes.json` is empty: the ~30 fortunes of v1
-are for the user to enter. No API, no game yet. The plan is in `management/README.md`, the
+are for the user to enter. The API is tested on test data only; no game screen yet. The plan is in `management/README.md`, the
 data model in `management/design-donnees.md`.
 
 **Deployment.** Planned on a subdomain of `mache.lol`

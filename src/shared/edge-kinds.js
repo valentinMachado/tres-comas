@@ -7,15 +7,55 @@
  * A symmetric kind (spouses, siblings) says the same thing both ways, so it is
  * stored once, its ends in a fixed order (`canonicalEnds`).
  *
- * @type {Readonly<Record<string, Readonly<{ label: string, symmetric: boolean }>>>}
+ * How a kind bears on whose a thing is (`src/shared/ownership.js`):
+ * - `holder`: the end the other one belongs to: `from` (the owner, the board
+ *   member), `to` (the family a person is a member of), or `kin` (either end:
+ *   a relative belongs to the family, followed only from the thing asked
+ *   about, never further up).
+ * - `belongs`: whether the edge makes a thing the holder's, for the answer to
+ *   a question: `always`, `controls` (only when the holder controls it), or
+ *   `never` (a board seat links the two, it does not hand over the company).
+ *
+ * @type {Readonly<Record<string, Readonly<{ label: string, symmetric: boolean,
+ *   holder: "from" | "to" | "kin", belongs: "always" | "controls" | "never" }>>>}
  */
 export const EDGE_KINDS = Object.freeze({
-  owns: Object.freeze({ label: "possède", symmetric: false }),
-  member_of: Object.freeze({ label: "membre de", symmetric: false }),
-  parent_of: Object.freeze({ label: "parent de", symmetric: false }),
-  spouse_of: Object.freeze({ label: "conjoint de", symmetric: true }),
-  sibling_of: Object.freeze({ label: "frère ou sœur de", symmetric: true }),
-  board_of: Object.freeze({ label: "administrateur de", symmetric: false }),
+  owns: Object.freeze({
+    label: "possède",
+    symmetric: false,
+    holder: "from",
+    belongs: "controls",
+  }),
+  member_of: Object.freeze({
+    label: "membre de",
+    symmetric: false,
+    holder: "to",
+    belongs: "always",
+  }),
+  parent_of: Object.freeze({
+    label: "parent de",
+    symmetric: false,
+    holder: "kin",
+    belongs: "always",
+  }),
+  spouse_of: Object.freeze({
+    label: "conjoint de",
+    symmetric: true,
+    holder: "kin",
+    belongs: "always",
+  }),
+  sibling_of: Object.freeze({
+    label: "frère ou sœur de",
+    symmetric: true,
+    holder: "kin",
+    belongs: "always",
+  }),
+  board_of: Object.freeze({
+    label: "administrateur de",
+    symmetric: false,
+    holder: "from",
+    belongs: "never",
+  }),
 });
 
 /**

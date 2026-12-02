@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { SERVABLE_IMAGE_SQL } from "../db/showable.js";
+import { isCategory } from "../shared/categories.js";
+import { isClue, isGuess } from "../shared/questions.js";
+import { createQuiz } from "./quiz.js";
 
 /** Content types of the files `public/` serves, by extension. */
 const CONTENT_TYPES = {
@@ -19,6 +22,12 @@ const CONTENT_TYPES = {
 /** The path images are served under: `/images/<image.file>`. */
 const IMAGES_PATH = "/images/";
 
+/** How many questions a game asks unless told, and the most it may ask. */
+const GAME_LENGTH = Object.freeze({ default: 10, max: 50 });
+
+/** The most values a list in a query string is read for. */
+const MAX_LIST = 200;
+
 /**
  * Builds the server's request handler, without listening, so the tests drive
  * it on a port of their own. It reads only the disk: no request ever reaches
@@ -30,23 +39,34 @@ const IMAGES_PATH = "/images/";
  *   database, opened read-only; without one, no image is served.
  * @param {string} [options.imagesDir] The database's thumbnails
  *   (`imagesDirOf`), served under `/images/` when their row may be served.
+ * @param {() => number} [options.random] As `Math.random`, for the draw of
+ *   questions; the tests give their own.
  * @returns {(req: import("node:http").IncomingMessage,
  *   res: import("node:http").ServerResponse) => Promise<void>}
  */
-export function createApp({ publicDir, db = null, imagesDir }) {
+export function createApp({ publicDir, db = null, imagesDir, random }) {
   const root = path.resolve(publicDir);
+  const quiz = db && createQuiz(db, { random });
   const servable = db?.prepare(
     `SELECT file FROM image WHERE file = ? AND ${SERVABLE_IMAGE_SQL}`,
   );
 
   return async function handle(req, res) {
-    const { pathname } = new URL(req.url ?? "/", "http://localhost");
+    const { pathname, searchParams } = new URL(
+      req.url ?? "/",
+      "http://localhost",
+    );
 
     if (req.method !== "GET" && req.method !== "HEAD") {
       return send(res, 405, { error: "method-not-allowed" });
     }
     if (pathname === "/api/health") {
       return send(res, 200, { ok: true });
+    }
+    if (Object.hasOwn(QUIZ_ROUTES, pathname)) {
+      if (!quiz) return send(res, 503, { error: "no-database" });
+      const [status, body] = QUIZ_ROUTES[pathname](quiz, searchParams);
+      return send(res, status, body, { "cache-control": "no-store" });
     }
     if (pathname.startsWith("/api/")) {
       return send(res, 404, { error: "not-found" });
@@ -97,13 +117,92 @@ async function serveFile(req, res, file, headers = {}) {
 }
 
 /**
+ * The quiz's routes (docs/API.md), each answering a query with a status and
+ * a JSON body.
+ *
+ * @type {Record<string, (quiz: ReturnType<typeof createQuiz>,
+ *   params: URLSearchParams) => [number, unknown]>}
+ */
+const QUIZ_ROUTES = {
+  "/api/catalog": (quiz) => [200, quiz.catalog()],
+  "/api/pool-size": (quiz, params) => {
+    const filters = filtersFrom(params);
+    if ("error" in filters) return [400, filters];
+    return [200, { available: quiz.poolSize(filters) }];
+  },
+  "/api/questions": (quiz, params) => {
+    const filters = filtersFrom(params);
+    if ("error" in filters) return [400, filters];
+    const asked = Number(params.get("count") ?? GAME_LENGTH.default);
+    const count = Number.isInteger(asked)
+      ? Math.min(Math.max(asked, 1), GAME_LENGTH.max)
+      : GAME_LENGTH.default;
+    const { questions, recycled } = quiz.questions(filters, {
+      count,
+      exclude: listOf(params, "exclude"),
+    });
+    if (questions.length === 0) return [404, { error: "no-question" }];
+    return [
+      200,
+      { questions, requested: count, delivered: questions.length, recycled },
+    ];
+  },
+  "/api/answer": (quiz, params) => {
+    const possession = params.get("possession");
+    const fortune = params.get("fortune");
+    const among = listOf(params, "among");
+    let answer;
+    if (possession) answer = quiz.answer({ possession });
+    else if (fortune && among.length > 0) {
+      answer = quiz.answer({ fortune, among });
+    } else return [400, { error: "bad-request", param: "possession" }];
+    return answer ? [200, answer] : [404, { error: "not-found" }];
+  },
+};
+
+/**
+ * The filters of a query string (`Filters` of quiz.js), or the error naming
+ * the parameter that is wrong.
+ *
+ * @param {URLSearchParams} params
+ * @returns {import("./quiz.js").Filters | { error: string, param: string }}
+ */
+function filtersFrom(params) {
+  const guess = params.get("guess") ?? "fortune";
+  if (!isGuess(guess)) return { error: "bad-request", param: "guess" };
+  const clue = params.get("clue") ?? "all";
+  if (!isClue(clue)) return { error: "bad-request", param: "clue" };
+  const categories = listOf(params, "categories");
+  if (!categories.every(isCategory)) {
+    return { error: "bad-request", param: "categories" };
+  }
+  return { guess, clue, categories, fortunes: listOf(params, "fortunes") };
+}
+
+/**
+ * A comma-separated list of a query string, empty when absent.
+ *
+ * @param {URLSearchParams} params
+ * @param {string} name
+ * @returns {string[]}
+ */
+function listOf(params, name) {
+  return (params.get(name) ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter((value) => value !== "")
+    .slice(0, MAX_LIST);
+}
+
+/**
  * Answers with a JSON body.
  *
  * @param {import("node:http").ServerResponse} res
  * @param {number} status
  * @param {unknown} body
+ * @param {Record<string, string>} [headers]
  */
-function send(res, status, body) {
-  res.writeHead(status, { "content-type": CONTENT_TYPES[".json"] });
+function send(res, status, body, headers = {}) {
+  res.writeHead(status, { "content-type": CONTENT_TYPES[".json"], ...headers });
   res.end(JSON.stringify(body));
 }

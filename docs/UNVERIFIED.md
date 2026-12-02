@@ -9,6 +9,17 @@ gets its entry here; one a person has checked leaves it.
 - The placeholder page (`public/index.html`): served and matched by a test,
   never opened in a browser.
 
+## Quiz API
+
+- No page calls it yet: `docs/API.md` is checked by the tests only.
+- Never run on a database a real crawl filled: drawn from test data only.
+  How many possessions are askable once `OWNS_DEPTH` reaches deep groups, how
+  many are left out as ambiguous, and whether the wrong answers feel fair,
+  are unknown.
+- The masking of descriptions (`redact`) has met test sentences only, never
+  Wikidata's real descriptions: a name written another way (an acronym, a
+  former name) is not masked.
+
 ## Crawl and review
 
 Not a browser matter, but the same gap: what only a simulated network and a
