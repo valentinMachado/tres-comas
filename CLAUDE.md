@@ -157,13 +157,13 @@ and zoom), reached from the rules and from each answer of the end screen;
 none of it yet opened in a browser (`docs/UNVERIFIED.md`). Behind it, the quiz's API
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
-and the review CLI (interactive, or `--json` for the `populate` skill), none
-yet run against the real Wikidata or Commons. `curation/` holds 29
-fortunes with their 2026 estimates (Challenges in euros, Forbes in dollars),
-entered by the `populate` skill (`.claude/skills/populate/`); no edge is
-reviewed yet and the real crawl has not run, so `npm run demo` still plays on
-test data. The plan is in `management/README.md`, the data model in
-`management/design-donnees.md`.
+and the review CLI (interactive, or `--json` for the `populate` skill). The
+real crawl has run once, whole: about 1,260 entities, 1,500 candidate edges
+and 430 thumbnails in `data/`. `curation/` holds 29 French fortunes with
+their 2026 estimates (Challenges in euros, Forbes in dollars) and four
+foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
+no edge is reviewed yet, so `npm run demo` still plays on test data. The plan is in
+`management/README.md`, the data model in `management/design-donnees.md`.
 
 **Deployment.** `deploy.sh` (idempotent, pm2 `les_sources` on port 3001) and
 `deploy/nginx.conf` are written for `les-sources-du-ruissellement.mache.lol`:

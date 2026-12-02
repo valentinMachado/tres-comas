@@ -172,5 +172,33 @@
     "label": "Christian Louboutin",
     "source_url": "https://www.forbes.com/billionaires/",
     "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q11774225",
+    "label": "Daniel Kretinsky",
+    "foreign": true,
+    "source_url": "https://www.forbes.com/profile/daniel-kretinsky/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q1440023",
+    "label": "James Ratcliffe",
+    "foreign": true,
+    "source_url": "https://www.forbes.com/profile/james-ratcliffe/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q5488263",
+    "label": "Frank McCourt",
+    "foreign": true,
+    "source_url": "https://www.forbes.com/profile/frank-mccourt/",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "entity": "Q191311",
+    "label": "Lakshmi Mittal",
+    "foreign": true,
+    "source_url": "https://www.forbes.com/profile/lakshmi-mittal/",
+    "checked_on": "2026-12-02"
   }
 ]
