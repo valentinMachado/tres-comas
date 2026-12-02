@@ -425,5 +425,33 @@
   {
     "ref": "Q14815415",
     "category": "industry"
+  },
+  {
+    "ref": "Q2931982",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1490400",
+    "category": null
+  },
+  {
+    "ref": "Q3403917",
+    "category": "media"
+  },
+  {
+    "ref": "Q689093",
+    "category": "media"
+  },
+  {
+    "ref": "Q38903",
+    "category": "media"
+  },
+  {
+    "ref": "Q3777384",
+    "category": "media"
+  },
+  {
+    "ref": "Q123631903",
+    "category": "media"
   }
 ]

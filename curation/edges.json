@@ -1667,6 +1667,7 @@
     "to": "Q2663746",
     "kind": "owns",
     "status": "confirmed",
+    "controls": true,
     "share_pct": 30.4,
     "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
     "checked_on": "2026-12-03"
@@ -1676,6 +1677,7 @@
     "to": "Q130745255",
     "kind": "owns",
     "status": "confirmed",
+    "controls": true,
     "share_pct": 30.4,
     "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
     "checked_on": "2026-12-03"
@@ -1685,6 +1687,7 @@
     "to": "Q516033",
     "kind": "owns",
     "status": "confirmed",
+    "controls": true,
     "share_pct": 30.4,
     "end_on": null,
     "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
@@ -1695,6 +1698,7 @@
     "to": "Q1127887",
     "kind": "owns",
     "status": "confirmed",
+    "controls": true,
     "share_pct": 29.3,
     "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
     "checked_on": "2026-12-03"
@@ -1888,6 +1892,184 @@
     "to": "Q4845890",
     "kind": "owns",
     "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q516033",
+    "to": "Q2931982",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://fr.themedialeader.com/?p=207365",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q130745255",
+    "to": "Q1490400",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66.3,
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q130745255",
+    "to": "Q3403917",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q689093",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q38903",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 9.91,
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q3777384",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q123631903",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q1490400",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q1227442",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q2931982",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q56524282",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q3029379",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q2663746",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q655067",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q1032540",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q131632116",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q516033",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q3403917",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q144617",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q160229",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q3027831",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q62018834",
+    "to": "Q3027831",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q38903",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 18.4,
+    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
     "checked_on": "2026-12-03"
   }
 ]

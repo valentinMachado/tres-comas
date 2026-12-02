@@ -48,11 +48,17 @@ from memory and are **to be checked** before relying on them.
     never asked about. It is set when the page read says the holder decides:
     the whole or a majority (« filiale de », « propriété de », « appartient
     à », « la totalité », its own brand), a declared control, or the first
-    shareholder whose block decides below 50 % (the Arnault family group
-    over LVMH, with about 49 % of the capital and most of the votes). It is
-    left out for a stake beside a larger holder (CMA CGM's 10 % of M6 beside
-    RTL Group's 48 %), and when the page states the holding but neither its
-    size nor who decides: the edge is confirmed, and the doubt reported.
+    shareholder: the largest block, or the « actionnaire de référence »,
+    below 50 % (the Arnault family group over LVMH, with about 49 % of the
+    capital and most of the votes; Bolloré SE's 30 % of Canal+, Havas and
+    Louis Hachette Group). The largest block counts even when the holder's
+    own accounts call it an equity-method stake and a court finds control
+    not established in law: whoever holds 30 % beside blocks of 15 % has
+    the thing in hand, and the quiz asks about it. It is left out for a
+    stake beside a larger holder (CMA CGM's 10 % of M6 beside RTL Group's
+    48 %), for an equal split (two holders at 50 %), and when the page
+    states the holding but neither its size nor who decides: the edge is
+    confirmed, and the doubt reported.
 
 ## The sources
 
