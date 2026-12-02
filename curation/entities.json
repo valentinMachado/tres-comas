@@ -30,5 +30,28 @@
   {
     "ref": "Q123863060",
     "category": null
+  },
+  {
+    "ref": "Q1434948",
+    "kind": "company",
+    "label": "Groupe industriel Marcel Dassault",
+    "category": null
+  },
+  {
+    "ref": "Q218115",
+    "kind": "company",
+    "label": "Chanel",
+    "category": "luxury"
+  },
+  {
+    "ref": "famille-mulliez",
+    "kind": "family",
+    "label": "Famille Mulliez"
+  },
+  {
+    "ref": "Q743182",
+    "kind": "company",
+    "label": "Association familiale Mulliez",
+    "category": null
   }
 ]

@@ -72,5 +72,38 @@
     "controls": true,
     "source_url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
     "checked_on": "2026-12-02"
+  },
+  {
+    "from": "famille-dassault",
+    "to": "Q1434948",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/07/Extract-of-the-corporate-governance-report-in-relation-to-the-compliance-with-parity-rules.pdf",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "famille-wertheimer",
+    "to": "Q218115",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "Q1415359",
+    "to": "famille-mulliez",
+    "kind": "member_of",
+    "status": "confirmed",
+    "source_url": "https://www.challenges.fr/classements/fortune/gerard-mulliez-et-sa-famille_26540",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "from": "famille-mulliez",
+    "to": "Q743182",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+    "checked_on": "2026-12-02"
   }
 ]
