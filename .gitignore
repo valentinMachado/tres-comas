@@ -7,3 +7,8 @@ data/
 
 # Backlog, plans, design notes: local only, in French (management/README.md).
 management/
+
+# On the VM (deploy.sh): the archive sent by scp, the folder it replaced.
+incoming/
+data.next/
+data.previous/

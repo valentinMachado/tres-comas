@@ -34,6 +34,7 @@ npm run demo           # the page over the tests' made-up database, in memory
 npm run crawl          # Wikidata + curation/ into data/ruissellement.sqlite: the user runs it, never you
 npm run import         # curation/ into the database, no network
 npm run review         # the review CLI: candidates one by one, writes curation/
+npm run pack           # data/ruissellement.sqlite + data/images/ into one archive for the VM
 npm test               # node --test over test/**/*.test.js
 npm run lint           # eslint . — must be clean
 npm run format:check   # prettier — must be clean (npm run format to fix)
@@ -134,6 +135,7 @@ src/server/graph.js    the rows both read: entities, fortunes, current edges, se
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
 src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
+src/deploy/            pack.js: the archive the VM installs (deploy.sh and deploy/nginx.conf at the root)
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
 src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, the mindmap's graph and force layout
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
@@ -156,10 +158,10 @@ none of it yet opened in a browser (`docs/UNVERIFIED.md`). Behind it, the quiz's
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI, none yet run against the real Wikidata or Commons.
 `curation/fortunes.json` is empty: the ~30 fortunes of v1 are for the user to
-enter; until then `npm run demo` plays on test data. Next: the
-deployment (P6). The plan is in `management/README.md`, the data model in
+enter; until then `npm run demo` plays on test data. The plan is in `management/README.md`, the data model in
 `management/design-donnees.md`.
 
-**Deployment.** Planned on a subdomain of `mache.lol`
-(`les-sources-du-ruissellement.mache.lol`, to be confirmed), on the same VM
-as the user's other apps. Nothing is deployed yet.
+**Deployment.** `deploy.sh` (idempotent, pm2 `les_sources` on port 3001) and
+`deploy/nginx.conf` are written for `les-sources-du-ruissellement.mache.lol`:
+the database travels as the archive of `npm run pack`, sent with scp. Nothing
+is deployed yet; none of it has run on the VM (`docs/UNVERIFIED.md`).

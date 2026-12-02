@@ -67,3 +67,17 @@ scripted curator have exercised.
   PNG), Commons' rate limits on thumbnails, are checked against fakes only.
 - No thumbnail has been looked at in a browser, `/images/…` included, and
   no licence or author text read by a person.
+
+## Deployment
+
+Nothing of it has run on the VM or been seen from the internet:
+
+- `deploy.sh` has only been syntax-checked (`bash -n`) on Windows; no step
+  of it has run on Linux: the swap, `npm ci`, pm2 (`pm2 startup systemd`),
+  the archive's check and the swap of `data/` folders, the final `curl`.
+- `npm run pack` was tested here (archive, hash, a database still in WAL
+  mode), with the `tar` of this machine; the VM's `tar` reads the result
+  but that has not been tried.
+- `deploy/nginx.conf`, the DNS record, and certbot's certificate for
+  `les-sources-du-ruissellement.mache.lol` are not set up; whether port 3001
+  is free on the VM is the user's word, not checked.

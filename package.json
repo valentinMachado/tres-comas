@@ -9,6 +9,7 @@
     "demo": "node test/helpers/demo.js",
     "crawl": "node src/crawl/index.js",
     "import": "node src/crawl/index.js --import-only",
+    "pack": "node src/deploy/pack.js",
     "review": "node src/curation/cli.js",
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "eslint .",

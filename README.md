@@ -19,6 +19,7 @@ npm test
 
 npm run crawl    # fills data/ruissellement.sqlite from Wikidata and curation/
 npm run review   # confirms or rejects what the crawl suggested
+npm run pack     # data/ + images into one archive for the VM (docs/ARCHITECTURE.md § Deployment)
 ```
 
 ## Status
@@ -30,3 +31,7 @@ hand-kept files of [curation/](curation/README.md). « Les coulisses », the
 data as a mindmap: the fortunes as a constellation, each unfolding into what
 it holds, every link with its source. How the code is laid out:
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Deploy
+
+On the VM, `./deploy.sh` (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#deployment)): the database is built locally, packed with `npm run pack`, sent with scp, and the server only reads it.

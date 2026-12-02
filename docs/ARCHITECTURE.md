@@ -215,8 +215,38 @@ same files the server runs, and calls the quiz's API (`js/api.js`).
 `npm run demo` serves the page over the tests' database (`quizDatabase`,
 made-up data) before a real crawl has filled `data/`.
 
-## Deployment _(planned)_
+## Deployment
 
-A subdomain of `mache.lol`, on the VM that already serves the author's other
-apps. As for movie_quizz, the database would be built on the developer's
-machine and travel to the VM, which runs the server only.
+`les-sources-du-ruissellement.mache.lol`, on the VM that serves the author's
+other apps (movie_quizz is the model): nginx and certbot in front, one pm2
+process behind. The VM never crawls (rule 5): the database is built on the
+developer's machine, and the server there only reads it.
+
+```
+developer's machine                              VM (~/les-sources-du-ruissellement)
+npm run crawl → data/ruissellement.sqlite
+                data/images/
+npm run pack  → data/ruissellement-data.tar.gz   ──scp──▶  incoming/
+                data/ruissellement-data.tar.gz.sha256      ./deploy.sh
+                                                           └ data/ (installed), pm2 « les_sources » on :3001
+                                                           nginx :443 ─▶ 127.0.0.1:3001
+```
+
+- **Pack** (`src/deploy/pack.js`): `ruissellement.sqlite` and `images/` in one
+  archive, so a database and its thumbnails (`imagesDirOf`) travel together.
+  The database is copied with `VACUUM INTO`, one self-contained file even
+  when the crawl left pages in its WAL.
+- **`deploy.sh`**, idempotent: `git pull --ff-only` (and a restart on its own
+  new version if it changed), the swap (2 GB, swappiness 10) for the ~1 GB
+  VM, `npm ci --omit=dev`, the archive in `incoming/` checked against its
+  `.sha256` and unpacked into `data.next/`, checked, then swapped for
+  `data/` (the old one kept in `data.previous/`); the same archive is not
+  installed twice (`--force-db` to). The server restarts as the only pm2
+  process, with a bounded V8 heap, and `/api/pool-size` is asked once. The
+  server opens the database read-only and refuses another schema version, so
+  an archive built by older code shows as a failed check.
+- **nginx and TLS** are not touched by the script: `deploy/nginx.conf` is
+  copied by hand, then `certbot --nginx -d <subdomain>` once the DNS record
+  points at the VM.
+
+What has not run on the VM: `docs/UNVERIFIED.md`.
