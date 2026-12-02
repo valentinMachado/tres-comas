@@ -69,7 +69,7 @@ and `sibling_of` the order does not matter.
 | `to`         | yes            | the held, the family, the child                                         |
 | `kind`       | yes            | `owns`, `member_of`, `parent_of`, `spouse_of`, `sibling_of`, `board_of` |
 | `status`     | yes            | `confirmed` or `rejected` (a rejected edge is never proposed again)     |
-| `controls`   |                | `true` when the holder controls (majority or declared control)          |
+| `controls`   |                | `true` when the holder decides: only then asked (SOURCES.md rule 10)    |
 | `share_pct`  |                | the share held, 0 to 100; left out, Wikidata's is kept                  |
 | `start_on`   |                | since when; left out, Wikidata's is kept                                |
 | `end_on`     |                | until when (`null`: still so)                                           |

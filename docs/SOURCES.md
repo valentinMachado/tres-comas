@@ -42,6 +42,17 @@ from memory and are **to be checked** before relying on them.
    through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to
    château Canon), the direct edge only draws the same fact twice; the
    chain says who holds it, and how.
+10. **Control is who decides, not a threshold.** `controls: true` is what
+    makes a holding the answer to a question (`src/shared/ownership.js`): a
+    holding without it is drawn in « Les coulisses » as a minority stake, and
+    never asked about. It is set when the page read says the holder decides:
+    the whole or a majority (« filiale de », « propriété de », « appartient
+    à », « la totalité », its own brand), a declared control, or the first
+    shareholder whose block decides below 50 % (the Arnault family group
+    over LVMH, with about 49 % of the capital and most of the votes). It is
+    left out for a stake beside a larger holder (CMA CGM's 10 % of M6 beside
+    RTL Group's 48 %), and when the page states the holding but neither its
+    size nor who decides: the edge is confirmed, and the doubt reported.
 
 ## The sources
 

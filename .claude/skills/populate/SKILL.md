@@ -91,10 +91,15 @@ Then end the turn. Resume at 3 when the user says it is done.
    - **Confirm** when the page read states it and the rules allow it: add
      to `edges.json` `from`, `to`, `kind`, `status: "confirmed"`,
      `source_url` (the page read), `checked_on` (today). For `owns`:
-     `controls: true` only when the source states a majority or control;
-     `share_pct` and `start_on` when the source states them. When Wikidata
-     gives a share or a date the source does not state, report it in the
-     summary: it would be shown unsourced.
+     `controls: true` when the source says the holder decides
+     (docs/SOURCES.md, rule 10: without it, the holding is never asked);
+     `share_pct` and `start_on` when the source states them. **Look for the
+     share** of every `owns`, controlled or not: the answer screen and the
+     mindmap show it, and it is what says how far an owner is involved. A
+     listed company's share is in the AMF notices or its annual report
+     (rule 3); a page that says the holding without its share is still
+     enough to confirm it. When Wikidata gives a share or a date the source
+     does not state, report it in the summary: it would be shown unsourced.
    - For a confirmed `owns`, decide the held entity's category in
      `entities.json` unless `ends.to.category` is set: `suggested_category`
      when it fits, another code of `src/shared/categories.js`, or `null` for
