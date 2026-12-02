@@ -162,7 +162,9 @@ real crawl has run once, whole: about 1,260 entities, 1,500 candidate edges
 and 430 thumbnails in `data/`. `curation/` holds 29 French fortunes with
 their 2026 estimates (Challenges in euros, Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
-no edge is reviewed yet, so `npm run demo` still plays on test data. The plan is in
+the review of the edges is under way, fortune by fortune (Dassault,
+Wertheimer, Mulliez and Saadé done: about 100 confirmed, 100 rejected), and
+`npm run demo` still plays on test data. The plan is in
 `management/README.md`, the data model in `management/design-donnees.md`.
 
 **Deployment.** `deploy.sh` (idempotent, pm2 `les_sources` on port 3001) and
