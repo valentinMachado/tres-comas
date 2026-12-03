@@ -3830,5 +3830,140 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q3117475",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-organisation.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117475",
+    "to": "Q923193",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117475",
+    "to": "Q142348",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117475",
+    "to": "Q3153914",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117475",
+    "to": "Q1340362",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117475",
+    "to": "Q2993404",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/connaissance-des-arts",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q113991861",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-12-30",
+    "source_url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q113991861",
+    "to": "Q2947983",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q2947983",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q923193",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q142348",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q3153914",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1340362",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q2993404",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q126871332",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q923193",
+    "to": "Q3153914",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
