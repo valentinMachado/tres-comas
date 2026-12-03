@@ -163,11 +163,11 @@ and 430 thumbnails in `data/`. `curation/` holds 29 French fortunes with
 their 2026 estimates (Challenges in euros, Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,
-Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault and Ladreit de
-Lacharrière done, Pinault under way: 329 confirmed, 328 rejected). Every
-fact carries a list of sources, each saying what it establishes
-(`curation/README.md`, § Sources); the entries reviewed so far have one
-each, until the review adds the others. `npm run demo` still plays on
+Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
+Lacharrière, Pinault and Bettencourt done: 392 confirmed, 338 rejected).
+Every fact carries a list of sources, each saying what it establishes
+(`curation/README.md`, § Sources); a second source was added where the
+first was paid, partial or old, or where a primary source gave the share. `npm run demo` still plays on
 test data. The plan is in
 `management/README.md`, the data model in `management/design-donnees.md`.
 
