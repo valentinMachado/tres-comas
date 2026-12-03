@@ -5075,5 +5075,41 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q28464897",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://fr.webedia-group.com/webedia-networks/",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q57768187",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://fr.webedia-group.com/webedia-networks/",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q3178208",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://fr.webedia-group.com/webedia-networks/",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q2961304",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://fr.webedia-group.com/webedia-networks/",
+    "checked_on": "2026-12-03"
   }
 ]
