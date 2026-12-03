@@ -164,8 +164,9 @@ their 2026 estimates (Challenges in euros, Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
-Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier and
-Hermès done: 520 confirmed, 447 rejected).
+Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
+Hermès and a first batch of the small fortunes done: 537 confirmed, 448
+rejected; the flagships added by hand await the next crawl).
 Every fact carries a list of sources, each saying what it establishes
 (`curation/README.md`, § Sources); a second source was added where the
 first was paid, partial or old, or where a primary source gave the share. `npm run demo` still plays on
