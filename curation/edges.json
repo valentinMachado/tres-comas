@@ -2172,5 +2172,207 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q122462917",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2595482",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q117865853",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q113834002",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q113834004",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q7881716",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2595472",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q14885191",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2991527",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2973047",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q86725384",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q531982",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3391577",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q48750327",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q126718",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q769689",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2595367",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3006857",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2348060",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3278535",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3493799",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3391580",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q118109268",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q117884417",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
