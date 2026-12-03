@@ -8010,5 +8010,174 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q516720",
+    "to": "Q120802048",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q120802048",
+    "to": "Q156077",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q120802048",
+    "to": "Q120802024",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q158205",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 7.27,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q297804",
+    "to": "Q156077",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q156077",
+    "to": "Q3508942",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3169570",
+    "to": "Q3170071",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q516720",
+    "to": "Q3170071",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q297804",
+    "to": "Q516720",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2017/09/21/liliane-bettencourt-heritiere-de-l-oreal-est-morte_5189250_3382.html",
+        "title": "Le Monde",
+        "published_on": "2017-09-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q517072",
+    "to": "Q516720",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2017/09/21/liliane-bettencourt-heritiere-de-l-oreal-est-morte_5189250_3382.html",
+        "title": "Le Monde",
+        "published_on": "2017-09-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q517072",
+    "to": "Q297804",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "end_on": "2007",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2017/09/21/liliane-bettencourt-heritiere-de-l-oreal-est-morte_5189250_3382.html",
+        "title": "Le Monde",
+        "published_on": "2017-09-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "end_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q516720",
+    "to": "Q3169570",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2017/09/21/liliane-bettencourt-heritiere-de-l-oreal-est-morte_5189250_3382.html",
+        "title": "Le Monde",
+        "published_on": "2017-09-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
