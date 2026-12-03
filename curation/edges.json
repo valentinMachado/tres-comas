@@ -2607,5 +2607,69 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q123631903",
+    "to": "Q806575",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 97.86,
+    "source_url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q123631903",
+    "to": "Q2900013",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 94.6,
+    "source_url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3072288",
+    "to": "Q123631903",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 7.44,
+    "source_url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q806575",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q123631903",
+    "to": "Q5793330",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q806575",
+    "to": "Q5793330",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q123631903",
+    "to": "Q127512014",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q123631903",
+    "to": "Q141852846",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
