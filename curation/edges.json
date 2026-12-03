@@ -11039,5 +11039,251 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q579773",
+    "to": "Q41892189",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2025/12/29/chez-les-bouygues-les-plaies-toujours-vives-de-la-succession-de-francis_6659684_3234.html",
+        "title": "Le Monde",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q579773",
+    "to": "Q79054068",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2025/12/29/chez-les-bouygues-les-plaies-toujours-vives-de-la-succession-de-francis_6659684_3234.html",
+        "title": "Le Monde",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q579773",
+    "to": "Q3350857",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/30/martin-et-olivier-les-freres-d-armes-de-l-empire-bouygues_6090077_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q100717610",
+    "to": "Q680669",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/archives/article/1996/12/14/bouygues-restructure-son-capital-a-l-occasion-du-rachat-de-la-cise_3741034_1819218.html",
+        "title": "Le Monde",
+        "published_on": "1996-12-14",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q100717610",
+    "to": "Q3350857",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/archives/article/1996/12/14/bouygues-restructure-son-capital-a-l-occasion-du-rachat-de-la-cise_3741034_1819218.html",
+        "title": "Le Monde",
+        "published_on": "1996-12-14",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q680669",
+    "to": "Q134706987",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/29339/Succession-Bouygues-Martin-dit-qu-il-ne-restera-pas-jusqu-a-70-ans",
+        "title": "Univers Freebox",
+        "published_on": "2015-03-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.cbnews.fr/mouvements/image-martin-bouygues-passe-main-58807",
+        "title": "CB News (AFP)",
+        "published_on": "2021-02-18",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q680669",
+    "to": "Q134707109",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/29339/Succession-Bouygues-Martin-dit-qu-il-ne-restera-pas-jusqu-a-70-ans",
+        "title": "Univers Freebox",
+        "published_on": "2015-03-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.cbnews.fr/mouvements/image-martin-bouygues-passe-main-58807",
+        "title": "CB News (AFP)",
+        "published_on": "2021-02-18",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q680669",
+    "to": "Q3350857",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/30/martin-et-olivier-les-freres-d-armes-de-l-empire-bouygues_6090077_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.cbnews.fr/mouvements/image-martin-bouygues-passe-main-58807",
+        "title": "CB News (AFP)",
+        "published_on": "2021-02-18",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q680669",
+    "to": "Q79054068",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/mouvements/image-martin-bouygues-passe-main-58807",
+        "title": "CB News (AFP)",
+        "published_on": "2021-02-18",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q680669",
+    "to": "Q41892189",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2025/12/29/chez-les-bouygues-les-plaies-toujours-vives-de-la-succession-de-francis_6659684_3234.html",
+        "title": "Le Monde",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q41892189",
+    "to": "Q79054068",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2025/12/29/chez-les-bouygues-les-plaies-toujours-vives-de-la-succession-de-francis_6659684_3234.html",
+        "title": "Le Monde",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3350857",
+    "to": "Q79054068",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/mouvements/image-martin-bouygues-passe-main-58807",
+        "title": "CB News (AFP)",
+        "published_on": "2021-02-18",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q133545256",
+    "to": "Q134706987",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/29339/Succession-Bouygues-Martin-dit-qu-il-ne-restera-pas-jusqu-a-70-ans",
+        "title": "Univers Freebox",
+        "published_on": "2015-03-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q133545256",
+    "to": "Q134707109",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/29339/Succession-Bouygues-Martin-dit-qu-il-ne-restera-pas-jusqu-a-70-ans",
+        "title": "Univers Freebox",
+        "published_on": "2015-03-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q134706987",
+    "to": "Q134707109",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/29339/Succession-Bouygues-Martin-dit-qu-il-ne-restera-pas-jusqu-a-70-ans",
+        "title": "Univers Freebox",
+        "published_on": "2015-03-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
