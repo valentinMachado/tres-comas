@@ -139,6 +139,13 @@
         "title": "Dassault Aviation",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "DEU 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
       }
     ]
   },
@@ -153,6 +160,13 @@
         "url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
         "title": "Challenges",
         "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://fashionunited.fr/actualite/business/chanel-verse-5-8-milliards-de-dollars-de-dividendes-pres-de-30-de-son-chiffre-daffaires/2026052541803",
+        "title": "FashionUnited",
+        "published_on": "2026-05-25",
+        "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
     ]
@@ -181,6 +195,7 @@
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
         "title": "Assemblée nationale",
+        "published_on": "2025-05-07",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -255,12 +270,20 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 39.91,
     "sources": [
       {
         "url": "https://dassault.fr/organigramme",
         "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "DEU 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
       }
     ]
   },
@@ -285,12 +308,20 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 55.3,
     "sources": [
       {
         "url": "https://dassault.fr/organigramme",
         "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0068",
+        "title": "DEU 2025 d'Immobilière Dassault",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
       }
     ]
   },
@@ -320,6 +351,7 @@
       {
         "url": "https://www.senat.fr/rap/r21-593-1/r21-593-115.html",
         "title": "Sénat, commission d'enquête sur la concentration des médias (2022)",
+        "published_on": "2022-03-29",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -645,8 +677,16 @@
       {
         "url": "https://fashionunited.fr/actualite/mode/ce-qu-il-faut-savoir-sur-eres/2021122328648",
         "title": "FashionUnited",
+        "published_on": "2021-12-23",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.journalduluxe.fr/fr/mode/capsule-chloe-eres-maillots-bain",
+        "title": "Journal du Luxe",
+        "published_on": "2023-05-08",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
       }
     ]
   },
@@ -675,6 +715,7 @@
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
         "title": "Assemblée nationale",
+        "published_on": "2025-05-07",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -690,6 +731,7 @@
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
         "title": "Assemblée nationale",
+        "published_on": "2025-05-07",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -705,6 +747,7 @@
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
         "title": "Assemblée nationale",
+        "published_on": "2025-05-07",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -715,12 +758,22 @@
     "to": "Q57593821",
     "kind": "owns",
     "status": "confirmed",
+    "controls": true,
+    "share_pct": 71.2,
     "sources": [
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
         "title": "Assemblée nationale",
+        "published_on": "2025-05-07",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0181",
+        "title": "DEU 2025 de Voltalia",
+        "published_on": "2026-03-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
       }
     ]
   },
@@ -828,6 +881,7 @@
       {
         "url": "https://newsroom-en.groupebpce.fr/assets/20230522-pr-oney-nomination-pdf-d4e3-53927.html?dl=1",
         "title": "Groupe BPCE",
+        "published_on": "2023-05-22",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "share_pct"]
       }
@@ -1051,6 +1105,7 @@
       {
         "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
         "title": "Franchise Magazine",
+        "published_on": "2025-04",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1066,6 +1121,7 @@
       {
         "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
         "title": "Franchise Magazine",
+        "published_on": "2025-04",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1081,6 +1137,7 @@
       {
         "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
         "title": "Franchise Magazine",
+        "published_on": "2025-04",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
