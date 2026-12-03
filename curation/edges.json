@@ -4379,5 +4379,191 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q699529",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q347187",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1806967",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1330945",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q610350",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1229287",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 65,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q157974",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q274",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q816263",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1090764",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 97,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q596588",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q135741971",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q5289839",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q4347948",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q48796826",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q5144792",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 60,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q17111283",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1090405",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q699529",
+    "to": "Q5289839",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
