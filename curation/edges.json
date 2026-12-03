@@ -4812,5 +4812,268 @@
     "start_on": "2015-07-24",
     "source_url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3288164",
+    "to": "Q3072288",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2017/217C1510/469296EFDED7F46646DCB8EAB0CD11B5E9BBD8A70B0C494CA9DB5CA094ACFBE6.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3072288",
+    "to": "Q17462014",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2013",
+    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3072288",
+    "to": "Q3075424",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.lemonde.fr/culture/article/2006/10/05/une-fondation-pour-l-insertion-sociale-par-la-culture_820305_3246.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q31165",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q97578245",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q281055",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q24934919",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q3588139",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2019",
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2019-07/19dcc94versionpublique.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q3204418",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2014-06",
+    "source_url": "https://www.cbnews.fr/node/7105",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q48752198",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2015-09",
+    "source_url": "https://www.cbnews.fr/node/13308",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3072288",
+    "to": "Q871325",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q871325",
+    "to": "Q51515079",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1032540",
+    "to": "Q31165",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q60323630",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q9583664",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548379",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138795266",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548721",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138793990",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138795370",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548589",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q27237680",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q459734",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548769",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548774",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136360369",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548713",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138795542",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q16630183",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548702",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548716",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q110313255",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548762",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548398",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
