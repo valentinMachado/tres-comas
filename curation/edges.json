@@ -10790,5 +10790,217 @@
         "establishes": ["fact", "controls", "share_pct"]
       }
     ]
+  },
+  {
+    "from": "Q680669",
+    "to": "Q88097389",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3350857",
+    "to": "Q88097389",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q88097389",
+    "to": "Q895325",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 28.3,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q2982355",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q2922656",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q2922662",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q118687687",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q581438",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 90.53,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q2412906",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 47.05,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2922656",
+    "to": "Q2922659",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q27436719",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50.7,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q2922659",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q1479851",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q113291898",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q113291898",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]

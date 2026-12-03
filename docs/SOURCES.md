@@ -79,7 +79,14 @@ from memory and are **to be checked** before relying on them.
     Louis Hachette Group). The largest block counts even when the holder's
     own accounts call it an equity-method stake and a court finds control
     not established in law: whoever holds 30 % beside blocks of 15 % has
-    the thing in hand, and the quiz asks about it. It is left out for a
+    the thing in hand, and the quiz asks about it. So does the largest block
+    of capital whose votes only equal another holder's, when the issuer says
+    no one controls it in law: SCDM's 28.3 % of Bouygues, with 29.3 % of the
+    votes as the employees' funds, decided by the user on 2026-12-03. A
+    control a page declares shared between named holders counts for each
+    (SCDM, « contrôlée par Martin Bouygues, Olivier Bouygues et leurs
+    familles »): the equal split below is two holders whose page names no
+    one deciding. It is left out for a
     stake beside a larger holder (CMA CGM's 10 % of M6 beside RTL Group's
     48 %), for an equal split (two holders at 50 %), and when the page
     states the holding but neither its size nor who decides: the edge is
