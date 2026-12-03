@@ -3513,6 +3513,7 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 50,
+    "controls": true,
     "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
     "checked_on": "2026-12-03"
   },
