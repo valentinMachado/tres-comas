@@ -3718,5 +3718,117 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117322",
+    "to": "Q542767",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 96.65,
+    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1880/A72B687E2A51BFA56C40404A6C2339F91B6F3DD7A0FCC1EB52F2CB94E27C3EA4.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3117322",
+    "to": "Q504998",
+    "kind": "owns",
+    "status": "confirmed",
+    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1152593/F3540529E89CB05768C50B025A1DEB8F03A824E14551243569513D3528AF4B33.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q542767",
+    "to": "Q504998",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 42.21,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307616509_20260302.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q542767",
+    "to": "Q103551100",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q5204929",
+    "to": "Q138684184",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q138684184",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q5054083",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q115168505",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q131522986",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q39086893",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q19871679",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q16621413",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q3081530",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q313108",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q4993346",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]

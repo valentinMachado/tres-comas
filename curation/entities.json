@@ -708,5 +708,13 @@
   {
     "ref": "Q89029184",
     "category": "retail"
+  },
+  {
+    "ref": "Q542767",
+    "category": null
+  },
+  {
+    "ref": "Q504998",
+    "category": "luxury"
   }
 ]
