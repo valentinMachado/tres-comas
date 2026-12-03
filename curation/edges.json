@@ -6939,7 +6939,16 @@
       {
         "url": "https://www.lemonde.fr/sport/article/2014/05/03/coupe-de-france-francois-pinault-le-discret-proprietaire-du-stade-rennais_4411216_3242.html",
         "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "start_on"]
+        "establishes": ["fact", "controls", "start_on"],
+        "title": "Le Monde",
+        "published_on": "2014-05-03"
+      },
+      {
+        "url": "https://www.theartnewspaper.com/2026/03/27/guillaume-cerutti-departs-president-pinault-collection-after-13-months",
+        "title": "The Art Newspaper",
+        "published_on": "2026-03-27",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -7003,6 +7012,207 @@
   {
     "from": "Q516033",
     "to": "Q1810082",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2866000",
+    "to": "Q503176",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1998-06",
+    "sources": [
+      {
+        "url": "https://www.theartnewspaper.com/2026/03/27/guillaume-cerutti-departs-president-pinault-collection-after-13-months",
+        "title": "The Art Newspaper",
+        "published_on": "2026-03-27",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.theartnewspaper.com/2002/01/01/1991-2001-a-mini-guide-to-a-decade-in-the-art-market",
+        "title": "The Art Newspaper",
+        "published_on": "2002-01-01",
+        "checked_on": "2026-12-03",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q1090583",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1993",
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine-news/billionaire-francois-pinault-hails-wine-merger-with-henriot-family-488670/",
+        "title": "Decanter",
+        "published_on": "2022-10-04",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q2968952",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2011",
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine-news/billionaire-francois-pinault-hails-wine-merger-with-henriot-family-488670/",
+        "title": "Decanter",
+        "published_on": "2022-10-04",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q907964",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 80,
+    "start_on": "2005-05",
+    "sources": [
+      {
+        "url": "https://www.theartnewspaper.com/2006/04/01/pinault-brings-new-life-to-palazzo-grassi",
+        "title": "The Art Newspaper",
+        "published_on": "2006-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q1371822",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/archives/article/2002/06/22/francois-pinault-organise-sa-succession_4231558_1819218.html",
+        "title": "Le Monde",
+        "published_on": "2002-06-22",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q106577999",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/archives/article/2002/06/22/francois-pinault-organise-sa-succession_4231558_1819218.html",
+        "title": "Le Monde",
+        "published_on": "2002-06-22",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q106578009",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/archives/article/2002/06/22/francois-pinault-organise-sa-succession_4231558_1819218.html",
+        "title": "Le Monde",
+        "published_on": "2002-06-22",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1371822",
+    "to": "Q106578009",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/29/chez-les-pinault-une-transmission-orchestree-par-l-incontournable-patriarche_6089950_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1371822",
+    "to": "Q106577999",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/29/chez-les-pinault-une-transmission-orchestree-par-l-incontournable-patriarche_6089950_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q106577999",
+    "to": "Q106578009",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/29/chez-les-pinault-une-transmission-orchestree-par-l-incontournable-patriarche_6089950_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q503176",
+    "to": "Q108916153",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q15712734",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q96071935",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2990078",
+    "to": "Q246341",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2990078",
+    "to": "Q65120775",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
