@@ -585,5 +585,88 @@
   {
     "ref": "Q2900013",
     "category": "industry"
+  },
+  {
+    "ref": "ep-fr-holdco",
+    "kind": "company",
+    "label": "EP FR HoldCo",
+    "category": null
+  },
+  {
+    "ref": "france-retail-holdings",
+    "kind": "company",
+    "label": "France Retail Holdings",
+    "category": null
+  },
+  {
+    "ref": "Q59163923",
+    "category": null
+  },
+  {
+    "ref": "Q104245554",
+    "category": null
+  },
+  {
+    "ref": "Q95989661",
+    "category": null
+  },
+  {
+    "ref": "Q27830718",
+    "category": null
+  },
+  {
+    "ref": "Q2670967",
+    "label": "Groupe Casino",
+    "category": "retail"
+  },
+  {
+    "ref": "Q47088340",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3488512",
+    "category": "industry"
+  },
+  {
+    "ref": "Q154037",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3047660",
+    "category": "media"
+  },
+  {
+    "ref": "Q2412906",
+    "category": "media"
+  },
+  {
+    "ref": "Q154020",
+    "kind": "media",
+    "label": "Elle",
+    "category": "media"
+  },
+  {
+    "ref": "Q3291285",
+    "kind": "media",
+    "label": "Marianne",
+    "category": "media"
+  },
+  {
+    "ref": "Q3546531",
+    "kind": "media",
+    "label": "Télé 7 Jours",
+    "category": "media"
+  },
+  {
+    "ref": "Q108884378",
+    "kind": "media",
+    "label": "Franc-Tireur",
+    "category": "media"
+  },
+  {
+    "ref": "Q106517839",
+    "kind": "media",
+    "label": "Loopsider",
+    "category": "media"
   }
 ]

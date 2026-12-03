@@ -3386,5 +3386,220 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q59163923",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q104245554",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q104245554",
+    "to": "ep-fr-holdco",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 56,
+    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "ep-fr-holdco",
+    "to": "Q47088340",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-11",
+    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/11/20261126-cp-oasis-resultats-def-reouverture-v-26-11-2026-vmel.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q95989661",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q47088340",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 28.46,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q2670967",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q11774225",
+    "to": "france-retail-holdings",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "france-retail-holdings",
+    "to": "Q2670967",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 53.04,
+    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3072288",
+    "to": "Q2670967",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 1.38,
+    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q3488512",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.epholding.cz/en/about/overview-of-companies",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q154037",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 4.2,
+    "start_on": "2026-04-29",
+    "source_url": "https://totalenergies.com/system/files/documents/totalenergies_pr-totalenergies-finalizes-acquisition-50-percent-portfolio-flexible-power-generation-assets-EPH_2026_en.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q3047660",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2023-11-14",
+    "source_url": "https://www.vivendi.com/en/press-release/vivendi-closing-of-the-editis-sale-to-imi/",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q27830718",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q154020",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q3291285",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 91,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q3546531",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q108884378",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q106517839",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 45,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q2412906",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 5,
+    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q59164030",
+    "to": "Q4162216",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q27485599",
+    "to": "Q3488512",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q115536775",
+    "to": "Q107490482",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q115536775",
+    "to": "Q104245554",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
