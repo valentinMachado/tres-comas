@@ -984,5 +984,11 @@
   {
     "ref": "Q3090513",
     "category": "prestige"
+  },
+  {
+    "ref": "Q1051013",
+    "kind": "club",
+    "label": "Paris FC",
+    "category": "sport"
   }
 ]
