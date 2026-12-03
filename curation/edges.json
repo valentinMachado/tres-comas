@@ -2442,12 +2442,20 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 99.99,
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
         "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0272",
+        "title": "DEU 2025 de Bolloré SE",
+        "published_on": "2026-04-23",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -2457,12 +2465,20 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 96.35,
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
         "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0272",
+        "title": "DEU 2025 de Bolloré SE",
+        "published_on": "2026-04-23",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -3056,6 +3072,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3071,6 +3088,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3086,6 +3104,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3101,6 +3120,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3116,6 +3136,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3131,6 +3152,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3146,6 +3168,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3161,6 +3184,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3176,6 +3200,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3191,6 +3216,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3206,6 +3232,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3221,6 +3248,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3236,6 +3264,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3251,6 +3280,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3266,6 +3296,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3281,6 +3312,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3296,6 +3328,7 @@
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
         "title": "Arcom, bilan financier 2024 des chaînes payantes",
+        "published_on": "2026-01",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3441,6 +3474,7 @@
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
         "title": "DEU 2025 de Lagardère",
+        "published_on": "2026-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3457,6 +3491,7 @@
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
         "title": "DEU 2025 de Lagardère",
+        "published_on": "2026-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3473,6 +3508,7 @@
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
         "title": "DEU 2025 de Lagardère",
+        "published_on": "2026-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3489,6 +3525,7 @@
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
         "title": "DEU 2025 de Lagardère",
+        "published_on": "2026-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3504,6 +3541,7 @@
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
         "title": "DEU 2025 de Lagardère",
+        "published_on": "2026-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3519,6 +3557,7 @@
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
         "title": "DEU 2025 de Lagardère",
+        "published_on": "2026-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3633,6 +3672,7 @@
       {
         "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
         "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3649,6 +3689,7 @@
       {
         "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
         "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3664,6 +3705,7 @@
       {
         "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
         "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -4727,8 +4769,8 @@
     "to": "Q27830718",
     "kind": "owns",
     "status": "confirmed",
-    "share_pct": 50,
     "controls": true,
+    "share_pct": 50,
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
