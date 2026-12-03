@@ -5111,5 +5111,186 @@
     "controls": true,
     "source_url": "https://fr.webedia-group.com/webedia-networks/",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2866000",
+    "to": "Q931207",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 42.34,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q178516",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q2282172",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q894874",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q1530892",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q13882231",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q849724",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q48800364",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q848553",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q3907789",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q136089381",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q5161882",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q125660185",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 65.14,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q19363340",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 40,
+    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q126875841",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q3422836",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q264141",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q15634637",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q690001",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q15634637",
+    "to": "Q690001",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
