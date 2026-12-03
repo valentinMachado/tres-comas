@@ -10723,6 +10723,7 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 100,
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/en/press-release/telecoms-sfr-autorite-de-la-concurrence-review-acquisition-sfr-altice-france",
@@ -10730,6 +10731,63 @@
         "published_on": "2026-07-15",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://static.s-sfr.fr/AlticeFrance/investors/financial-documentation/Altice-France-SAS-FY-2025-Consolidated-Financial-Statements.pdf",
+        "title": "Comptes consolidés 2025 d’Altice France",
+        "published_on": "2026-04-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q132862493",
+    "to": "Q20967159",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://static.s-sfr.fr/AlticeFrance/investors/financial-documentation/Altice-France-SAS-FY-2025-Consolidated-Financial-Statements.pdf",
+        "title": "Comptes consolidés 2025 d’Altice France",
+        "published_on": "2026-04-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q20967159",
+    "to": "Q3547290",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://static.s-sfr.fr/AlticeFrance/investors/financial-documentation/Altice-France-SAS-FY-2025-Consolidated-Financial-Statements.pdf",
+        "title": "Comptes consolidés 2025 d’Altice France",
+        "published_on": "2026-04-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q20967159",
+    "to": "Q21007923",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://static.s-sfr.fr/AlticeFrance/investors/financial-documentation/Altice-France-SAS-FY-2025-Consolidated-Financial-Statements.pdf",
+        "title": "Comptes consolidés 2025 d’Altice France",
+        "published_on": "2026-04-29",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
       }
     ]
   }
