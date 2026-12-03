@@ -4565,5 +4565,24 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q125729692",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q3090513",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 80,
+    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+    "checked_on": "2026-12-03"
   }
 ]
