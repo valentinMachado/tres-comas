@@ -1929,7 +1929,8 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "share_pct": 100,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
     "checked_on": "2026-12-03"
   },
   {
@@ -1946,7 +1947,8 @@
     "to": "Q3777384",
     "kind": "owns",
     "status": "confirmed",
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "share_pct": 15.92,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
     "checked_on": "2026-12-03"
   },
   {
@@ -1954,7 +1956,8 @@
     "to": "Q123631903",
     "kind": "owns",
     "status": "confirmed",
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "share_pct": 19.17,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
     "checked_on": "2026-12-03"
   },
   {
@@ -1962,7 +1965,8 @@
     "to": "Q1490400",
     "kind": "owns",
     "status": "confirmed",
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+    "share_pct": 13.38,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
     "checked_on": "2026-12-03"
   },
   {
@@ -2371,6 +2375,79 @@
   {
     "from": "Q2663746",
     "to": "Q117884417",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q62018834",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q3047660",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q4633317",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q1947354",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q4818623",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q5516982",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q5582745",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q3339156",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q7863762",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1127887",
+    "to": "Q183412",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
