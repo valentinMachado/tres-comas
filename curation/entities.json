@@ -1102,5 +1102,25 @@
   {
     "ref": "Q125660185",
     "category": "luxury"
+  },
+  {
+    "ref": "Q1810082",
+    "category": "media"
+  },
+  {
+    "ref": "Q19509",
+    "category": "sport"
+  },
+  {
+    "ref": "Q16544736",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q2990078",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q131904497",
+    "category": "media"
   }
 ]
