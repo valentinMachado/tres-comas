@@ -990,5 +990,9 @@
     "kind": "club",
     "label": "Paris FC",
     "category": "sport"
+  },
+  {
+    "ref": "Q980908",
+    "category": "wine"
   }
 ]

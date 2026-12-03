@@ -4779,5 +4779,28 @@
     "start_on": "2024-11-29",
     "source_url": "https://www.lemonde.fr/sport/article/2025/02/12/le-paris-fc-a-trouve-son-ecrin-pour-une-nouvelle-ere-et-demenagera-au-stade-jean-bouin-la-saison-prochaine_6544059_3242.html",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q980908",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.lvmh.com/fr/nos-maisons/vins-spiritueux/mercier",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q53472173",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1137991",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
