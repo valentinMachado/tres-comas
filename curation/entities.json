@@ -836,5 +836,73 @@
   {
     "ref": "Q106830328",
     "category": "luxury"
+  },
+  {
+    "ref": "Q1066858",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q752515",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q2961620",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q3086862",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q645984",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q691958",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q3427299",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q189601",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q2408041",
+    "category": "retail"
+  },
+  {
+    "ref": "Q1200698",
+    "category": "retail"
+  },
+  {
+    "ref": "Q1583780",
+    "category": "retail"
+  },
+  {
+    "ref": "Q5204929",
+    "category": "retail"
+  },
+  {
+    "ref": "Q2932911",
+    "category": "food"
+  },
+  {
+    "ref": "Q4045977",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q115030442",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q26196912",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q3107740",
+    "category": "prestige"
   }
 ]
