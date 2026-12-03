@@ -9273,5 +9273,64 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q134696113",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/589023/un-pari-discret-de-xavier-niel-dans-les-telecoms-commence-a-lui-rapporter-gros-cela-tombe-a-pic-pour-le-rachat-de-sfr",
+        "title": "Univers Freebox",
+        "published_on": "2025-12-03",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.universfreebox.com/article/11910/Xavier-Niel-mis-a-l-honneur-dans-l-Express",
+        "title": "Univers Freebox",
+        "published_on": "2010-09-25",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q134696190",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/591483/xavier-niel-et-son-fils-lancent-en-douceur-deux-clubs-daffaires-a-paris",
+        "title": "Univers Freebox",
+        "published_on": "2026-02-13",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.universfreebox.com/article/11910/Xavier-Niel-mis-a-l-honneur-dans-l-Express",
+        "title": "Univers Freebox",
+        "published_on": "2010-09-25",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q134696113",
+    "to": "Q134696190",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/11910/Xavier-Niel-mis-a-l-honneur-dans-l-Express",
+        "title": "Univers Freebox",
+        "published_on": "2010-09-25",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
