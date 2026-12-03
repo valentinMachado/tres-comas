@@ -2671,5 +2671,125 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q721491",
+    "to": "Q120644392",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q131508357",
+    "to": "Q120644392",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q721491",
+    "to": "Q3571729",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q131508357",
+    "to": "Q3571729",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q721491",
+    "to": "Q33221392",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q131508357",
+    "to": "Q33221392",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q721491",
+    "to": "Q120644319",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q131508357",
+    "to": "Q120644319",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q33221392",
+    "to": "Q120644319",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q33221392",
+    "to": "Q120644392",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q120644392",
+    "to": "Q120644319",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3571729",
+    "to": "Q33221392",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3571729",
+    "to": "Q120644319",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3571729",
+    "to": "Q120644392",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q721491",
+    "to": "Q131508357",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+    "checked_on": "2026-12-03"
   }
 ]
