@@ -5,12 +5,18 @@ import { quizDatabase } from "../helpers/quiz.js";
 
 const db = quizDatabase();
 db.exec(`
-  INSERT INTO fortune_estimate (fortune_id, ranking, year, amount_eur, amount_usd, rank, source_url, checked_on) VALUES
-    (1, 'challenges', 2025, 90000000000, NULL, 1, 'https://example.org/2025', '2025-07-01'),
-    (1, 'challenges', 2026, 100000000000, NULL, 1, 'https://example.org/2026', '2026-07-01'),
-    (1, 'forbes', 2026, NULL, 171000000000, 7, 'https://example.org/forbes', '2026-03-10'),
-    (3, 'challenges', 2026, NULL, NULL, 23, 'https://example.org/fiche', '2026-07-06'),
-    (3, 'forbes', 2026, NULL, 7300000000, 528, 'https://example.org/forbes', '2026-03-10');
+  INSERT INTO fortune_estimate (id, fortune_id, ranking, year, amount_eur, amount_usd, rank) VALUES
+    (1, 1, 'challenges', 2025, 90000000000, NULL, 1),
+    (2, 1, 'challenges', 2026, 100000000000, NULL, 1),
+    (3, 1, 'forbes', 2026, NULL, 171000000000, 7),
+    (4, 3, 'challenges', 2026, NULL, NULL, 23),
+    (5, 3, 'forbes', 2026, NULL, 7300000000, 528);
+  INSERT INTO source (estimate_id, position, url, checked_on, establishes) VALUES
+    (1, 1, 'https://example.org/2025', '2025-07-01', '["fact","amount_eur","rank"]'),
+    (2, 1, 'https://example.org/2026', '2026-07-01', '["fact","amount_eur"]'),
+    (3, 1, 'https://example.org/forbes', '2026-03-10', '["fact","amount_usd","rank"]'),
+    (4, 1, 'https://example.org/fiche', '2026-07-06', '["fact","rank"]'),
+    (5, 1, 'https://example.org/forbes', '2026-03-10', '["fact","amount_usd","rank"]');
 `);
 const constellation = createConstellation(db);
 after(() => db.close());
@@ -37,8 +43,7 @@ test("the overview is every fortune, in the order of their labels", () => {
   );
   for (const node of nodes) {
     assert.equal(typeof node.fortune.label, "string");
-    assert.equal(typeof node.fortune.source_url, "string");
-    assert.equal(typeof node.fortune.checked_on, "string");
+    assert.equal(node.fortune.sources.length, 1);
   }
 });
 
@@ -49,7 +54,7 @@ test("a fortune counts the possessions its constellation shows, minority shares 
   assert.deepEqual(counts, { Q1: 3, Q2: 1, Q3: 2, Q4: 3, Q5: 1 });
 });
 
-test("a fortune carries its latest estimate, with its source", () => {
+test("a fortune carries its latest estimate, with its sources, and only what they establish", () => {
   const byRef = new Map(
     constellation.overview().nodes.map((n) => [n.ref, n.fortune]),
   );
@@ -58,9 +63,16 @@ test("a fortune carries its latest estimate, with its source", () => {
     year: 2026,
     amount_eur: 100000000000,
     amount_usd: null,
-    rank: 1,
-    source_url: "https://example.org/2026",
-    checked_on: "2026-07-01",
+    rank: null,
+    sources: [
+      {
+        url: "https://example.org/2026",
+        title: null,
+        published_on: null,
+        checked_on: "2026-07-01",
+        establishes: ["fact", "amount_eur"],
+      },
+    ],
   });
   assert.equal(byRef.get("Q2").estimate, null);
   assert.equal(byRef.get("Q5").foreign, true);
@@ -87,8 +99,11 @@ test("a candidate or an ended edge never leaves the server", () => {
   assert.ok(!nodesOf("Q3").includes("Q19"), "ended");
   for (const ref of ["Q1", "Q2", "Q3", "Q4", "Q5"]) {
     for (const edge of constellation.fortune(ref).edges) {
-      assert.match(edge.source_url, /^https:/);
-      assert.match(edge.checked_on, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(edge.sources.some((s) => s.establishes.includes("fact")));
+      for (const source of edge.sources) {
+        assert.match(source.url, /^https:/);
+        assert.match(source.checked_on, /^\d{4}-\d{2}-\d{2}$/);
+      }
     }
   }
 });
@@ -112,8 +127,15 @@ test("a possession shared with another fortune links the two, with its share", (
     share_pct: 49,
     controls: false,
     start_on: null,
-    source_url: "https://example.org/article",
-    checked_on: "2026-12-01",
+    sources: [
+      {
+        url: "https://example.org/article",
+        title: null,
+        published_on: null,
+        checked_on: "2026-12-01",
+        establishes: ["fact", "share_pct"],
+      },
+    ],
   });
   assert.ok(nodesOf("Q5").includes("Q4"), "and the other way round");
 });

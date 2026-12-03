@@ -57,14 +57,25 @@ function world() {
   ];
 }
 
+/**
+ * What a decision of that status carries: a source when confirmed, a date
+ * when rejected.
+ *
+ * @param {string} status
+ */
+function decided(status) {
+  return status === "confirmed"
+    ? { sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }] }
+    : { checked_on: DAY };
+}
+
 function curation(overrides = {}) {
   return {
     fortunes: [
       {
         entity: "Q1",
         label: "Famille Fortune",
-        source_url: SOURCE,
-        checked_on: DAY,
+        sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
       },
     ],
     entities: [],
@@ -134,8 +145,7 @@ test("a confirmed member of a fortune seeds the full depth, as the fortune does"
     to,
     kind: "member_of",
     status,
-    source_url: SOURCE,
-    checked_on: DAY,
+    ...decided(status),
   });
   const seeds = seedsOf(
     curation({
@@ -143,8 +153,7 @@ test("a confirmed member of a fortune seeds the full depth, as the fortune does"
         {
           entity: "famille-x",
           label: "Famille X",
-          source_url: SOURCE,
-          checked_on: DAY,
+          sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
         },
       ],
       entities: [{ ref: "famille-x", kind: "family", label: "X" }],
@@ -169,8 +178,7 @@ test("a confirmed ownership seeds its holding one level less, from a slug too", 
     to,
     kind: "owns",
     status,
-    source_url: SOURCE,
-    checked_on: DAY,
+    ...decided(status),
   });
   const seeds = seedsOf(
     curation({
@@ -178,8 +186,7 @@ test("a confirmed ownership seeds its holding one level less, from a slug too", 
         {
           entity: "famille-x",
           label: "Famille X",
-          source_url: SOURCE,
-          checked_on: DAY,
+          sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
         },
       ],
       entities: [
@@ -216,8 +223,7 @@ test("discover follows an ownership confirmed by hand, never a rejected one", as
           to: "Q50",
           kind: "owns",
           status: "confirmed",
-          source_url: SOURCE,
-          checked_on: DAY,
+          sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
         },
         {
           from: "Q2",
@@ -310,8 +316,13 @@ test("a decided edge is never changed by the crawl, nor proposed again", async (
         status: "confirmed",
         controls: true,
         share_pct: 100,
-        source_url: SOURCE,
-        checked_on: DAY,
+        sources: [
+          {
+            url: SOURCE,
+            checked_on: DAY,
+            establishes: ["fact", "controls", "share_pct"],
+          },
+        ],
       },
     ],
   });

@@ -1,7 +1,7 @@
 /**
  * Importing `curation/` into SQLite: the only place an edge becomes
- * confirmed or rejected, and the only writer of `entity.category`, `fortune`
- * and `fortune_estimate`; it also removes the images the curation excludes. After an import the database says exactly what the
+ * confirmed or rejected, and the only writer of `entity.category`, `fortune`,
+ * `fortune_estimate` and `source`; it also removes the images the curation excludes. After an import the database says exactly what the
  * files say: a decision removed from `edges.json` puts its edge back among
  * the candidates, a fortune removed from `fortunes.json` is no longer one.
  * Run by the crawl at the end of every pass, and by the review CLI.
@@ -84,8 +84,10 @@ export function importCuration(db, curation) {
     writeEntities(db, curation.entities);
     removeExcludedImages(db, curation);
     const idOf = resolver(db, errors);
-    writeFortunes(db, curation, idOf);
-    const counts = writeEdges(db, curation.edges, idOf);
+    db.exec("DELETE FROM source");
+    const writeSources = sourceWriter(db);
+    writeFortunes(db, curation, idOf, writeSources);
+    const counts = writeEdges(db, curation.edges, idOf, writeSources);
     if (errors.length > 0) throw curationError(errors);
     db.exec("COMMIT");
     return {
@@ -190,48 +192,79 @@ function resolver(db, errors) {
 }
 
 /**
+ * Writes the sources of one fact, in their order.
+ *
+ * @callback SourceWriter
+ * @param {"edge_id" | "fortune_id" | "estimate_id"} column The fact's table.
+ * @param {number | bigint} id The fact's row.
+ * @param {ReadonlyArray<import("../shared/sources.js").Source>} sources
+ */
+
+/**
+ * @param {import("node:sqlite").DatabaseSync} db
+ * @returns {SourceWriter}
+ */
+function sourceWriter(db) {
+  const inserts = Object.fromEntries(
+    ["edge_id", "fortune_id", "estimate_id"].map((column) => [
+      column,
+      db.prepare(
+        `INSERT INTO source (${column}, position, url, title, published_on, checked_on, establishes)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      ),
+    ]),
+  );
+  return (column, id, sources) => {
+    sources.forEach((source, index) => {
+      inserts[column].run(
+        id,
+        index + 1,
+        source.url,
+        source.title ?? null,
+        source.published_on ?? null,
+        source.checked_on,
+        JSON.stringify(source.establishes),
+      );
+    });
+  };
+}
+
+/**
  * Replaces the fortunes and their estimates with the files'.
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {import("./files.js").Curation} curation
  * @param {(ref: string, at: string) => number | undefined} idOf
+ * @param {SourceWriter} writeSources
  */
-function writeFortunes(db, curation, idOf) {
+function writeFortunes(db, curation, idOf, writeSources) {
   db.exec("DELETE FROM fortune_estimate; DELETE FROM fortune");
   const fortune = db.prepare(
-    `INSERT INTO fortune (entity_id, label, is_foreign, source_url, checked_on)
-     VALUES (?, ?, ?, ?, ?)`,
+    `INSERT INTO fortune (entity_id, label, is_foreign) VALUES (?, ?, ?)`,
   );
   curation.fortunes.forEach((entry, index) => {
     const id = idOf(entry.entity, `fortunes.json[${index}]`);
     if (id === undefined) return;
-    fortune.run(
-      id,
-      entry.label,
-      entry.foreign ? 1 : 0,
-      entry.source_url,
-      entry.checked_on,
-    );
+    fortune.run(id, entry.label, entry.foreign ? 1 : 0);
+    writeSources("fortune_id", id, entry.sources);
   });
   const estimate = db.prepare(
     `INSERT INTO fortune_estimate
-       (fortune_id, ranking, year, amount_eur, amount_usd, rank, source_url,
-        checked_on)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+       (fortune_id, ranking, year, amount_eur, amount_usd, rank)
+     VALUES (?, ?, ?, ?, ?, ?)`,
   );
   curation.estimates.forEach((entry, index) => {
     const id = idOf(entry.fortune, `estimates.json[${index}]`);
     if (id === undefined) return;
-    estimate.run(
+    const row = estimate.run(
       id,
       entry.ranking,
       entry.year,
       entry.amount_eur ?? null,
       entry.amount_usd ?? null,
       entry.rank ?? null,
-      entry.source_url,
-      entry.checked_on,
     );
+    writeSources("estimate_id", row.lastInsertRowid, entry.sources);
   });
 }
 
@@ -244,11 +277,12 @@ function writeFortunes(db, curation, idOf) {
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {any[]} entries
  * @param {(ref: string, at: string) => number | undefined} idOf
+ * @param {SourceWriter} writeSources
  * @returns {{ confirmed: number, rejected: number }}
  */
-function writeEdges(db, entries, idOf) {
+function writeEdges(db, entries, idOf, writeSources) {
   db.exec(`
-    UPDATE edge SET status = 'candidate', controls = 0, source_url = NULL, checked_on = NULL
+    UPDATE edge SET status = 'candidate', controls = 0, checked_on = NULL
     WHERE origin = 'wikidata' AND status <> 'candidate';
     DELETE FROM edge WHERE origin = 'curation';
   `);
@@ -260,7 +294,7 @@ function writeEdges(db, entries, idOf) {
   );
   const update = db.prepare(
     `UPDATE edge SET status = ?, controls = ?, share_pct = ?, start_on = ?, end_on = ?,
-       source_url = ?, checked_on = ?
+       checked_on = ?
      WHERE id = ?`,
   );
   const counts = { confirmed: 0, rejected: 0 };
@@ -282,10 +316,10 @@ function writeEdges(db, entries, idOf) {
       merged.share_pct ?? null,
       merged.start_on ?? null,
       merged.end_on ?? null,
-      entry.source_url ?? null,
-      entry.checked_on,
+      entry.checked_on ?? null,
       row.id,
     );
+    if (entry.sources) writeSources("edge_id", row.id, entry.sources);
     counts[entry.status]++;
   });
   return counts;

@@ -188,14 +188,24 @@ test("the other way, the filters and the clue bear on the possessions offered", 
   assert.equal(quiz.poolSize({ guess: "possession", clue: "logo" }), 0);
 });
 
-test("the answer gives the fortune and the chain, each link sourced and dated", () => {
+/**
+ * A source of the test data, as the API sends it.
+ *
+ * @param {string} url
+ * @param {string} checked_on
+ * @param {string[]} establishes
+ */
+function sourceOf(url, checked_on, establishes) {
+  return { url, title: null, published_on: null, checked_on, establishes };
+}
+
+test("the answer gives the fortune and the chain, each link with its sources", () => {
   const answer = quiz.answer({ possession: "Q11" });
   assert.deepEqual(answer.fortune, {
     ref: "Q1",
     label: "Personne Un et sa famille",
     foreign: false,
-    source_url: "https://example.org/ranking",
-    checked_on: "2026-11-01",
+    sources: [sourceOf("https://example.org/ranking", "2026-11-01", ["fact"])],
   });
   assert.equal(answer.possession.label, "Le Quotidien");
   // The answer names the owners: its description is not masked.
@@ -211,8 +221,14 @@ test("the answer gives the fortune and the chain, each link sourced and dated", 
       share_pct: 100,
       controls: true,
       start_on: "2007",
-      source_url: "https://example.org/article",
-      checked_on: "2026-12-01",
+      sources: [
+        sourceOf("https://example.org/article", "2026-12-01", [
+          "fact",
+          "controls",
+          "share_pct",
+          "start_on",
+        ]),
+      ],
     },
     {
       from: { ref: "Q1", label: "Personne Un" },
@@ -221,10 +237,22 @@ test("the answer gives the fortune and the chain, each link sourced and dated", 
       share_pct: 48,
       controls: true,
       start_on: "1989",
-      source_url: "https://example.org/article",
-      checked_on: "2026-12-01",
+      sources: [
+        sourceOf("https://example.org/article", "2026-12-01", [
+          "fact",
+          "controls",
+          "start_on",
+        ]),
+        sourceOf("https://example.org/report", "2026-12-02", ["share_pct"]),
+      ],
     },
   ]);
+});
+
+test("a value no source establishes never reaches the player", () => {
+  const [link] = quiz.answer({ possession: "Q13" }).chain;
+  assert.equal(link.share_pct, null);
+  assert.equal(link.controls, true);
 });
 
 test("a relative's answer is the family, through the kinship edge", () => {
@@ -269,7 +297,10 @@ test("the catalog counts the askable possessions by category and by fortune", ()
 
 test("too few fortunes to offer four answers: no question", () => {
   const small = quizDatabase();
-  small.exec("DELETE FROM fortune WHERE entity_id IN (3, 4, 5)");
+  small.exec(`
+    DELETE FROM source WHERE fortune_id IN (3, 4, 5);
+    DELETE FROM fortune WHERE entity_id IN (3, 4, 5);
+  `);
   try {
     assert.equal(createQuiz(small).poolSize(), 0);
     assert.equal(createQuiz(small).poolSize({ guess: "possession" }), 0);
@@ -280,15 +311,16 @@ test("too few fortunes to offer four answers: no question", () => {
 
 test("a name giving its owner away is never shown in a question, either way", () => {
   const betrayed = quizDatabase();
-  const source = "'https://example.org/article', '2026-12-01'";
   betrayed.exec(`
     INSERT INTO entity (id, qid, kind, category, label, description) VALUES
       (22, 'Q22', 'person', 'family', 'Benjamin Quatre', 'héritier de Personne Quatre'),
       (23, 'Q23', 'company', 'industry', 'Groupe Quatre', NULL);
-    INSERT INTO edge (from_id, to_id, kind, share_pct, controls, start_on, end_on,
-                      status, origin, source_url, checked_on) VALUES
-      (4, 22, 'parent_of', NULL, 0, NULL, NULL, 'confirmed', 'curation', ${source}),
-      (4, 23, 'owns', 100, 1, NULL, NULL, 'confirmed', 'curation', ${source});
+    INSERT INTO edge (id, from_id, to_id, kind, share_pct, controls, status, origin) VALUES
+      (22, 4, 22, 'parent_of', NULL, 0, 'confirmed', 'curation'),
+      (23, 4, 23, 'owns', 100, 1, 'confirmed', 'curation');
+    INSERT INTO source (edge_id, position, url, checked_on, establishes) VALUES
+      (22, 1, 'https://example.org/article', '2026-12-01', '["fact"]'),
+      (23, 1, 'https://example.org/article', '2026-12-01', '["fact","controls","share_pct"]');
   `);
   try {
     const own = createQuiz(betrayed, { random: seededRandom() });

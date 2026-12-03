@@ -34,6 +34,14 @@ draws. In particular:
   the « voir dans les coulisses » link of the end screen and the way back
   to it; `prefers-reduced-motion` (the layout jumps to rest); a fortune's
   card with an amount in dollars (« Estimée à 9,8 Md$ (Forbes 2026, 353e) »).
+- Several sources per fact (`sourcesView`, `citeView` in `js/dom.js`):
+  the « [1][2] » after a value on the answer screen and in the panel of
+  « Les coulisses » (the `.cite` style), the list « Sources : [1] … ; [2] … »
+  wrapping on a phone, a lone source left unnumbered, a source's title and
+  publication date, the estimate's amount cited, and one « Allumer » button
+  per site of an edge's sources. The real database has a single source per
+  fact until the review adds more, and the demo data only one fact with two
+  (Holdingco's share), so the numbered form has not been drawn even once.
 - `npm run demo` was only queried with curl: its data has no image files, so
   no image is ever drawn, and its few possessions make short games.
 

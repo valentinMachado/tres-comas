@@ -1,5 +1,6 @@
-import { sourceSite } from "/shared/format.js";
+import { frenchDate, sourceSite } from "/shared/format.js";
 import { IMAGE_KINDS } from "/shared/image-kinds.js";
+import { citationsOf } from "/shared/sources.js";
 
 /** The namespace of SVG elements. */
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -48,7 +49,7 @@ function fill(element, attributes, children) {
       element.setAttribute(name, value === true ? "" : String(value));
     }
   }
-  for (const child of children.flat()) {
+  for (const child of children.flat(Infinity)) {
     if (child == null || child === false) continue;
     element.append(child instanceof Node ? child : String(child));
   }
@@ -72,9 +73,47 @@ export function outLink(url, text) {
   );
 }
 
-/** A source as a link named by its site. */
-export function sourceLink(url) {
-  return outLink(url, sourceSite(url) ?? url);
+/**
+ * The sources of a fact, numbered as the values cite them: each named by
+ * its title or its site, with when it was published and when it was checked.
+ * A lone source goes unnumbered, since it backs every value.
+ *
+ * @param {ReadonlyArray<import("/shared/sources.js").Source>} sources
+ * @param {string} [one] What comes before a lone source.
+ * @param {string} [many] What comes before several.
+ * @returns {HTMLElement}
+ */
+export function sourcesView(sources, one = "Source", many = `${one}s`) {
+  const numbered = sources.length > 1;
+  return h(
+    "span",
+    { class: "source" },
+    `${numbered ? many : one} : `,
+    sources.map((source, index) => [
+      index > 0 && " ; ",
+      numbered && `[${index + 1}] `,
+      outLink(source.url, source.title ?? sourceSite(source.url) ?? source.url),
+      source.published_on && `, ${frenchDate(source.published_on)}`,
+      `, vérifiée le ${frenchDate(source.checked_on)}`,
+    ]),
+  );
+}
+
+/**
+ * The numbers of the sources establishing a value, after it, as
+ * Wikipedia's « [1][2] »; nothing when the fact has a lone source.
+ *
+ * @param {ReadonlyArray<import("/shared/sources.js").Source>} sources
+ * @param {string} field `fact` or the value's field.
+ * @returns {HTMLElement | false}
+ */
+export function citeView(sources, field) {
+  if (sources.length < 2) return false;
+  const numbers = citationsOf(sources, field);
+  return (
+    numbers.length > 0 &&
+    h("sup", { class: "cite" }, numbers.map((n) => `[${n}]`).join(""))
+  );
 }
 
 /**

@@ -27,8 +27,7 @@ function curation(overrides = {}) {
       {
         entity: "Q1",
         label: "Famille Fortune",
-        source_url: SOURCE,
-        checked_on: DAY,
+        sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
       },
     ],
     entities: [],
@@ -41,7 +40,8 @@ function curation(overrides = {}) {
 const edgeRows = (db) =>
   db
     .prepare(
-      `SELECT from_id, to_id, kind, status, origin, controls, share_pct, source_url
+      `SELECT from_id, to_id, kind, status, origin, controls, share_pct,
+              (SELECT count(*) FROM source WHERE edge_id = edge.id) AS sources
        FROM edge ORDER BY from_id, to_id`,
     )
     .all()
@@ -73,8 +73,16 @@ test("decisions confirm and reject, keeping what Wikidata said otherwise", () =>
           kind: "owns",
           status: "confirmed",
           controls: true,
-          source_url: SOURCE,
-          checked_on: DAY,
+          sources: [
+            { url: SOURCE, checked_on: DAY, establishes: ["fact"] },
+            {
+              url: "https://www.example.org/report",
+              title: "Rapport annuel",
+              published_on: "2026-03",
+              checked_on: "2026-12-03",
+              establishes: ["controls"],
+            },
+          ],
         },
         // Written the other way round: still the one spouse edge.
         {
@@ -102,7 +110,7 @@ test("decisions confirm and reject, keeping what Wikidata said otherwise", () =>
       origin: "wikidata",
       controls: 1,
       share_pct: 60,
-      source_url: SOURCE,
+      sources: 2,
     },
     {
       from_id: 1,
@@ -112,7 +120,7 @@ test("decisions confirm and reject, keeping what Wikidata said otherwise", () =>
       origin: "wikidata",
       controls: 0,
       share_pct: null,
-      source_url: null,
+      sources: 0,
     },
     {
       from_id: 2,
@@ -122,9 +130,37 @@ test("decisions confirm and reject, keeping what Wikidata said otherwise", () =>
       origin: "wikidata",
       controls: 0,
       share_pct: null,
-      source_url: null,
+      sources: 0,
     },
   ]);
+  assert.deepEqual(
+    db
+      .prepare(
+        "SELECT position, url, title, published_on, checked_on, establishes FROM source ORDER BY edge_id, position",
+      )
+      .all()
+      .map((row) => ({ ...row }))
+      .slice(-2),
+    [
+      {
+        position: 1,
+        url: SOURCE,
+        title: null,
+        published_on: null,
+        checked_on: DAY,
+        establishes: '["fact"]',
+      },
+      {
+        position: 2,
+        url: "https://www.example.org/report",
+        title: "Rapport annuel",
+        published_on: "2026-03",
+        checked_on: "2026-12-03",
+        establishes: '["controls"]',
+      },
+    ],
+    "each source in its order, after the fortune's",
+  );
   const showable = db
     .prepare(`SELECT count(*) AS n FROM edge WHERE ${SHOWABLE_EDGE_SQL}`)
     .get();
@@ -139,8 +175,7 @@ test("the database ends as the files say: a removed decision is undone", () => {
     to: "Q1",
     kind: "member_of",
     status: "confirmed",
-    source_url: SOURCE,
-    checked_on: DAY,
+    sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
   };
   const family = {
     ref: "famille-fortune",
@@ -161,8 +196,13 @@ test("the database ends as the files say: a removed decision is undone", () => {
           kind: "owns",
           status: "confirmed",
           share_pct: 51,
-          source_url: SOURCE,
-          checked_on: DAY,
+          sources: [
+            {
+              url: SOURCE,
+              checked_on: DAY,
+              establishes: ["fact", "share_pct"],
+            },
+          ],
         },
         handmade,
       ],
@@ -172,8 +212,13 @@ test("the database ends as the files say: a removed decision is undone", () => {
           ranking: "challenges",
           year: 2026,
           amount_eur: 1000000000,
-          source_url: SOURCE,
-          checked_on: DAY,
+          sources: [
+            {
+              url: SOURCE,
+              checked_on: DAY,
+              establishes: ["fact", "amount_eur"],
+            },
+          ],
         },
         {
           fortune: "Q1",
@@ -181,8 +226,13 @@ test("the database ends as the files say: a removed decision is undone", () => {
           year: 2026,
           amount_usd: 1200000000,
           rank: 900,
-          source_url: SOURCE,
-          checked_on: DAY,
+          sources: [
+            {
+              url: SOURCE,
+              checked_on: DAY,
+              establishes: ["fact", "amount_usd", "rank"],
+            },
+          ],
         },
       ],
     }),
@@ -226,6 +276,11 @@ test("the database ends as the files say: a removed decision is undone", () => {
   assert.equal(
     db.prepare("SELECT count(*) AS n FROM fortune_estimate").get().n,
     0,
+  );
+  assert.equal(
+    db.prepare("SELECT count(*) AS n FROM source").get().n,
+    0,
+    "and every source with them",
   );
   db.close();
 });

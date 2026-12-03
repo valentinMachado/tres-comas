@@ -6,10 +6,30 @@ answers JSON, reads only the database (CLAUDE.md rule 5) and is never cached
 (`cache-control: no-store`). Without a database, each answers
 `503 { "error": "no-database" }`.
 
-Only what may be shown leaves the server: confirmed edges with their source
-and date (`SHOWABLE_EDGE_SQL`), images with their licence
+Only what may be shown leaves the server: confirmed edges with a source of
+the fact (`SHOWABLE_EDGE_SQL`), images with their licence
 (`SERVABLE_IMAGE_SQL`). A candidate edge is never sent; it only keeps a
 fortune it links from being offered as a wrong answer.
+
+## Sources
+
+Every fact sent (a fortune, an estimate, an edge) carries `sources`, in the
+order `curation/` lists them, the first cited as [1]:
+
+```json
+{
+  "url": "https://example.org/article",
+  "title": "Le Quotidien",
+  "published_on": "2014-05",
+  "checked_on": "2026-12-01",
+  "establishes": ["fact", "share_pct"]
+}
+```
+
+`establishes` names `fact` (the fact itself) and the fields of the fact the
+source states (`src/shared/sources.js`); `title` and `published_on` are null
+when not entered. A value no source establishes is sent as null (`controls`
+as false): a share Wikidata gave and nobody sourced never reaches a player.
 
 The draw follows `management/design-donnees.md` § « Tirer une question »; the
 code is `src/server/quiz.js`, the walk up the graph `src/shared/ownership.js`.
@@ -150,8 +170,15 @@ The answer to a question, after the player has chosen:
     "ref": "Q1",
     "label": "Personne Un et sa famille",
     "foreign": false,
-    "source_url": "https://example.org/ranking",
-    "checked_on": "2026-11-01"
+    "sources": [
+      {
+        "url": "https://example.org/ranking",
+        "title": null,
+        "published_on": null,
+        "checked_on": "2026-11-01",
+        "establishes": ["fact"]
+      }
+    ]
   },
   "chain": [
     {
@@ -161,15 +188,29 @@ The answer to a question, after the player has chosen:
       "share_pct": 100,
       "controls": true,
       "start_on": "2007",
-      "source_url": "https://example.org/article",
-      "checked_on": "2026-12-01"
+      "sources": [
+        {
+          "url": "https://example.org/article",
+          "title": null,
+          "published_on": null,
+          "checked_on": "2026-12-01",
+          "establishes": ["fact", "controls", "start_on"]
+        },
+        {
+          "url": "https://example.org/report",
+          "title": "Rapport annuel 2025",
+          "published_on": "2026-03",
+          "checked_on": "2026-12-02",
+          "establishes": ["share_pct"]
+        }
+      ]
     }
   ]
 }
 ```
 
 The possession comes in full, unmasked. `chain` goes from the possession up to
-the fortune, each link with its source and the date it was checked. Neither
+the fortune, each link with its sources. Neither
 parameter answers 400; a possession that cannot be asked about (unknown,
 without a category, ambiguous) answers 404.
 
@@ -198,11 +239,25 @@ order of their labels.
           "amount_eur": 100000000000,
           "amount_usd": null,
           "rank": 1,
-          "source_url": "https://example.org/2026",
-          "checked_on": "2026-07-01"
+          "sources": [
+            {
+              "url": "https://example.org/2026",
+              "title": null,
+              "published_on": null,
+              "checked_on": "2026-07-01",
+              "establishes": ["fact", "amount_eur", "rank"]
+            }
+          ]
         },
-        "source_url": "https://example.org/ranking",
-        "checked_on": "2026-11-01"
+        "sources": [
+          {
+            "url": "https://example.org/ranking",
+            "title": null,
+            "published_on": null,
+            "checked_on": "2026-11-01",
+            "establishes": ["fact"]
+          }
+        ]
       }
     }
   ]
@@ -215,7 +270,7 @@ order of their labels.
 - **`possessions`** counts the things with a category in the fortune's
   constellation (below), minority shares included.
 - **`estimate`** is the fortune's latest (`fortune_estimate`, the highest
-  year), with its source; null when none was entered. Of a year's rankings,
+  year), with its sources; null when none was entered. Of a year's rankings,
   one with an amount in euros comes first, then one in dollars
   (`amount_usd`, as read, never converted), then one with a rank only.
 
@@ -236,8 +291,15 @@ between them.
       "share_pct": 49,
       "controls": false,
       "start_on": null,
-      "source_url": "https://example.org/article",
-      "checked_on": "2026-12-01"
+      "sources": [
+        {
+          "url": "https://example.org/article",
+          "title": null,
+          "published_on": null,
+          "checked_on": "2026-12-01",
+          "establishes": ["fact", "share_pct"]
+        }
+      ]
     }
   ]
 }

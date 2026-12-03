@@ -1,5 +1,6 @@
 import { SERVABLE_IMAGE_SQL, SHOWABLE_EDGE_SQL } from "../db/showable.js";
 import { IMAGE_KINDS } from "../shared/image-kinds.js";
+import { sourcedValue } from "../shared/sources.js";
 
 /**
  * The graph as the server reads it, for the quiz and the constellation
@@ -18,6 +19,8 @@ import { IMAGE_KINDS } from "../shared/image-kinds.js";
  * @property {string} commons_url Its page on Commons, which carries the licence.
  */
 
+/** @typedef {import("../shared/sources.js").Source} Source */
+
 /**
  * The database's graph as it is now.
  *
@@ -26,13 +29,15 @@ import { IMAGE_KINDS } from "../shared/image-kinds.js";
  *   category: string | null, label: string, description: string | null }>}
  *   entities By id.
  * @property {Map<number, { entity_id: number, label: string,
- *   is_foreign: number, source_url: string, checked_on: string }>} fortunes
- *   By entity id, in the order of their labels.
- * @property {Array<{ from: number, to: number, kind: string, controls: number,
- *   share_pct: number | null, start_on: string | null, source_url: string | null,
- *   checked_on: string | null, showable: number }>} edges The current edges
- *   not rejected, candidates included (they keep a fortune from being a wrong
+ *   is_foreign: number, sources: Source[] }>} fortunes By entity id, in the
+ *   order of their labels.
+ * @property {Array<{ id: number, from: number, to: number, kind: string,
+ *   controls: number, share_pct: number | null, start_on: string | null,
+ *   sources: Source[], showable: number }>} edges The current edges not
+ *   rejected, candidates included (they keep a fortune from being a wrong
  *   answer), each saying whether it may be shown.
+ * @property {Map<number, Source[]>} estimateSources The sources of each
+ *   `fortune_estimate`, by its id.
  * @property {Map<number, Map<string, { file: string, commons_url: string,
  *   license: string, author: string | null }>>} images The servable images,
  *   by entity id and kind.
@@ -51,13 +56,18 @@ export function createGraphReader(db) {
     "SELECT id, coalesce(qid, slug) AS ref, kind, category, label, description FROM entity",
   );
   const fortunesQuery = db.prepare(
-    "SELECT entity_id, label, is_foreign, source_url, checked_on FROM fortune ORDER BY label",
+    "SELECT entity_id, label, is_foreign FROM fortune ORDER BY label",
   );
   // A rejected edge links nothing; an ended one no longer holds.
   const edgesQuery = db.prepare(
-    `SELECT from_id AS "from", to_id AS "to", kind, controls, share_pct,
-            start_on, source_url, checked_on, (${SHOWABLE_EDGE_SQL}) AS showable
+    `SELECT id, from_id AS "from", to_id AS "to", kind, controls, share_pct,
+            start_on, (${SHOWABLE_EDGE_SQL}) AS showable
      FROM edge WHERE status <> 'rejected' AND end_on IS NULL ORDER BY id`,
+  );
+  const sourcesQuery = db.prepare(
+    `SELECT edge_id, fortune_id, estimate_id, url, title, published_on,
+            checked_on, establishes
+     FROM source ORDER BY position`,
   );
   const imagesQuery = db.prepare(
     `SELECT entity_id, kind, file, commons_url, license, author FROM image
@@ -65,7 +75,36 @@ export function createGraphReader(db) {
   );
 
   return function read() {
-    const fortunes = new Map(fortunesQuery.all().map((f) => [f.entity_id, f]));
+    /** @type {Record<"edge_id" | "fortune_id" | "estimate_id", Map<number, Source[]>>} */
+    const sources = {
+      edge_id: new Map(),
+      fortune_id: new Map(),
+      estimate_id: new Map(),
+    };
+    for (const row of sourcesQuery.all()) {
+      const column = /** @type {const} */ ([
+        "edge_id",
+        "fortune_id",
+        "estimate_id",
+      ]).find((c) => row[c] != null);
+      const list = sources[column].get(row[column]) ?? [];
+      list.push({
+        url: row.url,
+        title: row.title,
+        published_on: row.published_on,
+        checked_on: row.checked_on,
+        establishes: JSON.parse(row.establishes),
+      });
+      sources[column].set(row[column], list);
+    }
+    const fortunes = new Map(
+      fortunesQuery
+        .all()
+        .map((f) => [
+          f.entity_id,
+          { ...f, sources: sources.fortune_id.get(f.entity_id) ?? [] },
+        ]),
+    );
     /** @type {Graph["images"]} */
     const images = new Map();
     for (const image of imagesQuery.all()) {
@@ -75,10 +114,33 @@ export function createGraphReader(db) {
     return /** @type {Graph} */ ({
       entities: new Map(entitiesQuery.all().map((e) => [e.id, e])),
       fortunes,
-      edges: edgesQuery.all(),
+      edges: edgesQuery
+        .all()
+        .map((e) => ({ ...e, sources: sources.edge_id.get(e.id) ?? [] })),
+      estimateSources: sources.estimate_id,
       images,
       isFortune: (id) => fortunes.has(id),
     });
+  };
+}
+
+/**
+ * What a player may read of an edge: its kind, and each value with a source
+ * that establishes it (a share kept from Wikidata is null), with its
+ * sources. The quiz's chain and the constellation send it alike.
+ *
+ * @param {Graph["edges"][number]} edge
+ * @returns {{ kind: string, share_pct: number | null, controls: boolean,
+ *   start_on: string | null, sources: Source[] }}
+ */
+export function sourcedEdge(edge) {
+  const { sources } = edge;
+  return {
+    kind: edge.kind,
+    share_pct: sourcedValue(sources, "share_pct", edge.share_pct),
+    controls: sourcedValue(sources, "controls", edge.controls === 1) ?? false,
+    start_on: sourcedValue(sources, "start_on", edge.start_on),
+    sources,
   };
 }
 

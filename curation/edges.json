@@ -4,48 +4,78 @@
     "to": "famille-hermes",
     "kind": "member_of",
     "status": "confirmed",
-    "source_url": "https://www.challenges.fr/classements/fortune/famille-hermes_26534",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-hermes_26534",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q557074",
     "to": "famille-wertheimer",
     "kind": "member_of",
     "status": "confirmed",
-    "source_url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q732167",
     "to": "famille-wertheimer",
     "kind": "member_of",
     "status": "confirmed",
-    "source_url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3219157",
     "to": "famille-dassault",
     "kind": "member_of",
     "status": "confirmed",
-    "source_url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q17434850",
     "to": "famille-dassault",
     "kind": "member_of",
     "status": "confirmed",
-    "source_url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q11984920",
     "to": "famille-dassault",
     "kind": "member_of",
     "status": "confirmed",
-    "source_url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q32055",
@@ -53,8 +83,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307616509_20260302.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307616509_20260302.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1451167",
@@ -62,8 +97,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "famille-hermes",
@@ -71,8 +111,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "famille-dassault",
@@ -80,8 +125,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/07/Extract-of-the-corporate-governance-report-in-relation-to-the-compliance-with-parity-rules.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/07/Extract-of-the-corporate-governance-report-in-relation-to-the-compliance-with-parity-rules.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "famille-wertheimer",
@@ -89,16 +139,26 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1415359",
     "to": "famille-mulliez",
     "kind": "member_of",
     "status": "confirmed",
-    "source_url": "https://www.challenges.fr/classements/fortune/gerard-mulliez-et-sa-famille_26540",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/gerard-mulliez-et-sa-famille_26540",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "famille-mulliez",
@@ -106,8 +166,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1434948",
@@ -116,8 +181,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 67.31,
-    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q460487",
@@ -126,8 +196,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q460487",
@@ -136,8 +211,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q460487",
@@ -145,8 +225,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 27,
-    "source_url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1434948",
@@ -154,8 +239,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://dassault.fr/organigramme",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://dassault.fr/organigramme",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1434948",
@@ -163,8 +253,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://dassault.fr/organigramme",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://dassault.fr/organigramme",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1434948",
@@ -172,8 +267,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://dassault.fr/organigramme",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://dassault.fr/organigramme",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1434948",
@@ -181,8 +281,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://dassault.fr/organigramme",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://dassault.fr/organigramme",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1434948",
@@ -191,8 +296,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2004",
-    "source_url": "https://www.senat.fr/rap/r21-593-1/r21-593-115.html",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.senat.fr/rap/r21-593-1/r21-593-115.html",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -200,8 +310,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -209,8 +324,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -218,8 +338,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -227,8 +352,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -236,8 +366,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -245,8 +380,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -254,8 +394,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -263,8 +408,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -272,8 +422,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -281,8 +436,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -290,8 +450,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -299,8 +464,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.3ds.com/fr/products",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.3ds.com/fr/products",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q70442343",
@@ -308,8 +478,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://dassault.fr/filiale/groupe-figaro",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://dassault.fr/filiale/groupe-figaro",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q70442343",
@@ -317,8 +492,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://dassault.fr/filiale/groupe-figaro",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://dassault.fr/filiale/groupe-figaro",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q70442343",
@@ -326,8 +506,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://dassault.fr/filiale/groupe-figaro",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://dassault.fr/filiale/groupe-figaro",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2931134",
@@ -335,8 +520,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.ccmbenchmark.com/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.ccmbenchmark.com/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1172038",
@@ -380,8 +570,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "1996",
-    "source_url": "https://www.theartnewspaper.com/2025/09/23/fashion-vintage-how-two-historic-bordeaux-vineyards-have-been-restored-to-former-glory-under-chanels-ownership",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.theartnewspaper.com/2025/09/23/fashion-vintage-how-two-historic-bordeaux-vineyards-have-been-restored-to-former-glory-under-chanels-ownership",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q218115",
@@ -390,8 +585,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "1994",
-    "source_url": "https://www.theartnewspaper.com/2025/09/23/fashion-vintage-how-two-historic-bordeaux-vineyards-have-been-restored-to-former-glory-under-chanels-ownership",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.theartnewspaper.com/2025/09/23/fashion-vintage-how-two-historic-bordeaux-vineyards-have-been-restored-to-former-glory-under-chanels-ownership",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q218115",
@@ -400,8 +600,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "1996",
-    "source_url": "https://fashionunited.fr/actualite/mode/ce-qu-il-faut-savoir-sur-eres/2021122328648",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://fashionunited.fr/actualite/mode/ce-qu-il-faut-savoir-sur-eres/2021122328648",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q743182",
@@ -409,8 +614,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.adeo.com/wp-content/uploads/2026/04/40-ans-de-lactionnariat-salarie.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.adeo.com/wp-content/uploads/2026/04/40-ans-de-lactionnariat-salarie.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q743182",
@@ -418,8 +628,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q743182",
@@ -427,8 +642,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q743182",
@@ -436,16 +656,26 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q743182",
     "to": "Q57593821",
     "kind": "owns",
     "status": "confirmed",
-    "source_url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q743182",
@@ -474,8 +704,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2941497",
@@ -483,8 +718,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2941497",
@@ -492,8 +732,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2941497",
@@ -529,8 +774,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 49.9,
-    "source_url": "https://newsroom-en.groupebpce.fr/assets/20230522-pr-oney-nomination-pdf-d4e3-53927.html?dl=1",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://newsroom-en.groupebpce.fr/assets/20230522-pr-oney-nomination-pdf-d4e3-53927.html?dl=1",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q758603",
@@ -538,8 +788,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.retaildetail.eu/news/food/auchans-chronodrive-teams-up-with-amazon-for-same-day-delivery/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.retaildetail.eu/news/food/auchans-chronodrive-teams-up-with-amazon-for-same-day-delivery/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q758603",
@@ -603,8 +858,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q509349",
@@ -612,8 +872,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q509349",
@@ -621,8 +886,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q509349",
@@ -630,8 +900,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q509349",
@@ -716,8 +991,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2826408",
@@ -725,8 +1005,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2826408",
@@ -734,8 +1019,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2826408",
@@ -743,8 +1033,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.franchise-magazine.com/franchise/franchise-flunch",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.franchise-magazine.com/franchise/franchise-flunch",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q743182",
@@ -752,16 +1047,26 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.fashionnetwork.com/news/Grain-de-malice-l-affaire-est-conclue-entre-la-galaxie-mulliez-et-un-consortium-d-investisseurs,1529288.html",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Grain-de-malice-l-affaire-est-conclue-entre-la-galaxie-mulliez-et-un-consortium-d-investisseurs,1529288.html",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1415359",
     "to": "Q109657998",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2014/11/26/arnaud-mulliez-quitte-la-direction-d-auchan-france_4529751_3234.html",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2014/11/26/arnaud-mulliez-quitte-la-direction-d-auchan-france_4529751_3234.html",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3127207",
@@ -783,8 +1088,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://sustainability.decathlon.com/passion-sports-sports-passion",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://sustainability.decathlon.com/passion-sports-sports-passion",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q509349",
@@ -820,8 +1130,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lagazettefrance.fr/article/macopharma-innove-et-performe-sur-un-marche-de-niche",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.lagazettefrance.fr/article/macopharma-innove-et-performe-sur-un-marche-de-niche",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3438372",
@@ -830,8 +1145,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 73,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -839,8 +1159,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 10.27,
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -848,8 +1173,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.themedialeader.com/cma-media-met-en-vente-les-bfm-locales-dans-un-plan-deconomies-de-20-millions-deuros/",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/cma-media-met-en-vente-les-bfm-locales-dans-un-plan-deconomies-de-20-millions-deuros/",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q135434861",
@@ -858,8 +1188,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2024-07",
-    "source_url": "https://www.cmacgm-group.com/en/news-media/2024-annual-financial-results",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/news-media/2024-annual-financial-results",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q135434861",
@@ -868,8 +1203,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2025-09-12",
-    "source_url": "https://www.cmacgm-group.com/en/news-media/cma-media-finalise-lacquisition-de-brut",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/news-media/cma-media-finalise-lacquisition-de-brut",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q135434861",
@@ -878,8 +1218,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2025-10",
-    "source_url": "https://www.cmacgm-group.com/en/news-media/annual-financial-results-2025",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/news-media/annual-financial-results-2025",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -887,8 +1232,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3339193",
@@ -896,8 +1246,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3339193",
@@ -905,8 +1260,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3339193",
@@ -914,8 +1274,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3339193",
@@ -923,8 +1288,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3339193",
@@ -932,8 +1302,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -985,8 +1360,13 @@
     "controls": true,
     "share_pct": 97.89,
     "start_on": "2019-04",
-    "source_url": "https://cmacgm-group.com/en/news-media/cma-cgm-successfully-completes-its-public-tender-offer-acquire-ceva-logistics-and",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://cmacgm-group.com/en/news-media/cma-cgm-successfully-completes-its-public-tender-offer-acquire-ceva-logistics-and",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -996,8 +1376,13 @@
     "controls": true,
     "share_pct": 100,
     "start_on": "2024-02-29",
-    "source_url": "https://www.cmacgm-group.com/en/news-media/bollore-group-and-cma-cgm-group-announce-successful-sale-bollore-logistics",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/news-media/bollore-group-and-cma-cgm-group-announce-successful-sale-bollore-logistics",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -1006,8 +1391,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2022",
-    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -1016,8 +1406,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2021-02",
-    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -1026,8 +1421,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2005",
-    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1239,8 +1639,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1249,8 +1654,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1259,8 +1669,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1269,8 +1684,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1279,8 +1699,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1289,8 +1714,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1299,8 +1729,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1309,8 +1744,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1319,8 +1759,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1328,8 +1773,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1337,8 +1787,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1346,8 +1801,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1355,8 +1815,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1364,8 +1829,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1373,8 +1843,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 50,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2412906",
@@ -1382,8 +1857,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 50,
-    "source_url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117481",
@@ -1551,8 +2031,13 @@
     "to": "Q3438372",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.cmacgm-group.com/en/group/governance/rodolphe-saade",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/group/governance/rodolphe-saade",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q135434861",
@@ -1561,8 +2046,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2026",
-    "source_url": "https://fr.themedialeader.com/cma-media-camille-andrieu-imprime-son-empreinte/",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/cma-media-camille-andrieu-imprime-son-empreinte/",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -1571,8 +2061,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2005",
-    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q1023867",
@@ -1580,8 +2075,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q20967159",
@@ -1611,8 +2111,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 57.5,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3072532",
@@ -1621,8 +2126,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 71.1,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q721491",
@@ -1659,8 +2169,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1669,8 +2184,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 30.4,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1679,8 +2199,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 30.4,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1690,8 +2215,13 @@
     "controls": true,
     "share_pct": 30.4,
     "end_on": null,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1700,8 +2230,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 29.3,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1709,8 +2244,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1718,8 +2258,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1735,8 +2280,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -1745,8 +2295,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -1755,8 +2310,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -1765,8 +2325,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -1900,8 +2465,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.themedialeader.com/?p=207365",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/?p=207365",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q130745255",
@@ -1910,8 +2480,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66.3,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q130745255",
@@ -1920,8 +2495,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1127887",
@@ -1930,8 +2510,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1127887",
@@ -1939,8 +2524,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 9.91,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1127887",
@@ -1948,8 +2538,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 15.92,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1127887",
@@ -1957,8 +2552,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 19.17,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1127887",
@@ -1966,8 +2566,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 13.38,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q444172",
@@ -2073,8 +2678,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 18.4,
-    "source_url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2083,8 +2693,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2092,8 +2707,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2101,8 +2721,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2110,8 +2735,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2119,8 +2749,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2129,8 +2764,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2139,8 +2779,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2183,8 +2828,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2192,8 +2842,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2201,8 +2856,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2210,8 +2870,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2219,8 +2884,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2228,8 +2898,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2237,8 +2912,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2246,8 +2926,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2255,8 +2940,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2264,8 +2954,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2273,8 +2968,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2282,8 +2982,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2291,8 +2996,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2300,8 +3010,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2309,8 +3024,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2318,8 +3038,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2327,8 +3052,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2663746",
@@ -2386,8 +3116,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1127887",
@@ -2459,8 +3194,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1490400",
@@ -2469,8 +3209,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1490400",
@@ -2479,8 +3224,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q17009345",
@@ -2489,8 +3239,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1490400",
@@ -2498,8 +3253,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -2507,8 +3267,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q1490400",
@@ -2615,8 +3380,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 97.86,
-    "source_url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q123631903",
@@ -2625,8 +3395,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 94.6,
-    "source_url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3072288",
@@ -2634,8 +3409,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 7.44,
-    "source_url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q1127887",
@@ -2677,120 +3457,195 @@
     "to": "Q120644392",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q131508357",
     "to": "Q120644392",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q721491",
     "to": "Q3571729",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q131508357",
     "to": "Q3571729",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q721491",
     "to": "Q33221392",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q131508357",
     "to": "Q33221392",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q721491",
     "to": "Q120644319",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q131508357",
     "to": "Q120644319",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q33221392",
     "to": "Q120644319",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q33221392",
     "to": "Q120644392",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q120644392",
     "to": "Q120644319",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3571729",
     "to": "Q33221392",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3571729",
     "to": "Q120644319",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3571729",
     "to": "Q120644392",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q721491",
     "to": "Q131508357",
     "kind": "spouse_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q11774225",
@@ -3393,8 +4248,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q59163923",
@@ -3402,8 +4262,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q104245554",
@@ -3412,8 +4277,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 56,
-    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "ep-fr-holdco",
@@ -3422,8 +4292,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2026-11",
-    "source_url": "https://www.fnacdarty.com/wp-content/uploads/2026/11/20261126-cp-oasis-resultats-def-reouverture-v-26-11-2026-vmel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/11/20261126-cp-oasis-resultats-def-reouverture-v-26-11-2026-vmel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q11774225",
@@ -3431,8 +4306,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q95989661",
@@ -3440,8 +4320,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 28.46,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q95989661",
@@ -3456,8 +4341,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "france-retail-holdings",
@@ -3466,8 +4356,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 53.04,
-    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3072288",
@@ -3475,8 +4370,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 1.38,
-    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q4162216",
@@ -3484,8 +4384,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.epholding.cz/en/about/overview-of-companies",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.epholding.cz/en/about/overview-of-companies",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q4162216",
@@ -3494,8 +4399,13 @@
     "status": "confirmed",
     "share_pct": 4.2,
     "start_on": "2026-04-29",
-    "source_url": "https://totalenergies.com/system/files/documents/totalenergies_pr-totalenergies-finalizes-acquisition-50-percent-portfolio-flexible-power-generation-assets-EPH_2026_en.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://totalenergies.com/system/files/documents/totalenergies_pr-totalenergies-finalizes-acquisition-50-percent-portfolio-flexible-power-generation-assets-EPH_2026_en.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q27830718",
@@ -3504,8 +4414,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2023-11-14",
-    "source_url": "https://www.vivendi.com/en/press-release/vivendi-closing-of-the-editis-sale-to-imi/",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.vivendi.com/en/press-release/vivendi-closing-of-the-editis-sale-to-imi/",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q11774225",
@@ -3514,8 +4429,13 @@
     "status": "confirmed",
     "share_pct": 50,
     "controls": true,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q27830718",
@@ -3524,8 +4444,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q27830718",
@@ -3534,8 +4459,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 91,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q27830718",
@@ -3544,8 +4474,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q27830718",
@@ -3554,8 +4489,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q27830718",
@@ -3563,8 +4503,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 45,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q11774225",
@@ -3572,8 +4517,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 5,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q59164030",
@@ -3610,8 +4560,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/08/20250801-Rapport-financier-S1-2025.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/08/20250801-Rapport-financier-S1-2025.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q18324720",
@@ -3619,8 +4574,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3636,8 +4596,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3646,8 +4611,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3655,8 +4625,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3665,8 +4640,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3675,8 +4655,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3684,8 +4669,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3693,8 +4683,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3702,8 +4697,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2670967",
@@ -3726,16 +4726,26 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 96.65,
-    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1880/A72B687E2A51BFA56C40404A6C2339F91B6F3DD7A0FCC1EB52F2CB94E27C3EA4.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1880/A72B687E2A51BFA56C40404A6C2339F91B6F3DD7A0FCC1EB52F2CB94E27C3EA4.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117322",
     "to": "Q504998",
     "kind": "owns",
     "status": "confirmed",
-    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1152593/F3540529E89CB05768C50B025A1DEB8F03A824E14551243569513D3528AF4B33.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1152593/F3540529E89CB05768C50B025A1DEB8F03A824E14551243569513D3528AF4B33.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q542767",
@@ -3744,8 +4754,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 42.21,
-    "source_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307616509_20260302.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307616509_20260302.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q542767",
@@ -3838,8 +4853,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-organisation.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-organisation.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117475",
@@ -3848,8 +4868,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117475",
@@ -3858,8 +4883,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117475",
@@ -3868,8 +4898,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117475",
@@ -3878,8 +4913,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q3117475",
@@ -3887,8 +4927,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/connaissance-des-arts",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/connaissance-des-arts",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -3898,8 +4943,13 @@
     "controls": true,
     "share_pct": 100,
     "start_on": "2025-12-30",
-    "source_url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q113991861",
@@ -3907,8 +4957,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -3973,8 +5028,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -3983,8 +5043,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -3993,8 +5058,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4003,8 +5073,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4013,8 +5088,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4023,8 +5103,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4033,8 +5118,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4043,8 +5133,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4053,8 +5148,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 80,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4063,8 +5163,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4073,8 +5178,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 94,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4083,8 +5193,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4093,8 +5208,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 70,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4103,8 +5223,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4113,8 +5238,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4122,8 +5252,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4132,8 +5267,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4142,8 +5282,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4152,8 +5297,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4162,8 +5312,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 80,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4172,8 +5327,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 50,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4181,8 +5341,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4212,8 +5377,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4222,8 +5392,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4232,8 +5407,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4242,8 +5422,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4252,8 +5437,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4262,8 +5452,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4272,8 +5467,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4281,8 +5481,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4291,8 +5496,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4301,8 +5511,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4311,8 +5526,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 99,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4321,8 +5541,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 61,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4331,8 +5556,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 80,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4341,8 +5571,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4351,8 +5586,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4361,8 +5601,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 56,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q4045977",
@@ -4370,8 +5615,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/belmond",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/belmond",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4387,8 +5637,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4397,8 +5652,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4407,8 +5667,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4417,8 +5682,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4427,8 +5697,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4437,8 +5712,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 65,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4447,8 +5727,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4457,8 +5742,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4467,8 +5757,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4477,8 +5772,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 97,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4487,8 +5787,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4497,8 +5802,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4507,8 +5817,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4517,8 +5832,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4527,8 +5847,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4537,8 +5862,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 60,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4547,8 +5877,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 66,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4556,8 +5891,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 50,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q699529",
@@ -4572,8 +5912,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4582,192 +5927,312 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 80,
-    "source_url": "https://bdif.amf-france.org/fr/details/D_26-0195",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q32055",
     "to": "Q3021804",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q32055",
     "to": "Q2853612",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q32055",
     "to": "Q62009054",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q32055",
     "to": "Q105037449",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q32055",
     "to": "Q105037450",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q18046005",
     "to": "Q3021804",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q18046005",
     "to": "Q2853612",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3144816",
     "to": "Q62009054",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3144816",
     "to": "Q105037449",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3144816",
     "to": "Q105037450",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q32055",
     "to": "Q18046005",
     "kind": "spouse_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q32055",
     "to": "Q3144816",
     "kind": "spouse_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/economie/article/2026/07/27/l-empire-bernard-arnault-le-pdg-de-lvmh-reagit-a-l-enquete-du-monde_6734198_3234.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/economie/article/2026/07/27/l-empire-bernard-arnault-le-pdg-de-lvmh-reagit-a-l-enquete-du-monde_6734198_3234.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q105037483",
     "to": "Q32055",
     "kind": "parent_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/archives/article/1987/03/21/de-ferinel-a-dior-les-etapes-de-bernard-arnault_4062023_1819218.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/archives/article/1987/03/21/de-ferinel-a-dior-les-etapes-de-bernard-arnault_4062023_1819218.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q62009054",
     "to": "Q105037449",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q62009054",
     "to": "Q105037450",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q2853612",
     "to": "Q62009054",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q2853612",
     "to": "Q105037449",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q2853612",
     "to": "Q105037450",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3021804",
     "to": "Q62009054",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3021804",
     "to": "Q2853612",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3021804",
     "to": "Q105037449",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3021804",
     "to": "Q105037450",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q105037449",
     "to": "Q105037450",
     "kind": "sibling_of",
     "status": "confirmed",
-    "source_url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   },
   {
     "from": "Q3117322",
@@ -4777,8 +6242,13 @@
     "controls": true,
     "share_pct": 52,
     "start_on": "2024-11-29",
-    "source_url": "https://www.lemonde.fr/sport/article/2025/02/12/le-paris-fc-a-trouve-son-ecrin-pour-une-nouvelle-ere-et-demenagera-au-stade-jean-bouin-la-saison-prochaine_6544059_3242.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/sport/article/2025/02/12/le-paris-fc-a-trouve-son-ecrin-pour-une-nouvelle-ere-et-demenagera-au-stade-jean-bouin-la-saison-prochaine_6544059_3242.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4786,8 +6256,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lvmh.com/fr/nos-maisons/vins-spiritueux/mercier",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lvmh.com/fr/nos-maisons/vins-spiritueux/mercier",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q504998",
@@ -4810,8 +6285,13 @@
     "status": "confirmed",
     "share_pct": 5,
     "start_on": "2015-07-24",
-    "source_url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q3288164",
@@ -4819,8 +6299,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://bdif.amf-france.org/back/api/v1/documents/2017/217C1510/469296EFDED7F46646DCB8EAB0CD11B5E9BBD8A70B0C494CA9DB5CA094ACFBE6.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2017/217C1510/469296EFDED7F46646DCB8EAB0CD11B5E9BBD8A70B0C494CA9DB5CA094ACFBE6.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q3072288",
@@ -4829,8 +6314,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2013",
-    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q3072288",
@@ -4838,8 +6328,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.lemonde.fr/culture/article/2006/10/05/une-fondation-pour-l-insertion-sociale-par-la-culture_820305_3246.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2006/10/05/une-fondation-pour-l-insertion-sociale-par-la-culture_820305_3246.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -4847,8 +6342,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -4856,8 +6356,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -4865,8 +6370,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -4874,8 +6384,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -4884,8 +6399,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2019",
-    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2019-07/19dcc94versionpublique.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2019-07/19dcc94versionpublique.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -4895,8 +6415,13 @@
     "controls": true,
     "share_pct": 100,
     "start_on": "2014-06",
-    "source_url": "https://www.cbnews.fr/node/7105",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/7105",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -4905,8 +6430,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2015-09",
-    "source_url": "https://www.cbnews.fr/node/13308",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/13308",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q3072288",
@@ -5082,8 +6612,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.webedia-group.com/webedia-networks/",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.webedia-group.com/webedia-networks/",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -5091,8 +6626,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.webedia-group.com/webedia-networks/",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.webedia-group.com/webedia-networks/",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -5100,8 +6640,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.webedia-group.com/webedia-networks/",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.webedia-group.com/webedia-networks/",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q17462014",
@@ -5109,8 +6654,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://fr.webedia-group.com/webedia-networks/",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.webedia-group.com/webedia-networks/",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2866000",
@@ -5119,8 +6669,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 42.34,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5129,8 +6684,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5139,8 +6699,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5149,8 +6714,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5159,8 +6729,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5169,8 +6744,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5179,8 +6759,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5189,8 +6774,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5199,8 +6789,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5209,8 +6804,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5219,8 +6819,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5229,8 +6834,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5239,8 +6849,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 65.14,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5248,8 +6863,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 40,
-    "source_url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q931207",
@@ -5300,8 +6920,13 @@
     "status": "confirmed",
     "controls": true,
     "share_pct": 100,
-    "source_url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-organisation.tsv",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-organisation.tsv",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2866000",
@@ -5310,8 +6935,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "1998",
-    "source_url": "https://www.lemonde.fr/sport/article/2014/05/03/coupe-de-france-francois-pinault-le-discret-proprietaire-du-stade-rennais_4411216_3242.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/sport/article/2014/05/03/coupe-de-france-francois-pinault-le-discret-proprietaire-du-stade-rennais_4411216_3242.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q2866000",
@@ -5320,8 +6950,13 @@
     "status": "confirmed",
     "controls": true,
     "start_on": "2017",
-    "source_url": "https://fr.fashionnetwork.com/news/Nicolas-di-felice-et-courreges-se-separent,1818363.html",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Nicolas-di-felice-et-courreges-se-separent,1818363.html",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   },
   {
     "from": "Q2866000",
@@ -5329,8 +6964,13 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "source_url": "https://www.journalduluxe.fr/fr/lifestyle/artemis-famille-pinault-croisieres-de-luxe-ponant-aqua-expeditions",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.journalduluxe.fr/fr/lifestyle/artemis-famille-pinault-croisieres-de-luxe-ponant-aqua-expeditions",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   },
   {
     "from": "Q2866000",
@@ -5338,8 +6978,13 @@
     "kind": "owns",
     "status": "confirmed",
     "share_pct": 1.8,
-    "source_url": "https://www.deezer-investors.com/wp-content/uploads/2026/05/1.-2025-Universal-Registration-Document-in-French.pdf",
-    "checked_on": "2026-12-03"
+    "sources": [
+      {
+        "url": "https://www.deezer-investors.com/wp-content/uploads/2026/05/1.-2025-Universal-Registration-Document-in-French.pdf",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   },
   {
     "from": "Q2866000",

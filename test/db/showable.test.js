@@ -11,36 +11,42 @@ import { openDatabase } from "../../src/db/database.js";
 
 /** Every combination of the values that decide whether an edge is shown. */
 const EDGES = ["candidate", "confirmed", "rejected"].flatMap((status) =>
-  [null, "", "https://example.org/article"].flatMap((source_url) =>
-    [null, "2026-12-02"].map((checked_on) => ({
+  [[], [["share_pct"]], [["fact"]], [["share_pct"], ["fact", "controls"]]].map(
+    (establishes) => ({
       status,
-      source_url,
-      checked_on,
-    })),
+      sources: establishes.map((names) => ({
+        url: "https://example.org/article",
+        checked_on: "2026-12-02",
+        establishes: names,
+      })),
+    }),
   ),
 );
 
-test("only a confirmed edge with a source and a date is showable", () => {
+test("only a confirmed edge with a source of the fact itself is showable", () => {
   const showable = EDGES.filter(isShowableEdge);
-  assert.deepEqual(showable, [
-    {
-      status: "confirmed",
-      source_url: "https://example.org/article",
-      checked_on: "2026-12-02",
-    },
-  ]);
+  assert.deepEqual(
+    showable.map((e) => e.sources.map((s) => s.establishes)),
+    [[["fact"]], [["share_pct"], ["fact", "controls"]]],
+  );
+  for (const edge of showable) assert.equal(edge.status, "confirmed");
 });
 
 test("the SQL condition selects the edges the function accepts", () => {
-  // A bare table, without the schema's CHECKs, so every combination fits.
+  // A bare schema, without the real one's CHECKs, so every combination fits.
   const db = new DatabaseSync(":memory:");
-  db.exec(
-    "CREATE TABLE edge (id INTEGER PRIMARY KEY, status TEXT, source_url TEXT, checked_on TEXT)",
+  db.exec(`
+    CREATE TABLE edge (id INTEGER PRIMARY KEY, status TEXT);
+    CREATE TABLE source (edge_id INTEGER, establishes TEXT);
+  `);
+  const insert = db.prepare("INSERT INTO edge (id, status) VALUES (?, ?)");
+  const source = db.prepare(
+    "INSERT INTO source (edge_id, establishes) VALUES (?, ?)",
   );
-  const insert = db.prepare(
-    "INSERT INTO edge (status, source_url, checked_on) VALUES (?, ?, ?)",
-  );
-  for (const e of EDGES) insert.run(e.status, e.source_url, e.checked_on);
+  EDGES.forEach((e, i) => {
+    insert.run(i + 1, e.status);
+    for (const s of e.sources) source.run(i + 1, JSON.stringify(s.establishes));
+  });
   const bySql = db
     .prepare(`SELECT id FROM edge WHERE ${SHOWABLE_EDGE_SQL} ORDER BY id`)
     .all()
@@ -61,10 +67,12 @@ test("the SQL condition runs against the real schema", () => {
         .run(qid, qid).lastInsertRowid,
   );
   db.prepare(
-    `INSERT INTO edge (from_id, to_id, kind, status, origin, source_url, checked_on)
-     VALUES (?, ?, 'owns', 'confirmed', 'curation', 'https://example.org', '2026-12-02'),
-            (?, ?, 'board_of', 'candidate', 'wikidata', NULL, NULL)`,
+    `INSERT INTO edge (id, from_id, to_id, kind, status, origin)
+     VALUES (1, ?, ?, 'owns', 'confirmed', 'curation'),
+            (2, ?, ?, 'board_of', 'candidate', 'wikidata')`,
   ).run(a, b, a, b);
+  db.exec(`INSERT INTO source (edge_id, position, url, checked_on, establishes)
+           VALUES (1, 1, 'https://example.org', '2026-12-02', '["fact"]')`);
   const kinds = db
     .prepare(`SELECT kind FROM edge WHERE ${SHOWABLE_EDGE_SQL}`)
     .all()

@@ -5,8 +5,13 @@
     "year": 2026,
     "amount_eur": 121200000000,
     "rank": 1,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q32055",
@@ -14,8 +19,13 @@
     "year": 2026,
     "amount_usd": 171000000000,
     "rank": 7,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "famille-hermes",
@@ -23,8 +33,13 @@
     "year": 2026,
     "amount_eur": 114000000000,
     "rank": 2,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "famille-wertheimer",
@@ -32,8 +47,13 @@
     "year": 2026,
     "amount_eur": 95000000000,
     "rank": 3,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q516720",
@@ -41,8 +61,13 @@
     "year": 2026,
     "amount_eur": 69700000000,
     "rank": 4,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q516720",
@@ -50,8 +75,13 @@
     "year": 2026,
     "amount_usd": 100000000000,
     "rank": 20,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q3438372",
@@ -59,8 +89,13 @@
     "year": 2026,
     "amount_eur": 31500000000,
     "rank": 5,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q1450891",
@@ -68,8 +103,13 @@
     "year": 2026,
     "amount_eur": 30100000000,
     "rank": 6,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q1450891",
@@ -77,8 +117,13 @@
     "year": 2026,
     "amount_usd": 14600000000,
     "rank": 197,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "famille-dassault",
@@ -86,8 +131,13 @@
     "year": 2026,
     "amount_eur": 27700000000,
     "rank": 7,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "famille-mulliez",
@@ -95,8 +145,13 @@
     "year": 2026,
     "amount_eur": 27000000000,
     "rank": 8,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q1451167",
@@ -104,8 +159,13 @@
     "year": 2026,
     "amount_eur": 19200000000,
     "rank": 9,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q1451167",
@@ -113,8 +173,13 @@
     "year": 2026,
     "amount_usd": 29500000000,
     "rank": 81,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q1338183",
@@ -122,16 +187,26 @@
     "year": 2026,
     "amount_eur": 14200000000,
     "rank": 10,
-    "source_url": "https://www.challenges.fr/classements/fortune/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q16216719",
     "ranking": "challenges",
     "year": 2026,
     "rank": 16,
-    "source_url": "https://www.challenges.fr/classements/fortune/francois-perrodo-et-sa-famille_26547",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/francois-perrodo-et-sa-famille_26547",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q16216719",
@@ -139,16 +214,26 @@
     "year": 2026,
     "amount_usd": 10200000000,
     "rank": 323,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q2830125",
     "ranking": "challenges",
     "year": 2026,
     "rank": 23,
-    "source_url": "https://www.challenges.fr/classements/fortune/alain-merieux-et-sa-famille_26552",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/alain-merieux-et-sa-famille_26552",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q2830125",
@@ -156,16 +241,26 @@
     "year": 2026,
     "amount_usd": 7300000000,
     "rank": 528,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q8078105",
     "ranking": "challenges",
     "year": 2026,
     "rank": 74,
-    "source_url": "https://www.challenges.fr/classements/fortune/edouard-carmignac-et-sa-famille_26625",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/edouard-carmignac-et-sa-famille_26625",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q721491",
@@ -173,8 +268,13 @@
     "year": 2026,
     "amount_usd": 9800000000,
     "rank": 353,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q15714038",
@@ -182,8 +282,13 @@
     "year": 2026,
     "amount_usd": 8400000000,
     "rank": 422,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q680669",
@@ -191,8 +296,13 @@
     "year": 2026,
     "amount_usd": 4300000000,
     "rank": 984,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q3288164",
@@ -200,8 +310,13 @@
     "year": 2026,
     "amount_usd": 4600000000,
     "rank": 934,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q3501685",
@@ -209,8 +324,13 @@
     "year": 2026,
     "amount_usd": 1800000000,
     "rank": 2274,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q3319121",
@@ -218,8 +338,13 @@
     "year": 2026,
     "amount_usd": 6700000000,
     "rank": 612,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q23682658",
@@ -227,8 +352,13 @@
     "year": 2026,
     "amount_usd": 6100000000,
     "rank": 684,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "danielle-bellon",
@@ -236,8 +366,13 @@
     "year": 2026,
     "amount_usd": 4300000000,
     "rank": 984,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q3262464",
@@ -245,8 +380,13 @@
     "year": 2026,
     "amount_usd": 4000000000,
     "rank": 1074,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q125938434",
@@ -254,8 +394,13 @@
     "year": 2026,
     "amount_usd": 4000000000,
     "rank": 1074,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q95953232",
@@ -263,8 +408,13 @@
     "year": 2026,
     "amount_usd": 3700000000,
     "rank": 1163,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q2965400",
@@ -272,8 +422,13 @@
     "year": 2026,
     "amount_usd": 2800000000,
     "rank": 1504,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q2830303",
@@ -281,8 +436,13 @@
     "year": 2026,
     "amount_usd": 2700000000,
     "rank": 1560,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q33104406",
@@ -290,8 +450,13 @@
     "year": 2026,
     "amount_usd": 2600000000,
     "rank": 1611,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q19903780",
@@ -299,8 +464,13 @@
     "year": 2026,
     "amount_usd": 2400000000,
     "rank": 1755,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   },
   {
     "fortune": "Q452136",
@@ -308,7 +478,12 @@
     "year": 2026,
     "amount_usd": 1100000000,
     "rank": 3185,
-    "source_url": "https://www.forbes.com/billionaires/",
-    "checked_on": "2026-12-02"
+    "sources": [
+      {
+        "url": "https://www.forbes.com/billionaires/",
+        "checked_on": "2026-12-02",
+        "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
   }
 ]

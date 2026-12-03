@@ -8,6 +8,7 @@ import { readCuration, writeCurationFile } from "../../src/curation/files.js";
 import { review } from "../../src/curation/review.js";
 
 const SOURCE = "https://www.example.org/article";
+const REPORT = "https://www.example.org/report";
 const DAY = "2026-12-02";
 
 let root;
@@ -27,8 +28,7 @@ async function setUp() {
     {
       entity: "Q1",
       label: "Famille Fortune",
-      source_url: SOURCE,
-      checked_on: DAY,
+      sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
     },
   ]);
   const db = openDatabase(":memory:");
@@ -64,19 +64,25 @@ function scripted(answers) {
 
 test("each answer lands in curation/, and the import follows", async () => {
   const { dir, db } = await setUp();
-  const { io, printed } = scripted([
-    // Fortune owns Holding: confirmed, after a refused Wikidata source.
+  const { io, printed, questions } = scripted([
+    // Fortune owns Holding: confirmed, after a refused Wikidata source; the
+    // first source for the holding and control, a second for the share.
     "o",
-    "https://www.wikidata.org/wiki/Q2",
-    SOURCE,
     "o",
     "100",
     "-",
+    "https://www.wikidata.org/wiki/Q2",
+    SOURCE,
+    "fact, controls",
+    REPORT,
+    "",
+    "",
     // Holding owns Le Journal: confirmed, share kept, category suggested.
     "O",
-    SOURCE,
     "n",
     "",
+    "",
+    SOURCE,
     "",
     // Fortune parent of Enfant: rejected.
     "n",
@@ -94,8 +100,10 @@ test("each answer lands in curation/, and the import follows", async () => {
       status: "confirmed",
       controls: true,
       share_pct: 100,
-      source_url: SOURCE,
-      checked_on: DAY,
+      sources: [
+        { url: SOURCE, checked_on: DAY, establishes: ["fact", "controls"] },
+        { url: REPORT, checked_on: DAY, establishes: ["share_pct"] },
+      ],
     },
     {
       from: "Q2",
@@ -103,8 +111,7 @@ test("each answer lands in curation/, and the import follows", async () => {
       kind: "owns",
       status: "confirmed",
       controls: false,
-      source_url: SOURCE,
-      checked_on: DAY,
+      sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
     },
     {
       from: "Q1",
@@ -114,6 +121,10 @@ test("each answer lands in curation/, and the import follows", async () => {
       checked_on: DAY,
     },
   ]);
+  assert.ok(
+    questions.includes("Source de share_pct (URL) : "),
+    "a value no source establishes yet is asked for",
+  );
   assert.deepEqual(curation.entities, [
     { ref: "Q2", category: null },
     { ref: "Q3", category: "media" },
@@ -167,8 +178,7 @@ test("quitting keeps what was decided, and the next review skips it", async () =
 test("with a fortune, the review asks only what leads up to it", async () => {
   const { dir, db } = await setUp();
   db.exec(`
-    INSERT INTO fortune (entity_id, label, source_url, checked_on)
-      VALUES (1, 'Famille Fortune', '${SOURCE}', '${DAY}');
+    INSERT INTO fortune (entity_id, label) VALUES (1, 'Famille Fortune');
     INSERT INTO entity (id, qid, kind, label) VALUES
       (5, 'Q5', 'company', 'Ailleurs'), (6, 'Q6', 'company', 'Filiale');
     INSERT INTO edge (from_id, to_id, kind, origin) VALUES (5, 6, 'owns', 'wikidata');

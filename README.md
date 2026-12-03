@@ -4,8 +4,9 @@ It trickles down, they say. This quiz traces the trickle back to its source:
 guess which French billionaire owns this newspaper, this brand, this football
 club or this château.
 
-The tone is satire; the facts are not. Every ownership shown carries its source
-and the date it was last checked.
+The tone is satire; the facts are not. Every ownership shown carries its sources,
+each with the date it was last checked, and each value the source that
+states it.
 
 ## Run it
 

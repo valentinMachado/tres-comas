@@ -1,5 +1,6 @@
 import { fortunesOf } from "../shared/ownership.js";
-import { createGraphReader, imageOf } from "./graph.js";
+import { sourcedValue } from "../shared/sources.js";
+import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
 
 /**
  * « Les coulisses »: the graph of the fortunes and what they hold, for the
@@ -35,13 +36,14 @@ import { createGraphReader, imageOf } from "./graph.js";
  * @property {number} possessions How many things with a category its
  *   constellation shows.
  * @property {{ ranking: string, year: number, amount_eur: number | null,
- *   amount_usd: number | null, rank: number | null, source_url: string,
- *   checked_on: string } | null} estimate Its latest estimate, when one was
- *   entered: of a year's rankings, one with an amount in euros first, then
- *   one in dollars, so a ranking that gives only a rank does not hide an
- *   amount another gives.
- * @property {string} source_url Where its inclusion comes from.
- * @property {string} checked_on
+ *   amount_usd: number | null, rank: number | null,
+ *   sources: import("../shared/sources.js").Source[] } | null} estimate Its
+ *   latest estimate, when one was entered: of a year's rankings, one with an
+ *   amount in euros first, then one in dollars, so a ranking that gives only
+ *   a rank does not hide an amount another gives. A value no source
+ *   establishes is null.
+ * @property {import("../shared/sources.js").Source[]} sources Where its
+ *   inclusion comes from.
  */
 
 /**
@@ -52,8 +54,7 @@ import { createGraphReader, imageOf } from "./graph.js";
  * @property {number | null} share_pct
  * @property {boolean} controls
  * @property {string | null} start_on
- * @property {string} source_url
- * @property {string} checked_on
+ * @property {import("../shared/sources.js").Source[]} sources
  */
 
 /**
@@ -64,8 +65,7 @@ import { createGraphReader, imageOf } from "./graph.js";
 export function createConstellation(db) {
   const readGraph = createGraphReader(db);
   const estimatesQuery = db.prepare(
-    `SELECT fortune_id, ranking, year, amount_eur, amount_usd, rank, source_url,
-            checked_on
+    `SELECT id, fortune_id, ranking, year, amount_eur, amount_usd, rank
      FROM fortune_estimate
      ORDER BY year DESC, amount_eur IS NULL, amount_usd IS NULL, ranking`,
   );
@@ -87,8 +87,17 @@ export function createConstellation(db) {
 
     /** @type {Map<number, any>} */
     const estimates = new Map();
-    for (const { fortune_id, ...estimate } of estimatesQuery.all()) {
-      if (!estimates.has(fortune_id)) estimates.set(fortune_id, estimate);
+    for (const { id, fortune_id, ...estimate } of estimatesQuery.all()) {
+      if (estimates.has(fortune_id)) continue;
+      const sources = graph.estimateSources.get(id) ?? [];
+      estimates.set(fortune_id, {
+        ranking: estimate.ranking,
+        year: estimate.year,
+        amount_eur: sourcedValue(sources, "amount_eur", estimate.amount_eur),
+        amount_usd: sourcedValue(sources, "amount_usd", estimate.amount_usd),
+        rank: sourcedValue(sources, "rank", estimate.rank),
+        sources,
+      });
     }
     return { graph, edges, members, estimates };
   }
@@ -120,8 +129,7 @@ export function createConstellation(db) {
                 graph.entities.get(m).category != null && !graph.isFortune(m),
             ).length,
             estimate: data.estimates.get(id) ?? null,
-            source_url: fortune.source_url,
-            checked_on: fortune.checked_on,
+            sources: fortune.sources,
           }
         : null,
     };
@@ -173,12 +181,7 @@ export function createConstellation(db) {
         edges: edges.map((edge) => ({
           from: refOf(edge.from),
           to: refOf(edge.to),
-          kind: edge.kind,
-          share_pct: edge.share_pct,
-          controls: edge.controls === 1,
-          start_on: edge.start_on,
-          source_url: edge.source_url,
-          checked_on: edge.checked_on,
+          ...sourcedEdge(edge),
         })),
       };
     },

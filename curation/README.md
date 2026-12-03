@@ -7,28 +7,75 @@ an import the database says exactly what the files say: remove an entry and
 its effect goes.
 
 `npm run review` writes `edges.json` (and categories in `entities.json`) for
-you. The rest is entered by hand. Keys are English; texts are French, the
+you, asking the sources one at a time until each value entered is
+established. The rest is entered by hand, a source added to a decision
+already taken included. Keys are English; texts are French, the
 texts people read. `npm run import` lists every error with its file and entry.
 
 An entity is named by a **reference**: its Wikidata QID (`"Q90"`), or, for
 an entity Wikidata lacks, a slug (`"famille-exemple"`: lowercase letters,
 digits, dashes) defined in `entities.json`.
 
-Dates: `checked_on` is a full day, `YYYY-MM-DD`; `start_on`, `end_on` and
-`inception` may stop at the year or the month. A `source_url` is http(s), and
-never Wikidata: a fact is confirmed by another source.
+Dates: `checked_on` is a full day, `YYYY-MM-DD`; `start_on`, `end_on`,
+`inception` and `published_on` may stop at the year or the month.
+
+## Sources
+
+A fact (a fortune, an edge, an estimate) carries `sources`, a list, as on
+Wikipedia: one page often states the holding and another the share. Each
+source says what it **establishes**: `"fact"`, the fact itself, and the
+names of the entry's fields it states.
+
+```json
+"sources": [
+  {
+    "url": "https://www.lemonde.fr/…",
+    "title": "Le Monde",
+    "published_on": "2014-05-03",
+    "checked_on": "2026-12-03",
+    "establishes": ["fact", "controls", "start_on"]
+  },
+  {
+    "url": "https://www.amf-france.org/…",
+    "checked_on": "2026-12-03",
+    "establishes": ["share_pct"]
+  }
+]
+```
+
+| Key            | Required | Meaning                                                                     |
+| -------------- | -------- | --------------------------------------------------------------------------- |
+| `url`          | yes      | the page read: http(s), never Wikidata (a fact is confirmed elsewhere)      |
+| `checked_on`   | yes      | when it was read                                                            |
+| `establishes`  | yes      | `"fact"` and the fields it states, each once                                |
+| `title`        |          | how a reader names it (« Le Monde », « DEU 2025 de Kering »); else its site |
+| `published_on` |          | when it was published                                                       |
+
+What a source may establish, by file:
+
+| File             | `establishes`                                         |
+| ---------------- | ----------------------------------------------------- |
+| `edges.json`     | `fact`, `controls`, `share_pct`, `start_on`, `end_on` |
+| `fortunes.json`  | `fact` (the fortune is in the ranking)                |
+| `estimates.json` | `fact`, `amount_eur`, `amount_usd`, `rank`            |
+
+The import refuses an entry whose sources do not establish exactly what it
+states: some source establishes the fact, and each value it gives
+(`controls: true`, a share, a date, an amount, a rank); no source names a
+value the entry does not give. The order of the list is the number the page
+cites a value by: the first source is [1]. A value no source establishes (a
+share Wikidata gave, which the entry leaves out) is never shown to a player.
 
 ## fortunes.json
 
 The answers of the game: who the possessions belong to.
 
-| Key          | Required | Meaning                                                    |
-| ------------ | -------- | ---------------------------------------------------------- |
-| `entity`     | yes      | the person or family, by reference                         |
-| `label`      | yes      | the answer as shown, as the ranking words it               |
-| `foreign`    |          | `true` for a foreign billionaire kept for assets in France |
-| `source_url` | yes      | where its inclusion comes from (the ranking)               |
-| `checked_on` | yes      | when it was checked                                        |
+| Key       | Required | Meaning                                                    |
+| --------- | -------- | ---------------------------------------------------------- |
+| `entity`  | yes      | the person or family, by reference                         |
+| `label`   | yes      | the answer as shown, as the ranking words it               |
+| `foreign` |          | `true` for a foreign billionaire kept for assets in France |
+| `sources` | yes      | where its inclusion comes from (the ranking)               |
 
 The crawl walks Wikidata from each fortune with a QID, and from each member
 of a fortune confirmed in `edges.json` (`member_of`): a family's holdings are
@@ -73,8 +120,8 @@ and `sibling_of` the order does not matter.
 | `share_pct`  |                | the share held, 0 to 100; left out, Wikidata's is kept                  |
 | `start_on`   |                | since when; left out, Wikidata's is kept                                |
 | `end_on`     |                | until when (`null`: still so)                                           |
-| `source_url` | when confirmed | the source                                                              |
-| `checked_on` | yes            | when it was checked                                                     |
+| `sources`    | when confirmed | what establishes the fact and each value given; never on a rejection    |
+| `checked_on` | when rejected  | when it was rejected (a rejection needs no source)                      |
 
 ### The candidates, as JSON
 
@@ -150,5 +197,4 @@ written as the ranking states it: `amount_usd` when it gives dollars only
 | `amount_eur` |          | the amount, in euros             |
 | `amount_usd` |          | the amount, in dollars           |
 | `rank`       |          | the rank                         |
-| `source_url` | yes      | the source                       |
-| `checked_on` | yes      | when it was checked              |
+| `sources`    | yes      | the ranking's page               |

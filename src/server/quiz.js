@@ -2,7 +2,7 @@ import { IMAGE_KINDS } from "../shared/image-kinds.js";
 import { fortunesOf } from "../shared/ownership.js";
 import { CLUES } from "../shared/questions.js";
 import { redact } from "../shared/text.js";
-import { createGraphReader, imageOf } from "./graph.js";
+import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
 
 /** How many answers a question offers: the right one and the decoys. */
 export const CHOICES = 4;
@@ -64,7 +64,7 @@ export const CHOICES = 4;
  *
  * @typedef {object} Answer
  * @property {Card} possession
- * @property {FortuneChoice & { source_url: string, checked_on: string }} fortune
+ * @property {FortuneChoice & { sources: import("../shared/sources.js").Source[] }} fortune
  * @property {Link[]} chain From the possession upward.
  */
 
@@ -76,8 +76,8 @@ export const CHOICES = 4;
  * @property {number | null} share_pct
  * @property {boolean} controls
  * @property {string | null} start_on
- * @property {string} source_url
- * @property {string} checked_on
+ * @property {import("../shared/sources.js").Source[]} sources Each value
+ *   above that none of them establishes is null.
  */
 
 /**
@@ -486,18 +486,12 @@ export function createQuiz(db, { random = Math.random } = {}) {
         possession: cardOf(data, id, "all", { masked: false }),
         fortune: {
           ...fortuneOf(data, owner.fortune),
-          source_url: fortune.source_url,
-          checked_on: fortune.checked_on,
+          sources: fortune.sources,
         },
         chain: owner.chain.map((edge) => ({
           from: named(edge.from),
           to: named(edge.to),
-          kind: edge.kind,
-          share_pct: edge.share_pct,
-          controls: edge.controls === 1,
-          start_on: edge.start_on,
-          source_url: edge.source_url,
-          checked_on: edge.checked_on,
+          ...sourcedEdge(edge),
         })),
       };
     },

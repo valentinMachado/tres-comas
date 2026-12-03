@@ -11,6 +11,7 @@ import {
   openDatabase,
   schemaVersion,
 } from "../../src/db/database.js";
+import { MIGRATIONS } from "../../src/db/migrations.js";
 
 let dir;
 let count = 0;
@@ -51,6 +52,7 @@ test("a new file is brought to the current schema", () => {
     "fortune",
     "fortune_estimate",
     "image",
+    "source",
   ]);
   db.close();
 });
@@ -115,30 +117,158 @@ test("the schema enforces what the data model requires", () => {
   const held = entity.run(null, "journal", "media", "Journal").lastInsertRowid;
 
   const edge = db.prepare(
-    `INSERT INTO edge (from_id, to_id, kind, status, origin, source_url, checked_on)
-     VALUES (?, ?, 'owns', ?, 'curation', ?, ?)`,
+    `INSERT INTO edge (from_id, to_id, kind, status, origin, checked_on)
+     VALUES (?, ?, 'owns', ?, 'curation', ?)`,
   );
   assert.throws(
-    () => edge.run(owner, held, "confirmed", null, "2026-12-02"),
+    () => edge.run(owner, held, "rejected", null),
     /CHECK/,
-    "a confirmed edge needs a source",
+    "a rejection is dated",
   );
   assert.throws(
-    () => edge.run(owner, held, "confirmed", "https://example.org", "2026"),
+    () => edge.run(owner, held, "rejected", "2026"),
     /CHECK/,
     "checked_on is a full day",
   );
   assert.throws(
-    () => edge.run(owner, 9999, "candidate", null, null),
+    () => edge.run(owner, 9999, "candidate", null),
     /FOREIGN KEY/,
     "foreign keys are enforced",
   );
-  edge.run(owner, held, "candidate", null, null);
+  const edgeId = edge.run(owner, held, "confirmed", null).lastInsertRowid;
   assert.throws(
-    () => edge.run(owner, held, "rejected", null, null),
+    () => edge.run(owner, held, "rejected", "2026-12-02"),
     /UNIQUE/,
     "one edge per from, to and kind",
   );
+
+  const source = db.prepare(
+    `INSERT INTO source (edge_id, fortune_id, position, url, checked_on, establishes)
+     VALUES (?, ?, ?, 'https://example.org', ?, ?)`,
+  );
+  assert.throws(
+    () => source.run(null, null, 1, "2026-12-02", '["fact"]'),
+    /CHECK/,
+    "a source is the source of one fact",
+  );
+  assert.throws(
+    () => source.run(edgeId, owner, 1, "2026-12-02", '["fact"]'),
+    /CHECK/,
+    "of one fact only",
+  );
+  assert.throws(
+    () => source.run(edgeId, null, 1, "2026-12-02", '"fact"'),
+    /CHECK/,
+    "what it establishes is a list",
+  );
+  assert.throws(
+    () => source.run(edgeId, null, 1, "2026-12", '["fact"]'),
+    /CHECK/,
+    "its checked_on is a full day",
+  );
+  source.run(edgeId, null, 1, "2026-12-02", '["fact"]');
+  assert.throws(
+    () => source.run(edgeId, null, 1, "2026-12-02", '["share_pct"]'),
+    /UNIQUE/,
+    "one source per number",
+  );
+  db.close();
+});
+
+test("a database of the one-source schema keeps its rows, its sources moved", () => {
+  const db = new DatabaseSync(":memory:");
+  migrate(db, MIGRATIONS.slice(0, 2));
+  db.exec(`
+    INSERT INTO entity (id, qid, kind, label) VALUES
+      (1, 'Q1', 'person', 'Personne'), (2, 'Q2', 'media', 'Journal'), (3, 'Q3', 'media', 'Revue');
+    INSERT INTO fortune (entity_id, label, source_url, checked_on)
+      VALUES (1, 'Personne et sa famille', 'https://example.org/ranking', '2026-11-01');
+    INSERT INTO fortune_estimate (fortune_id, ranking, year, amount_eur, source_url, checked_on)
+      VALUES (1, 'challenges', 2026, 1000000000, 'https://example.org/2026', '2026-07-01');
+    INSERT INTO edge (id, from_id, to_id, kind, share_pct, controls, status, origin,
+                      wikidata_statement, source_url, checked_on) VALUES
+      (7, 1, 2, 'owns', 51, 1, 'confirmed', 'wikidata', 'Q1$abc', 'https://example.org/a', '2026-12-01'),
+      (8, 1, 3, 'owns', NULL, 0, 'rejected', 'wikidata', NULL, NULL, '2026-12-02'),
+      (9, 2, 3, 'owns', 10, 0, 'candidate', 'wikidata', NULL, NULL, NULL);
+  `);
+  migrate(db);
+
+  assert.deepEqual(
+    db
+      .prepare(
+        "SELECT id, share_pct, controls, status, wikidata_statement, checked_on FROM edge ORDER BY id",
+      )
+      .all()
+      .map((row) => ({ ...row })),
+    [
+      {
+        id: 7,
+        share_pct: 51,
+        controls: 1,
+        status: "confirmed",
+        wikidata_statement: "Q1$abc",
+        checked_on: null,
+      },
+      {
+        id: 8,
+        share_pct: null,
+        controls: 0,
+        status: "rejected",
+        wikidata_statement: null,
+        checked_on: "2026-12-02",
+      },
+      {
+        id: 9,
+        share_pct: 10,
+        controls: 0,
+        status: "candidate",
+        wikidata_statement: null,
+        checked_on: null,
+      },
+    ],
+  );
+  assert.deepEqual(
+    db
+      .prepare(
+        "SELECT edge_id, fortune_id, estimate_id, position, url, checked_on, establishes FROM source ORDER BY id",
+      )
+      .all()
+      .map((row) => ({ ...row })),
+    [
+      {
+        edge_id: 7,
+        fortune_id: null,
+        estimate_id: null,
+        position: 1,
+        url: "https://example.org/a",
+        checked_on: "2026-12-01",
+        establishes: '["fact"]',
+      },
+      {
+        edge_id: null,
+        fortune_id: 1,
+        estimate_id: null,
+        position: 1,
+        url: "https://example.org/ranking",
+        checked_on: "2026-11-01",
+        establishes: '["fact"]',
+      },
+      {
+        edge_id: null,
+        fortune_id: null,
+        estimate_id: 1,
+        position: 1,
+        url: "https://example.org/2026",
+        checked_on: "2026-07-01",
+        establishes: '["fact"]',
+      },
+    ],
+  );
+  assert.equal(
+    db.prepare("SELECT amount_eur FROM fortune_estimate").get().amount_eur,
+    1000000000,
+  );
+  assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
   db.close();
 });
 

@@ -5,28 +5,30 @@
  * code never disagree on what is shown.
  */
 
-/**
- * The SQL condition an `edge` row meets when it may be shown, on the table's
- * own column names (qualify them with an alias in a join: `e.status`…).
- */
-export const SHOWABLE_EDGE_SQL =
-  "status = 'confirmed' AND source_url IS NOT NULL AND source_url <> '' AND checked_on IS NOT NULL";
+import { FACT } from "../shared/sources.js";
 
 /**
- * Whether an edge may be shown: confirmed by review, with a source and the
- * date it was checked (CLAUDE.md rule 9). A candidate from Wikidata, or a
- * rejected edge, never is.
+ * The SQL condition an `edge` row meets when it may be shown. It names the
+ * table `edge` itself, so a query using it reads `FROM edge` without an
+ * alias.
+ */
+export const SHOWABLE_EDGE_SQL = `edge.status = 'confirmed' AND EXISTS (
+  SELECT 1 FROM source, json_each(source.establishes) AS established
+  WHERE source.edge_id = edge.id AND established.value = '${FACT}')`;
+
+/**
+ * Whether an edge may be shown: confirmed by review, with a source that
+ * establishes the fact itself, dated (CLAUDE.md rule 9). A candidate from
+ * Wikidata, or a rejected edge, never is.
  *
- * @param {{ status: string, source_url?: string | null,
- *   checked_on?: string | null }} edge
+ * @param {{ status: string,
+ *   sources: ReadonlyArray<import("../shared/sources.js").Source> }} edge
  * @returns {boolean}
  */
 export function isShowableEdge(edge) {
   return (
     edge.status === "confirmed" &&
-    typeof edge.source_url === "string" &&
-    edge.source_url !== "" &&
-    edge.checked_on != null
+    edge.sources.some((source) => source.establishes.includes(FACT))
   );
 }
 

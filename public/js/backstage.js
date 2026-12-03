@@ -3,6 +3,7 @@ import {
   STROKES,
   edgeKey,
   radiusOf,
+  sitesOf,
   sourcesOf,
   strokeOf,
   visibleGraph,
@@ -13,11 +14,18 @@ import {
   frenchAmount,
   frenchDate,
   frenchShare,
-  sourceSite,
   wikidataUrl,
 } from "/shared/format.js";
 import { getJson } from "./api.js";
-import { creditView, h, outLink, show, sourceLink, svg } from "./dom.js";
+import {
+  citeView,
+  creditView,
+  h,
+  outLink,
+  show,
+  sourcesView,
+  svg,
+} from "./dom.js";
 
 /**
  * « Les coulisses »: the fortunes as a constellation, each unfolding at a
@@ -585,7 +593,7 @@ export async function showBackstage(stage, { focus = null, onBack }) {
     canvas.classList.toggle("filtering", site !== "");
     const lit = new Set();
     for (const { edge, g } of edgeViews.values()) {
-      const on = site !== "" && sourceSite(edge.source_url) === site;
+      const on = site !== "" && sitesOf(edge).includes(site);
       g.classList.toggle("lit", on);
       if (on) lit.add(edge.from).add(edge.to);
     }
@@ -675,21 +683,19 @@ export async function showBackstage(stage, { focus = null, onBack }) {
           h(
             "p",
             {},
-            `Estimée à ${amountOf(fortune.estimate)} (${rankingOf(fortune.estimate)}). `,
-            h(
-              "span",
-              { class: "source" },
-              "Source : ",
-              sourceLink(fortune.estimate.source_url),
-              `, vérifiée le ${frenchDate(fortune.estimate.checked_on)}`,
-            ),
+            `Estimée à ${amountOf(fortune.estimate)}`,
+            citeView(fortune.estimate.sources, amountField(fortune.estimate)),
+            ` (${rankingOf(fortune.estimate)}). `,
+            sourcesView(fortune.estimate.sources),
           ),
         h(
           "p",
-          { class: "source" },
-          "Retenue d'après ",
-          sourceLink(fortune.source_url),
-          `, vérifiée le ${frenchDate(fortune.checked_on)}`,
+          {},
+          sourcesView(
+            fortune.sources,
+            "Retenue d'après la source",
+            "Retenue d'après les sources",
+          ),
         ),
         h(
           "p",
@@ -734,14 +740,14 @@ export async function showBackstage(stage, { focus = null, onBack }) {
   }
 
   /**
-   * What the panel says of an edge: the fact, since when, its source and the
-   * date it was checked, and the source's other facts a click away.
+   * What the panel says of an edge: the fact, since when, each value with
+   * the numbers of its sources, the sources and the dates they were checked,
+   * and each site's other facts a click away.
    *
    * @param {import("/shared/constellation.js").MapEdge} edge
    */
   function edgePanel(edge) {
     const stroke = strokeOf(edge);
-    const cited = sourceSite(edge.source_url);
     const end = (ref) =>
       h(
         "button",
@@ -766,20 +772,26 @@ export async function showBackstage(stage, { focus = null, onBack }) {
           "span",
           { class: "kind" },
           kind?.label ?? edge.kind,
-          edge.share_pct != null && ` ${frenchShare(edge.share_pct)} de`,
+          edge.share_pct != null && [
+            ` ${frenchShare(edge.share_pct)}`,
+            citeView(edge.sources, "share_pct"),
+            " de",
+          ],
         ),
         " ",
         end(edge.to),
+        citeView(edge.sources, "fact"),
       ),
-      edge.start_on && h("p", {}, `Depuis ${frenchDate(edge.start_on)}.`),
-      h(
-        "p",
-        { class: "source" },
-        "Source : ",
-        sourceLink(edge.source_url),
-        `, vérifiée le ${frenchDate(edge.checked_on)}`,
-      ),
-      cited &&
+      edge.start_on &&
+        h(
+          "p",
+          {},
+          `Depuis ${frenchDate(edge.start_on)}`,
+          citeView(edge.sources, "start_on"),
+          ".",
+        ),
+      h("p", {}, sourcesView(edge.sources)),
+      sitesOf(edge).map((cited) =>
         h(
           "p",
           {},
@@ -795,6 +807,7 @@ export async function showBackstage(stage, { focus = null, onBack }) {
               : `Allumer tout ce que ${cited} a établi`,
           ),
         ),
+      ),
       h(
         "p",
         { class: "note" },
@@ -828,6 +841,16 @@ function amountOf(estimate) {
   if (estimate?.amount_eur > 0) return frenchAmount(estimate.amount_eur);
   if (estimate?.amount_usd > 0) return frenchAmount(estimate.amount_usd, "$");
   return null;
+}
+
+/**
+ * The field of the amount `amountOf` shows, for its citation.
+ *
+ * @param {{ amount_eur: number | null }} estimate
+ * @returns {string}
+ */
+function amountField(estimate) {
+  return estimate.amount_eur > 0 ? "amount_eur" : "amount_usd";
 }
 
 /**

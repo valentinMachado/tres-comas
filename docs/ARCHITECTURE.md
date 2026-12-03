@@ -76,9 +76,11 @@ imports `node:sqlite`).
 
 - **The model** is a graph (`management/design-donnees.md`): `entity`
   (anything shown or owning), `edge` (owns, member_of, kinship, board_of;
-  each with its status, origin, source and date), `fortune` (an entity that
-  can be an answer), `fortune_estimate` (hand-entered amounts), `image`
-  (Commons thumbnails) and `crawl_checkpoint`. The answer to a question is
+  each with its status and origin, a rejection with its date), `fortune` (an
+  entity that can be an answer), `fortune_estimate` (hand-entered amounts),
+  `source` (the sources of an edge, a fortune or an estimate, numbered, each
+  with what it establishes: `src/shared/sources.js`), `image` (Commons
+  thumbnails) and `crawl_checkpoint`. The answer to a question is
   worked out by walking the edges, never stored.
 - **The schema** is `MIGRATIONS` in `migrations.js`: an ordered list of steps,
   never edited once shipped. `migrate(db)` runs the steps a file has not had,
@@ -88,7 +90,7 @@ imports `node:sqlite`).
 - **`openDatabase(file)`** migrates (the crawl); with `{ readOnly: true }` (the
   server) it refuses a file that is not at the code's `SCHEMA_VERSION`.
 - **What may be shown** is `showable.js`: `isShowableEdge` (confirmed, with a
-  source and the date it was checked) and `isServableImage` (with its
+  source of the fact itself, dated) and `isServableImage` (with its
   licence), each beside the SQL condition selecting the same rows; a test
   holds each pair to agreement.
 - **Categories** of possession are a fixed table keyed by code,
@@ -175,9 +177,10 @@ is named by its QID, or by a slug for one Wikidata lacks.
   file). The crawl
   runs it at the end of every pass; `npm run import` runs it alone.
 - **The review** (`src/curation/review.js`, `npm run review`) shows the
-  candidates one at a time: `o` asks a source (http, not Wikidata), and for
-  ownership whether it gives control, the share, and the held entity's
-  category; `n` rejects. Each answer is written to `curation/` at once; the
+  candidates one at a time: `o` asks, for ownership, whether it gives
+  control, the share, and the held entity's category, then the sources
+  (http, not Wikidata), each with what it establishes, until every value
+  entered is established; `n` rejects. Each answer is written to `curation/` at once; the
   database changes only through the import at the end. Its prompts are
   French, read by the curator.
 - **The candidates** (`src/curation/candidates.js`) are those still
@@ -210,8 +213,9 @@ same files the server runs, and calls the quiz's API (`js/api.js`).
   A pick holds a beat (`--suspense`), then `/api/answer` says which tile is
   right. The reveal shows the host's line (`src/shared/host.js`: lines by
   category and outcome, filled only with the answer's facts) and the answer:
-  the chain of ownership from the fortune down, each link with its source as
-  a link and the date it was checked, the image with its licence, author and
+  the chain of ownership from the fortune down, each value followed by the
+  numbers of its sources (`citeView`, `js/dom.js`) and each link by its
+  sources (`sourcesView`), the image with its licence, author and
   Commons page. The score is worked out from the answers (`tally`), never
   kept beside them. The refs asked are kept in `localStorage` and sent as
   `exclude`.
@@ -229,8 +233,9 @@ same files the server runs, and calls the quiz's API (`js/api.js`).
   ticked once per frame until it rests, run to rest at once under
   `prefers-reduced-motion`. A click on a node or an edge opens the panel
   (name, description, image and credit, a fortune's facts, its links; an
-  edge's fact, since when, its source and date), and a source chosen
-  lights the edges it establishes. The view pans and zooms with the mouse,
+  edge's fact, since when, each value with the numbers of its sources, the
+  sources and their dates), and a site chosen lights the edges one of
+  whose sources is on it. The view pans and zooms with the mouse,
   the wheel, one finger or two, and three buttons.
 - **Sound** (`js/sound.js`): tones made with the Web Audio API, switchable
   off.

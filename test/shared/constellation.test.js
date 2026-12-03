@@ -5,6 +5,7 @@ import {
   STROKES,
   edgeKey,
   radiusOf,
+  sitesOf,
   sourcesOf,
   strokeOf,
   visibleGraph,
@@ -36,8 +37,7 @@ const edge = (
   share_pct: null,
   controls,
   start_on: null,
-  source_url: url,
-  checked_on: "2026-12-01",
+  sources: [{ url, checked_on: "2026-12-01", establishes: ["fact"] }],
 });
 
 const fortune = (possessions, amount = null) => ({
@@ -126,4 +126,36 @@ test("the sources of the edges, by site, the most cited first", () => {
     { site: "basta.media", count: 2 },
     { site: "acrimed.org", count: 1 },
   ]);
+});
+
+test("an edge counts once for each site its sources are on", () => {
+  const twice = edge("A", "B");
+  twice.sources = [
+    {
+      url: "https://www.lemonde.fr/a",
+      checked_on: "2026-12-01",
+      establishes: ["fact"],
+    },
+    {
+      url: "https://lemonde.fr/b",
+      checked_on: "2026-12-01",
+      establishes: ["share_pct"],
+    },
+    {
+      url: "https://www.amf-france.org/c",
+      checked_on: "2026-12-02",
+      establishes: ["controls"],
+    },
+  ];
+  assert.deepEqual(sitesOf(twice), ["lemonde.fr", "amf-france.org"]);
+  assert.deepEqual(
+    sourcesOf([
+      twice,
+      edge("B", "C", "owns", true, "https://amf-france.org/d"),
+    ]),
+    [
+      { site: "amf-france.org", count: 2 },
+      { site: "lemonde.fr", count: 1 },
+    ],
+  );
 });

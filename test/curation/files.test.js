@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import {
   CURATION_DIR,
+  curationJson,
   edgeKey,
   isSourceUrl,
   readCuration,
@@ -14,6 +15,17 @@ import {
 
 const SOURCE = "https://www.example.org/article";
 const DAY = "2026-12-02";
+
+/**
+ * A source of the test, establishing the fact and the given fields.
+ *
+ * @param {...string} fields
+ */
+const source = (...fields) => ({
+  url: SOURCE,
+  checked_on: DAY,
+  establishes: ["fact", ...fields],
+});
 
 let dir;
 before(async () => {
@@ -37,14 +49,33 @@ test("a missing file reads as an empty list, a broken one names itself", async (
 });
 
 test("a written file reads back the same", async () => {
-  const fortunes = [
-    { entity: "Q1", label: "Famille", source_url: SOURCE, checked_on: DAY },
-  ];
+  const fortunes = [{ entity: "Q1", label: "Famille", sources: [source()] }];
   await writeCurationFile(dir, "fortunes", fortunes);
   assert.deepEqual((await readCuration(dir)).fortunes, fortunes);
   const text = await readFile(path.join(dir, "fortunes.json"), "utf8");
   assert.ok(text.endsWith("}\n]\n"));
   await rm(path.join(dir, "fortunes.json"));
+});
+
+test("a written file is laid out as Prettier lays it out", () => {
+  const long = Array.from({ length: 12 }, (_, i) => `field_number_${i}`);
+  assert.equal(
+    curationJson([{ establishes: ["fact", "share_pct"], long, empty: [] }]),
+    [
+      "[",
+      "  {",
+      '    "establishes": ["fact", "share_pct"],',
+      '    "long": [',
+      ...long.map(
+        (name, i) => `      "${name}"${i < long.length - 1 ? "," : ""}`,
+      ),
+      "    ],",
+      '    "empty": []',
+      "  }",
+      "]",
+      "",
+    ].join("\n"),
+  );
 });
 
 test("a source is http(s) and not Wikidata", () => {
@@ -68,8 +99,12 @@ test("a symmetric decision has one key whichever way it is written", () => {
 test("every error is reported with where it is", () => {
   const errors = validateCuration({
     fortunes: [
-      { entity: "Q1", label: "", source_url: SOURCE, checked_on: "2026" },
-      { entity: "Q1", label: "Bis", source_url: SOURCE, checked_on: DAY },
+      {
+        entity: "Q1",
+        label: "",
+        sources: [{ url: SOURCE, checked_on: "2026", establishes: [] }],
+      },
+      { entity: "Q1", label: "Bis", sources: [source()] },
     ],
     entities: [
       { ref: "famille-x", label: "X" },
@@ -89,29 +124,34 @@ test("every error is reported with where it is", () => {
         from: "Q1",
         to: "Q2",
         kind: "owns",
-        status: "rejected",
-        source_url: "https://www.wikidata.org/wiki/Q2",
-        checked_on: DAY,
+        status: "confirmed",
+        sources: [
+          { url: "https://www.wikidata.org/wiki/Q2", checked_on: DAY },
+          "Le Monde",
+        ],
       },
     ],
     estimates: [],
   });
   assert.deepEqual(errors, [
     "fortunes.json[0].label: a text is expected",
-    "fortunes.json[0].checked_on: YYYY-MM-DD is expected",
+    "fortunes.json[0].sources[0].checked_on: YYYY-MM-DD is expected",
+    "fortunes.json[0].sources[0].establishes: a list of what it establishes, each once is expected",
     "entities.json[1].category: a category code or null is expected",
     "entities.json[2].colour: unknown",
     "edges.json[1].kind: an edge kind is expected",
     "edges.json[1].status: confirmed or rejected is expected",
-    "edges.json[2].source_url: an http(s) URL other than Wikidata is expected",
+    "edges.json[2].sources[0].url: an http(s) URL other than Wikidata is expected",
+    "edges.json[2].sources[0].establishes: missing",
+    "edges.json[2].sources[1]: an object is expected",
   ]);
 });
 
 test("once each entry is well formed, the entries are checked together", () => {
   const errors = validateCuration({
     fortunes: [
-      { entity: "Q1", label: "Une", source_url: SOURCE, checked_on: DAY },
-      { entity: "Q1", label: "Bis", source_url: SOURCE, checked_on: DAY },
+      { entity: "Q1", label: "Une", sources: [source()] },
+      { entity: "Q1", label: "Bis", sources: [source()] },
     ],
     entities: [{ ref: "famille-x", label: "X" }],
     edges: [
@@ -149,8 +189,7 @@ test("once each entry is well formed, the entries are checked together", () => {
         fortune: "Q9",
         ranking: "challenges",
         year: 2026,
-        source_url: SOURCE,
-        checked_on: DAY,
+        sources: [source()],
       },
     ],
   });
@@ -158,9 +197,67 @@ test("once each entry is well formed, the entries are checked together", () => {
     "fortunes.json[1]: same as entry 0",
     "edges.json[3]: same as entry 2",
     "entities.json[0]: an entity without a QID needs a kind and a label",
-    "edges.json[0]: a confirmed edge needs a source_url",
+    "edges.json[0]: a confirmed edge needs sources",
+    "edges.json[0].checked_on: a confirmed edge dates each source instead",
     "edges.json[1]: an edge joins two entities",
     "estimates.json[0].fortune: Q9 is not in fortunes.json",
+  ]);
+});
+
+test("the sources establish what the entry states, and only that", () => {
+  const owns = (to, fields, sources) => ({
+    from: "Q1",
+    to,
+    kind: "owns",
+    status: "confirmed",
+    ...fields,
+    sources,
+  });
+  const errors = validateCuration({
+    ...empty(),
+    fortunes: [{ entity: "Q1", label: "Une", sources: [] }],
+    edges: [
+      // The share by a second source: valid.
+      owns("Q10", { controls: true, share_pct: 42 }, [
+        source("controls"),
+        { ...source(), establishes: ["share_pct"] },
+      ]),
+      // No source of the fact; one of control the entry does not state.
+      owns("Q11", { share_pct: 10, start_on: "2001" }, [
+        { ...source(), establishes: ["share_pct", "start_on"] },
+        { ...source(), establishes: ["controls"] },
+      ]),
+      // A field the entry does not state, a name that is no field.
+      owns("Q12", {}, [source("share_pct", "owner")]),
+      {
+        from: "Q1",
+        to: "Q3",
+        kind: "owns",
+        status: "rejected",
+        checked_on: DAY,
+        sources: [source()],
+      },
+      { from: "Q1", to: "Q4", kind: "owns", status: "rejected" },
+    ],
+    estimates: [
+      {
+        fortune: "Q1",
+        ranking: "forbes",
+        year: 2026,
+        amount_usd: 7,
+        sources: [source()],
+      },
+    ],
+  });
+  assert.deepEqual(errors, [
+    "edges.json[3].sources: a rejected edge needs no source",
+    "edges.json[4]: a rejected edge needs a checked_on",
+    "fortunes.json[0].sources: at least one source is expected",
+    "edges.json[1].sources[1].establishes: controls is not stated by the entry",
+    "edges.json[1].sources: none establishes the fact",
+    "edges.json[2].sources[0].establishes: share_pct is not stated by the entry",
+    "edges.json[2].sources[0].establishes: owner is not one of fact, controls, share_pct, start_on, end_on",
+    "estimates.json[0].amount_usd: no source establishes it",
   ]);
 });
 

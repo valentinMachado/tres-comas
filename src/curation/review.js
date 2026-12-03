@@ -1,6 +1,7 @@
 /**
  * The review: the candidate edges Wikidata suggested, shown one at a time,
- * each confirmed with a source pasted by the curator, or rejected. Every
+ * each confirmed with the sources pasted by the curator, each saying what it
+ * establishes, or rejected. Every
  * answer is written to `curation/` at once, so quitting loses nothing; the
  * database changes only through `importCuration`, run at the end.
  *
@@ -10,6 +11,7 @@
 
 import { CATEGORIES, isCategory } from "../shared/categories.js";
 import { EDGE_KINDS } from "../shared/edge-kinds.js";
+import { ESTABLISHABLE, assertedFields } from "../shared/sources.js";
 import { CATEGORY_BY_KIND, listCandidates, wikidataUrl } from "./candidates.js";
 import { isSourceUrl, readCuration, writeCurationFile } from "./files.js";
 import { importCuration } from "./import.js";
@@ -108,9 +110,10 @@ function rejection(candidate, day) {
 }
 
 /**
- * Asks what a confirmation needs: the source, and for ownership whether it
- * gives control, the share, and the held entity's category when none was
- * decided yet. Null when the curator quits on the way.
+ * Asks what a confirmation needs: for ownership whether it gives control,
+ * the share, and the held entity's category when none was decided yet; then
+ * the sources, until each value entered is established by one. Null when the
+ * curator quits on the way.
  *
  * @param {import("./candidates.js").Candidate} candidate
  * @param {import("./files.js").Curation} curation
@@ -120,11 +123,6 @@ function rejection(candidate, day) {
  */
 async function confirmation(candidate, curation, prompt, day) {
   const { from, to, kind } = candidate;
-  let source;
-  do {
-    source = await prompt("Source (URL, pas Wikidata) : ");
-    if (source === null) return null;
-  } while (!isSourceUrl(source));
   const decision = { from, to, kind, status: "confirmed" };
 
   if (kind === "owns") {
@@ -142,9 +140,88 @@ async function confirmation(candidate, curation, prompt, day) {
     const category = await askCategory(candidate, curation, prompt);
     if (category === null) return null;
   }
-  decision.source_url = source;
-  decision.checked_on = day;
+
+  const sources = await askSources(
+    assertedFields(decision, ESTABLISHABLE.edges),
+    prompt,
+    day,
+  );
+  if (sources === null) return null;
+  decision.sources = sources;
   return decision;
+}
+
+/**
+ * Asks the sources of a decision, one URL at a time, each with what it
+ * establishes among what the decision asserts: the first establishes all of
+ * it unless told otherwise, a later one the fact alone. An empty URL ends the
+ * list once every value is established. Null when the curator quits.
+ *
+ * @param {string[]} asserted
+ * @param {(question: string) => Promise<string | null>} prompt
+ * @param {string} day
+ * @returns {Promise<import("../shared/sources.js").Source[] | null>}
+ */
+async function askSources(asserted, prompt, day) {
+  /** @type {import("../shared/sources.js").Source[]} */
+  const sources = [];
+  for (;;) {
+    const missing = asserted.filter(
+      (name) => !sources.some((source) => source.establishes.includes(name)),
+    );
+    if (sources.length > 0 && missing.length === 0) {
+      const url = await prompt("Autre source (URL, vide = fin) : ");
+      if (url === null) return null;
+      if (url === "") return sources;
+      if (!isSourceUrl(url)) continue;
+      const establishes = await askEstablishes(asserted, ["fact"], prompt);
+      if (establishes === null) return null;
+      sources.push({ url, checked_on: day, establishes });
+      continue;
+    }
+    const url = await prompt(
+      sources.length === 0
+        ? "Source (URL, pas Wikidata) : "
+        : `Source de ${missing.join(", ")} (URL) : `,
+    );
+    if (url === null) return null;
+    if (!isSourceUrl(url)) continue;
+    const establishes = await askEstablishes(asserted, missing, prompt);
+    if (establishes === null) return null;
+    sources.push({ url, checked_on: day, establishes });
+  }
+}
+
+/**
+ * Asks what a source establishes, among what the decision asserts, as names
+ * separated by commas; an empty answer takes the default. Null when the
+ * curator quits.
+ *
+ * @param {string[]} asserted
+ * @param {string[]} fallback
+ * @param {(question: string) => Promise<string | null>} prompt
+ * @returns {Promise<string[] | null>}
+ */
+async function askEstablishes(asserted, fallback, prompt) {
+  if (asserted.length === 1) return [...asserted];
+  for (;;) {
+    const answer = await prompt(
+      `Ce qu'elle établit (${asserted.join(", ")}) [${fallback.join(", ")}] : `,
+    );
+    if (answer === null) return null;
+    if (answer === "") return [...fallback];
+    const names = [
+      ...new Set(
+        answer
+          .split(",")
+          .map((name) => name.trim())
+          .filter(Boolean),
+      ),
+    ];
+    if (names.length > 0 && names.every((name) => asserted.includes(name))) {
+      return names;
+    }
+  }
 }
 
 /**

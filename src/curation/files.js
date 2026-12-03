@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { isCategory } from "../shared/categories.js";
 import { canonicalEnds, isEdgeKind } from "../shared/edge-kinds.js";
 import { isImageKind } from "../shared/image-kinds.js";
+import { ESTABLISHABLE, FACT, assertedFields } from "../shared/sources.js";
 
 /** The repository's `curation/` folder. */
 export const CURATION_DIR = fileURLToPath(
@@ -74,10 +75,37 @@ export async function readCuration(dir = CURATION_DIR) {
  * @param {any[]} list
  */
 export async function writeCurationFile(dir, name, list) {
-  await writeFile(
-    path.join(dir, CURATION_FILES[name]),
-    `${JSON.stringify(list, null, 2)}\n`,
+  await writeFile(path.join(dir, CURATION_FILES[name]), curationJson(list));
+}
+
+/** Prettier's line width, which a list of plain values is kept within. */
+const PRINT_WIDTH = 80;
+
+/** A list of plain values (no object, no list), as `JSON.stringify` spreads it. */
+const PLAIN_LIST =
+  /^( *)(.*)\[\n((?: *(?:"(?:[^"\\\n]|\\.)*"|[-\d.eE+]+|true|false|null),?\n)+) *\]/gm;
+
+/**
+ * A curation file's text as Prettier formats it: `JSON.stringify`'s, but
+ * with a list of plain values (`["fact", "share_pct"]`) on one line when it
+ * fits, as Prettier puts it.
+ *
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function curationJson(value) {
+  const text = JSON.stringify(value, null, 2).replace(
+    PLAIN_LIST,
+    (whole, indent, head, items) => {
+      const values = items
+        .split("\n")
+        .map((item) => item.trim())
+        .filter(Boolean);
+      const line = `${indent}${head}[${values.join(" ")}]`;
+      return line.length <= PRINT_WIDTH ? line : whole;
+    },
   );
+  return `${text}\n`;
 }
 
 /**
@@ -138,7 +166,7 @@ export function edgeKey({ from, to, kind }) {
   return `${a} ${kind} ${b}`;
 }
 
-const SOURCE = "an http(s) URL other than Wikidata";
+const SOURCES = "a list of sources";
 
 /**
  * The fields each file's entries may carry, and how each is checked. A field
@@ -149,8 +177,7 @@ const FIELDS = {
     entity: { required: true, check: isRef, expect: "a QID or a slug" },
     label: { required: true, check: isText, expect: "a text" },
     foreign: { check: isBoolean, expect: "true or false" },
-    source_url: { required: true, check: isSourceUrl, expect: SOURCE },
-    checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },
+    sources: { required: true, check: Array.isArray, expect: SOURCES },
   },
   entities: {
     ref: { required: true, check: isRef, expect: "a QID or a slug" },
@@ -177,8 +204,8 @@ const FIELDS = {
     share_pct: { check: isShare, expect: "a number from 0 to 100" },
     start_on: { check: isPartialDateOrNull, expect: "a date or null" },
     end_on: { check: isPartialDateOrNull, expect: "a date or null" },
-    source_url: { check: isSourceUrl, expect: SOURCE },
-    checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },
+    sources: { check: Array.isArray, expect: SOURCES },
+    checked_on: { check: isDay, expect: "YYYY-MM-DD" },
   },
   estimates: {
     fortune: { required: true, check: isRef, expect: "a QID or a slug" },
@@ -187,15 +214,33 @@ const FIELDS = {
     amount_eur: { check: Number.isInteger, expect: "a whole number" },
     amount_usd: { check: Number.isInteger, expect: "a whole number" },
     rank: { check: Number.isInteger, expect: "a whole number" },
-    source_url: { required: true, check: isSourceUrl, expect: SOURCE },
-    checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },
+    sources: { required: true, check: Array.isArray, expect: SOURCES },
   },
 };
 
 /**
+ * The fields a source may carry, checked as an entry's are.
+ */
+const SOURCE_FIELDS = {
+  url: {
+    required: true,
+    check: isSourceUrl,
+    expect: "an http(s) URL other than Wikidata",
+  },
+  checked_on: { required: true, check: isDay, expect: "YYYY-MM-DD" },
+  establishes: {
+    required: true,
+    check: isNameList,
+    expect: "a list of what it establishes, each once",
+  },
+  title: { check: isText, expect: "a text" },
+  published_on: { check: isPartialDate, expect: "YYYY, YYYY-MM or YYYY-MM-DD" },
+};
+
+/**
  * Every error in a curation, each prefixed with the file and entry it is in:
- * fields missing, unknown or malformed, duplicates, a confirmed edge without
- * its source, an estimate for an entity that is not a fortune, a slug entity
+ * fields missing, unknown or malformed, duplicates, a fact without a source
+ * that establishes it or a value no source establishes, an estimate for an entity that is not a fortune, a slug entity
  * without a kind and a label. Empty when the curation can be imported.
  *
  * @param {Curation} curation
@@ -216,15 +261,20 @@ export function validateCuration(curation) {
         errors.push(`${at}: an object is expected`);
         return;
       }
-      for (const key of Object.keys(entry)) {
-        if (!Object.hasOwn(fields, key)) errors.push(`${at}.${key}: unknown`);
-      }
-      for (const [key, { required, check, expect }] of Object.entries(fields)) {
-        if (!Object.hasOwn(entry, key)) {
-          if (required) errors.push(`${at}.${key}: missing`);
-        } else if (!check(entry[key])) {
-          errors.push(`${at}.${key}: ${expect} is expected`);
-        }
+      checkFields(entry, fields, at, errors);
+      if (Array.isArray(entry.sources)) {
+        entry.sources.forEach((source, i) => {
+          const where = `${at}.sources[${i}]`;
+          if (
+            source === null ||
+            typeof source !== "object" ||
+            Array.isArray(source)
+          ) {
+            errors.push(`${where}: an object is expected`);
+          } else {
+            checkFields(source, SOURCE_FIELDS, where, errors);
+          }
+        });
       }
     });
   }
@@ -248,13 +298,42 @@ export function validateCuration(curation) {
     }
   });
   curation.edges.forEach((edge, index) => {
+    const at = `edges.json[${index}]`;
     if (edge.from === edge.to) {
-      errors.push(`edges.json[${index}]: an edge joins two entities`);
+      errors.push(`${at}: an edge joins two entities`);
     }
-    if (edge.status === "confirmed" && edge.source_url == null) {
-      errors.push(`edges.json[${index}]: a confirmed edge needs a source_url`);
+    if (edge.status === "confirmed") {
+      if (edge.sources == null)
+        errors.push(`${at}: a confirmed edge needs sources`);
+      if (edge.checked_on != null) {
+        errors.push(
+          `${at}.checked_on: a confirmed edge dates each source instead`,
+        );
+      }
+    } else {
+      if (edge.checked_on == null)
+        errors.push(`${at}: a rejected edge needs a checked_on`);
+      if (edge.sources != null) {
+        errors.push(`${at}.sources: a rejected edge needs no source`);
+      }
     }
   });
+  for (const name of /** @type {const} */ ([
+    "fortunes",
+    "edges",
+    "estimates",
+  ])) {
+    curation[name].forEach((entry, index) => {
+      if (entry.sources != null) {
+        checkEstablished(
+          entry,
+          ESTABLISHABLE[name],
+          `${CURATION_FILES[name]}[${index}]`,
+          errors,
+        );
+      }
+    });
+  }
   const fortunes = new Set(curation.fortunes.map((f) => f.entity));
   curation.estimates.forEach((estimate, index) => {
     if (!fortunes.has(estimate.fortune)) {
@@ -264,6 +343,65 @@ export function validateCuration(curation) {
     }
   });
   return errors;
+}
+
+/**
+ * Records an error for each field of an object unknown, missing or malformed.
+ *
+ * @param {Record<string, unknown>} object
+ * @param {Record<string, { required?: boolean, check: (value: unknown) => boolean, expect: string }>} fields
+ * @param {string} at
+ * @param {string[]} errors
+ */
+function checkFields(object, fields, at, errors) {
+  for (const key of Object.keys(object)) {
+    if (!Object.hasOwn(fields, key)) errors.push(`${at}.${key}: unknown`);
+  }
+  for (const [key, { required, check, expect }] of Object.entries(fields)) {
+    if (!Object.hasOwn(object, key)) {
+      if (required) errors.push(`${at}.${key}: missing`);
+    } else if (!check(object[key])) {
+      errors.push(`${at}.${key}: ${expect} is expected`);
+    }
+  }
+}
+
+/**
+ * Records an error unless the sources of an entry establish exactly what it
+ * asserts: the fact and each value it states, every one by some source, and
+ * nothing it does not state.
+ *
+ * @param {Record<string, any>} entry
+ * @param {ReadonlyArray<string>} establishable
+ * @param {string} at
+ * @param {string[]} errors
+ */
+function checkEstablished(entry, establishable, at, errors) {
+  const asserted = assertedFields(entry, establishable);
+  if (entry.sources.length === 0) {
+    errors.push(`${at}.sources: at least one source is expected`);
+    return;
+  }
+  entry.sources.forEach((source, i) => {
+    for (const name of source.establishes) {
+      if (!asserted.includes(name)) {
+        errors.push(
+          establishable.includes(name)
+            ? `${at}.sources[${i}].establishes: ${name} is not stated by the entry`
+            : `${at}.sources[${i}].establishes: ${name} is not one of ${establishable.join(", ")}`,
+        );
+      }
+    }
+  });
+  for (const name of asserted) {
+    if (!entry.sources.some((source) => source.establishes.includes(name))) {
+      errors.push(
+        name === FACT
+          ? `${at}.sources: none establishes the fact`
+          : `${at}.${name}: no source establishes it`,
+      );
+    }
+  }
 }
 
 /**
@@ -311,6 +449,16 @@ function isImageKindList(value) {
   return (
     Array.isArray(value) &&
     value.every(isImageKind) &&
+    new Set(value).size === value.length
+  );
+}
+
+/** @param {unknown} value */
+function isNameList(value) {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every(isText) &&
     new Set(value).size === value.length
   );
 }

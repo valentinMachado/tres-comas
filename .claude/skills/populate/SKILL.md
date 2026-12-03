@@ -45,11 +45,12 @@ Look at the state, then go to the first step not done:
    lacks is a slug defined in `entities.json` (`kind: "family"`, `label`),
    its members linked by `member_of` edges in `edges.json`, each with its
    own source.
-3. Write `fortunes.json` (`source_url`: the ranking's page read;
-   `checked_on`: today) and `estimates.json` (`ranking`: `challenges`,
-   `forbes`…; `year`; `amount_eur` in euros, as an integer, or `amount_usd`
-   when the ranking gives dollars only, never converted; `rank`). An
-   amount or rank not read on the page is left out, never guessed.
+3. Write `fortunes.json` (`sources`: the ranking's page read, `checked_on`
+   today, `establishes: ["fact"]`) and `estimates.json` (`ranking`:
+   `challenges`, `forbes`…; `year`; `amount_eur` in euros, as an integer,
+   or `amount_usd` when the ranking gives dollars only, never converted;
+   `rank`; `sources` establishing `fact` and each of these read on the
+   page). An amount or rank not read on the page is left out, never guessed.
 4. `npm run import` (it validates and says every error with its entry),
    `npx prettier --write curation/`, then go to 2. Before a fortune's first
    crawl, the import refuses its QID as « not in the database »: expected,
@@ -88,18 +89,29 @@ Then end the turn. Resume at 3 when the user says it is done.
 2. For each candidate, in the order given (`says` reads it in French):
    - Find a page that **states** the fact (docs/SOURCES.md): search, then
      **read the page**. A search snippet is not a read page.
-   - **Confirm** when the page read states it and the rules allow it: add
-     to `edges.json` `from`, `to`, `kind`, `status: "confirmed"`,
-     `source_url` (the page read), `checked_on` (today). For `owns`:
-     `controls: true` when the source says the holder decides
-     (docs/SOURCES.md, rule 10: without it, the holding is never asked);
-     `share_pct` and `start_on` when the source states them. **Look for the
-     share** of every `owns`, controlled or not: the answer screen and the
-     mindmap show it, and it is what says how far an owner is involved. A
-     listed company's share is in the AMF notices or its annual report
-     (rule 3); a page that says the holding without its share is still
-     enough to confirm it. When Wikidata gives a share or a date the source
-     does not state, report it in the summary: it would be shown unsourced.
+   - **Confirm** when a page read states it and the rules allow it: add
+     to `edges.json` `from`, `to`, `kind`, `status: "confirmed"` and
+     `sources` (format in `curation/README.md`, § Sources): each page read,
+     `checked_on` today, `title` (« Le Monde », « DEU 2025 de Kering ») and
+     `published_on` when the page gives them, and `establishes`: `fact`
+     and each value it states. For `owns`: `controls: true` when a source
+     says the holder decides (docs/SOURCES.md, rule 10: without it, the
+     holding is never asked); `share_pct`, `start_on`, `end_on` when a
+     source states them. **Several pages are several sources**: the holding
+     from the press, the share from the annual report, the date from an
+     older article, each establishing its part; never one source credited
+     with what another page said. **Look for the share** of every `owns`,
+     controlled or not: the answer screen and the mindmap show it, and it
+     is what says how far an owner is involved. A listed company's share is
+     in the AMF notices or its annual report (rule 3): add it as a source of
+     `share_pct` beside the one of the fact. A page that says the holding
+     without its share is still enough to confirm it. A value Wikidata gives
+     that no source read states is never shown: report it in the summary,
+     with where its source might be.
+   - **Add a source to a decision already taken** the same way, by editing
+     its entry: a share or a date found later, a free page for a fact only a
+     paid one stated (docs/SOURCES.md rule 4), a second page for a fact the
+     first one only implied. The value goes into the entry with it.
    - For a confirmed `owns`, decide the held entity's category in
      `entities.json` unless `ends.to.category` is set: `suggested_category`
      when it fits, another code of `src/shared/categories.js`, or `null` for
@@ -127,7 +139,8 @@ Then end the turn. Resume at 3 when the user says it is done.
 1. `npx prettier --write curation/`, then `npm run import`. An error is
    fixed before anything else.
 2. Summarise in French, in the chat:
-   - confirmed: each edge with its source's site;
+   - confirmed: each edge with its sources' sites and what each
+     establishes;
    - rejected: each with the page that shows why;
    - left as candidates: each with what is missing or doubtful, and what
      would settle it (a page behind a paywall, a primary source to find);

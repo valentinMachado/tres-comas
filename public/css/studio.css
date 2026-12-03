@@ -596,6 +596,13 @@ button:disabled {
   font-size: var(--size-small);
 }
 
+/* The numbers of a value's sources, after it, as on Wikipedia. */
+.cite {
+  color: var(--ink-soft);
+  font-size: 0.7em;
+  margin-left: 0.1em;
+}
+
 /* The end */
 
 .end {

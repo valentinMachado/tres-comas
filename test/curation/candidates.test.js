@@ -13,7 +13,6 @@ import {
   wikidataUrl,
 } from "../../src/curation/candidates.js";
 
-const SOURCE = "https://www.example.org/article";
 const DAY = "2026-12-02";
 const CLI = fileURLToPath(
   new URL("../../src/curation/cli.js", import.meta.url),
@@ -50,9 +49,9 @@ function crawled(file = ":memory:") {
       (12, 'Q12', 'company', 'Seule', NULL, NULL),
       (13, 'Q13', 'company', 'Filiale', NULL, NULL),
       (14, 'Q14', 'company', 'Rejetée', NULL, NULL);
-    INSERT INTO fortune (entity_id, label, source_url, checked_on) VALUES
-      (1, 'Famille Fortune', '${SOURCE}', '${DAY}'),
-      (10, 'Autre', '${SOURCE}', '${DAY}');
+    INSERT INTO fortune (entity_id, label) VALUES
+      (1, 'Famille Fortune'),
+      (10, 'Autre');
     INSERT INTO edge (from_id, to_id, kind, share_pct, start_on, origin, wikidata_statement) VALUES
       (1, 2, 'owns', NULL, NULL, 'wikidata', 'Q1$a'),
       (2, 3, 'owns', 60, '2014', 'wikidata', 'Q3$b'),

@@ -34,8 +34,7 @@ import { sourceSite } from "./format.js";
  * @property {number | null} share_pct
  * @property {boolean} controls
  * @property {string | null} start_on
- * @property {string} source_url
- * @property {string} checked_on
+ * @property {import("./sources.js").Source[]} sources
  */
 
 /**
@@ -143,8 +142,20 @@ export function radiusOf(overview) {
 }
 
 /**
- * The sites the edges cite as sources, each with how many edges it
- * establishes, the most cited first.
+ * The sites an edge's sources are on, each once, in the sources' order.
+ *
+ * @param {MapEdge} edge
+ * @returns {string[]}
+ */
+export function sitesOf(edge) {
+  const sites = edge.sources.map((source) => sourceSite(source.url));
+  return [...new Set(sites.filter((site) => site != null))];
+}
+
+/**
+ * The sites the edges cite as sources, each with how many edges it backs,
+ * the most cited first: an edge counts once for a site, however many of its
+ * sources are on it.
  *
  * @param {Iterable<MapEdge>} edges
  * @returns {Array<{ site: string, count: number }>}
@@ -153,8 +164,9 @@ export function sourcesOf(edges) {
   /** @type {Map<string, number>} */
   const counts = new Map();
   for (const edge of edges) {
-    const site = sourceSite(edge.source_url);
-    if (site) counts.set(site, (counts.get(site) ?? 0) + 1);
+    for (const site of sitesOf(edge)) {
+      counts.set(site, (counts.get(site) ?? 0) + 1);
+    }
   }
   return [...counts]
     .map(([site, count]) => ({ site, count }))

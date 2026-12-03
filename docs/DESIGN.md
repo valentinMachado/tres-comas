@@ -25,8 +25,11 @@ the studio.
   the answer's own (the possession, the fortune, the date a fortune got it
   directly); a joke never claims anything of the person named.
 - **The reveal**: after each answer, the chain of ownership from the fortune
-  down, every link with its source as a link (named by its site) and the date
-  it was checked, and the image with its author, licence and Commons page.
+  down, every link with its sources as links (named by their title, else
+  their site), when each was published and checked, and each value (the
+  link, its share, since when) followed by the numbers of the sources that
+  establish it, as Wikipedia's « [1][2] », when there are several; and the
+  image with its author, licence and Commons page.
   The player moves on when done reading; the next question waits.
 - **Sound**: a tick in the last seconds, a pick, a right-answer chime, a
   wrong-answer sting, a time-out buzzer, all short tones made in the
@@ -46,8 +49,9 @@ is a lit panel on the stage.
   dotted for family, dash-dot for a board seat; an arrow points at what is
   held. The legend says so.
 - **The panel**: under the map, the node or the line clicked, every fact
-  with its source as a link and the date it was checked. A source chosen
-  lights what it established; the rest dims.
+  with its sources as links, numbered beside the values when there are
+  several, and the dates they were checked. A site chosen lights what one
+  of its pages established; the rest dims.
 - **On a phone**: one finger pans, two zoom; the buttons zoom too.
 
 It takes the _genre_ of the TV quiz, not any one show: no name, logo, set

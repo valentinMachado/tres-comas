@@ -113,4 +113,94 @@ export const MIGRATIONS = Object.freeze([
   -- converted: a converted figure would be one no source states.
   ALTER TABLE fortune_estimate ADD COLUMN amount_usd INTEGER;
   `,
+  `
+  -- Several sources per fact, each saying what it establishes: the one
+  -- source_url of an edge, a fortune and an estimate moves to its own table.
+  -- An edge keeps checked_on only for a rejection, dated without a source.
+  CREATE TABLE source (
+    id           INTEGER PRIMARY KEY,
+    edge_id      INTEGER REFERENCES edge (id),
+    fortune_id   INTEGER REFERENCES fortune (entity_id),
+    estimate_id  INTEGER REFERENCES fortune_estimate (id),
+    -- The citation's number, from 1, in the order curation/ lists them.
+    position     INTEGER NOT NULL CHECK (position >= 1),
+    url          TEXT NOT NULL,
+    title        TEXT,
+    published_on TEXT,
+    checked_on   TEXT NOT NULL CHECK (checked_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    -- A JSON list: 'fact' and the names of the fields the source states.
+    establishes  TEXT NOT NULL
+                 CHECK (json_valid(establishes) AND json_type(establishes) = 'array'),
+    CHECK ((edge_id IS NOT NULL) + (fortune_id IS NOT NULL) + (estimate_id IS NOT NULL) = 1),
+    UNIQUE (edge_id, position),
+    UNIQUE (fortune_id, position),
+    UNIQUE (estimate_id, position)
+  ) STRICT;
+
+  -- The one source each fact had establishes the fact; the import, run next,
+  -- writes what each source establishes from curation/.
+  INSERT INTO source (edge_id, position, url, checked_on, establishes)
+    SELECT id, 1, source_url, checked_on, '["fact"]' FROM edge
+    WHERE status = 'confirmed' AND source_url IS NOT NULL AND checked_on IS NOT NULL;
+  INSERT INTO source (fortune_id, position, url, checked_on, establishes)
+    SELECT entity_id, 1, source_url, checked_on, '["fact"]' FROM fortune;
+  INSERT INTO source (estimate_id, position, url, checked_on, establishes)
+    SELECT id, 1, source_url, checked_on, '["fact"]' FROM fortune_estimate;
+
+  CREATE TABLE edge_new (
+    id                 INTEGER PRIMARY KEY,
+    from_id            INTEGER NOT NULL REFERENCES entity (id),
+    to_id              INTEGER NOT NULL REFERENCES entity (id),
+    kind               TEXT NOT NULL,
+    share_pct          REAL CHECK (share_pct BETWEEN 0 AND 100),
+    controls           INTEGER NOT NULL DEFAULT 0 CHECK (controls IN (0, 1)),
+    start_on           TEXT,
+    end_on             TEXT,
+    status             TEXT NOT NULL DEFAULT 'candidate'
+                       CHECK (status IN ('candidate', 'confirmed', 'rejected')),
+    origin             TEXT NOT NULL CHECK (origin IN ('wikidata', 'curation')),
+    wikidata_statement TEXT,
+    -- The day a rejection was decided: it needs no source, only a date.
+    checked_on         TEXT CHECK (checked_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    CHECK (from_id <> to_id),
+    CHECK (status <> 'rejected' OR checked_on IS NOT NULL),
+    UNIQUE (from_id, to_id, kind)
+  ) STRICT;
+  INSERT INTO edge_new (id, from_id, to_id, kind, share_pct, controls, start_on,
+                        end_on, status, origin, wikidata_statement, checked_on)
+    SELECT id, from_id, to_id, kind, share_pct, controls, start_on, end_on,
+           status, origin, wikidata_statement,
+           CASE WHEN status = 'rejected' THEN checked_on END
+    FROM edge;
+  DROP TABLE edge;
+  ALTER TABLE edge_new RENAME TO edge;
+  CREATE INDEX edge_to ON edge (to_id);
+
+  CREATE TABLE fortune_new (
+    entity_id  INTEGER PRIMARY KEY REFERENCES entity (id),
+    label      TEXT NOT NULL,
+    is_foreign INTEGER NOT NULL DEFAULT 0 CHECK (is_foreign IN (0, 1))
+  ) STRICT;
+  INSERT INTO fortune_new (entity_id, label, is_foreign)
+    SELECT entity_id, label, is_foreign FROM fortune;
+  DROP TABLE fortune;
+  ALTER TABLE fortune_new RENAME TO fortune;
+
+  CREATE TABLE fortune_estimate_new (
+    id         INTEGER PRIMARY KEY,
+    fortune_id INTEGER NOT NULL REFERENCES fortune (entity_id),
+    ranking    TEXT NOT NULL,
+    year       INTEGER NOT NULL,
+    amount_eur INTEGER,
+    amount_usd INTEGER,
+    rank       INTEGER,
+    UNIQUE (fortune_id, ranking, year)
+  ) STRICT;
+  INSERT INTO fortune_estimate_new (id, fortune_id, ranking, year, amount_eur,
+                                    amount_usd, rank)
+    SELECT id, fortune_id, ranking, year, amount_eur, amount_usd, rank
+    FROM fortune_estimate;
+  DROP TABLE fortune_estimate;
+  ALTER TABLE fortune_estimate_new RENAME TO fortune_estimate;
+  `,
 ]);

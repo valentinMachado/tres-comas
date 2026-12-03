@@ -1,17 +1,29 @@
 # The sources of an edge
 
 What may confirm an edge (an ownership, a membership, a kinship, a board
-seat) in `curation/edges.json`, and what may not. It holds for a person
+seat) in `curation/edges.json`, and what may not. An edge has as many
+sources as it takes, each saying what it establishes: the fact, the
+control, the share, the dates (the format is in
+[curation/README.md](../curation/README.md#sources)). It holds for a person
 running `npm run review` and for Claude following the `populate` skill
 alike. Settled on 2026-12-02; the sites' access and owners below were given
 from memory and are **to be checked** before relying on them.
 
 ## Rules
 
-1. **The page states the fact itself**: who holds what, and since when if
-   the edge says so. A page that only mentions the two names together does
-   not confirm anything. Whoever confirms has read it: never a fact from
-   memory, never a page only seen in a search result.
+1. **The page states what it establishes**: who holds what for `fact`,
+   the share for `share_pct`, the date for `start_on`. A page that only
+   mentions the two names together does not confirm anything. Whoever
+   confirms has read it: never a fact from memory, never a page only seen
+   in a search result.
+
+   **One source per element when no page says it all.** The holding from
+   the press, the share from the annual report, the date from an older
+   article: each is a source of its own, establishing its part. A value no
+   source read states is left out of the entry, and so never shown, even
+   when Wikidata gives it. A second source that only confirms the fact
+   again is welcome when the first is paid, partial or old (rules 4 and 6).
+
 2. **Never Wikidata, never Wikipedia.** Wikidata is where the candidates
    come from, so it cannot confirm them (`isSourceUrl` refuses it).
    Wikipedia is no better: it is a way to find the source it cites, which is
@@ -19,7 +31,8 @@ from memory and are **to be checked** before relying on them.
 3. **A primary source for control and share**: the AMF, a group's annual
    report or universal registration document, BODACC, the registers. The
    press is enough for the fact of a holding; the exact share and who
-   controls come from the primary source when one exists.
+   controls come from the primary source when one exists, added as a source
+   establishing `share_pct` (and `controls`) beside the press's `fact`.
 4. **Free before paid.** A player who clicks a paywalled source sees the
    paywall. When the same fact is in a free source, cite the free one; keep
    the paid one when it alone establishes the fact. An article read through
@@ -35,6 +48,8 @@ from memory and are **to be checked** before relying on them.
 7. **Doubt is reported, never settled.** Sources that disagree, a share
    that changed, a sale announced but not closed, a page that cannot be
    read: the edge stays a candidate and the case is reported to the user.
+   When the doubt is only on a value (the share), the edge may be confirmed
+   without it and the doubt reported.
 8. A rejection needs no source: it says the edge is wrong or out of scope
    (an ownership already ended, a namesake). It is still dated.
 9. **A direct holding that repeats a confirmed chain is rejected.** When the

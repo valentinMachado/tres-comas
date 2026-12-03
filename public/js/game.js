@@ -6,7 +6,15 @@ import { IMAGE_KINDS } from "/shared/image-kinds.js";
 import { GUESSES } from "/shared/questions.js";
 import { GAME, tally } from "/shared/score.js";
 import { getJson, queryOf } from "./api.js";
-import { creditView, durationOf, h, show, sourceLink, wait } from "./dom.js";
+import {
+  citeView,
+  creditView,
+  durationOf,
+  h,
+  show,
+  sourcesView,
+  wait,
+} from "./dom.js";
 
 /** The letters of the four tiles. */
 const LETTERS = ["A", "B", "C", "D"];
@@ -512,10 +520,12 @@ function answerView(answer) {
     h("ol", { class: "chain" }, [...answer.chain].reverse().map(linkView)),
     h(
       "p",
-      { class: "source" },
-      "Fortune : ",
-      sourceLink(answer.fortune.source_url),
-      `, vérifiée le ${frenchDate(answer.fortune.checked_on)}`,
+      {},
+      sourcesView(
+        answer.fortune.sources,
+        "Fortune : source",
+        "Fortune : sources",
+      ),
     ),
     h(
       "p",
@@ -526,7 +536,8 @@ function answerView(answer) {
 }
 
 /**
- * A link of the chain: who holds whom, how much, since when, and its source.
+ * A link of the chain: who holds whom, how much, since when, each value
+ * followed by the numbers of its sources, then the sources.
  *
  * @param {any} link
  */
@@ -543,19 +554,21 @@ function linkView(link) {
         "span",
         { class: "kind" },
         EDGE_KINDS[link.kind]?.label ?? link.kind,
-        link.share_pct != null && ` ${frenchShare(link.share_pct)} de`,
+        link.share_pct != null && [
+          ` ${frenchShare(link.share_pct)}`,
+          citeView(link.sources, "share_pct"),
+          " de",
+        ],
       ),
       " ",
       h("strong", {}, link.to.label),
-      link.start_on && `, depuis ${frenchDate(link.start_on)}`,
+      citeView(link.sources, "fact"),
+      link.start_on && [
+        `, depuis ${frenchDate(link.start_on)}`,
+        citeView(link.sources, "start_on"),
+      ],
     ),
-    h(
-      "span",
-      { class: "source" },
-      "Source : ",
-      sourceLink(link.source_url),
-      `, vérifiée le ${frenchDate(link.checked_on)}`,
-    ),
+    sourcesView(link.sources),
   );
 }
 
