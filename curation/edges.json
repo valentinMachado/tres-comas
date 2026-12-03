@@ -11870,5 +11870,323 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q5488263",
+    "to": "Q132885",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2016",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/sport/article/2026/04/10/stephane-richard-ex-pdg-d-orange-nomme-president-de-l-olympique-de-marseille_6678893_3242.html",
+        "title": "Le Monde",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.lemonde.fr/sport/article/2026/02/18/habib-beye-nouvel-entraineur-de-marseille-charge-d-eteindre-le-feu-qui-embrase-l-om_6667318_3242.html",
+        "title": "Le Monde",
+        "published_on": "2026-02-18",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117317",
+    "to": "Q131801891",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2022-04-01",
+    "sources": [
+      {
+        "url": "https://newsmanager.altrad.com/files/altrad-group/news/2022/04/03_altrad-annonce-lacquisition-effective-dendel-leader-français-de-la-maintenance-industrielle-et-des-services-au-secteur-nucléaire/altrad-communique-de-presse-04042022-fr.pdf",
+        "title": "Communiqué d'Altrad",
+        "published_on": "2022-04-04",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117317",
+    "to": "Q133892553",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q3501685",
+    "to": "Q3230437",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2007",
+    "sources": [
+      {
+        "url": "https://www.tendancehotellerie.fr/articles-breves/communique-de-presse/8511-article/la-branche-hoteliere-de-la-holding-lov-group-cree-la-marque-airelles-collection",
+        "title": "TendanceHotellerie",
+        "published_on": "2017-10-13",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.lhotellerie-restauration.fr/actualite/lov-group-fait-l-acquisition-du-chateau-de-la-messardiere",
+        "title": "L'Hôtellerie Restauration",
+        "published_on": "2019-06-07",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3501685",
+    "to": "Q123631903",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 45.4,
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q95953232",
+    "to": "Q324846",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 35.2,
+    "sources": [
+      {
+        "url": "https://cdnmedia.eurofins.com/corporate-eurofins/media/lf5bhmon/eurofins-scientific-2025-annual-report.pdf",
+        "title": "Rapport annuel 2025 d'Eurofins Scientific",
+        "published_on": "2026-02-26",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q95953232",
+    "to": "Q119627401",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://cdnmedia.eurofins.com/corporate-eurofins/media/lf5bhmon/eurofins-scientific-2025-annual-report.pdf",
+        "title": "Rapport annuel 2025 d'Eurofins Scientific",
+        "published_on": "2026-02-26",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2830125",
+    "to": "Q3151778",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0097",
+        "title": "DEU 2025 de bioMérieux",
+        "published_on": "2026-03-17",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.institut-merieux.com/wp-content/uploads/2026/05/20260506-CP-rachat-1-bioMerieux-VF.pdf",
+        "title": "Communiqué de l'Institut Mérieux",
+        "published_on": "2026-05-06",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3151778",
+    "to": "Q2904021",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0097",
+        "title": "DEU 2025 de bioMérieux",
+        "published_on": "2026-03-17",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.institut-merieux.com/wp-content/uploads/2026/05/20260506-CP-rachat-1-bioMerieux-VF.pdf",
+        "title": "Communiqué de l'Institut Mérieux",
+        "published_on": "2026-05-06",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2830125",
+    "to": "Q2966409",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2006/07/16/christophe-merieux_795793_3382.html",
+        "title": "Le Monde",
+        "published_on": "2006-07-16",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3065422",
+    "to": "Q16216719",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.perenco.com/our-group",
+        "title": "Perenco",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1440023",
+    "to": "Q673231",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/es/acerca-de/Nuestro-liderazgo/",
+        "title": "INEOS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.ogcnice.com/fr/club/organigramme.html",
+        "title": "OGC Nice",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q185163",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2019-08-26",
+    "sources": [
+      {
+        "url": "https://www.ineos.com/es/news/ineos-group/ineos-completes-deal-to-acquire-french-ligue-1-football-club-ogc-nice/",
+        "title": "INEOS",
+        "published_on": "2019-08-26",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.ogcnice.com/fr/club/organigramme.html",
+        "title": "OGC Nice",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q19903780",
+    "to": "cofepp",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0329",
+        "title": "DEU 2025 de Marie Brizard Wine & Spirits",
+        "published_on": "2026-05-04",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "cofepp",
+    "to": "Q920412",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 79.3,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0329",
+        "title": "DEU 2025 de Marie Brizard Wine & Spirits",
+        "published_on": "2026-05-04",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q19903780",
+    "to": "Q136198212",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0329",
+        "title": "DEU 2025 de Marie Brizard Wine & Spirits",
+        "published_on": "2026-05-04",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q19903780",
+    "to": "Q136198222",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0329",
+        "title": "DEU 2025 de Marie Brizard Wine & Spirits",
+        "published_on": "2026-05-04",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q136198212",
+    "to": "Q136198222",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0329",
+        "title": "DEU 2025 de Marie Brizard Wine & Spirits",
+        "published_on": "2026-05-04",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]

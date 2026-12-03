@@ -1704,5 +1704,59 @@
   {
     "ref": "Q3481380",
     "category": "luxury"
+  },
+  {
+    "ref": "Q132885",
+    "category": "sport"
+  },
+  {
+    "ref": "Q131801891",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3230437",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q324846",
+    "kind": "company",
+    "label": "Eurofins Scientific",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3151778",
+    "kind": "company",
+    "label": "Institut Mérieux",
+    "category": null
+  },
+  {
+    "ref": "Q2904021",
+    "kind": "company",
+    "label": "bioMérieux",
+    "category": "industry"
+  },
+  {
+    "ref": "Q673231",
+    "kind": "company",
+    "label": "Ineos",
+    "category": "industry"
+  },
+  {
+    "ref": "Q185163",
+    "kind": "club",
+    "label": "OGC Nice",
+    "category": "sport"
+  },
+  {
+    "ref": "cofepp",
+    "kind": "company",
+    "label": "Compagnie financière européenne de prises de participations (COFEPP)",
+    "category": null
+  },
+  {
+    "ref": "Q920412",
+    "kind": "company",
+    "label": "Marie Brizard Wine & Spirits",
+    "category": "wine"
   }
 ]
