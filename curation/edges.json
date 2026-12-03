@@ -11002,5 +11002,42 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q579773",
+    "to": "Q680669",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/34774/Martin-Bouygues-prepare-sa-succession/amp",
+        "title": "Univers Freebox",
+        "published_on": "2016-04-22",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q680669",
+    "to": "Q133545256",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/524533/le-fils-de-martin-bouygues-prend-encore-du-galon-et-devient-le-nouveau-president-de-bouygues-telecom/amp",
+        "title": "Univers Freebox",
+        "published_on": "2022-04-22",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.universfreebox.com/article/34774/Martin-Bouygues-prepare-sa-succession/amp",
+        "title": "Univers Freebox",
+        "published_on": "2016-04-22",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
