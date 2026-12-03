@@ -9332,5 +9332,195 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q2467627",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q2058517",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2467627",
+    "to": "Q2058517",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q118541312",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 98.73,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q129259421",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q3352745",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 99.56,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q3087276",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q55433734",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 97.7,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q7202998",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 91.97,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q93440637",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q55433734",
+    "to": "Q116003456",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q116003456",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q25395534",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "start_on": "2015",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/59536/free-reunion-vs-telco-oi-quelles-sont-les-differences/amp",
+        "title": "Univers Freebox",
+        "published_on": "2020-12-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
   }
 ]

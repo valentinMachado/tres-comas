@@ -1404,5 +1404,45 @@
   {
     "ref": "Q2869404",
     "category": "media"
+  },
+  {
+    "ref": "Q2467627",
+    "category": "industry"
+  },
+  {
+    "ref": "Q2058517",
+    "category": "industry"
+  },
+  {
+    "ref": "Q118541312",
+    "category": "industry"
+  },
+  {
+    "ref": "Q129259421",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3352745",
+    "category": "industry"
+  },
+  {
+    "ref": "Q55433734",
+    "category": "industry"
+  },
+  {
+    "ref": "Q7202998",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3087276",
+    "category": null
+  },
+  {
+    "ref": "Q116003456",
+    "category": null
+  },
+  {
+    "ref": "Q25395534",
+    "category": "industry"
   }
 ]
