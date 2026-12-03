@@ -11299,6 +11299,13 @@
         "published_on": "2026-02-05",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.lemonde.fr/entreprises/article/2016/08/30/emmanuel-besnier-le-pdg-invisible-aux-methodes-commando_4989813_1656994.html",
+        "title": "Le Monde",
+        "published_on": "2016-08-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
       }
     ]
   },
@@ -11606,5 +11613,123 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1432285",
+    "to": "Q3827563",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lattesole.it/",
+        "title": "Latte Sole",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1432285",
+    "to": "Q3825282",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://parmalat.it/origin0/app/uploads/2024/07/05160718/OP-Festeggia-assieme-a-Lactis-X-DIFF.pdf",
+        "title": "Parmalat, règlement « Festeggia assieme a Lactis »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1432285",
+    "to": "Q3664528",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1338183",
+    "to": "Q21055270",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/entreprises/article/2016/08/30/emmanuel-besnier-le-pdg-invisible-aux-methodes-commando_4989813_1656994.html",
+        "title": "Le Monde",
+        "published_on": "2016-08-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://fortune.com/2026/02/05/who-is-besnier-family-lactalis-tainted-baby-milk-billionaire-botulism-recalls",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2026-02-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1338183",
+    "to": "Q20090287",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/entreprises/article/2016/08/30/emmanuel-besnier-le-pdg-invisible-aux-methodes-commando_4989813_1656994.html",
+        "title": "Le Monde",
+        "published_on": "2016-08-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://fortune.com/2026/02/05/who-is-besnier-family-lactalis-tainted-baby-milk-billionaire-botulism-recalls",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2026-02-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q21055270",
+    "to": "Q20090287",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://fortune.com/2026/02/05/who-is-besnier-family-lactalis-tainted-baby-milk-billionaire-botulism-recalls",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2026-02-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q18221696",
+    "to": "Q1338183",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://lessentieldeleco.fr/2568-lactalis-emmanuel-besnier/",
+        "title": "L'Essentiel de l'Éco",
+        "published_on": "2025-06-25",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.lemonde.fr/entreprises/article/2016/08/30/emmanuel-besnier-le-pdg-invisible-aux-methodes-commando_4989813_1656994.html",
+        "title": "Le Monde",
+        "published_on": "2016-08-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
