@@ -11731,5 +11731,144 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q123863060",
+    "to": "Q843887",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 54.3,
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q843887",
+    "to": "Q494137",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q843887",
+    "to": "Q641722",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q843887",
+    "to": "Q3410617",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q843887",
+    "to": "Q3325335",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "1991",
+    "sources": [
+      {
+        "url": "https://bd.fashionnetwork.com/news/Hermes-reopens-paris-flagship-on-avenue-george-v,1037539.html",
+        "title": "FashionNetwork",
+        "published_on": "2018-11-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "start_on"]
+      },
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q843887",
+    "to": "Q125053538",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q843887",
+    "to": "Q20724639",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q843887",
+    "to": "Q3481380",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://fashionunited.fr/actualite/business/agnelli-prend-les-commandes-de-shang-xia-la-maison-chinoise-d-hermes/2020121125440",
+        "title": "FashionUnited",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]

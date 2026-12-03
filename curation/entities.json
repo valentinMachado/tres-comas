@@ -1672,5 +1672,37 @@
   {
     "ref": "Q3825282",
     "category": "food"
+  },
+  {
+    "ref": "Q843887",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q494137",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q641722",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q3410617",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q3325335",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q125053538",
+    "category": null
+  },
+  {
+    "ref": "Q20724639",
+    "category": "art"
+  },
+  {
+    "ref": "Q3481380",
+    "category": "luxury"
   }
 ]
