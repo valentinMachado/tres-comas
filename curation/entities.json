@@ -1528,5 +1528,26 @@
   {
     "ref": "Q50810093",
     "category": null
+  },
+  {
+    "ref": "Q132862493",
+    "label": "Next Alt",
+    "category": null
+  },
+  {
+    "ref": "Q644289",
+    "category": "industry"
+  },
+  {
+    "ref": "Q654762",
+    "category": "art"
+  },
+  {
+    "ref": "Q218765",
+    "category": "industry"
+  },
+  {
+    "ref": "Q20967159",
+    "category": "industry"
   }
 ]

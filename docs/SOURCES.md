@@ -57,7 +57,11 @@ from memory and are **to be checked** before relying on them.
    When the doubt is only on a value (the share), the edge may be confirmed
    without it and the doubt reported.
 8. A rejection needs no source: it says the edge is wrong or out of scope
-   (an ownership already ended, a namesake). It is still dated.
+   (an ownership already ended, a namesake). It is still dated. Out of
+   scope, as the user decided on 2026-12-03: the subsidiaries abroad of a
+   group held abroad (ArcelorMittal's plants, Altice USA's cable networks,
+   Altice Portugal's MEO); the group itself is kept, and so is what it
+   holds in France.
 9. **A direct holding that repeats a confirmed chain is rejected.** When the
    holder already reaches the held through a confirmed holding (the AFM
    through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to

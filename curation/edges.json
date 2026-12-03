@@ -10554,5 +10554,183 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q2105426",
+    "to": "Q4745657",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2105426",
+    "to": "Q1365938",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2105426",
+    "to": "Q19612909",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2105426",
+    "to": "Q284147",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2105426",
+    "to": "Q7946336",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q644289",
+    "to": "Q1140593",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q644289",
+    "to": "Q85791087",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q644289",
+    "to": "Q7579655",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q644289",
+    "to": "Q7579656",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q644289",
+    "to": "Q7579658",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q644289",
+    "to": "Q7633610",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q105724647",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q7563975",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q58656369",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q15714038",
+    "to": "Q132862493",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000023/optu-20260430.htm",
+        "title": "Circulaire 2026 d’Optimum Communications (ex-Altice USA)",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q132862493",
+    "to": "Q644289",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 39.61,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000023/optu-20260430.htm",
+        "title": "Circulaire 2026 d’Optimum Communications (ex-Altice USA)",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q132862493",
+    "to": "Q120416111",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q15714038",
+    "to": "Q654762",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.theartnewspaper.com/2024/08/09/sothebys-adq-abu-dhabi-minority-stake",
+        "title": "The Art Newspaper",
+        "published_on": "2024-08-09",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q15714038",
+    "to": "Q770596",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q20967159",
+    "to": "Q218765",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/en/press-release/telecoms-sfr-autorite-de-la-concurrence-review-acquisition-sfr-altice-france",
+        "title": "Autorité de la concurrence",
+        "published_on": "2026-07-15",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
