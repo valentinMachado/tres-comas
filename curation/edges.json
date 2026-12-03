@@ -3601,5 +3601,121 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q18324720",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/08/20250801-Rapport-financier-S1-2025.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q18324720",
+    "to": "Q2943530",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q2943530",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q3321241",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q89913683",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q3337081",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q3046630",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q104439567",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q2420096",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q7937525",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q89029184",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "source_url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q1380537",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q137579657",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]

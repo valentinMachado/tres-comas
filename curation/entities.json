@@ -668,5 +668,45 @@
     "kind": "media",
     "label": "Loopsider",
     "category": "media"
+  },
+  {
+    "ref": "Q18324720",
+    "category": null
+  },
+  {
+    "ref": "Q2943530",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3321241",
+    "category": "retail"
+  },
+  {
+    "ref": "Q89913683",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3337081",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3046630",
+    "category": null
+  },
+  {
+    "ref": "Q104439567",
+    "category": null
+  },
+  {
+    "ref": "Q2420096",
+    "category": "retail"
+  },
+  {
+    "ref": "Q7937525",
+    "category": "retail"
+  },
+  {
+    "ref": "Q89029184",
+    "category": "retail"
   }
 ]
