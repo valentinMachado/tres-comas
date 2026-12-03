@@ -96,6 +96,13 @@
         "published_on": "2026-02-25",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
       }
     ]
   },
@@ -6906,6 +6913,13 @@
         "published_on": "2025-02-12",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
+      },
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/antoine-arnault-president-club-football-paris-fc-luxe-sport",
+        "title": "Journal du Luxe",
+        "published_on": "2026-11-13",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -7660,6 +7674,13 @@
         "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -7682,6 +7703,13 @@
         "url": "https://www.theartnewspaper.com/2026/03/27/guillaume-cerutti-departs-president-pinault-collection-after-13-months",
         "title": "The Art Newspaper",
         "published_on": "2026-03-27",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -7715,6 +7743,13 @@
         "title": "Journal du Luxe",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -7776,6 +7811,13 @@
         "published_on": "2002-01-01",
         "checked_on": "2026-12-03",
         "establishes": ["start_on"]
+      },
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -7793,6 +7835,13 @@
         "published_on": "2022-10-04",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -7828,6 +7877,12 @@
         "published_on": "2006-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
+      },
+      {
+        "url": "https://www.pinaultcollection.com/www.pinaultcollection.com/p/press-files/pg-pdd-2025-en_0.pdf",
+        "title": "Dossier de presse 2025 du Palazzo Grassi (Pinault Collection)",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
