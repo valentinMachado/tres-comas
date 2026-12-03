@@ -9161,5 +9161,117 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q2971025",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/508871/clin-doeil-xavier-niel-soffre-un-chateau-a-moitie-prix-mais-ca-rend-service/amp",
+        "published_on": "2021-11-26",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q137863642",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2006",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/58943/il-n-y-a-pas-que-free-dans-la-vie-de-xavier-niel/amp",
+        "published_on": "2020-10-26",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "start_on"]
+      },
+      {
+        "url": "https://www.universfreebox.com/article/36692/Xavier-Niel-homme-des-telecoms-des-journaux-et-des-start-up-mais-aussi-grand-investisseur-immobilier/amp",
+        "published_on": "2016-10-10",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q3145465",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2016-05-30",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/?p=35376",
+        "published_on": "2016-06-06",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.universfreebox.com/article/58943/il-n-y-a-pas-que-free-dans-la-vie-de-xavier-niel/amp",
+        "published_on": "2020-10-26",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q60852763",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "start_on": "2013",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/58943/il-n-y-a-pas-que-free-dans-la-vie-de-xavier-niel/amp",
+        "published_on": "2020-10-26",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q141119410",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 49,
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/58943/il-n-y-a-pas-que-free-dans-la-vie-de-xavier-niel/amp",
+        "published_on": "2020-10-26",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q141119410",
+    "to": "Q2869404",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/58943/il-n-y-a-pas-que-free-dans-la-vie-de-xavier-niel/amp",
+        "published_on": "2020-10-26",
+        "title": "Univers Freebox",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
