@@ -1593,5 +1593,75 @@
   {
     "ref": "Q27436719",
     "category": null
+  },
+  {
+    "ref": "Q1799825",
+    "category": "food"
+  },
+  {
+    "ref": "Q946650",
+    "category": "food"
+  },
+  {
+    "ref": "Q1432285",
+    "category": "food"
+  },
+  {
+    "ref": "Q1139773",
+    "category": "food"
+  },
+  {
+    "ref": "Q43894915",
+    "category": "food"
+  },
+  {
+    "ref": "Q4348894",
+    "category": "food"
+  },
+  {
+    "ref": "Q28405746",
+    "category": "food"
+  },
+  {
+    "ref": "Q3499743",
+    "category": "food"
+  },
+  {
+    "ref": "Q3184038",
+    "category": "food"
+  },
+  {
+    "ref": "Q2925149",
+    "category": "food"
+  },
+  {
+    "ref": "Q2961668",
+    "category": "food"
+  },
+  {
+    "ref": "Q3487556",
+    "category": "food"
+  },
+  {
+    "ref": "Q9651389",
+    "category": "food"
+  },
+  {
+    "ref": "Q7279122",
+    "category": "food"
+  },
+  {
+    "ref": "Q25409799",
+    "category": "food"
+  },
+  {
+    "ref": "Q139980135",
+    "label": "Ekabe",
+    "category": "food"
+  },
+  {
+    "ref": "Q3661659",
+    "label": "Invernizzi",
+    "category": "food"
   }
 ]

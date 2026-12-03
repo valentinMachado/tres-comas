@@ -11285,5 +11285,326 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q1338183",
+    "to": "Q1799825",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fortune.com/2026/02/05/who-is-besnier-family-lactalis-tainted-baby-milk-billionaire-botulism-recalls",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2026-02-05",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q946650",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2006",
+    "sources": [
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.galbani.it/corporate/vuoldirefiducia/galbani-vuol-dire-fiducia-da-135-anni/il-gruppo",
+        "title": "Galbani, « Il Gruppo »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q1432285",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2011",
+    "sources": [
+      {
+        "url": "https://www.lactalis.com/en/our-history",
+        "title": "Lactalis, « Our history »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q1139773",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2010",
+    "sources": [
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q43894915",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2007",
+    "sources": [
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.lactalis.com/en/our-history",
+        "title": "Lactalis, « Our history »",
+        "checked_on": "2026-12-03",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q4348894",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q28405746",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2018",
+    "sources": [
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q3499743",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q3184038",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://assets.ctfassets.net/c4xiawjy3foe/6GE7P0O91cWCcaNFWVUWcJ/5fcd7dcd575170ee3ed9e64b7e8ccbb1/FR_LACTALIS-RA-2025__2_.pdf",
+        "title": "Rapport d'activité 2025 de Lactalis",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.president.fr/mentions-legales",
+        "title": "Président, mentions légales",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q2925149",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.bridel.fr/mentions-legales",
+        "title": "Bridel, mentions légales",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.lactalis.com/en/our-history",
+        "title": "Lactalis, « Our history »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q2961668",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.chausseeauxmoines.fr/mentions-legales/",
+        "title": "Chaussée aux Moines, mentions légales",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q3487556",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.reussir.fr/patre/le-bleu-de-brebis-de-societe-passe-mal",
+        "title": "Réussir",
+        "published_on": "2019-05-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.reussir.fr/lesmarches/la-marque-roquefort-societe-fete-ses-150-ans",
+        "title": "Réussir",
+        "published_on": "2013-02-13",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q139980135",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ekabe.lu/mentions-legales/",
+        "title": "Ekabe, mentions légales",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q3661659",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.galbani.it/corporate/vuoldirefiducia/galbani-vuol-dire-fiducia-da-135-anni/il-gruppo",
+        "title": "Galbani, « Il Gruppo »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q25409799",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.galbani.it/corporate/vuoldirefiducia/galbani-vuol-dire-fiducia-da-135-anni/il-gruppo",
+        "title": "Galbani, « Il Gruppo »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q9651389",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lactalis.com.br/",
+        "title": "Lactalis Brasil, « Nossas marcas »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q7279122",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.foodmanufacture.co.uk/Article/2023/11/09/rachel-s-organic-on-challenges-in-organic-food-manufacturing",
+        "title": "Food Manufacture",
+        "published_on": "2023-11-09",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q7139161",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q123678591",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q7139161",
+    "to": "Q140963527",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
