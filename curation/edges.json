@@ -109,6 +109,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -124,6 +125,7 @@
       {
         "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
         "title": "DEU 2025 d'Hermès",
+        "published_on": "2026-03-19",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -6963,6 +6965,7 @@
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2017/217C1510/469296EFDED7F46646DCB8EAB0CD11B5E9BBD8A70B0C494CA9DB5CA094ACFBE6.pdf",
         "title": "Avis AMF 217C1510",
+        "published_on": "2017-07-07",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       },
@@ -7012,6 +7015,12 @@
         "published_on": "2006-10-05",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.fondationcultureetdiversite.org/fondation",
+        "title": "Fondation Culture & Diversité",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -7370,6 +7379,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7386,6 +7396,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7402,6 +7413,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7418,6 +7430,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7434,6 +7447,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7450,6 +7464,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7466,6 +7481,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7482,6 +7498,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7498,6 +7515,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7514,6 +7532,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7530,6 +7549,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7546,6 +7566,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7562,6 +7583,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -7577,6 +7599,7 @@
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
         "title": "DEU 2025 de Kering",
+        "published_on": "2026-04-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -7705,6 +7728,7 @@
       {
         "url": "https://www.deezer-investors.com/wp-content/uploads/2026/05/1.-2025-Universal-Registration-Document-in-French.pdf",
         "title": "DEU 2025 de Deezer",
+        "published_on": "2026-04-29",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
