@@ -4802,5 +4802,15 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q1162190",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 5,
+    "start_on": "2015-07-24",
+    "source_url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf",
+    "checked_on": "2026-12-03"
   }
 ]
