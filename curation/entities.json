@@ -1444,5 +1444,41 @@
   {
     "ref": "Q25395534",
     "category": "industry"
+  },
+  {
+    "ref": "atlas-investissement",
+    "kind": "company",
+    "label": "Atlas Investissement",
+    "category": null
+  },
+  {
+    "ref": "Q276345",
+    "kind": "company",
+    "label": "Millicom",
+    "category": "industry"
+  },
+  {
+    "ref": "Q106823386",
+    "category": "industry"
+  },
+  {
+    "ref": "Q7939288",
+    "category": "industry"
+  },
+  {
+    "ref": "Q106426697",
+    "category": "industry"
+  },
+  {
+    "ref": "Q124571064",
+    "category": "industry"
+  },
+  {
+    "ref": "Q5157869",
+    "category": "industry"
+  },
+  {
+    "ref": "Q6998145",
+    "category": null
   }
 ]

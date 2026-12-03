@@ -8971,9 +8971,10 @@
         "title": "DEU 2025 d’iliad",
         "published_on": "2026-04-24",
         "checked_on": "2026-12-03",
-        "establishes": ["fact"]
+        "establishes": ["fact", "controls"]
       }
-    ]
+    ],
+    "controls": true
   },
   {
     "from": "freya-investissement",
@@ -9033,7 +9034,8 @@
         "url": "https://www.salt.ch/sites/default/files/2026-03/31.12.2025%20-%20NJJ%20Continental%20Holding%20SA%20-%20Annual%20Report.pdf",
         "title": "Rapport annuel 2025 de NJJ Continental Holding",
         "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls"]
+        "establishes": ["fact", "controls"],
+        "published_on": "2026-03-30"
       }
     ]
   },
@@ -9048,7 +9050,8 @@
         "url": "https://www.salt.ch/sites/default/files/2026-03/31.12.2025%20-%20NJJ%20Continental%20Holding%20SA%20-%20Annual%20Report.pdf",
         "title": "Rapport annuel 2025 de NJJ Continental Holding",
         "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls"]
+        "establishes": ["fact", "controls"],
+        "published_on": "2026-03-30"
       }
     ]
   },
@@ -9119,8 +9122,16 @@
         "published_on": "2024-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "start_on"]
+      },
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
-    ]
+    ],
+    "share_pct": 65.22
   },
   {
     "from": "Q1239347",
@@ -9520,6 +9531,189 @@
         "published_on": "2020-12-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q935874",
+    "to": "Q106823386",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.salt.ch/sites/default/files/2026-03/31.12.2025%20-%20NJJ%20Continental%20Holding%20SA%20-%20Annual%20Report.pdf",
+        "title": "Rapport annuel 2025 de NJJ Continental Holding",
+        "published_on": "2026-03-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q935874",
+    "to": "Q7939288",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.salt.ch/sites/default/files/2026-03/31.12.2025%20-%20NJJ%20Continental%20Holding%20SA%20-%20Annual%20Report.pdf",
+        "title": "Rapport annuel 2025 de NJJ Continental Holding",
+        "published_on": "2026-03-30",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q309865",
+    "to": "Q106426697",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.tele2.com/files/Main/3372/4327560/tele2-annual-and-sustainability-report-2025.pdf",
+        "title": "Rapport annuel 2025 de Tele2",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q309865",
+    "to": "Q124571064",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.tele2.com/files/Main/3372/4327560/tele2-annual-and-sustainability-report-2025.pdf",
+        "title": "Rapport annuel 2025 de Tele2",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q309865",
+    "to": "Q5157869",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.tele2.com/files/Main/3372/4327560/tele2-annual-and-sustainability-report-2025.pdf",
+        "title": "Rapport annuel 2025 de Tele2",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q309865",
+    "to": "Q6998145",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "sources": [
+      {
+        "url": "https://www.tele2.com/files/Main/3372/4327560/tele2-annual-and-sustainability-report-2025.pdf",
+        "title": "Rapport annuel 2025 de Tele2",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q309865",
+    "to": "Q50398605",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q309865",
+    "to": "Q99535334",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q309865",
+    "to": "Q7695712",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q309865",
+    "to": "Q4345599",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q309865",
+    "to": "Q3517262",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q309865",
+    "to": "Q1472181",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3049473",
+    "to": "Q386823",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3049473",
+    "to": "Q7456341",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "iliad-holding",
+    "to": "atlas-investissement",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 90,
+    "start_on": "2024-10-07",
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/iliad_Holding_2025_Annual_Financial_Report_bc9ea07ccc.pdf",
+        "title": "Rapport financier annuel 2025 d’iliad Holding",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "atlas-investissement",
+    "to": "Q276345",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 42,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/iliad_Holding_2025_Annual_Financial_Report_bc9ea07ccc.pdf",
+        "title": "Rapport financier annuel 2025 d’iliad Holding",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
       }
     ]
   }
