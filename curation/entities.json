@@ -1480,5 +1480,33 @@
   {
     "ref": "Q6998145",
     "category": null
+  },
+  {
+    "ref": "Q3126064",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q3280151",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q137907715",
+    "category": "media"
+  },
+  {
+    "ref": "Q118366461",
+    "category": "industry"
+  },
+  {
+    "ref": "Q32560599",
+    "category": "industry"
+  },
+  {
+    "ref": "Q112112632",
+    "category": "industry"
+  },
+  {
+    "ref": "Q131089741",
+    "category": "industry"
   }
 ]

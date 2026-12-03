@@ -9716,5 +9716,240 @@
         "establishes": ["fact", "controls", "share_pct"]
       }
     ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q3126064",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/30359/Visite-de-la-halle-Freyssinet-avec-Xavier-Niel-et-le-maire-du-13e-un-chantier-pharaonique/amp",
+        "title": "Univers Freebox",
+        "published_on": "2015-05-19",
+        "establishes": ["fact", "controls"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q3280151",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2018",
+    "sources": [
+      {
+        "url": "https://museedupatrimoine.fr/maison-du-maitre-verrier-barillet-a-paris-paris-15eme-vaugirard/32131.html",
+        "title": "Musée du Patrimoine",
+        "establishes": ["fact", "controls", "start_on"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q105675778",
+    "to": "Q137907715",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://techcrunch.com/2026/01/27/what-you-should-know-about-the-owners-of-us-tiktok/",
+        "title": "TechCrunch",
+        "published_on": "2026-01-27",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q3021804",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/516202/xavier-niel-investit-dans-une-nouvelle-ecole-superieure-francaise-axee-sur-la-data",
+        "title": "Univers Freebox",
+        "published_on": "2022-01-27",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q3021804",
+    "to": "Q105037467",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Delphine-arnault-toujours-plus-haut-dans-la-galaxie-lvmh,1476924.html",
+        "title": "FashionNetwork",
+        "published_on": "2023-01-18",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q105037467",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Delphine-arnault-toujours-plus-haut-dans-la-galaxie-lvmh,1476924.html",
+        "title": "FashionNetwork",
+        "published_on": "2023-01-18",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q105037467",
+    "to": "Q134696113",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Delphine-arnault-toujours-plus-haut-dans-la-galaxie-lvmh,1476924.html",
+        "title": "FashionNetwork",
+        "published_on": "2023-01-18",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      },
+      {
+        "url": "https://www.universfreebox.com/article/11910/Xavier-Niel-mis-a-l-honneur-dans-l-Express",
+        "title": "Univers Freebox",
+        "published_on": "2010-09-25",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q105037467",
+    "to": "Q134696190",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Delphine-arnault-toujours-plus-haut-dans-la-galaxie-lvmh,1476924.html",
+        "title": "FashionNetwork",
+        "published_on": "2023-01-18",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      },
+      {
+        "url": "https://www.universfreebox.com/article/11910/Xavier-Niel-mis-a-l-honneur-dans-l-Express",
+        "title": "Univers Freebox",
+        "published_on": "2010-09-25",
+        "establishes": ["fact"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q25395534",
+    "to": "Q118366461",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/59536/free-reunion-vs-telco-oi-quelles-sont-les-differences/amp",
+        "title": "Univers Freebox",
+        "published_on": "2020-12-21",
+        "establishes": ["fact", "controls"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q25395534",
+    "to": "Q32560599",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.universfreebox.com/article/59536/free-reunion-vs-telco-oi-quelles-sont-les-differences/amp",
+        "title": "Univers Freebox",
+        "published_on": "2020-12-21",
+        "establishes": ["fact", "controls"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q3352745",
+    "to": "Q112112632",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www-uploads.scaleway.com/CP_Scaleway_Qarnot_FR_139840a1cb.pdf",
+        "title": "Communiqué de Scaleway",
+        "published_on": "2026-07-10",
+        "establishes": ["fact", "controls"],
+        "checked_on": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q118366461",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q32560599",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q112112632",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q111209118",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q3884382",
+    "to": "Q131089741",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.7acht.li/ueber-7acht/",
+        "title": "7acht",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3049473",
+    "to": "Q12152472",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
