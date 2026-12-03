@@ -4689,6 +4689,7 @@
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
         "title": "Avis AMF 226C1094",
+        "published_on": "2026-07-20",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -4705,6 +4706,7 @@
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
         "title": "Avis AMF 226C1094",
+        "published_on": "2026-07-20",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4720,6 +4722,7 @@
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
         "title": "Avis AMF 226C1094",
+        "published_on": "2026-07-20",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -4933,6 +4936,7 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 100,
     "sources": [
       {
         "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
@@ -4940,6 +4944,13 @@
         "published_on": "2025-03",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -4990,6 +5001,7 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 100,
     "sources": [
       {
         "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
@@ -4997,6 +5009,13 @@
         "published_on": "2025-03",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5040,6 +5059,7 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 100,
     "sources": [
       {
         "url": "https://www.plesio.fr/wp-content/uploads/2025/03/Etats-financiers-consolides-2024.pdf",
@@ -5047,6 +5067,13 @@
         "published_on": "2025-03",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
