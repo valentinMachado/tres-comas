@@ -7,6 +7,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/famille-hermes_26534",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -20,6 +21,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -33,6 +35,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -46,6 +49,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -59,6 +63,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -72,6 +77,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/laurent-marie-helene-et-thierry-dassault-et-leur-famille_26538",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -100,6 +106,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -114,6 +121,7 @@
     "sources": [
       {
         "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-04/1777391612/260319_hermes_urd2025_fr.pdf",
+        "title": "DEU 2025 d'Hermès",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -128,6 +136,7 @@
     "sources": [
       {
         "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/07/Extract-of-the-corporate-governance-report-in-relation-to-the-compliance-with-parity-rules.pdf",
+        "title": "Dassault Aviation",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -142,6 +151,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/alain-et-gerard-wertheimer-et-leur-famille_26535",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -155,6 +165,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/gerard-mulliez-et-sa-famille_26540",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -169,6 +180,7 @@
     "sources": [
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "title": "Assemblée nationale",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -184,6 +196,7 @@
     "sources": [
       {
         "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "title": "Dassault Aviation",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -199,6 +212,7 @@
     "sources": [
       {
         "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "title": "Dassault Aviation",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -214,6 +228,7 @@
     "sources": [
       {
         "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "title": "Dassault Aviation",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -228,6 +243,7 @@
     "sources": [
       {
         "url": "https://www.dassault-aviation.com/en/group/about-us/shareholding-structure-and-organization-chart/",
+        "title": "Dassault Aviation",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "share_pct"]
       }
@@ -242,6 +258,7 @@
     "sources": [
       {
         "url": "https://dassault.fr/organigramme",
+        "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -256,6 +273,7 @@
     "sources": [
       {
         "url": "https://dassault.fr/organigramme",
+        "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -270,6 +288,7 @@
     "sources": [
       {
         "url": "https://dassault.fr/organigramme",
+        "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -284,6 +303,7 @@
     "sources": [
       {
         "url": "https://dassault.fr/organigramme",
+        "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -299,6 +319,7 @@
     "sources": [
       {
         "url": "https://www.senat.fr/rap/r21-593-1/r21-593-115.html",
+        "title": "Sénat, commission d'enquête sur la concentration des médias (2022)",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -313,6 +334,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -327,6 +349,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -341,6 +364,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -355,6 +379,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -369,6 +394,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -383,6 +409,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -397,6 +424,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -411,6 +439,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -425,6 +454,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -439,6 +469,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -453,6 +484,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -467,6 +499,7 @@
     "sources": [
       {
         "url": "https://www.3ds.com/fr/products",
+        "title": "Dassault Systèmes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -481,6 +514,7 @@
     "sources": [
       {
         "url": "https://dassault.fr/filiale/groupe-figaro",
+        "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -495,6 +529,7 @@
     "sources": [
       {
         "url": "https://dassault.fr/filiale/groupe-figaro",
+        "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -509,6 +544,7 @@
     "sources": [
       {
         "url": "https://dassault.fr/filiale/groupe-figaro",
+        "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -523,6 +559,7 @@
     "sources": [
       {
         "url": "https://www.ccmbenchmark.com/",
+        "title": "CCM Benchmark",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -573,6 +610,8 @@
     "sources": [
       {
         "url": "https://www.theartnewspaper.com/2025/09/23/fashion-vintage-how-two-historic-bordeaux-vineyards-have-been-restored-to-former-glory-under-chanels-ownership",
+        "title": "The Art Newspaper",
+        "published_on": "2025-09-23",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -588,6 +627,8 @@
     "sources": [
       {
         "url": "https://www.theartnewspaper.com/2025/09/23/fashion-vintage-how-two-historic-bordeaux-vineyards-have-been-restored-to-former-glory-under-chanels-ownership",
+        "title": "The Art Newspaper",
+        "published_on": "2025-09-23",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -603,6 +644,7 @@
     "sources": [
       {
         "url": "https://fashionunited.fr/actualite/mode/ce-qu-il-faut-savoir-sur-eres/2021122328648",
+        "title": "FashionUnited",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -617,6 +659,7 @@
     "sources": [
       {
         "url": "https://www.adeo.com/wp-content/uploads/2026/04/40-ans-de-lactionnariat-salarie.pdf",
+        "title": "Adeo",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -631,6 +674,7 @@
     "sources": [
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "title": "Assemblée nationale",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -645,6 +689,7 @@
     "sources": [
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "title": "Assemblée nationale",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -659,6 +704,7 @@
     "sources": [
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "title": "Assemblée nationale",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -672,6 +718,7 @@
     "sources": [
       {
         "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/celicen/l17celicen2425030_compte-rendu.pdf",
+        "title": "Assemblée nationale",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -707,6 +754,7 @@
     "sources": [
       {
         "url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+        "title": "Adeo",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -721,6 +769,7 @@
     "sources": [
       {
         "url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+        "title": "Adeo",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -735,6 +784,7 @@
     "sources": [
       {
         "url": "https://www.adeo.com/wp-content/uploads/2026/05/2026-ADEO-PRESENTATION-EN-1.pdf",
+        "title": "Adeo",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -777,6 +827,7 @@
     "sources": [
       {
         "url": "https://newsroom-en.groupebpce.fr/assets/20230522-pr-oney-nomination-pdf-d4e3-53927.html?dl=1",
+        "title": "Groupe BPCE",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "share_pct"]
       }
@@ -791,6 +842,7 @@
     "sources": [
       {
         "url": "https://www.retaildetail.eu/news/food/auchans-chronodrive-teams-up-with-amazon-for-same-day-delivery/",
+        "title": "RetailDetail",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -861,6 +913,7 @@
     "sources": [
       {
         "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "title": "FashionNetwork",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -875,6 +928,7 @@
     "sources": [
       {
         "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "title": "FashionNetwork",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -889,6 +943,7 @@
     "sources": [
       {
         "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "title": "FashionNetwork",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -903,6 +958,7 @@
     "sources": [
       {
         "url": "https://fr.fashionnetwork.com/news/Decathlon-s-oriente-vers-une-rationalisation-de-ses-multiples-marques-propres,1538761.html",
+        "title": "FashionNetwork",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -994,6 +1050,7 @@
     "sources": [
       {
         "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+        "title": "Franchise Magazine",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1008,6 +1065,7 @@
     "sources": [
       {
         "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+        "title": "Franchise Magazine",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1022,6 +1080,7 @@
     "sources": [
       {
         "url": "https://www.franchise-magazine.com/news-franchise/reseau-restauration-rapide-salad-and-co-avril-2025",
+        "title": "Franchise Magazine",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1036,6 +1095,7 @@
     "sources": [
       {
         "url": "https://www.franchise-magazine.com/franchise/franchise-flunch",
+        "title": "Franchise Magazine",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1050,6 +1110,7 @@
     "sources": [
       {
         "url": "https://fr.fashionnetwork.com/news/Grain-de-malice-l-affaire-est-conclue-entre-la-galaxie-mulliez-et-un-consortium-d-investisseurs,1529288.html",
+        "title": "FashionNetwork",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1063,6 +1124,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2014/11/26/arnaud-mulliez-quitte-la-direction-d-auchan-france_4529751_3234.html",
+        "title": "Le Monde",
+        "published_on": "2014-11-26",
         "checked_on": "2026-12-02",
         "establishes": ["fact"]
       }
@@ -1091,6 +1154,7 @@
     "sources": [
       {
         "url": "https://sustainability.decathlon.com/passion-sports-sports-passion",
+        "title": "Decathlon",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1133,6 +1197,7 @@
     "sources": [
       {
         "url": "https://www.lagazettefrance.fr/article/macopharma-innove-et-performe-sur-un-marche-de-niche",
+        "title": "La Gazette France",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
       }
@@ -1148,6 +1213,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1162,6 +1228,7 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-141",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -1176,6 +1243,7 @@
     "sources": [
       {
         "url": "https://fr.themedialeader.com/cma-media-met-en-vente-les-bfm-locales-dans-un-plan-deconomies-de-20-millions-deuros/",
+        "title": "The Media Leader",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1191,6 +1259,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/news-media/2024-annual-financial-results",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -1206,6 +1275,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/news-media/cma-media-finalise-lacquisition-de-brut",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -1221,6 +1291,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/news-media/annual-financial-results-2025",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -1235,6 +1306,7 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-141",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1249,6 +1321,7 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-141",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1263,6 +1336,7 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-141",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1277,6 +1351,7 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-141",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1291,6 +1366,7 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-141",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1305,6 +1381,7 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-141",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1363,6 +1440,7 @@
     "sources": [
       {
         "url": "https://cmacgm-group.com/en/news-media/cma-cgm-successfully-completes-its-public-tender-offer-acquire-ceva-logistics-and",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
       }
@@ -1379,6 +1457,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/news-media/bollore-group-and-cma-cgm-group-announce-successful-sale-bollore-logistics",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
       }
@@ -1394,6 +1473,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -1409,6 +1489,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -1424,6 +1505,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -1642,6 +1724,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1657,6 +1740,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1672,6 +1756,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1687,6 +1772,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1702,6 +1788,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1717,6 +1804,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1732,6 +1820,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1747,6 +1836,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1762,6 +1852,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -1776,6 +1867,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1790,6 +1882,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1804,6 +1897,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1818,6 +1912,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1832,6 +1927,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -1846,6 +1942,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -1860,6 +1957,7 @@
     "sources": [
       {
         "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -2034,6 +2132,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/group/governance/rodolphe-saade",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -2049,6 +2148,7 @@
     "sources": [
       {
         "url": "https://fr.themedialeader.com/cma-media-camille-andrieu-imprime-son-empreinte/",
+        "title": "The Media Leader",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -2064,6 +2164,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -2078,6 +2179,7 @@
     "sources": [
       {
         "url": "https://www.cmacgm-group.com/en/group-and-vision/Our-history",
+        "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2114,6 +2216,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2129,6 +2232,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2172,6 +2276,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2187,6 +2292,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2202,6 +2308,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2218,6 +2325,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2233,6 +2341,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2247,6 +2356,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2261,6 +2371,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2283,6 +2394,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2298,6 +2410,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2313,6 +2426,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2328,6 +2442,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2468,6 +2583,7 @@
     "sources": [
       {
         "url": "https://fr.themedialeader.com/?p=207365",
+        "title": "The Media Leader",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2483,6 +2599,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2498,6 +2615,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2513,6 +2631,7 @@
     "sources": [
       {
         "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "title": "Rapport financier 2025 de Vivendi",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2527,6 +2646,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -2541,6 +2661,7 @@
     "sources": [
       {
         "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "title": "Rapport financier 2025 de Vivendi",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -2555,6 +2676,7 @@
     "sources": [
       {
         "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "title": "Rapport financier 2025 de Vivendi",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -2569,6 +2691,7 @@
     "sources": [
       {
         "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "title": "Rapport financier 2025 de Vivendi",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -2681,6 +2804,7 @@
     "sources": [
       {
         "url": "https://www.bollore.com/wp-content/uploads/2026/05/0427_rapport_activite_fr_2025_mel.pdf",
+        "title": "Rapport d'activité 2025 de Bolloré",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -2696,6 +2820,7 @@
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "title": "Rapport annuel 2025 de Canal+",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2710,6 +2835,7 @@
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "title": "Rapport annuel 2025 de Canal+",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2724,6 +2850,7 @@
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "title": "Rapport annuel 2025 de Canal+",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2738,6 +2865,7 @@
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "title": "Rapport annuel 2025 de Canal+",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2752,6 +2880,7 @@
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "title": "Rapport annuel 2025 de Canal+",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2767,6 +2896,7 @@
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "title": "Rapport annuel 2025 de Canal+",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2782,6 +2912,7 @@
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
+        "title": "Rapport annuel 2025 de Canal+",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -2831,6 +2962,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2845,6 +2977,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2859,6 +2992,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2873,6 +3007,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2887,6 +3022,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2901,6 +3037,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2915,6 +3052,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2929,6 +3067,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2943,6 +3082,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2957,6 +3097,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2971,6 +3112,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2985,6 +3127,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -2999,6 +3142,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3013,6 +3157,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3027,6 +3172,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3041,6 +3187,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3055,6 +3202,7 @@
     "sources": [
       {
         "url": "https://www.arcom.fr/sites/default/files/2026-01/Arcom-Bilan-financier-2024-des-chaines-payantes.pdf",
+        "title": "Arcom, bilan financier 2024 des chaînes payantes",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3119,6 +3267,7 @@
     "sources": [
       {
         "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/03/FCBWR166882_20260312.pdf",
+        "title": "Rapport financier 2025 de Vivendi",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3197,6 +3346,7 @@
     "sources": [
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "title": "DEU 2025 de Lagardère",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3212,6 +3362,7 @@
     "sources": [
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "title": "DEU 2025 de Lagardère",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3227,6 +3378,7 @@
     "sources": [
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "title": "DEU 2025 de Lagardère",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3242,6 +3394,7 @@
     "sources": [
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "title": "DEU 2025 de Lagardère",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3256,6 +3409,7 @@
     "sources": [
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "title": "DEU 2025 de Lagardère",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3270,6 +3424,7 @@
     "sources": [
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
+        "title": "DEU 2025 de Lagardère",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -3383,6 +3538,7 @@
     "sources": [
       {
         "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3398,6 +3554,7 @@
     "sources": [
       {
         "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -3412,6 +3569,7 @@
     "sources": [
       {
         "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -3460,6 +3618,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3473,6 +3633,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-25",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3486,6 +3648,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3499,6 +3663,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-25",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3512,6 +3678,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3525,6 +3693,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-25",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3538,6 +3708,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3551,6 +3723,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-25",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3564,6 +3738,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3577,6 +3753,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3590,6 +3768,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3603,6 +3783,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3616,6 +3798,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3629,6 +3813,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2022/03/10/vincent-bollore-nomme-son-fils-aine-sebastien-directeur-general-delegue-de-son-groupe_6116996_3234.html",
+        "title": "Le Monde",
+        "published_on": "2022-03-10",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -3642,6 +3828,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2021/07/25/cyrille-yannick-et-les-autres-les-heritiers-bollore-a-l-ombre-du-patriarche_6089499_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2021-07-25",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -4251,6 +4439,7 @@
     "sources": [
       {
         "url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+        "title": "Fnac Darty",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -4265,6 +4454,7 @@
     "sources": [
       {
         "url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+        "title": "Fnac Darty",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -4280,6 +4470,7 @@
     "sources": [
       {
         "url": "https://www.fnacdarty.com/wp-content/uploads/2026/05/note-dinformation-initiateur.pdf",
+        "title": "Fnac Darty",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4295,6 +4486,7 @@
     "sources": [
       {
         "url": "https://www.fnacdarty.com/wp-content/uploads/2026/11/20261126-cp-oasis-resultats-def-reouverture-v-26-11-2026-vmel.pdf",
+        "title": "Fnac Darty",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -4344,6 +4536,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+        "title": "Avis AMF 226C1094",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -4359,6 +4552,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+        "title": "Avis AMF 226C1094",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4373,6 +4567,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1094/580AF043C294908EFC9561D71A02868AF43E67CA154962AFFBEA018FD4DE122C.pdf",
+        "title": "Avis AMF 226C1094",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -4387,6 +4582,7 @@
     "sources": [
       {
         "url": "https://www.epholding.cz/en/about/overview-of-companies",
+        "title": "EPH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -4402,6 +4598,7 @@
     "sources": [
       {
         "url": "https://totalenergies.com/system/files/documents/totalenergies_pr-totalenergies-finalizes-acquisition-50-percent-portfolio-flexible-power-generation-assets-EPH_2026_en.pdf",
+        "title": "TotalEnergies",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct", "start_on"]
       }
@@ -4417,6 +4614,7 @@
     "sources": [
       {
         "url": "https://www.vivendi.com/en/press-release/vivendi-closing-of-the-editis-sale-to-imi/",
+        "title": "Vivendi",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -4432,6 +4630,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4447,6 +4646,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4462,6 +4662,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4477,6 +4678,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4492,6 +4694,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4506,6 +4709,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -4520,6 +4724,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -4729,6 +4934,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1880/A72B687E2A51BFA56C40404A6C2339F91B6F3DD7A0FCC1EB52F2CB94E27C3EA4.pdf",
+        "title": "Décision AMF 226C1880",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4742,6 +4948,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1152593/F3540529E89CB05768C50B025A1DEB8F03A824E14551243569513D3528AF4B33.pdf",
+        "title": "Déclaration AMF 2026DD1152593",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -4856,6 +5063,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-organisation.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4871,6 +5079,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4886,6 +5095,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4901,6 +5111,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4916,6 +5127,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -4930,6 +5142,7 @@
     "sources": [
       {
         "url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/connaissance-des-arts",
+        "title": "LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -4946,6 +5159,7 @@
     "sources": [
       {
         "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+        "title": "LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
       }
@@ -4960,6 +5174,7 @@
     "sources": [
       {
         "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+        "title": "LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5031,6 +5246,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5046,6 +5262,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5061,6 +5278,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5076,6 +5294,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5091,6 +5310,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5106,6 +5326,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5121,6 +5342,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5136,6 +5358,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5151,6 +5374,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5166,6 +5390,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5181,6 +5406,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5196,6 +5422,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5211,6 +5438,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5226,6 +5454,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5241,6 +5470,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5255,6 +5485,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5270,6 +5501,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5285,6 +5517,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5300,6 +5533,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5315,6 +5549,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5330,6 +5565,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5344,6 +5580,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5380,6 +5617,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5395,6 +5633,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5410,6 +5649,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5425,6 +5665,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5440,6 +5681,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5455,6 +5697,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5470,6 +5713,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5484,6 +5728,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5499,6 +5744,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5514,6 +5760,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5529,6 +5776,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5544,6 +5792,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5559,6 +5808,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5574,6 +5824,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5589,6 +5840,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5604,6 +5856,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5618,6 +5871,7 @@
     "sources": [
       {
         "url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/belmond",
+        "title": "LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5640,6 +5894,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5655,6 +5910,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5670,6 +5926,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5685,6 +5942,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5700,6 +5958,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5715,6 +5974,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5730,6 +5990,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5745,6 +6006,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5760,6 +6022,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5775,6 +6038,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5790,6 +6054,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5805,6 +6070,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5820,6 +6086,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5835,6 +6102,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5850,6 +6118,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5865,6 +6134,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5880,6 +6150,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5894,6 +6165,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -5915,6 +6187,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5930,6 +6203,7 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5943,6 +6217,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -5956,6 +6232,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -5969,6 +6247,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -5982,6 +6262,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -5995,6 +6277,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6008,6 +6292,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6021,6 +6307,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6034,6 +6322,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6047,6 +6337,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6060,6 +6352,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6073,6 +6367,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6086,6 +6382,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/economie/article/2026/07/27/l-empire-bernard-arnault-le-pdg-de-lvmh-reagit-a-l-enquete-du-monde_6734198_3234.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6099,6 +6397,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/archives/article/1987/03/21/de-ferinel-a-dior-les-etapes-de-bernard-arnault_4062023_1819218.html",
+        "title": "Le Monde",
+        "published_on": "1987-03-21",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6112,6 +6412,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6125,6 +6427,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6138,6 +6442,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6151,6 +6457,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6164,6 +6472,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6177,6 +6487,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6190,6 +6502,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6203,6 +6517,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6216,6 +6532,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6229,6 +6547,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
+        "title": "Le Monde",
+        "published_on": "2026-07-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6245,6 +6565,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/sport/article/2025/02/12/le-paris-fc-a-trouve-son-ecrin-pour-une-nouvelle-ere-et-demenagera-au-stade-jean-bouin-la-saison-prochaine_6544059_3242.html",
+        "title": "Le Monde",
+        "published_on": "2025-02-12",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
       }
@@ -6259,6 +6581,7 @@
     "sources": [
       {
         "url": "https://www.lvmh.com/fr/nos-maisons/vins-spiritueux/mercier",
+        "title": "LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6288,6 +6611,7 @@
     "sources": [
       {
         "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf",
+        "title": "DEU 2025 de la Société des bains de mer",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct", "start_on"]
       }
@@ -6302,6 +6626,14 @@
     "sources": [
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2017/217C1510/469296EFDED7F46646DCB8EAB0CD11B5E9BBD8A70B0C494CA9DB5CA094ACFBE6.pdf",
+        "title": "Avis AMF 217C1510",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2019-07/19dcc94versionpublique.pdf",
+        "title": "Autorité de la concurrence, décision 19-DCC-94",
+        "published_on": "2019-05-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6317,8 +6649,17 @@
     "sources": [
       {
         "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "title": "CB News",
+        "published_on": "2024-06-19",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2019-07/19dcc94versionpublique.pdf",
+        "title": "Autorité de la concurrence, décision 19-DCC-94",
+        "published_on": "2019-05-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
       }
     ]
   },
@@ -6331,6 +6672,8 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/culture/article/2006/10/05/une-fondation-pour-l-insertion-sociale-par-la-culture_820305_3246.html",
+        "title": "Le Monde",
+        "published_on": "2006-10-05",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6345,6 +6688,8 @@
     "sources": [
       {
         "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "title": "CB News",
+        "published_on": "2024-06-19",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6359,6 +6704,8 @@
     "sources": [
       {
         "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "title": "CB News",
+        "published_on": "2024-06-19",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6373,6 +6720,8 @@
     "sources": [
       {
         "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "title": "CB News",
+        "published_on": "2024-06-19",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6387,6 +6736,8 @@
     "sources": [
       {
         "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
+        "title": "CB News",
+        "published_on": "2024-06-19",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6402,6 +6753,8 @@
     "sources": [
       {
         "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2019-07/19dcc94versionpublique.pdf",
+        "title": "Autorité de la concurrence, décision 19-DCC-94",
+        "published_on": "2019-05-24",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -6418,6 +6771,8 @@
     "sources": [
       {
         "url": "https://www.cbnews.fr/node/7105",
+        "title": "CB News",
+        "published_on": "2014-06-05",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
       }
@@ -6433,6 +6788,8 @@
     "sources": [
       {
         "url": "https://www.cbnews.fr/node/13308",
+        "title": "CB News",
+        "published_on": "2015-09-14",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -6615,6 +6972,7 @@
     "sources": [
       {
         "url": "https://fr.webedia-group.com/webedia-networks/",
+        "title": "Webedia",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6629,6 +6987,7 @@
     "sources": [
       {
         "url": "https://fr.webedia-group.com/webedia-networks/",
+        "title": "Webedia",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6643,6 +7002,7 @@
     "sources": [
       {
         "url": "https://fr.webedia-group.com/webedia-networks/",
+        "title": "Webedia",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6657,6 +7017,7 @@
     "sources": [
       {
         "url": "https://fr.webedia-group.com/webedia-networks/",
+        "title": "Webedia",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6672,6 +7033,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6687,6 +7049,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6702,6 +7065,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6717,6 +7081,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6732,6 +7097,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6747,6 +7113,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6762,6 +7129,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6777,6 +7145,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6792,6 +7161,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6807,6 +7177,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6822,6 +7193,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6837,6 +7209,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6852,6 +7225,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6866,6 +7240,7 @@
     "sources": [
       {
         "url": "https://www.kering.com/api/download-file/?path=01_Document_d_Enregistrement_Universel_2025_FR_5a41111e66.pdf",
+        "title": "DEU 2025 de Kering",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -6923,6 +7298,7 @@
     "sources": [
       {
         "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-organisation.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6938,10 +7314,10 @@
     "sources": [
       {
         "url": "https://www.lemonde.fr/sport/article/2014/05/03/coupe-de-france-francois-pinault-le-discret-proprietaire-du-stade-rennais_4411216_3242.html",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "start_on"],
         "title": "Le Monde",
-        "published_on": "2014-05-03"
+        "published_on": "2014-05-03",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
       },
       {
         "url": "https://www.theartnewspaper.com/2026/03/27/guillaume-cerutti-departs-president-pinault-collection-after-13-months",
@@ -6962,6 +7338,7 @@
     "sources": [
       {
         "url": "https://fr.fashionnetwork.com/news/Nicolas-di-felice-et-courreges-se-separent,1818363.html",
+        "title": "FashionNetwork",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
       }
@@ -6976,6 +7353,7 @@
     "sources": [
       {
         "url": "https://www.journalduluxe.fr/fr/lifestyle/artemis-famille-pinault-croisieres-de-luxe-ponant-aqua-expeditions",
+        "title": "Journal du Luxe",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6990,6 +7368,7 @@
     "sources": [
       {
         "url": "https://www.deezer-investors.com/wp-content/uploads/2026/05/1.-2025-Universal-Registration-Document-in-French.pdf",
+        "title": "DEU 2025 de Deezer",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }

@@ -8,6 +8,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -22,6 +23,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -36,6 +38,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -50,6 +53,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -64,6 +68,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -78,6 +83,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -92,6 +98,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -106,6 +113,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -120,6 +128,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -134,6 +143,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -148,6 +158,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -162,6 +173,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -176,6 +188,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -190,6 +203,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_eur", "rank"]
       }
@@ -203,6 +217,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/francois-perrodo-et-sa-famille_26547",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "rank"]
       }
@@ -217,6 +232,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -230,6 +246,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/alain-merieux-et-sa-famille_26552",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "rank"]
       }
@@ -244,6 +261,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -257,6 +275,7 @@
     "sources": [
       {
         "url": "https://www.challenges.fr/classements/fortune/edouard-carmignac-et-sa-famille_26625",
+        "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "rank"]
       }
@@ -271,6 +290,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -285,6 +305,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -299,6 +320,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -313,6 +335,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -327,6 +350,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -341,6 +365,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -355,6 +380,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -369,6 +395,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -383,6 +410,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -397,6 +425,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -411,6 +440,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -425,6 +455,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -439,6 +470,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -453,6 +485,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -467,6 +500,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
@@ -481,6 +515,7 @@
     "sources": [
       {
         "url": "https://www.forbes.com/billionaires/",
+        "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
       }
