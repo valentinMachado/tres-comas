@@ -8033,13 +8033,14 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 28.57,
     "sources": [
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
         "title": "DEU 2025 de L’Oréal",
         "published_on": "2026-03-19",
         "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls"]
+        "establishes": ["fact", "controls", "share_pct"]
       }
     ]
   },
@@ -8879,6 +8880,285 @@
         "title": "L’Oréal, « Our Global Brands Portfolio »",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "maya",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.iliad.fr/media/iliad_Holding_2025_Annual_Financial_Report_bc9ea07ccc.pdf",
+        "title": "Rapport financier annuel 2025 d’iliad Holding",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "maya",
+    "to": "iliad-holding",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "iliad-holding",
+    "to": "Q1239347",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 98.88,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q1239347",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1239347",
+    "to": "freya-investissement",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q105675778",
+    "to": "freya-investissement",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "freya-investissement",
+    "to": "Q309865",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 19.8,
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q309865",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q105675778",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://autoritedelaconcurrence.fr/en/article/green-light-acquisition-njj-holding-controlled-xavier-niel-groupe-paris-turf",
+        "title": "Autorité de la concurrence",
+        "published_on": "2021-02-16",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q105675778",
+    "to": "Q3884382",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.salt.ch/sites/default/files/2026-03/31.12.2025%20-%20NJJ%20Continental%20Holding%20SA%20-%20Annual%20Report.pdf",
+        "title": "Rapport annuel 2025 de NJJ Continental Holding",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q105675778",
+    "to": "Q935874",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.salt.ch/sites/default/files/2026-03/31.12.2025%20-%20NJJ%20Continental%20Holding%20SA%20-%20Annual%20Report.pdf",
+        "title": "Rapport annuel 2025 de NJJ Continental Holding",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q105675778",
+    "to": "Q1936895",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://kyivindependent.com/french-billionaire-xavier-niel-owner-of-ukraines-lifecell-becomes-vodafones-largest-shareholder/",
+        "title": "The Kyiv Independent",
+        "published_on": "2026-07-10",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://kyivindependent.com/xavier-niel-closes-deal-on-ukrainian-telecom-companies",
+        "title": "The Kyiv Independent",
+        "published_on": "2024-09-09",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q105675778",
+    "to": "Q3517294",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-02-10",
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/iliad_Holding_2025_Annual_Financial_Report_bc9ea07ccc.pdf",
+        "title": "Rapport financier annuel 2025 d’iliad Holding",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q160229",
+    "to": "Q3517294",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q105675778",
+    "to": "Q3049473",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2018-04",
+    "sources": [
+      {
+        "url": "https://www.irishtimes.com/business/2026/03/12/eir-cash-cow-continues-for-shareholders",
+        "title": "The Irish Times",
+        "published_on": "2026-03-12",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.irishtimes.com/business/2024/03/27/eir-co-owner-iliad-holds-off-on-triggering-option-to-take-control",
+        "title": "The Irish Times",
+        "published_on": "2024-03-27",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q3049473",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 31.96,
+    "start_on": "2018-04-06",
+    "sources": [
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q105675778",
+    "to": "Q3365300",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://autoritedelaconcurrence.fr/en/article/green-light-acquisition-njj-holding-controlled-xavier-niel-groupe-paris-turf",
+        "title": "Autorité de la concurrence",
+        "published_on": "2021-02-16",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.iliad.fr/media/ILIAD_URD_30042026_ENG_834039a832.pdf",
+        "title": "DEU 2025 d’iliad",
+        "published_on": "2026-04-24",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact"]
       }
     ]
   }

@@ -24,6 +24,12 @@ from memory and are **to be checked** before relying on them.
    when Wikidata gives it. A second source that only confirms the fact
    again is welcome when the first is paid, partial or old (rules 4 and 6).
 
+   **A share worked out from the page's own numbers is stated.** When a
+   page gives the shares held and the total (Téthys's 152,514,292 of
+   L'Oréal's 533,783,028 shares in its 2025 universal registration
+   document), the percentage, rounded to two decimals, is established by
+   that page: nothing is added that the page does not give.
+
 2. **Never Wikidata, never Wikipedia.** Wikidata is where the candidates
    come from, so it cannot confirm them (`isSourceUrl` refuses it).
    Wikipedia is no better: it is a way to find the source it cites, which is

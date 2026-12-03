@@ -1326,5 +1326,59 @@
   {
     "ref": "Q134787782",
     "category": "luxury"
+  },
+  {
+    "ref": "maya",
+    "kind": "company",
+    "label": "Maya",
+    "category": null
+  },
+  {
+    "ref": "iliad-holding",
+    "kind": "company",
+    "label": "iliad Holding",
+    "category": null
+  },
+  {
+    "ref": "freya-investissement",
+    "kind": "company",
+    "label": "Freya Investissement",
+    "category": null
+  },
+  {
+    "ref": "Q1239347",
+    "category": "industry"
+  },
+  {
+    "ref": "Q309865",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3884382",
+    "category": "industry"
+  },
+  {
+    "ref": "Q935874",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1936895",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3517294",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3049473",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3365300",
+    "category": "media"
+  },
+  {
+    "ref": "Q105675778",
+    "category": null
   }
 ]
