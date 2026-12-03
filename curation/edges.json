@@ -3553,6 +3553,7 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 100,
     "sources": [
       {
         "url": "https://www.lagardere.com/wp-content/uploads/2026/03/260331_urd_2025_lagardere_en.pdf",
@@ -3560,6 +3561,13 @@
         "published_on": "2026-03-27",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5099,8 +5107,16 @@
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1880/A72B687E2A51BFA56C40404A6C2339F91B6F3DD7A0FCC1EB52F2CB94E27C3EA4.pdf",
         "title": "Décision AMF 226C1880",
+        "published_on": "2026-10-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2161/370F6F0C7715F03283C2CE9C7E61D4BD8DB10B9056C39A6CCC1E47CF58D80D67.pdf",
+        "title": "Avis AMF 226C2161",
+        "published_on": "2026-11-26",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "share_pct"]
       }
     ]
   },
@@ -5109,12 +5125,21 @@
     "to": "Q504998",
     "kind": "owns",
     "status": "confirmed",
+    "share_pct": 7.28,
     "sources": [
       {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1152593/F3540529E89CB05768C50B025A1DEB8F03A824E14551243569513D3528AF4B33.pdf",
         "title": "Déclaration AMF 2026DD1152593",
+        "published_on": "2026-11-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5124,14 +5149,21 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "share_pct": 42.21,
+    "share_pct": 42.48,
     "sources": [
       {
         "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307616509_20260302.pdf",
         "title": "Avis AMF 226C0219",
         "published_on": "2026-02-25",
         "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "share_pct"]
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5232,6 +5264,13 @@
         "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5248,6 +5287,13 @@
         "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5264,6 +5310,13 @@
         "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5280,6 +5333,13 @@
         "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5296,6 +5356,13 @@
         "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5326,8 +5393,16 @@
       {
         "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
         "title": "LVMH",
+        "published_on": "2025-12-30",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -5341,6 +5416,7 @@
       {
         "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
         "title": "LVMH",
+        "published_on": "2025-12-30",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5413,6 +5489,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5429,6 +5506,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5445,6 +5523,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5461,6 +5540,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5477,6 +5557,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5493,6 +5574,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5509,6 +5591,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5525,6 +5608,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5541,6 +5625,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5557,6 +5642,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5573,6 +5659,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5589,6 +5676,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5605,6 +5693,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5621,6 +5710,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5637,6 +5727,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5652,6 +5743,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5668,6 +5760,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5684,6 +5777,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5700,6 +5794,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5716,6 +5811,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5732,6 +5828,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5747,6 +5844,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5784,6 +5882,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5800,6 +5899,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5816,6 +5916,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5832,6 +5933,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5848,6 +5950,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5864,6 +5967,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5880,6 +5984,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5895,6 +6000,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -5911,6 +6017,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5927,6 +6034,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5943,6 +6051,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5959,6 +6068,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5975,6 +6085,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -5991,6 +6102,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6007,6 +6119,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6023,6 +6136,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6034,12 +6148,20 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
+    "share_pct": 100,
     "sources": [
       {
         "url": "https://www.lvmh.com/fr/nos-maisons/autres-activites/belmond",
         "title": "LVMH",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-03",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -6061,6 +6183,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6077,6 +6200,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6093,6 +6217,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6109,6 +6234,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6125,6 +6251,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6141,6 +6268,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6157,6 +6285,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6173,6 +6302,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6189,6 +6319,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6205,6 +6336,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6221,6 +6353,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6237,6 +6370,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6253,6 +6387,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6269,6 +6404,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6285,6 +6421,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6301,6 +6438,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6317,6 +6455,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6332,6 +6471,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct"]
       }
@@ -6354,6 +6494,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
       }
@@ -6370,6 +6511,7 @@
       {
         "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
         "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -6382,9 +6524,9 @@
     "status": "confirmed",
     "sources": [
       {
-        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-        "title": "Le Monde",
-        "published_on": "2026-07-24",
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6397,9 +6539,9 @@
     "status": "confirmed",
     "sources": [
       {
-        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-        "title": "Le Monde",
-        "published_on": "2026-07-24",
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6412,9 +6554,9 @@
     "status": "confirmed",
     "sources": [
       {
-        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-        "title": "Le Monde",
-        "published_on": "2026-07-24",
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6427,9 +6569,9 @@
     "status": "confirmed",
     "sources": [
       {
-        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-        "title": "Le Monde",
-        "published_on": "2026-07-24",
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6442,9 +6584,9 @@
     "status": "confirmed",
     "sources": [
       {
-        "url": "https://www.lemonde.fr/series-d-ete/article/2026/07/24/la-succession-de-bernard-arnault-le-poison-au-c-ur-de-lvmh_6731519_3451060.html",
-        "title": "Le Monde",
-        "published_on": "2026-07-24",
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2162/75A2D43839FB1C642B7DA24FA2C21C6D6A48235795FD2E7826EA5FB308B4D11E.pdf",
+        "title": "Avis AMF 226C2162",
+        "published_on": "2026-11-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact"]
       }
@@ -6778,6 +6920,7 @@
       {
         "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/07/sbm_urd_2025_fr_260707_mel.pdf",
         "title": "DEU 2025 de la Société des bains de mer",
+        "published_on": "2026-07-08",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "share_pct", "start_on"]
       }
