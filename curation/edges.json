@@ -8179,5 +8179,359 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q4688560",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q2938848",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q23731275",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q5127056",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q599755",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q134788479",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q3196447",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q134789096",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q21294908",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q134788670",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q2494771",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 99.8,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q25379159",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q1356442",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 99.98,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q104865463",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/our-global-brands-portfolio/",
+        "title": "L’Oréal, « Our Global Brands Portfolio »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q134788842",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/our-global-brands-portfolio/",
+        "title": "L’Oréal, « Our Global Brands Portfolio »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q134787001",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/our-global-brands-portfolio/",
+        "title": "L’Oréal, « Our Global Brands Portfolio »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q3129665",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/our-global-brands-portfolio/",
+        "title": "L’Oréal, « Our Global Brands Portfolio »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q1999812",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/our-global-brands-portfolio/",
+        "title": "L’Oréal, « Our Global Brands Portfolio »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q6455840",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/our-global-brands-portfolio/",
+        "title": "L’Oréal, « Our Global Brands Portfolio »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q1541268",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/our-global-brands-portfolio/",
+        "title": "L’Oréal, « Our Global Brands Portfolio »",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q16038760",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0105",
+        "title": "DEU 2025 de L’Oréal",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q5044206",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q156077",
+    "to": "Q104429453",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "from": "Q156077",
+    "to": "Q30338221",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-03"
   }
 ]
