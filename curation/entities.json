@@ -2200,5 +2200,62 @@
   {
     "ref": "Q7280624",
     "category": "media"
+  },
+  {
+    "ref": "Q64156385",
+    "category": "holding"
+  },
+  {
+    "ref": "Q110321559",
+    "category": "holding"
+  },
+  {
+    "ref": "Q116172429",
+    "category": "holding"
+  },
+  {
+    "ref": "Q116895364",
+    "category": "holding"
+  },
+  {
+    "ref": "Q120963853",
+    "category": "holding"
+  },
+  {
+    "ref": "Q96264591",
+    "category": "group"
+  },
+  {
+    "ref": "Q110321533",
+    "category": "retail"
+  },
+  {
+    "ref": "Q88381113",
+    "category": "retail"
+  },
+  {
+    "ref": "Q12019586",
+    "category": "retail"
+  },
+  {
+    "ref": "Q120595434",
+    "category": "retail"
+  },
+  {
+    "ref": "Q1470156",
+    "label": "Árukereső",
+    "category": "retail"
+  },
+  {
+    "ref": "Q111367276",
+    "category": "industry"
+  },
+  {
+    "ref": "Q67810421",
+    "category": "industry"
+  },
+  {
+    "ref": "Q108575096",
+    "category": "industry"
   }
 ]

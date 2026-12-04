@@ -12168,14 +12168,20 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "share_pct": 100,
+    "share_pct": 98.33,
     "sources": [
       {
         "url": "https://www.czechmediainvest.cz/wp-content/uploads/2023_12_15_cmi-struktura.pdf",
         "title": "Czech Media Invest, structure du groupe",
         "published_on": "2023-12-15",
         "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls", "share_pct"]
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://vibefm.ro/contacts/",
+        "title": "Vibe FM, contact",
+        "checked_on": "2026-12-04",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -13092,5 +13098,363 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q64156385",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.uohs.cz/download/sbirky_rozhodnuti/dokumenty/2021_S0255.pdf",
+        "title": "ÚOHS, décision S0255/2021",
+        "published_on": "2021-07-20",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q110321559",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2026-02-12",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1121280&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q110321559",
+    "to": "Q110321533",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2021-05-19",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=393579&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q67810421",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "start_on": "2019-07-19",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=377670&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q111367276",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 62.73,
+    "start_on": "2022-03-02",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=938647&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q96264591",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "sources": [
+      {
+        "url": "https://www.ppf.eu/en/companies/heureka",
+        "title": "PPF Group, Heureka Group",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct"]
+      },
+      {
+        "url": "https://www.mediaguru.cz/clanky/2023/05/rockaway-prodava-heureku-a-fast-cr-od-ppf-kupuje-vivantis/",
+        "title": "MediaGuru",
+        "published_on": "2023-05-28",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q96264591",
+    "to": "Q12019586",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ppf.eu/en/companies/heureka",
+        "title": "PPF Group, Heureka Group",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q96264591",
+    "to": "Q120595434",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ppf.eu/en/companies/heureka",
+        "title": "PPF Group, Heureka Group",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q96264591",
+    "to": "Q1470156",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ppf.eu/en/companies/heureka",
+        "title": "PPF Group, Heureka Group",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q116172429",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2020-06-29",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1089231&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q116172429",
+    "to": "Q116895364",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 75,
+    "start_on": "2022-06-17",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1162039&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      },
+      {
+        "url": "https://www.seznamzpravy.cz/clanek/ekonomika-provozovatel-site-makro-ziskava-podil-v-ceskem-kosiku-223055",
+        "title": "Seznam Zprávy",
+        "published_on": "2023-01-11",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q116895364",
+    "to": "Q88381113",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2023-01-13",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=867236&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q120963853",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 82.89,
+    "start_on": "2023-01-20",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1192480&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q120963853",
+    "to": "Q108575096",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=983403&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q64156385",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q96265995",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q45252891",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q64156385",
+    "to": "Q27830745",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q45252891",
+    "to": "Q11773874",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q45252891",
+    "to": "Q27830745",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q45252891",
+    "to": "Q12019586",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q45252891",
+    "to": "Q88381113",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q45252891",
+    "to": "Q12035007",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q45252891",
+    "to": "Q56085846",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q45252891",
+    "to": "Q11903473",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830745",
+    "to": "Q11773874",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830745",
+    "to": "Q88381113",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830745",
+    "to": "Q11903473",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q116172429",
+    "to": "Q88381113",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q110321533",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q96265995",
+    "to": "Q88381113",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
