@@ -11566,5 +11566,98 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q4162216",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 56,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Bonds/project-delirium-base-listing-particulars-2025-master-final.pdf",
+        "title": "Prospectus obligataire 2025 d’EPH",
+        "published_on": "2025",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q77327436",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2014-12-15",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=883624&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q109355920",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=938464&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q67813066",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Bonds/project-delirium-base-listing-particulars-2025-master-final.pdf",
+        "title": "Prospectus obligataire 2025 d’EPH",
+        "published_on": "2025",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q57348628",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q115536601",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q4162216",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
