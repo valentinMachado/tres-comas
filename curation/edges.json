@@ -3624,17 +3624,8 @@
     "from": "Q27830718",
     "to": "Q3546531",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "share_pct": 100,
-    "sources": [
-      {
-        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "share_pct"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q27830718",
@@ -12400,6 +12391,164 @@
   {
     "from": "Q104394151",
     "to": "Q17541610",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q619206",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q399747",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q883880",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q11159727",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q11159751",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q4687157",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q11157907",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q12055682",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q100691538",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cncenter.cz/nase-znacky",
+        "title": "Czech News Center, nos marques",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q58194803",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.czechmediainvest.cz/wp-content/uploads/2023_12_15_cmi-struktura.pdf",
+        "title": "Czech Media Invest, structure du groupe",
+        "published_on": "2023-12-15",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3216152",
+    "to": "Q3546531",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
