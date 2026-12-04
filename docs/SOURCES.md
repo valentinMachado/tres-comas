@@ -90,7 +90,10 @@ from memory and are **to be checked** before relying on them.
     control a page declares shared between named holders counts for each
     (SCDM, « contrôlée par Martin Bouygues, Olivier Bouygues et leurs
     familles »): the equal split below is two holders whose page names no
-    one deciding. It is left out for a
+    one deciding. So is an equal split whose page says one holder
+    consolidates it: Banijay Group's 50 % of Banijay Entertainment beside
+    RedBird IMI's, « consolidated by Banijay Group », decided by the user on
+    2026-12-04. It is left out for a
     stake beside a larger holder (CMA CGM's 10 % of M6 beside RTL Group's
     48 %), for an equal split (two holders at 50 %), and when the page
     states the holding but neither its size nor who decides: the edge is

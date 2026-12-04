@@ -1776,5 +1776,173 @@
     "kind": "company",
     "label": "Mérieux NutriSciences",
     "category": "industry"
+  },
+  {
+    "ref": "Q141336431",
+    "category": "group"
+  },
+  {
+    "ref": "Q4640068",
+    "category": "media"
+  },
+  {
+    "ref": "Q2825393",
+    "category": "media"
+  },
+  {
+    "ref": "Q2828222",
+    "category": "media"
+  },
+  {
+    "ref": "Q30738465",
+    "category": "media"
+  },
+  {
+    "ref": "Q2968481",
+    "category": "media"
+  },
+  {
+    "ref": "Q134238953",
+    "category": "group"
+  },
+  {
+    "ref": "Q32854807",
+    "category": "group"
+  },
+  {
+    "ref": "Q2390480",
+    "category": "media"
+  },
+  {
+    "ref": "Q135440159",
+    "category": "media"
+  },
+  {
+    "ref": "Q5376047",
+    "category": "group"
+  },
+  {
+    "ref": "Q4997700",
+    "category": "media"
+  },
+  {
+    "ref": "Q5793330",
+    "category": "media"
+  },
+  {
+    "ref": "Q12162653",
+    "category": "media"
+  },
+  {
+    "ref": "Q3053983",
+    "category": "media"
+  },
+  {
+    "ref": "Q141006432",
+    "category": "media"
+  },
+  {
+    "ref": "Q7497363",
+    "category": "media"
+  },
+  {
+    "ref": "Q47481944",
+    "category": "media"
+  },
+  {
+    "ref": "Q75742902",
+    "category": "media"
+  },
+  {
+    "ref": "Q2882505",
+    "category": "media"
+  },
+  {
+    "ref": "Q30752371",
+    "category": "media"
+  },
+  {
+    "ref": "Q2245650",
+    "category": "media"
+  },
+  {
+    "ref": "Q31081333",
+    "category": "media"
+  },
+  {
+    "ref": "Q10578172",
+    "category": "media"
+  },
+  {
+    "ref": "Q28835783",
+    "category": "media"
+  },
+  {
+    "ref": "Q137698967",
+    "category": "media"
+  },
+  {
+    "ref": "Q135433830",
+    "category": "media"
+  },
+  {
+    "ref": "Q125566089",
+    "category": "media"
+  },
+  {
+    "ref": "Q12329165",
+    "category": "media"
+  },
+  {
+    "ref": "Q137777866",
+    "category": "media"
+  },
+  {
+    "ref": "Q11998556",
+    "category": "media"
+  },
+  {
+    "ref": "Q3053982",
+    "category": "media"
+  },
+  {
+    "ref": "Q141006199",
+    "category": "media"
+  },
+  {
+    "ref": "Q7497371",
+    "category": "media"
+  },
+  {
+    "ref": "Q21013326",
+    "category": "media"
+  },
+  {
+    "ref": "Q3282004",
+    "category": "media"
+  },
+  {
+    "ref": "Q5394248",
+    "category": "media"
+  },
+  {
+    "ref": "Q135490360",
+    "category": "media"
+  },
+  {
+    "ref": "Q135490307",
+    "category": "media"
+  },
+  {
+    "ref": "Q7628195",
+    "category": "media"
+  },
+  {
+    "ref": "Q6984198",
+    "category": "media"
+  },
+  {
+    "ref": "Q138775543",
+    "category": "media"
   }
 ]

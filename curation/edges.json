@@ -3103,14 +3103,15 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "share_pct": 97.86,
+    "share_pct": 50,
+    "start_on": "2026-07-09",
     "sources": [
       {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "share_pct"]
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
       }
     ]
   },
@@ -10252,6 +10253,1067 @@
   {
     "from": "Q19509",
     "to": "Q118247862",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q123631903",
+    "to": "Q141336431",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 97.86,
+    "end_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["end_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q141336431",
+    "to": "Q2825393",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q141336431",
+    "to": "Q2390480",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q141336431",
+    "to": "Q5376047",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q141336431",
+    "to": "Q3053983",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q141336431",
+    "to": "Q141006432",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q141336431",
+    "to": "Q7497363",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q141336431",
+    "to": "Q3282004",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q806575",
+    "to": "Q4640068",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q2825393",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q2828222",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q30738465",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q2968481",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q134238953",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q32854807",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q2390480",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q135440159",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q5376047",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q4997700",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q5793330",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q12162653",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q3053983",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q141006432",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q7497363",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q47481944",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q75742902",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q2882505",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q30752371",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q2245650",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q31081333",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q10578172",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q28835783",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q137698967",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q135433830",
+    "kind": "owns",
+    "status": "confirmed",
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q125566089",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q12329165",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q137777866",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q11998556",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q3053982",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q141006199",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q7497371",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q21013326",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q3282004",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q5394248",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q135490360",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q135490307",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q7628195",
+    "kind": "owns",
+    "status": "confirmed",
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q6984198",
+    "kind": "owns",
+    "status": "confirmed",
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q138775543",
+    "kind": "owns",
+    "status": "confirmed",
+    "start_on": "2026-07-09",
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
+        "title": "Communiqué de Banijay",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q123631903",
+    "to": "Q5793330",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
