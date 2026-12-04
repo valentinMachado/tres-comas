@@ -14060,5 +14060,212 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1940084",
+    "to": "Q27485873",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.mibrag.de/unternehmen",
+        "title": "MIBRAG",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q27449963",
+    "to": "Q58206548",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 35,
+    "sources": [
+      {
+        "url": "https://www.epinfrastructure.cz/wp-content/uploads/2026_03_03_EPIF_graf_struktura_EN.pdf",
+        "title": "Organigramme d’EP Infrastructure",
+        "published_on": "2026-03-03",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q27449963",
+    "to": "Q67803264",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 49,
+    "sources": [
+      {
+        "url": "https://www.epinfrastructure.cz/wp-content/uploads/2026_03_03_EPIF_graf_struktura_EN.pdf",
+        "title": "Organigramme d’EP Infrastructure",
+        "published_on": "2026-03-03",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q139987514",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "start_on": "2026-04-29",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0000879764/000110465926054533/tm2613468d1_ex99-9.htm",
+        "title": "Communiqué de TotalEnergies (6-K, SEC)",
+        "published_on": "2026-04-29",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q154037",
+    "to": "Q139987514",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "start_on": "2026-04-29",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0000879764/000110465926054533/tm2613468d1_ex99-9.htm",
+        "title": "Communiqué de TotalEnergies (6-K, SEC)",
+        "published_on": "2026-04-29",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q137273431",
+    "kind": "owns",
+    "status": "confirmed",
+    "start_on": "2025-03-20",
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Investors_Results-Centre/EPH_FY_2025_results_presentation.pdf",
+        "title": "Résultats 2025 d’EPH",
+        "published_on": "2026",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1270997&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q125622354",
+    "to": "Q46965053",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-04-23",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=343339&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q15807039",
+    "to": "Q27450038",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27449963",
+    "to": "Q27450038",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q27450038",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q58206548",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q67803264",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q11828362",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q27485873",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q125622354",
+    "to": "Q27486178",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q125622354",
+    "to": "Q27486104",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27230613",
+    "to": "Q137274289",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q137274289",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
