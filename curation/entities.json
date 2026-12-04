@@ -2349,5 +2349,39 @@
   {
     "ref": "Q46965053",
     "category": "holding"
+  },
+  {
+    "ref": "Q107490482",
+    "category": "holding"
+  },
+  {
+    "ref": "Q111817626",
+    "category": "holding"
+  },
+  {
+    "ref": "Q125622304",
+    "category": "holding"
+  },
+  {
+    "ref": "Q131937087",
+    "category": "holding"
+  },
+  {
+    "ref": "Q23072012",
+    "category": "holding"
+  },
+  {
+    "ref": "Q47402605",
+    "category": "holding"
+  },
+  {
+    "ref": "Q10359961",
+    "category": "retail"
+  },
+  {
+    "ref": "Q18747",
+    "kind": "club",
+    "label": "West Ham United",
+    "category": "sport"
   }
 ]

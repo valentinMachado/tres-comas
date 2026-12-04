@@ -3450,17 +3450,8 @@
     "from": "Q11774225",
     "to": "Q95989661",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "sources": [
-      {
-        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
-        "title": "Avis AMF 226C0067",
-        "published_on": "2026-01-15",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q95989661",
@@ -11618,8 +11609,15 @@
         "published_on": "2026-06-13",
         "checked_on": "2026-12-04",
         "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.whufc.com/en/ownership",
+        "title": "West Ham United, Ownership",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
       }
-    ]
+    ],
+    "controls": true
   },
   {
     "from": "Q4162216",
@@ -14264,6 +14262,158 @@
   {
     "from": "Q104245554",
     "to": "Q137274289",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q107490482",
+    "to": "Q10359961",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2026-04-20",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=510713&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q29650169",
+    "to": "Q23072012",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2014-08-21",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=712380&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q125622304",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2021-09-29",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1135003&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q131937087",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2020-11-10",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=340348&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q111817626",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=256437&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q107490482",
+    "to": "Q95989661",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1810554/000121390025066778/0001213900-25-066778.txt",
+        "title": "Schedule 13G/A de Vesa Equity Investment sur Foot Locker",
+        "published_on": "2025-07-22",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q107490482",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1810554/000121390025066778/0001213900-25-066778.txt",
+        "title": "Schedule 13G/A de Vesa Equity Investment sur Foot Locker",
+        "published_on": "2025-07-22",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q47402605",
+    "to": "Q18747",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 27,
+    "sources": [
+      {
+        "url": "https://www.whufc.com/en/ownership",
+        "title": "West Ham United, Ownership",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q2430478",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q121076325",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q95989661",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
