@@ -3592,33 +3592,15 @@
     "from": "Q27830718",
     "to": "Q154020",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "share_pct": 100,
-    "sources": [
-      {
-        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "share_pct"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q27830718",
     "to": "Q3291285",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "share_pct": 91,
-    "sources": [
-      {
-        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "share_pct"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q27830718",
@@ -3631,17 +3613,8 @@
     "from": "Q27830718",
     "to": "Q108884378",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "share_pct": 100,
-    "sources": [
-      {
-        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
-        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "share_pct"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q27830718",
@@ -12549,6 +12522,159 @@
   {
     "from": "Q3216152",
     "to": "Q3546531",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q67170504",
+    "to": "Q110415285",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://cmifrance.com/cmi-france",
+        "title": "CMI France, présentation",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110415285",
+    "to": "Q127868292",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://cmifrance.com/cmi-france",
+        "title": "CMI France, présentation",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110415285",
+    "to": "Q16682137",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://cmifrance.com/cmi-france",
+        "title": "CMI France, présentation",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110415285",
+    "to": "Q2864507",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://cmifrance.com/cmi-france",
+        "title": "CMI France, présentation",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110415285",
+    "to": "Q154020",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://cmifrance.com/cmi-france",
+        "title": "CMI France, présentation",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110415285",
+    "to": "Q108884378",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://cmifrance.com/cmi-france",
+        "title": "CMI France, présentation",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110415285",
+    "to": "Q3291285",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.marianne.net/mentions-legales",
+        "title": "Marianne, mentions légales",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://cmifrance.com/cmi-france",
+        "title": "CMI France, présentation",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q110415285",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q127868292",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q16682137",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q2864507",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q3216152",
+    "to": "Q154020",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q2864507",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
