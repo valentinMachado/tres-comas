@@ -13905,5 +13905,160 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27485599",
+    "to": "Q58197019",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2017-02-03",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=876490&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q67805919",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2015-08-07",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=905886&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q107490482",
+    "to": "Q67811534",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-09-05",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=938013&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q137273431",
+    "to": "Q58205863",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-06-18",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=153118&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q15807039",
+    "to": "Q67812834",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2015-09-07",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=689407&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q63809138",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q63809138",
+    "to": "Q19602804",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q58197019",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q67811534",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q67811534",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q58205863",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q46964447",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27485599",
+    "to": "Q46964447",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q67812834",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q53018816",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
