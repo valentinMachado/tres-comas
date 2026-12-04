@@ -11747,6 +11747,7 @@
     "to": "Q121076325",
     "kind": "owns",
     "status": "confirmed",
+    "share_pct": 100,
     "controls": true,
     "sources": [
       {
@@ -11754,6 +11755,13 @@
         "title": "Companies House",
         "checked_on": "2026-12-04",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/08680755/filing-history/MzUyOTg2OTg5M2FkaXF6a2N4/document?format=pdf&download=0",
+        "title": "Déclaration de confirmation d'IDS du 2 juin 2026 (Companies House)",
+        "published_on": "2026-07-01",
+        "checked_on": "2026-12-04",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -14355,6 +14363,7 @@
     "to": "Q95989661",
     "kind": "owns",
     "status": "confirmed",
+    "share_pct": 100,
     "controls": true,
     "sources": [
       {
@@ -14363,6 +14372,13 @@
         "published_on": "2025-07-22",
         "checked_on": "2026-12-04",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2024/08/20240824-opas-unieuro-offer-document-final.pdf",
+        "title": "Document d'offre de Fnac Darty et Ruby sur Unieuro",
+        "published_on": "2024-08-24",
+        "checked_on": "2026-12-04",
+        "establishes": ["share_pct"]
       }
     ]
   },
@@ -14414,6 +14430,88 @@
   {
     "from": "Q59163923",
     "to": "Q95989661",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q107490482",
+    "to": "Q102416281",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 100,
+    "controls": true,
+    "start_on": "2023-08-25",
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2024/08/20240824-opas-unieuro-offer-document-final.pdf",
+        "title": "Document d'offre de Fnac Darty et Ruby sur Unieuro",
+        "published_on": "2024-08-24",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q5921598",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 29.9,
+    "sources": [
+      {
+        "url": "https://annualreport.postnl.nl/?p=111",
+        "title": "Rapport annuel 2025 de PostNL",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q63335",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q5479360",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q121076325",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q638098",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q95989661",
+    "to": "Q102416281",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q102416281",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q5921598",
+    "to": "Q17637121",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"

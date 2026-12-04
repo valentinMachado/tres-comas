@@ -2383,5 +2383,13 @@
     "kind": "club",
     "label": "West Ham United",
     "category": "sport"
+  },
+  {
+    "ref": "Q102416281",
+    "category": "holding"
+  },
+  {
+    "ref": "Q5921598",
+    "category": "industry"
   }
 ]
