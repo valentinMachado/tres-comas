@@ -1984,5 +1984,45 @@
   {
     "ref": "Q4162216",
     "category": "group"
+  },
+  {
+    "ref": "Q27485599",
+    "category": "holding"
+  },
+  {
+    "ref": "Q107490701",
+    "category": "holding"
+  },
+  {
+    "ref": "Q27449963",
+    "category": "group"
+  },
+  {
+    "ref": "Q136821245",
+    "category": "holding"
+  },
+  {
+    "ref": "Q27485698",
+    "category": "holding"
+  },
+  {
+    "ref": "Q3559219",
+    "category": "industry"
+  },
+  {
+    "ref": "Q130558389",
+    "category": "holding"
+  },
+  {
+    "ref": "Q121076325",
+    "category": "group"
+  },
+  {
+    "ref": "Q139987302",
+    "category": "holding"
+  },
+  {
+    "ref": "Q638098",
+    "category": "industry"
   }
 ]

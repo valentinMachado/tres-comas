@@ -11674,5 +11674,208 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q27485599",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q107490701",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q107490701",
+    "to": "Q27449963",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 69,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q136821245",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q136821245",
+    "to": "Q27485698",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Investors_Results-Centre/EPH_FY_2025_results_presentation.pdf",
+        "title": "Résultats 2025 d’EPH",
+        "published_on": "2026",
+        "checked_on": "2026-12-04",
+        "establishes": ["controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27485698",
+    "to": "Q3559219",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 66,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q130558366",
+    "to": "Q130558389",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/15542876/persons-with-significant-control",
+        "title": "Companies House",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q130558389",
+    "to": "Q121076325",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/08680755/persons-with-significant-control",
+        "title": "Companies House",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q121076325",
+    "to": "Q139987302",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/03229377/persons-with-significant-control",
+        "title": "Companies House",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q139987302",
+    "to": "Q638098",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/04138203/persons-with-significant-control",
+        "title": "Companies House",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q27449963",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q27485698",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q3559219",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27485599",
+    "to": "Q27485698",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q121076325",
+    "to": "Q638098",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
