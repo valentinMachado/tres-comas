@@ -12871,5 +12871,226 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q12040545",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q12886330",
+    "to": "Q32860533",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q54945664",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q17541610",
+    "to": "Q54945664",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q12040678",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q1888471",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1490400",
+    "to": "Q1888471",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q2818361",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q2934320",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q2964236",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q3051362",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q2791139",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q3154717",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q3162545",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q21009540",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q2181471",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1888471",
+    "to": "Q3576297",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q67804017",
+    "to": "Q138413582",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q138412744",
+    "to": "Q138413582",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q13580825",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q7280624",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q67804017",
+    "to": "Q109076514",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q108884378",
+    "to": "Q134613861",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q138412744",
+    "to": "Q13580825",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://vibefm.ro/contacts/",
+        "title": "Vibe FM, contact",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.paginademedia.ro/cna/one-world-radio-schimbare-nume-vibe-fm-22276709",
+        "title": "Paginademedia",
+        "published_on": "2025-12-17",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q138412744",
+    "to": "Q7280624",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://virginradio.ro/termeni-si-conditii/",
+        "title": "Virgin Radio Romania, termeni și condiții",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.paginademedia.ro/cna/one-world-radio-prelungire-licenta-21027632",
+        "title": "Paginademedia",
+        "published_on": "2023-02-22",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q116729802",
+    "to": "Q109076514",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.rrtv.gov.cz/cz/files/press/TZ_05_24.pdf",
+        "title": "RRTV, communiqué du 5e conseil de 2024",
+        "published_on": "2024-03-26",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]

@@ -2075,11 +2075,11 @@
   },
   {
     "ref": "Q116729802",
-    "category": "media"
+    "category": null
   },
   {
     "ref": "Q138412744",
-    "category": "media"
+    "category": "group"
   },
   {
     "ref": "Q104880916",
@@ -2187,6 +2187,18 @@
   },
   {
     "ref": "Q3051362",
+    "category": "media"
+  },
+  {
+    "ref": "Q109076514",
+    "category": "media"
+  },
+  {
+    "ref": "Q13580825",
+    "category": "media"
+  },
+  {
+    "ref": "Q7280624",
     "category": "media"
   }
 ]
