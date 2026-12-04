@@ -61,7 +61,10 @@ from memory and are **to be checked** before relying on them.
    scope, as the user decided on 2026-12-03: the subsidiaries abroad of a
    group held abroad (ArcelorMittal's plants, Altice USA's cable networks,
    Altice Portugal's MEO); the group itself is kept, and so is what it
-   holds in France.
+   holds in France. No exception for fame: Ineos's Manchester United and
+   its share of Mercedes F1 are out (decided on 2026-12-04). Out as well, as
+   decided the same day: a club's reserve teams (OM B, OGC Nice C), part of
+   the club rather than something it holds.
 9. **A direct holding that repeats a confirmed chain is rejected.** When the
    holder already reaches the held through a confirmed holding (the AFM
    through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to

@@ -1758,5 +1758,23 @@
     "kind": "company",
     "label": "Marie Brizard Wine & Spirits",
     "category": "wine"
+  },
+  {
+    "ref": "Q131223806",
+    "kind": "company",
+    "label": "Marie Brizard Wine & Spirits France",
+    "category": null
+  },
+  {
+    "ref": "Q17146403",
+    "kind": "company",
+    "label": "Transgene",
+    "category": "industry"
+  },
+  {
+    "ref": "Q21015817",
+    "kind": "company",
+    "label": "Mérieux NutriSciences",
+    "category": "industry"
   }
 ]

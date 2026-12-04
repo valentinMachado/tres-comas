@@ -12188,5 +12188,263 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q920412",
+    "to": "Q131223806",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0329",
+        "title": "DEU 2025 de Marie Brizard Wine & Spirits",
+        "published_on": "2026-05-04",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3151778",
+    "to": "Q17146403",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 78.3,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0241",
+        "title": "DEU 2025 de Transgene",
+        "published_on": "2026-04-10",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.institut-merieux.com/wp-content/uploads/2026/06/IM-brochure-corporate-FR.pdf",
+        "title": "Brochure institutionnelle de l'Institut Mérieux",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3151778",
+    "to": "Q21015817",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.institut-merieux.com/wp-content/uploads/2026/06/IM-brochure-corporate-FR.pdf",
+        "title": "Brochure institutionnelle de l'Institut Mérieux",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q324846",
+    "to": "Q136785155",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2904021",
+    "to": "Q30338380",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2904021",
+    "to": "Q61931201",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2904021",
+    "to": "Q115622437",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2904021",
+    "to": "Q117830739",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q116861425",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338613",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338616",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q95422882",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338617",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q1416984",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338618",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q1662176",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q104481392",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q18656",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q172721",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q18656",
+    "to": "Q2986336",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q18656",
+    "to": "Q28405889",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q18656",
+    "to": "Q133256842",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q18656",
+    "to": "Q83457",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q18656",
+    "to": "Q2044156",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q18656",
+    "to": "Q2657185",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q185163",
+    "to": "Q16612931",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q185163",
+    "to": "Q119520343",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q132885",
+    "to": "Q109503074",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q132885",
+    "to": "Q119520339",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q1051013",
+    "to": "Q109503510",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q19509",
+    "to": "Q109507186",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q19509",
+    "to": "Q118247862",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
