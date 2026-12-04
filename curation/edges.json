@@ -13456,5 +13456,181 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q55589657",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2016-03-30",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=929309&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q55589657",
+    "to": "Q50312821",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2016-07-15",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=47040&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q55589657",
+    "to": "Q54962025",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-09-23",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=97528&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q55589657",
+    "to": "Q52995005",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-09-23",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=185444&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q55589657",
+    "to": "Q50300079",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-04-14",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=628857&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q55589657",
+    "to": "Q55589660",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q55589660",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q55589660",
+    "to": "Q54962025",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q55589660",
+    "to": "Q57172437",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q55589660",
+    "to": "Q52995005",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q55589660",
+    "to": "Q52991765",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q57172437",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q52991765",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q50312821",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q54962025",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q52995005",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q50300079",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q15807039",
+    "to": "Q50300079",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
