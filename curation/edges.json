@@ -14959,5 +14959,129 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q137579363",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q89029249",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q89029601",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q133190144",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q2181426",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2026/07/2026-07-30-Donnees-financieres-estimees-S1-2026.pdf",
+        "title": "Présentation des données financières estimées du S1 2026 du groupe Casino",
+        "published_on": "2026-07-30",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q1541470",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 22.54,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_25-0136",
+        "title": "DEU 2024 du groupe Casino",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct"]
+      },
+      {
+        "url": "https://www.plesio.fr/wp-content/uploads/2026/07/2026-07-30-CP-Donnees-financieres-estimees-S1-2026.pdf",
+        "title": "Données financières estimées du S1 2026 du groupe Casino",
+        "published_on": "2026-07-30",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q3306372",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2181426",
+    "to": "Q104439567",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
