@@ -34,6 +34,7 @@
   --category-food: #c3e65c;
   --category-finance: #3ccfa0;
   --category-family: #ff8fd8;
+  --category-group: #9893c6;
   --holding: #6f6a9e;
   --line-control: #d9d4ff;
   --line-minority: #ffb86b;
@@ -819,6 +820,12 @@ button:disabled {
 }
 .category-family circle {
   fill: var(--category-family);
+}
+.category-holding circle {
+  fill: var(--holding);
+}
+.category-group circle {
+  fill: var(--category-group);
 }
 
 .node-label {

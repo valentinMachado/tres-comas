@@ -43,7 +43,8 @@ is a lit panel on the stage.
 - **The constellation**: the fortunes are gold discs, sized by what they
   are worth when every fortune has an estimate, otherwise by how many
   possessions the database shows of them. A click unfolds one: its holdings
-  (grey), its possessions (a colour per category, `--category-*`), its
+  (grey, `--holding`, as is an entity with no category yet), its groups
+  (a lighter grey, `--category-group`), its possessions (a colour per category, `--category-*`), its
   relatives.
 - **The lines**: solid for control, dashed with its % for a minority share,
   dotted for family, dash-dot for a board seat; an arrow points at what is

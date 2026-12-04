@@ -21,21 +21,21 @@
   },
   {
     "ref": "Q3117322",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q2866000",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q123863060",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q1434948",
     "kind": "company",
     "label": "Groupe industriel Marcel Dassault",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q218115",
@@ -52,7 +52,7 @@
     "ref": "Q743182",
     "kind": "company",
     "label": "Association familiale Mulliez",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q460487",
@@ -76,7 +76,7 @@
   },
   {
     "ref": "Q70442343",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q13359824",
@@ -140,7 +140,7 @@
   },
   {
     "ref": "Q2931134",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q138839625",
@@ -168,7 +168,7 @@
   },
   {
     "ref": "Q2941497",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q758603",
@@ -224,7 +224,7 @@
   },
   {
     "ref": "Q2826408",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q3389501",
@@ -256,11 +256,11 @@
   },
   {
     "ref": "Q135434861",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q3339193",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q3117481",
@@ -392,11 +392,11 @@
   },
   {
     "ref": "Q3072532",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q444172",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q3391531",
@@ -404,11 +404,11 @@
   },
   {
     "ref": "Q2663746",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q130745255",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q516033",
@@ -416,7 +416,7 @@
   },
   {
     "ref": "Q1127887",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q16533016",
@@ -432,7 +432,7 @@
   },
   {
     "ref": "Q1490400",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q3403917",
@@ -556,11 +556,11 @@
   },
   {
     "ref": "Q17009345",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q3216152",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q185773",
@@ -590,29 +590,29 @@
     "ref": "ep-fr-holdco",
     "kind": "company",
     "label": "EP FR HoldCo",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "france-retail-holdings",
     "kind": "company",
     "label": "France Retail Holdings",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q59163923",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q104245554",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q95989661",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q27830718",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q2670967",
@@ -671,7 +671,7 @@
   },
   {
     "ref": "Q18324720",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q2943530",
@@ -711,7 +711,7 @@
   },
   {
     "ref": "Q542767",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q504998",
@@ -719,11 +719,11 @@
   },
   {
     "ref": "Q3117475",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q113991861",
-    "category": null
+    "category": "group"
   },
   {
     "ref": "Q923193",
@@ -1001,7 +1001,7 @@
   },
   {
     "ref": "Q3072288",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q17462014",
@@ -1141,7 +1141,7 @@
   },
   {
     "ref": "Q120802048",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q156077",
@@ -1149,7 +1149,7 @@
   },
   {
     "ref": "Q120802024",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q158205",
@@ -1331,19 +1331,19 @@
     "ref": "maya",
     "kind": "company",
     "label": "Maya",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "iliad-holding",
     "kind": "company",
     "label": "iliad Holding",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "freya-investissement",
     "kind": "company",
     "label": "Freya Investissement",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q1239347",
@@ -1379,7 +1379,7 @@
   },
   {
     "ref": "Q105675778",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q2971025",
@@ -1399,7 +1399,7 @@
   },
   {
     "ref": "Q141119410",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q2869404",
@@ -1449,7 +1449,7 @@
     "ref": "atlas-investissement",
     "kind": "company",
     "label": "Atlas Investissement",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q276345",
@@ -1527,12 +1527,12 @@
   },
   {
     "ref": "Q50810093",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q132862493",
     "label": "Next Alt",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q644289",
@@ -1588,11 +1588,11 @@
   },
   {
     "ref": "Q88097389",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q27436719",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q1799825",
@@ -1727,7 +1727,7 @@
     "ref": "Q3151778",
     "kind": "company",
     "label": "Institut Mérieux",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q2904021",
@@ -1751,7 +1751,7 @@
     "ref": "cofepp",
     "kind": "company",
     "label": "Compagnie financière européenne de prises de participations (COFEPP)",
-    "category": null
+    "category": "holding"
   },
   {
     "ref": "Q920412",

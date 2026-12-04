@@ -8,7 +8,7 @@ import { openDatabase } from "../../src/db/database.js";
  * Askable: Q11 (Q1 through the holding Q10), Q12 (Q3), Q13 (Q4), Q14 (Q4,
  * Q5 holding a minority share), Q15 (Q2), Q18 (a relative of Q1), Q21 (Q1
  * through Q10, Q2 a candidate owner).
- * Not askable: Q10 (no category), Q16 (two controlling fortunes), Q17 (only
+ * Not askable: Q10 (a holding, a link of a chain), Q16 (two controlling fortunes), Q17 (only
  * a candidate edge), Q19 (a holding that ended).
  *
  * Each confirmed edge has a source establishing what it states, but two: Q1
@@ -27,7 +27,7 @@ export function quizDatabase() {
       (3, 'Q3', 'person', NULL, 'Personne Trois', NULL),
       (4, 'Q4', 'person', NULL, 'Personne Quatre', NULL),
       (5, 'Q5', 'person', NULL, 'Personne Cinq', NULL),
-      (10, 'Q10', 'company', NULL, 'Holdingco', 'groupe de luxe'),
+      (10, 'Q10', 'company', 'holding', 'Holdingco', 'groupe de luxe'),
       (11, 'Q11', 'media', 'media', 'Le Quotidien', 'quotidien économique de Holdingco'),
       (12, 'Q12', 'media', 'media', 'La Chaîne', NULL),
       (13, 'Q13', 'company', 'industry', 'Opérateur', 'opérateur de Personne Quatre'),

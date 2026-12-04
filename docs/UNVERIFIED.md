@@ -27,8 +27,8 @@ draws. In particular:
   first frame and whether `fit` frames it; the force layout's feel (its
   constants in `FORCES` were tuned by numbers, not by eye) and whether ~30
   fortunes, then several unfolded, stay readable; the labels' overlap; the
-  arrows touching the rims; the colours by category and the line styles
-  against the legend; the dimming of the source filter; the panel and its
+  arrows touching the rims; the colours by category (the holdings' and groups' greys among them) and
+  the line styles against the legend; the dimming of the source filter; the panel and its
   links; pan, wheel zoom, pinch on a real phone (`touch-action: none`),
   and a pan not taken for a click; keyboard focus on SVG nodes and edges;
   the « voir dans les coulisses » link of the end screen and the way back

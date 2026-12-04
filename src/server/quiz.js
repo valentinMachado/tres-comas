@@ -1,3 +1,4 @@
+import { isPossessionCategory } from "../shared/categories.js";
 import { IMAGE_KINDS } from "../shared/image-kinds.js";
 import { fortunesOf } from "../shared/ownership.js";
 import { CLUES } from "../shared/questions.js";
@@ -87,7 +88,8 @@ export const CHOICES = 4;
  * leaves it: showable edges (`SHOWABLE_EDGE_SQL`) and servable images
  * (`SERVABLE_IMAGE_SQL`).
  *
- * A possession can be asked about when it has a category, is not itself a
+ * A possession can be asked about when it has a category of possessions
+ * (`isPossessionCategory`: not a holding nor a group), is not itself a
  * fortune, and leads up to exactly one fortune through showable, current
  * edges (`fortunesOf`); two fortunes make it ambiguous, and it is left out.
  * A wrong answer is never linked to the right one in any way, by an edge
@@ -118,7 +120,9 @@ export function createQuiz(db, { random = Math.random } = {}) {
     /** @type {Map<number, { fortune: number, chain: any[] }>} */
     const askable = new Map();
     for (const entity of entities.values()) {
-      if (entity.category == null || isFortune(entity.id)) continue;
+      if (!isPossessionCategory(entity.category) || isFortune(entity.id)) {
+        continue;
+      }
       const reached = fortunesOf(entity.id, showable, isFortune);
       if (reached.size !== 1) continue;
       const [[fortune, chain]] = reached;

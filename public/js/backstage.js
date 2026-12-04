@@ -468,7 +468,7 @@ export async function showBackstage(stage, { focus = null, onBack }) {
 
   /**
    * A node as drawn: a disc coloured by its category (a fortune gold, a
-   * holding grey) and its name under it.
+   * holding grey, as is an entity with no category yet) and its name under it.
    *
    * @param {import("/shared/constellation.js").MapNode} node
    */

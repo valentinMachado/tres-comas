@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SERVABLE_IMAGE_SQL } from "../db/showable.js";
-import { isCategory } from "../shared/categories.js";
+import { isPossessionCategory } from "../shared/categories.js";
 import { isClue, isGuess } from "../shared/questions.js";
 import { createConstellation } from "./constellation.js";
 import { createQuiz } from "./quiz.js";
@@ -206,7 +206,7 @@ function filtersFrom(params) {
   const clue = params.get("clue") ?? "all";
   if (!isClue(clue)) return { error: "bad-request", param: "clue" };
   const categories = listOf(params, "categories");
-  if (!categories.every(isCategory)) {
+  if (!categories.every(isPossessionCategory)) {
     return { error: "bad-request", param: "categories" };
   }
   return { guess, clue, categories, fortunes: listOf(params, "fortunes") };

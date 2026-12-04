@@ -212,7 +212,7 @@ The answer to a question, after the player has chosen:
 The possession comes in full, unmasked. `chain` goes from the possession up to
 the fortune, each link with its sources. Neither
 parameter answers 400; a possession that cannot be asked about (unknown,
-without a category, ambiguous) answers 404.
+without a category of possessions, ambiguous) answers 404.
 
 ## `GET /api/constellation`
 
@@ -267,7 +267,8 @@ order of their labels.
 - A **node** is an entity: `label` is its own name, `description` comes in
   full (nothing is masked here), `image` is a card's (logo first, with its
   credit). `fortune` is null unless the entity is one.
-- **`possessions`** counts the things with a category in the fortune's
+- **`possessions`** counts the things with a category of possessions
+  (`isPossessionCategory`: neither a holding nor a group) in the fortune's
   constellation (below), minority shares included.
 - **`estimate`** is the fortune's latest (`fortune_estimate`, the highest
   year), with its sources; null when none was entered. Of a year's rankings,

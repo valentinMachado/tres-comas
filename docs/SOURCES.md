@@ -56,15 +56,16 @@ from memory and are **to be checked** before relying on them.
    read: the edge stays a candidate and the case is reported to the user.
    When the doubt is only on a value (the share), the edge may be confirmed
    without it and the doubt reported.
-8. A rejection needs no source: it says the edge is wrong or out of scope
-   (an ownership already ended, a namesake). It is still dated. Out of
-   scope, as the user decided on 2026-12-03: the subsidiaries abroad of a
-   group held abroad (ArcelorMittal's plants, Altice USA's cable networks,
-   Altice Portugal's MEO); the group itself is kept, and so is what it
-   holds in France. No exception for fame: Ineos's Manchester United and
-   its share of Mercedes F1 are out (decided on 2026-12-04). Out as well, as
-   decided the same day: a club's reserve teams (OM B, OGC Nice C), part of
-   the club rather than something it holds.
+8. A rejection needs no source: it says the edge is wrong (an ownership
+   already ended, a namesake). It is still dated. **No holding is out of
+   scope for its country or its size**, as the user decided on 2026-12-04:
+   the database aims to be as correct as it can, so a fortune's holdings
+   abroad are kept (ArcelorMittal's plants, Altice USA, Ineos's Manchester
+   United) and so is the plumbing, the holdings and country subsidiaries
+   that only carry shares (INEOS Europe, bioMérieux Inc.), each sourced like
+   any edge. What the mindmap shows of them is decided there, not here. The
+   only exception is a club's reserve teams (OM B, OGC Nice C), part of the
+   club rather than something it holds, rejected (2026-12-04).
 9. **A direct holding that repeats a confirmed chain is rejected.** When the
    holder already reaches the held through a confirmed holding (the AFM
    through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to

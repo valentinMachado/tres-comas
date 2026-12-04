@@ -150,7 +150,7 @@ test("a node comes in full: unmasked description, category, servable image", () 
   assert.equal(quotidien.fortune, null);
   assert.equal(quotidien.image.kind, "logo", "the picture has no licence");
   assert.equal(quotidien.image.license, "Public domain");
-  assert.equal(nodes.get("Q10").category, null);
+  assert.equal(nodes.get("Q10").category, "holding");
   assert.equal(nodes.get("Q1").fortune.label, "Personne Un et sa famille");
 });
 

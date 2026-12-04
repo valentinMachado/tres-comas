@@ -79,6 +79,8 @@ test("a filter the quiz does not know answers 400, naming it", async () => {
     ["guess=owner", "guess"],
     ["clue=sound", "clue"],
     ["categories=media,cars", "categories"],
+    // A link of a chain is never asked, so it is no filter either.
+    ["categories=media,holding", "categories"],
   ]) {
     const { status, body } = await get(`/api/questions?${query}`);
     assert.equal(status, 400, query);

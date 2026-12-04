@@ -96,7 +96,11 @@ imports `node:sqlite`).
 - **Categories** of possession are a fixed table keyed by code,
   `src/shared/categories.js`, not a database table: the page reads it too.
   The schema does not check `entity.category`; whatever writes it asks
-  `isCategory` first.
+  `isCategory` first. Two of them, `holding` and `group`, name a link of a
+  chain rather than a possession (`possession: false`): the mindmap draws
+  them, but the quiz never asks them, the rules screen never offers them
+  and a fortune's count leaves them out (`isPossessionCategory`), as it
+  does an entity with no category yet.
 
 - **Edge kinds** (owns, member_of, parent_of, spouse_of, sibling_of,
   board_of) are a fixed table too, `src/shared/edge-kinds.js`, with

@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CATEGORIES } from "../../src/shared/categories.js";
+import {
+  CATEGORIES,
+  isPossessionCategory,
+} from "../../src/shared/categories.js";
 import {
   CATEGORY_LINES,
   COMMON_LINES,
@@ -22,10 +25,10 @@ const answer = (chain) => ({
   chain,
 });
 
-test("every category has lines for every outcome", () => {
+test("every category the quiz asks has lines for every outcome", () => {
   assert.deepEqual(
     Object.keys(CATEGORY_LINES).sort(),
-    Object.keys(CATEGORIES).sort(),
+    Object.keys(CATEGORIES).filter(isPossessionCategory).sort(),
   );
   for (const [category, byOutcome] of Object.entries(CATEGORY_LINES)) {
     assert.deepEqual(Object.keys(byOutcome).sort(), [...OUTCOMES].sort());
@@ -74,7 +77,7 @@ test("a template is filled, or refused when a fact is missing", () => {
 
 test("the host says one line, never one missing a fact, and the streak's", () => {
   const facts = { possession: "A", fortune: "B", since: null };
-  for (const category of Object.keys(CATEGORIES)) {
+  for (const category of Object.keys(CATEGORIES).filter(isPossessionCategory)) {
     for (const outcome of OUTCOMES) {
       for (const draw of [0, 0.5, 0.999]) {
         const lines = hostLines(

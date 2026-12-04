@@ -1,3 +1,4 @@
+import { isPossessionCategory } from "../shared/categories.js";
 import { fortunesOf } from "../shared/ownership.js";
 import { sourcedValue } from "../shared/sources.js";
 import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
@@ -33,8 +34,8 @@ import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
  * @typedef {object} MapFortune
  * @property {string} label The answer as the ranking words it.
  * @property {boolean} foreign
- * @property {number} possessions How many things with a category its
- *   constellation shows.
+ * @property {number} possessions How many things with a category of
+ *   possessions (`isPossessionCategory`) its constellation shows.
  * @property {{ ranking: string, year: number, amount_eur: number | null,
  *   amount_usd: number | null, rank: number | null,
  *   sources: import("../shared/sources.js").Source[] } | null} estimate Its
@@ -126,7 +127,8 @@ export function createConstellation(db) {
             foreign: fortune.is_foreign === 1,
             possessions: [...data.members.get(id)].filter(
               (m) =>
-                graph.entities.get(m).category != null && !graph.isFortune(m),
+                isPossessionCategory(graph.entities.get(m).category) &&
+                !graph.isFortune(m),
             ).length,
             estimate: data.estimates.get(id) ?? null,
             sources: fortune.sources,

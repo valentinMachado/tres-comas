@@ -114,15 +114,17 @@ Then end the turn. Resume at 3 when the user says it is done.
      first one only implied. The value goes into the entry with it.
    - For a confirmed `owns`, decide the held entity's category in
      `entities.json` unless `ends.to.category` is set: `suggested_category`
-     when it fits, another code of `src/shared/categories.js`, or `null` for
-     an intermediate holding nobody should be asked about.
+     when it fits, another code of `src/shared/categories.js`: `holding` for
+     a company that only carries shares, `group` for the head of a group
+     above its companies, or `null` for a division or a repeat nobody
+     should be asked about.
    - **Reject** (`status: "rejected"`, `checked_on`, no source needed) only
      when a page read shows the edge wrong or over (a holding sold, a
-     namesake), and say which page in the summary; or when the holding is
-     out of scope (docs/SOURCES.md rule 8): a foreign intermediate
-     subsidiary no player would be asked about. The next crawl walks no
-     further below a rejected `owns`, so rejecting the top of an
-     out-of-scope branch prunes all of it; say each pruning in the summary.
+     namesake), and say which page in the summary. A holding abroad or an
+     intermediate holding is never rejected for that (docs/SOURCES.md rule
+     8): it is sourced like any other. The next crawl walks no further
+     below a rejected `owns`, so rejecting a holding prunes what it holds;
+     say each pruning in the summary.
      Reject as well a direct holding that repeats a confirmed chain
      (docs/SOURCES.md rule 9), once the chain's edges are confirmed.
    - **Leave it a candidate** in every other case: no page found, a page

@@ -1,4 +1,4 @@
-import { CATEGORIES } from "/shared/categories.js";
+import { CATEGORIES, isPossessionCategory } from "/shared/categories.js";
 import { CLUES, GUESSES, isClue, isGuess } from "/shared/questions.js";
 import { GAME } from "/shared/score.js";
 import { getJson, queryOf } from "./api.js";
@@ -47,9 +47,7 @@ export function savedFilters() {
   return {
     guess: isGuess(saved.guess) ? saved.guess : "fortune",
     clue: isClue(saved.clue) ? saved.clue : "all",
-    categories: list(saved.categories).filter((c) =>
-      Object.hasOwn(CATEGORIES, c),
-    ),
+    categories: list(saved.categories).filter(isPossessionCategory),
     fortunes: list(saved.fortunes),
   };
 }
@@ -94,6 +92,7 @@ export function showFilters(stage, { catalog, filters, onStart, onBackstage }) {
     );
 
   const categoryChips = Object.keys(CATEGORIES)
+    .filter((code) => isPossessionCategory(code))
     .filter((code) => catalog.categories[code] > 0)
     .map((code) =>
       h(

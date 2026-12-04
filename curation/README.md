@@ -82,8 +82,8 @@ of a fortune confirmed in `edges.json` (`member_of`): a family's holdings are
 its members' on Wikidata, so a family is walked from its members. It walks
 down Wikidata's ownerships and the `owns` confirmed in `edges.json` (a link
 Wikidata lacks, from a QID or a slug), and never below an `owns` rejected
-there: rejecting a subsidiary out of scope removes what it holds from the
-next crawl's candidates.
+there: rejecting a holding removes what it holds from the next crawl's
+candidates.
 
 ## entities.json
 
@@ -96,11 +96,14 @@ those it has (a QID, with only the fields to change).
 | `kind`           | `person`, `family`, `company`, `brand`, `media`, `club`, `estate`… |
 | `label`          | the name shown                                                     |
 | `description`    | a short description shown                                          |
-| `category`       | the game category (`src/shared/categories.js`), or `null` for none |
+| `category`       | a code of `src/shared/categories.js`, or `null` for none           |
 | `inception`      | when it was founded                                                |
 | `exclude_images` | the kinds of image never to show: `["logo"]`, `["picture"]`, both  |
 
-An entity without a category is never asked about (an intermediate holding).
+A holding that only carries shares is `holding`, the head of a group above
+its companies `group`: the mindmap names them, the quiz never asks them. An
+entity without a category (a division, a brand that repeats another) is never
+asked either.
 An excluded image is removed by the import and never downloaded again by the
 crawl; removing the exclusion brings it back at the next crawl.
 
