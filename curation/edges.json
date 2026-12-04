@@ -3585,17 +3585,8 @@
     "from": "Q11774225",
     "to": "Q27830718",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "share_pct": 50,
-    "sources": [
-      {
-        "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
-        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "share_pct"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q27830718",
@@ -12071,6 +12062,344 @@
   {
     "from": "Q27485599",
     "to": "Q27485968",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q27830718",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 50,
+    "sources": [
+      {
+        "url": "https://www.czechmediainvest.cz/wp-content/uploads/2023_12_15_cmi-struktura.pdf",
+        "title": "Czech Media Invest, structure du groupe",
+        "published_on": "2023-12-15",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=406977&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q12886330",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2014-05-20",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=720208&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q67804017",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2018-03-28",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1009318&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q118669298",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2021-02-23",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1108195&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q67170504",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2018-04-11",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1010546&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q108538773",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 50,
+    "sources": [
+      {
+        "url": "https://www.czechmediainvest.cz/wp-content/uploads/2023_12_15_cmi-struktura.pdf",
+        "title": "Czech Media Invest, structure du groupe",
+        "published_on": "2023-12-15",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q67804017",
+    "to": "Q104881001",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2020-07-27",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=667114&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q67804017",
+    "to": "Q116729802",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2018-08-06",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=715258&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q67804017",
+    "to": "Q138412744",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.czechmediainvest.cz/wp-content/uploads/2023_12_15_cmi-struktura.pdf",
+        "title": "Czech Media Invest, structure du groupe",
+        "published_on": "2023-12-15",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q104881001",
+    "to": "Q104880916",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2020-07-30",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=713007&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q104881001",
+    "to": "Q104882096",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2020-07-29",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=418205&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q104881001",
+    "to": "Q116730795",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2020-11-11",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=487083&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q104394326",
+    "to": "Q17541610",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2023-12-31",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=455013&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q27830718",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q27830689",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q27830745",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q17541610",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q104394326",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q104394151",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q104396434",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q104881001",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q104880916",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q104882096",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q116729802",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q116730795",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q116730931",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q116730798",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q138412744",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q104394151",
+    "to": "Q17541610",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"

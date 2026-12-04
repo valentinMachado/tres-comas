@@ -2048,5 +2048,53 @@
   {
     "ref": "Q27485968",
     "category": "industry"
+  },
+  {
+    "ref": "Q12886330",
+    "category": "group"
+  },
+  {
+    "ref": "Q67804017",
+    "category": "holding"
+  },
+  {
+    "ref": "Q118669298",
+    "category": "media"
+  },
+  {
+    "ref": "Q67170504",
+    "category": "holding"
+  },
+  {
+    "ref": "Q108538773",
+    "category": "industry"
+  },
+  {
+    "ref": "Q104881001",
+    "category": "group"
+  },
+  {
+    "ref": "Q116729802",
+    "category": "media"
+  },
+  {
+    "ref": "Q138412744",
+    "category": "media"
+  },
+  {
+    "ref": "Q104880916",
+    "category": "media"
+  },
+  {
+    "ref": "Q104882096",
+    "category": "media"
+  },
+  {
+    "ref": "Q116730795",
+    "category": "media"
+  },
+  {
+    "ref": "Q17541610",
+    "category": "media"
   }
 ]
