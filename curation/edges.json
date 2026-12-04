@@ -14515,5 +14515,449 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q121076325",
+    "to": "Q366182",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/en/about-us/about-royal-mail-and-gls/",
+        "title": "International Distribution Services",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13027/ids-annual-report-2025-26.pdf",
+        "title": "Rapport annuel 2025-26 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q366182",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q366182",
+    "to": "Q110272103",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13027/ids-annual-report-2025-26.pdf",
+        "title": "Rapport annuel 2025-26 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q121076325",
+    "to": "Q110272103",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q638098",
+    "to": "Q15077740",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13027/ids-annual-report-2025-26.pdf",
+        "title": "Rapport annuel 2025-26 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13078/ids-modern-slavery-statement-25-26.pdf",
+        "title": "Déclaration 2025-26 d'IDS sur l'esclavage moderne",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q141738235",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/06585175/persons-with-significant-control",
+        "title": "Companies House",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13027/ids-annual-report-2025-26.pdf",
+        "title": "Rapport annuel 2025-26 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q47088340",
+    "to": "Q676585",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q47088340",
+    "to": "Q2439098",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2016-08-01",
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2020/04/FNAC_DARTY_URD_2019_VF_PDFinteractif.pdf",
+        "title": "DEU 2019 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q47088340",
+    "to": "Q3337111",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2019-08-01",
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2020/04/FNAC_DARTY_URD_2019_VF_PDFinteractif.pdf",
+        "title": "DEU 2019 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["start_on"]
+      },
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/07/rapport-financier-semestriel-2026-final-1.pdf",
+        "title": "Rapport financier semestriel 2026 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q47088340",
+    "to": "Q3554485",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q47088340",
+    "to": "Q121543865",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2018",
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2020/04/FNAC_DARTY_URD_2019_VF_PDFinteractif.pdf",
+        "title": "DEU 2019 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q931207",
+    "to": "Q676585",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q47088340",
+    "to": "fidere",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "fidere",
+    "to": "pontis",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 51,
+    "start_on": "2025-01",
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q102416281",
+    "to": "pontis",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 49,
+    "start_on": "2025-01",
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "pontis",
+    "to": "Q4004687",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2025-01",
+    "sources": [
+      {
+        "url": "https://www.fnacdarty.com/wp-content/uploads/2026/03/fnac-darty-deu-2025-assemblage-pdf-opti-1.pdf",
+        "title": "DEU 2025 de Fnac Darty",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q5333906",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ecourier.co.uk/",
+        "title": "eCourier",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q106452042",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q110415053",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q108784483",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q113686796",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q113686837",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q113701454",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q114050745",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q113701252",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q113441061",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q638098",
+    "to": "Q110398629",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.internationaldistributionservices.com/media/13028/ids-annual-report-2024-25.pdf",
+        "title": "Rapport annuel 2024-25 d'IDS",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]

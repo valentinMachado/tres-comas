@@ -30,6 +30,14 @@ from memory and are **to be checked** before relying on them.
    document), the percentage, rounded to two decimals, is established by
    that page: nothing is added that the page does not give.
 
+   **A holding stated of a whole class establishes each of its members.**
+   When the holder's page states it holds every thing of a kind (Royal
+   Mail's « 115,000 postboxes » in IDS's 2024-25 annual report), an item
+   Wikidata identifies as one of them (a Royal Mail post box in Winchester)
+   is confirmed by that page: Wikidata says what the item is, the page who
+   holds it. Such an item gets no category, so the quiz never asks it. The
+   user left the decision to Claude on 2026-12-04.
+
 2. **Never Wikidata, never Wikipedia.** Wikidata is where the candidates
    come from, so it cannot confirm them (`isSourceUrl` refuses it).
    Wikipedia is no better: it is a way to find the source it cites, which is

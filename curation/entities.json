@@ -2391,5 +2391,103 @@
   {
     "ref": "Q5921598",
     "category": "industry"
+  },
+  {
+    "ref": "Q366182",
+    "category": "industry"
+  },
+  {
+    "ref": "Q110272103",
+    "category": null
+  },
+  {
+    "ref": "Q15077740",
+    "category": "industry"
+  },
+  {
+    "ref": "Q141738235",
+    "category": "industry"
+  },
+  {
+    "ref": "fidere",
+    "kind": "company",
+    "label": "Fidere",
+    "category": "holding"
+  },
+  {
+    "ref": "pontis",
+    "kind": "company",
+    "label": "Pontis",
+    "category": "holding"
+  },
+  {
+    "ref": "Q4004687",
+    "kind": "company",
+    "label": "Unieuro",
+    "category": "retail"
+  },
+  {
+    "ref": "Q676585",
+    "category": "retail"
+  },
+  {
+    "ref": "Q2439098",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3337111",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3554485",
+    "category": "retail"
+  },
+  {
+    "ref": "Q121543865",
+    "category": "retail"
+  },
+  {
+    "ref": "Q5333906",
+    "category": "industry"
+  },
+  {
+    "ref": "Q106452042",
+    "category": null
+  },
+  {
+    "ref": "Q110415053",
+    "category": null
+  },
+  {
+    "ref": "Q108784483",
+    "category": null
+  },
+  {
+    "ref": "Q113686796",
+    "category": null
+  },
+  {
+    "ref": "Q113686837",
+    "category": null
+  },
+  {
+    "ref": "Q113701454",
+    "category": null
+  },
+  {
+    "ref": "Q114050745",
+    "category": null
+  },
+  {
+    "ref": "Q113701252",
+    "category": null
+  },
+  {
+    "ref": "Q113441061",
+    "category": null
+  },
+  {
+    "ref": "Q110398629",
+    "category": null
   }
 ]
