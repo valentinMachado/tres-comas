@@ -71,6 +71,15 @@ from memory and are **to be checked** before relying on them.
    through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to
    château Canon), the direct edge only draws the same fact twice; the
    chain says who holds it, and how.
+
+   **A group's division holds what it calls its own.** When a division's
+   own page lists a company among its companies or labels (Banijay UK's
+   Kudos, Banijay Benelux's Southfields), the company is held through the
+   division, even where a register draws another legal chain (Companies
+   House puts Kudos under Shine Limited): the database follows how the
+   group says it is organised, as the user decided on 2026-12-04. The
+   direct edge from the group's head is then a repeat, rejected as above.
+
 10. **Control is who decides, not a threshold.** `controls: true` is what
     makes a holding the answer to a question (`src/shared/ownership.js`): a
     holding without it is drawn in « Les coulisses » as a minority stake, and

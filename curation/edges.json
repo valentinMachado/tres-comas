@@ -10623,25 +10623,8 @@
     "from": "Q806575",
     "to": "Q12162653",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
@@ -10671,25 +10654,8 @@
     "from": "Q806575",
     "to": "Q141006432",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
@@ -10743,49 +10709,15 @@
     "from": "Q806575",
     "to": "Q75742902",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
     "to": "Q2882505",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
@@ -10815,25 +10747,8 @@
     "from": "Q806575",
     "to": "Q2245650",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
@@ -10935,24 +10850,8 @@
     "from": "Q806575",
     "to": "Q135433830",
     "kind": "owns",
-    "status": "confirmed",
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
@@ -11078,121 +10977,36 @@
     "from": "Q806575",
     "to": "Q141006199",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
     "to": "Q7497371",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
     "to": "Q21013326",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
     "to": "Q3282004",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
     "to": "Q5394248",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
@@ -11222,25 +11036,8 @@
     "from": "Q806575",
     "to": "Q135490307",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2026-07-09",
-    "sources": [
-      {
-        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
-        "title": "DEU 2025 de Banijay Group",
-        "published_on": "2026-04-10",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "controls"]
-      },
-      {
-        "url": "https://www.banijay.com/blog/2026/07/09/banijay-entertainment-and-all3media-combination-creates-leading-global-media-and-entertainment-powerhouse/",
-        "title": "Communiqué de Banijay",
-        "published_on": "2026-07-09",
-        "checked_on": "2026-12-04",
-        "establishes": ["fact", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q806575",
@@ -11518,13 +11315,6 @@
   },
   {
     "from": "Q5376047",
-    "to": "Q2245650",
-    "kind": "owns",
-    "status": "rejected",
-    "checked_on": "2026-12-04"
-  },
-  {
-    "from": "Q5376047",
     "to": "Q121036063",
     "kind": "owns",
     "status": "rejected",
@@ -11553,13 +11343,6 @@
   },
   {
     "from": "Q5376047",
-    "to": "Q7497371",
-    "kind": "owns",
-    "status": "rejected",
-    "checked_on": "2026-12-04"
-  },
-  {
-    "from": "Q5376047",
     "to": "Q7628195",
     "kind": "owns",
     "status": "rejected",
@@ -11571,5 +11354,217 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q5376047",
+    "to": "Q2245650",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://banijayuk.com/companies/",
+        "title": "Banijay UK, ses sociétés",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q5376047",
+    "to": "Q7497371",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://banijayuk.com/companies/",
+        "title": "Banijay UK, ses sociétés",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q5376047",
+    "to": "Q3282004",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://banijayuk.com/companies/",
+        "title": "Banijay UK, ses sociétés",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q134238953",
+    "to": "Q75742902",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://banijaybenelux.com/labels/",
+        "title": "Banijay Benelux, ses labels",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q134238953",
+    "to": "Q21013326",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://banijaybenelux.com/labels/",
+        "title": "Banijay Benelux, ses labels",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q32854807",
+    "to": "Q12162653",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.banijay.com/blog/2020/07/23/banijay-lifts-lid-on-leadership-for-iberia-italy/",
+        "title": "Banijay",
+        "published_on": "2020-07-23",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/blog/2024/10/17/banijay-rights-partners-with-diagonal-tv-and-crescendo-on-hard-hitting-climate-justice-documentary/",
+        "title": "Banijay",
+        "published_on": "2024-10-17",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q32854807",
+    "to": "Q141006432",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.banijay.com/blog/2020/07/23/banijay-lifts-lid-on-leadership-for-iberia-italy/",
+        "title": "Banijay",
+        "published_on": "2020-07-23",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q32854807",
+    "to": "Q2882505",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.banijay.com/blog/2020/07/23/banijay-lifts-lid-on-leadership-for-iberia-italy/",
+        "title": "Banijay",
+        "published_on": "2020-07-23",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q32854807",
+    "to": "Q141006199",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.banijay.com/blog/2020/07/23/banijay-lifts-lid-on-leadership-for-iberia-italy/",
+        "title": "Banijay",
+        "published_on": "2020-07-23",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q32854807",
+    "to": "Q5394248",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.banijay.com/blog/2020/07/23/banijay-lifts-lid-on-leadership-for-iberia-italy/",
+        "title": "Banijay",
+        "published_on": "2020-07-23",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2390480",
+    "to": "Q135490307",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://banijaykidsandfamily.com/companies/",
+        "title": "Banijay Kids & Family, ses sociétés",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2390480",
+    "to": "Q135433830",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://banijaykidsandfamily.com/companies/",
+        "title": "Banijay Kids & Family, ses sociétés",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q3933904",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://banijayamericas.com/",
+        "title": "Banijay Americas",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.banijay.com/our-world/",
+        "title": "Banijay, Our World",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
