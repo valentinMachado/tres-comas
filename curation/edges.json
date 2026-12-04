@@ -11900,5 +11900,179 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q125622354",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 56,
+    "sources": [
+      {
+        "url": "https://www.seznamzpravy.cz/clanek/ekonomika-firmy-miliardarsky-obchod-kretinsky-kupuje-od-ppf-zbytek-nemeckych-dolu-272432",
+        "title": "Seznam Zprávy",
+        "published_on": "2025-03-24",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q125622354",
+    "to": "Q27230613",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.seznamzpravy.cz/clanek/ekonomika-firmy-miliardarsky-obchod-kretinsky-kupuje-od-ppf-zbytek-nemeckych-dolu-272432",
+        "title": "Seznam Zprávy",
+        "published_on": "2025-03-24",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://forbes.cz/investicni-skupina-ppf-prodala-tricetiprocentni-podil-ve-spolecnosti-leag/",
+        "title": "Forbes Česko",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q27230613",
+    "to": "Q27486178",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.leag.de/en/company/",
+        "title": "LEAG",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27230613",
+    "to": "Q27486104",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.leag.de/en/company/",
+        "title": "LEAG",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q125622354",
+    "to": "Q1940084",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2025-09",
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Investors_Results-Centre/EPH_FY_2025_results_presentation.pdf",
+        "title": "Résultats 2025 d’EPH",
+        "published_on": "2026",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q27485968",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2024-11-29",
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_2024_annual_report.pdf",
+        "title": "Rapport annuel consolidé 2024 d’EPH",
+        "published_on": "2025-03-25",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q59163923",
+    "to": "Q125622354",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27485599",
+    "to": "Q1940084",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q46964447",
+    "to": "Q1940084",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q1940084",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q46965053",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q46964447",
+    "to": "Q46965053",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q46964447",
+    "to": "Q27486178",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q46964447",
+    "to": "Q27486104",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27485599",
+    "to": "Q27485968",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
