@@ -3569,17 +3569,8 @@
     "from": "Q27830718",
     "to": "Q3047660",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "start_on": "2023-11-14",
-    "sources": [
-      {
-        "url": "https://www.vivendi.com/en/press-release/vivendi-closing-of-the-editis-sale-to-imi/",
-        "title": "Vivendi",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls", "start_on"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   },
   {
     "from": "Q11774225",
@@ -12675,6 +12666,208 @@
   {
     "from": "Q1888471",
     "to": "Q2864507",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q67170504",
+    "to": "Q3047660",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2023-11-14",
+    "sources": [
+      {
+        "url": "https://www.vivendi.com/en/press-release/vivendi-closing-of-the-editis-sale-to-imi/",
+        "title": "Vivendi",
+        "checked_on": "2026-12-03",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2025-01/24-225%20-%20Publique%20-%20D%C3%A9cision%2024DCC293%20vf%20Editis%20Delcourt.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-293",
+        "published_on": "2024-12-20",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q16643841",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2025-01/24-225%20-%20Publique%20-%20D%C3%A9cision%2024DCC293%20vf%20Editis%20Delcourt.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-293",
+        "published_on": "2024-12-20",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q3336695",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q2421005",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q3579473",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q3579588",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q3118641",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q2931696",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3047660",
+    "to": "Q81818941",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.editis.com/nos-savoir-faire/",
+        "title": "Editis, nos savoir-faire",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110415285",
+    "to": "Q3051362",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2025-01/24-225%20-%20Publique%20-%20D%C3%A9cision%2024DCC293%20vf%20Editis%20Delcourt.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-293",
+        "published_on": "2024-12-20",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q16643841",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q82330309",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q67170504",
+    "to": "Q82330309",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q67170504",
+    "to": "Q67147074",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q27830718",
+    "to": "Q99205506",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
