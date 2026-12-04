@@ -11877,5 +11877,28 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q130558389",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://thegazette.co.uk/notice/4654759",
+        "title": "The London Gazette",
+        "published_on": "2024-06-28",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.gov.uk/government/publications/acquisition-of-international-distribution-services-plc-by-ep-uk-bidco-limited-notice-of-final-order/acquisition-of-international-distribution-services-plc-by-ep-uk-bidco-limited-notice-of-final-order",
+        "title": "gov.uk, Final Order (NSI Act)",
+        "published_on": "2024-12-19",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]

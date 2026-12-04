@@ -102,7 +102,11 @@ from memory and are **to be checked** before relying on them.
     one deciding. So is an equal split whose page says one holder
     consolidates it: Banijay Group's 50 % of Banijay Entertainment beside
     RedBird IMI's, « consolidated by Banijay Group », decided by the user on
-    2026-12-04. It is left out for a
+    2026-12-04. So is a holding a page gives to two holders without their
+    split, when every page that gives the same pair's split gives the
+    first one the majority: EP Group's indirect holding of EP UK Bidco
+    beside J&T Capital Partners (EP Group 56 % of EPH and of EP FR
+    HoldCo, J&T 44 %), decided by the user on 2026-12-04. It is left out for a
     stake beside a larger holder (CMA CGM's 10 % of M6 beside RTL Group's
     48 %), for an equal split (two holders at 50 %), and when the page
     states the holding but neither its size nor who decides: the edge is
