@@ -11659,5 +11659,20 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q47402605",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://english.radio.cz/kretinsky-become-west-hams-largest-shareholder-8889416",
+        "title": "Radio Prague International",
+        "published_on": "2026-06-13",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
