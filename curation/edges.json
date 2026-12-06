@@ -3443,8 +3443,16 @@
         "published_on": "2026-11-26",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2181/511301816573D76B0D70114A1B0A6F7FA29780329BFED8B813E391A1CED23D94.pdf",
+        "title": "Avis AMF 226C2181 : résultat définitif après réouverture de l'offre sur Fnac Darty",
+        "published_on": "2026-11-26",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
       }
-    ]
+    ],
+    "share_pct": 42.56
   },
   {
     "from": "Q11774225",
@@ -3458,13 +3466,20 @@
     "to": "Q47088340",
     "kind": "owns",
     "status": "confirmed",
-    "share_pct": 28.46,
+    "share_pct": 28.45,
     "sources": [
       {
         "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307611607_20260123.pdf",
         "title": "Avis AMF 226C0067",
         "published_on": "2026-01-15",
         "checked_on": "2026-12-03",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C2121/EC989F673944986D5426C053FDEC2FB1ED05C54AFCB7ECC592EC2840FE32C379.pdf",
+        "title": "Avis AMF 226C2121 : franchissements de seuils du concert Vesa et EP FR HoldCo",
+        "published_on": "2026-11-20",
+        "checked_on": "2026-12-06",
         "establishes": ["fact", "share_pct"]
       }
     ]
