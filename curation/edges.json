@@ -17441,5 +17441,70 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q70442343",
+    "to": "figaro-classifieds",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://classifieds.lefigaro.fr/notre-raison-d-etre/",
+        "title": "Figaro Classifieds, Notre mission",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "figaro-classifieds",
+    "to": "Q2932776",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://classifieds.lefigaro.fr/",
+        "title": "Figaro Classifieds, Nos marques",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "figaro-classifieds",
+    "to": "Q136357438",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://immobilier.lefigaro.fr/mentions-legales",
+        "title": "Figaro Immobilier, Mentions légales",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://classifieds.lefigaro.fr/",
+        "title": "Figaro Classifieds, Nos marques",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q2932776",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q136357438",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]

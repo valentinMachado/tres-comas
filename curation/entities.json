@@ -2941,5 +2941,19 @@
   {
     "ref": "Q140363642",
     "category": "industry"
+  },
+  {
+    "ref": "figaro-classifieds",
+    "kind": "company",
+    "label": "Figaro Classifieds",
+    "category": "media"
+  },
+  {
+    "ref": "Q2932776",
+    "category": "media"
+  },
+  {
+    "ref": "Q136357438",
+    "category": "media"
   }
 ]
