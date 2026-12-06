@@ -15442,5 +15442,58 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3546609",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q16679419",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q12036670",
+    "to": "Q11774225",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://zpravy.aktualne.cz/denik-insider/na-fotbalovou-trofej-umelecky-dohledl-kretinskeho-druhy-otec/r~i:insider:article:18297/",
+        "title": "Na fotbalovou trofej umělecky dohlédl Křetínského druhý otec (Aktuálně.cz)",
+        "published_on": "2013-03-01",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q57419670",
+    "to": "Q11774225",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://zpravy.aktualne.cz/denik-insider/na-fotbalovou-trofej-umelecky-dohledl-kretinskeho-druhy-otec/r~i:insider:article:18297/",
+        "title": "Na fotbalovou trofej umělecky dohlédl Křetínského druhý otec (Aktuálně.cz)",
+        "published_on": "2013-03-01",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
