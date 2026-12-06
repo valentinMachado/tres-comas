@@ -3007,5 +3007,33 @@
   {
     "ref": "Q4073419",
     "category": "retail"
+  },
+  {
+    "ref": "Q3127207",
+    "category": "group"
+  },
+  {
+    "ref": "Q3188386",
+    "category": "retail"
+  },
+  {
+    "ref": "Q27962159",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3042224",
+    "category": "retail"
+  },
+  {
+    "ref": "Q115800307",
+    "category": "retail"
+  },
+  {
+    "ref": "Q116902714",
+    "category": "industry"
+  },
+  {
+    "ref": "Q138747680",
+    "category": "industry"
   }
 ]

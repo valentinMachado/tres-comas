@@ -17931,5 +17931,160 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q743182",
+    "to": "Q3127207",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Jules-en-ouvrant-en-grand-a-lyon-part-dieu-joannes-soenen-concretise-sa-strategie-de-transformation,1831477.html",
+        "title": "FashionNetwork",
+        "published_on": "2026-05-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://fr.fashionnetwork.com/news/L-autorite-de-la-concurrence-valide-le-regroupement-des-enseignes-fashioncube,1260852.html",
+        "title": "FashionNetwork",
+        "published_on": "2020-11-19",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3127207",
+    "to": "Q3188386",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Jules-en-ouvrant-en-grand-a-lyon-part-dieu-joannes-soenen-concretise-sa-strategie-de-transformation,1831477.html",
+        "title": "FashionNetwork",
+        "published_on": "2026-05-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3127207",
+    "to": "Q27962159",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Jules-en-ouvrant-en-grand-a-lyon-part-dieu-joannes-soenen-concretise-sa-strategie-de-transformation,1831477.html",
+        "title": "FashionNetwork",
+        "published_on": "2026-05-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q743182",
+    "to": "Q2925067",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q3127207",
+    "to": "Q2925067",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q3042224",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2024-04",
+    "sources": [
+      {
+        "url": "https://eco.sapo.pt/2024/04/30/auchan-ja-e-dona-do-minipreco-pagou-155-milhoes-ao-grupo-dia-e-passa-a-ter-583-lojas-em-portugal/",
+        "title": "ECO",
+        "published_on": "2024-04-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      },
+      {
+        "url": "https://eco.sapo.pt/2023/08/03/auchan-vai-comprar-toda-a-operacao-do-grupo-dia-em-portugal/",
+        "title": "ECO",
+        "published_on": "2023-08-03",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q758603",
+    "to": "Q115800307",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.franchise-magazine.com/news-franchise/distribution-alimentaire-auchan-supermarche-proximite-mai-2018",
+        "title": "Franchise Magazine",
+        "published_on": "2018-05-03",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q758603",
+    "to": "Q3484790",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q57593821",
+    "to": "Q116902714",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.voltalia.com/case-study/hallen",
+        "title": "Voltalia, Hallen",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2022/01/FCMKW117231_20220104.pdf",
+        "title": "Communiqué de Voltalia",
+        "published_on": "2022-01-04",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q57593821",
+    "to": "Q138747680",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.voltalia.com/news-releases/news-release-details/construction-paddock-solar-project-united-kingdom",
+        "title": "Communiqué de Voltalia",
+        "published_on": "2024-04-08",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
