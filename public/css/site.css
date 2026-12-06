@@ -742,6 +742,29 @@ button {
   padding-left: var(--space-4);
 }
 
+.figures {
+  margin: 0 0 var(--space-2);
+}
+
+.figures dt {
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+}
+
+.figures dd {
+  margin: 0 0 var(--space-2);
+}
+
+.figures details {
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+}
+
+.figures ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+}
+
 .link-button {
   padding: 0;
   border: 0;

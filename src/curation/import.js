@@ -1,9 +1,11 @@
 /**
- * Importing `curation/` into SQLite: the only place an edge becomes
- * confirmed or rejected, and the only writer of `entity.category`, `fortune`,
- * `fortune_estimate` and `source`; it also removes the images the curation excludes. After an import the database says exactly what the
- * files say: a decision removed from `edges.json` puts its edge back among
- * the candidates, a fortune removed from `fortunes.json` is no longer one.
+ * Importing `curation/` into SQLite: the only place an edge or a figure
+ * becomes confirmed or rejected, and the only writer of `entity.category`,
+ * `fortune`, `fortune_estimate` and `source`; it also removes the images the
+ * curation excludes. After an import the database says exactly what the
+ * files say: a decision removed from `edges.json` or `figures.json` puts its
+ * edge or figure back among the candidates, a fortune removed from
+ * `fortunes.json` is no longer one.
  * Run by the crawl at the end of every pass, and by the review CLI.
  */
 
@@ -62,6 +64,7 @@ export function excludedImagesOf(curation) {
  * @property {number} confirmed
  * @property {number} rejected
  * @property {number} estimates
+ * @property {{ confirmed: number, rejected: number }} figures
  */
 
 /**
@@ -88,12 +91,14 @@ export function importCuration(db, curation) {
     const writeSources = sourceWriter(db);
     writeFortunes(db, curation, idOf, writeSources);
     const counts = writeEdges(db, curation.edges, idOf, writeSources);
+    const figures = writeFigures(db, curation.figures, idOf, writeSources);
     if (errors.length > 0) throw curationError(errors);
     db.exec("COMMIT");
     return {
       fortunes: curation.fortunes.length,
       ...counts,
       estimates: curation.estimates.length,
+      figures,
     };
   } catch (error) {
     db.exec("ROLLBACK");
@@ -195,7 +200,8 @@ function resolver(db, errors) {
  * Writes the sources of one fact, in their order.
  *
  * @callback SourceWriter
- * @param {"edge_id" | "fortune_id" | "estimate_id"} column The fact's table.
+ * @param {"edge_id" | "fortune_id" | "estimate_id" | "figure_id"} column The
+ *   fact's table.
  * @param {number | bigint} id The fact's row.
  * @param {ReadonlyArray<import("../shared/sources.js").Source>} sources
  */
@@ -206,7 +212,7 @@ function resolver(db, errors) {
  */
 function sourceWriter(db) {
   const inserts = Object.fromEntries(
-    ["edge_id", "fortune_id", "estimate_id"].map((column) => [
+    ["edge_id", "fortune_id", "estimate_id", "figure_id"].map((column) => [
       column,
       db.prepare(
         `INSERT INTO source (${column}, position, url, title, published_on, checked_on, establishes)
@@ -282,7 +288,8 @@ function writeFortunes(db, curation, idOf, writeSources) {
  */
 function writeEdges(db, entries, idOf, writeSources) {
   db.exec(`
-    UPDATE edge SET status = 'candidate', controls = 0, checked_on = NULL
+    UPDATE edge SET status = 'candidate', controls = 0, price_amount = NULL,
+      price_currency = NULL, checked_on = NULL
     WHERE origin = 'wikidata' AND status <> 'candidate';
     DELETE FROM edge WHERE origin = 'curation';
   `);
@@ -294,7 +301,7 @@ function writeEdges(db, entries, idOf, writeSources) {
   );
   const update = db.prepare(
     `UPDATE edge SET status = ?, controls = ?, share_pct = ?, start_on = ?, end_on = ?,
-       checked_on = ?
+       price_amount = ?, price_currency = ?, checked_on = ?
      WHERE id = ?`,
   );
   const counts = { confirmed: 0, rejected: 0 };
@@ -316,11 +323,70 @@ function writeEdges(db, entries, idOf, writeSources) {
       merged.share_pct ?? null,
       merged.start_on ?? null,
       merged.end_on ?? null,
+      entry.price_amount ?? null,
+      entry.price_currency ?? null,
       entry.checked_on ?? null,
       row.id,
     );
     if (entry.sources) writeSources("edge_id", row.id, entry.sources);
     counts[entry.status]++;
+  });
+  return counts;
+}
+
+/**
+ * Applies the figure decisions as `writeEdges` does the edges': every
+ * earlier decision undone first, then each entry laid on the figure it
+ * names. A confirmation writes the amount and currency the curation read,
+ * never Wikidata's, and creates the figure when Wikidata never proposed it;
+ * a rejection of a figure the database does not have is kept in the file,
+ * and holds once the crawl proposes it.
+ *
+ * @param {import("node:sqlite").DatabaseSync} db
+ * @param {any[]} entries
+ * @param {(ref: string, at: string) => number | undefined} idOf
+ * @param {SourceWriter} writeSources
+ * @returns {{ confirmed: number, rejected: number }}
+ */
+function writeFigures(db, entries, idOf, writeSources) {
+  db.exec(`
+    UPDATE figure SET status = 'candidate', checked_on = NULL
+    WHERE origin = 'wikidata' AND status <> 'candidate';
+    DELETE FROM figure WHERE origin = 'curation';
+  `);
+  const find = db.prepare(
+    "SELECT id FROM figure WHERE entity_id = ? AND measure = ? AND period = ?",
+  );
+  const insert = db.prepare(
+    `INSERT INTO figure (entity_id, measure, period, amount, currency, status, origin)
+     VALUES (?, ?, ?, ?, ?, 'confirmed', 'curation')`,
+  );
+  const confirm = db.prepare(
+    `UPDATE figure SET status = 'confirmed', amount = ?, currency = ? WHERE id = ?`,
+  );
+  const reject = db.prepare(
+    `UPDATE figure SET status = 'rejected', checked_on = ? WHERE id = ?`,
+  );
+  const counts = { confirmed: 0, rejected: 0 };
+  entries.forEach((entry, index) => {
+    const entity = idOf(entry.entity, `figures.json[${index}]`);
+    if (entity === undefined) return;
+    const key = [entity, entry.measure, entry.period];
+    const row = find.get(...key);
+    if (entry.status === "rejected") {
+      if (row) reject.run(entry.checked_on, row.id);
+      counts.rejected++;
+      return;
+    }
+    const currency = entry.currency ?? null;
+    let id = row?.id;
+    if (id === undefined) {
+      id = insert.run(...key, entry.amount, currency).lastInsertRowid;
+    } else {
+      confirm.run(entry.amount, currency, id);
+    }
+    writeSources("figure_id", id, entry.sources);
+    counts.confirmed++;
   });
   return counts;
 }

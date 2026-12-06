@@ -2,10 +2,11 @@
 name: populate
 description: >-
   Fill curation/ with the real data of the quiz: the fortunes and their
-  estimates, then the review of the crawl's candidate edges, one fortune per
-  batch, each fact confirmed by a page read that states it. Use when the user
-  asks to populate the database, enter the fortunes or estimates, review the
-  candidates, or says "peuple la base", "lance populate", "revue des arêtes".
+  estimates, then the review of the crawl's candidate edges and figures, one
+  fortune per batch, each fact confirmed by a page read that states it. Use
+  when the user asks to populate the database, enter the fortunes or
+  estimates, review the candidates or the figures, or says "peuple la base",
+  "lance populate", "revue des arêtes", "revue des chiffres".
   Claude never runs the crawl: the skill stops and asks the user to.
 ---
 
@@ -135,6 +136,26 @@ Then end the turn. Resume at 3 when the user says it is done.
 3. Keep one entry per `from`, `to`, `kind` (a symmetric kind's ends in
    either order are one entry). A candidate in several fortunes' batches is
    decided once.
+4. **The batch's figures** (`figures` in the same JSON, each fortune
+   counting them under `figures`), when the user asks for them or once the
+   edges are done, under docs/SOURCES.md rules 11 to 14:
+   - Read `wikidata.reference_url` first when there is one (often the
+     annual report), else find the accounts of that period. **Confirm**
+     only when a page read states the amount for that very period: add to
+     `figures.json` `entity`, `measure`, `period`, `status: "confirmed"`,
+     `amount` as the page gives it (in units, not millions: 305 M€ is
+     `305000000`), `currency` for an amount of money, and `sources`
+     establishing `fact`. Wikidata's amount is never copied: it is what to
+     look for.
+   - **Reject** (`status: "rejected"`, `checked_on`) a figure a page read
+     shows wrong, or of another scope (a subsidiary's revenue on its
+     group), and say which page.
+   - **Leave it a candidate** when no page gives that period, or pages
+     disagree; say so in the summary.
+   - A figure Wikidata lacks (share capital, audience share, circulation,
+     an older year) is added the same way, for the largest possessions
+     first; so is a price paid (`price_amount`, `price_currency` on the
+     `owns` entry, a source establishing `price_amount`).
 
 ## 4. After each batch
 
@@ -146,7 +167,8 @@ Then end the turn. Resume at 3 when the user says it is done.
    - rejected: each with the page that shows why;
    - left as candidates: each with what is missing or doubtful, and what
      would settle it (a page behind a paywall, a primary source to find);
-   - categories decided, and what Wikidata says that no source confirmed.
+   - categories decided, and what Wikidata says that no source confirmed;
+   - figures confirmed (with the page and the period), rejected, left.
 3. Ask the user to read `git diff curation/` and commit it. Do not commit
    unless asked (CLAUDE.md rule 16), and never commit `data/`.
 4. Propose the next fortune; stop when the user says so.

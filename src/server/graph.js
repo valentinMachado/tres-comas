@@ -1,11 +1,17 @@
-import { SERVABLE_IMAGE_SQL, SHOWABLE_EDGE_SQL } from "../db/showable.js";
+import {
+  SERVABLE_IMAGE_SQL,
+  SHOWABLE_EDGE_SQL,
+  SHOWABLE_FIGURE_SQL,
+} from "../db/showable.js";
 import { IMAGE_KINDS } from "../shared/image-kinds.js";
+import { MEASURES } from "../shared/measures.js";
 import { sourcedValue } from "../shared/sources.js";
 
 /**
  * The graph as the server reads it, for the quiz and the map
  * alike: one set of queries, so both see the same rows and only what may be
- * shown leaves either (`SHOWABLE_EDGE_SQL`, `SERVABLE_IMAGE_SQL`).
+ * shown leaves either (`SHOWABLE_EDGE_SQL`, `SHOWABLE_FIGURE_SQL`,
+ * `SERVABLE_IMAGE_SQL`).
  */
 
 /**
@@ -22,6 +28,17 @@ import { sourcedValue } from "../shared/sources.js";
 /** @typedef {import("../shared/sources.js").Source} Source */
 
 /**
+ * A figure of an entity, confirmed and sourced.
+ *
+ * @typedef {object} Figure
+ * @property {string} measure A code of `MEASURES`.
+ * @property {string} period The year or day it stands for.
+ * @property {number} amount
+ * @property {string | null} currency
+ * @property {Source[]} sources
+ */
+
+/**
  * The database's graph as it is now.
  *
  * @typedef {object} Graph
@@ -33,11 +50,14 @@ import { sourcedValue } from "../shared/sources.js";
  *   order of their labels.
  * @property {Array<{ id: number, from: number, to: number, kind: string,
  *   controls: number, share_pct: number | null, start_on: string | null,
+ *   price_amount: number | null, price_currency: string | null,
  *   sources: Source[], showable: number }>} edges The current edges not
  *   rejected, candidates included (they keep a fortune from being a wrong
  *   answer), each saying whether it may be shown.
  * @property {Map<number, Source[]>} estimateSources The sources of each
  *   `fortune_estimate`, by its id.
+ * @property {Map<number, Figure[]>} figures The showable figures, by entity
+ *   id, in the order of `MEASURES`, the latest period of each first.
  * @property {Map<number, Map<string, { file: string, commons_url: string,
  *   license: string, author: string | null }>>} images The servable images,
  *   by entity id and kind.
@@ -61,31 +81,39 @@ export function createGraphReader(db) {
   // A rejected edge links nothing; an ended one no longer holds.
   const edgesQuery = db.prepare(
     `SELECT id, from_id AS "from", to_id AS "to", kind, controls, share_pct,
-            start_on, (${SHOWABLE_EDGE_SQL}) AS showable
+            start_on, price_amount, price_currency,
+            (${SHOWABLE_EDGE_SQL}) AS showable
      FROM edge WHERE status <> 'rejected' AND end_on IS NULL ORDER BY id`,
   );
   const sourcesQuery = db.prepare(
-    `SELECT edge_id, fortune_id, estimate_id, url, title, published_on,
-            checked_on, establishes
+    `SELECT edge_id, fortune_id, estimate_id, figure_id, url, title,
+            published_on, checked_on, establishes
      FROM source ORDER BY position`,
   );
+  const figuresQuery = db.prepare(
+    `SELECT id, entity_id, measure, period, amount, currency FROM figure
+     WHERE ${SHOWABLE_FIGURE_SQL} ORDER BY period DESC`,
+  );
+  const order = Object.keys(MEASURES);
   const imagesQuery = db.prepare(
     `SELECT entity_id, kind, file, commons_url, license, author FROM image
      WHERE ${SERVABLE_IMAGE_SQL}`,
   );
 
   return function read() {
-    /** @type {Record<"edge_id" | "fortune_id" | "estimate_id", Map<number, Source[]>>} */
+    /** @type {Record<"edge_id" | "fortune_id" | "estimate_id" | "figure_id", Map<number, Source[]>>} */
     const sources = {
       edge_id: new Map(),
       fortune_id: new Map(),
       estimate_id: new Map(),
+      figure_id: new Map(),
     };
     for (const row of sourcesQuery.all()) {
       const column = /** @type {const} */ ([
         "edge_id",
         "fortune_id",
         "estimate_id",
+        "figure_id",
       ]).find((c) => row[c] != null);
       const list = sources[column].get(row[column]) ?? [];
       list.push({
@@ -105,6 +133,18 @@ export function createGraphReader(db) {
           { ...f, sources: sources.fortune_id.get(f.entity_id) ?? [] },
         ]),
     );
+    /** @type {Graph["figures"]} */
+    const figures = new Map();
+    for (const { id, entity_id, ...figure } of figuresQuery
+      .all()
+      .toSorted(
+        (a, b) => order.indexOf(a.measure) - order.indexOf(b.measure),
+      )) {
+      if (!figures.has(entity_id)) figures.set(entity_id, []);
+      figures
+        .get(entity_id)
+        .push({ ...figure, sources: sources.figure_id.get(id) ?? [] });
+    }
     /** @type {Graph["images"]} */
     const images = new Map();
     for (const image of imagesQuery.all()) {
@@ -118,6 +158,7 @@ export function createGraphReader(db) {
         .all()
         .map((e) => ({ ...e, sources: sources.edge_id.get(e.id) ?? [] })),
       estimateSources: sources.estimate_id,
+      figures,
       images,
       isFortune: (id) => fortunes.has(id),
     });
@@ -127,19 +168,24 @@ export function createGraphReader(db) {
 /**
  * What a player may read of an edge: its kind, and each value with a source
  * that establishes it (a share kept from Wikidata is null), with its
- * sources. The quiz's chain and the map send it alike.
+ * sources. The quiz's chain and the map send it alike. A price goes with
+ * its currency: it is null unless a source establishes the amount.
  *
  * @param {Graph["edges"][number]} edge
  * @returns {{ kind: string, share_pct: number | null, controls: boolean,
- *   start_on: string | null, sources: Source[] }}
+ *   start_on: string | null, price: { amount: number, currency: string } | null,
+ *   sources: Source[] }}
  */
 export function sourcedEdge(edge) {
   const { sources } = edge;
+  const price = sourcedValue(sources, "price_amount", edge.price_amount);
   return {
     kind: edge.kind,
     share_pct: sourcedValue(sources, "share_pct", edge.share_pct),
     controls: sourcedValue(sources, "controls", edge.controls === 1) ?? false,
     start_on: sourcedValue(sources, "start_on", edge.start_on),
+    price:
+      price == null ? null : { amount: price, currency: edge.price_currency },
     sources,
   };
 }

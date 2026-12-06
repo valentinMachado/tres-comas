@@ -5,7 +5,8 @@ import {
   SERVABLE_IMAGE_SQL,
   SHOWABLE_EDGE_SQL,
   isServableImage,
-  isShowableEdge,
+  SHOWABLE_FIGURE_SQL,
+  isShowableFact,
 } from "../../src/db/showable.js";
 import { openDatabase } from "../../src/db/database.js";
 
@@ -23,8 +24,8 @@ const EDGES = ["candidate", "confirmed", "rejected"].flatMap((status) =>
   ),
 );
 
-test("only a confirmed edge with a source of the fact itself is showable", () => {
-  const showable = EDGES.filter(isShowableEdge);
+test("only a confirmed fact with a source of the fact itself is showable", () => {
+  const showable = EDGES.filter(isShowableFact);
   assert.deepEqual(
     showable.map((e) => e.sources.map((s) => s.establishes)),
     [[["fact"]], [["share_pct"], ["fact", "controls"]]],
@@ -32,33 +33,42 @@ test("only a confirmed edge with a source of the fact itself is showable", () =>
   for (const edge of showable) assert.equal(edge.status, "confirmed");
 });
 
-test("the SQL condition selects the edges the function accepts", () => {
-  // A bare schema, without the real one's CHECKs, so every combination fits.
-  const db = new DatabaseSync(":memory:");
-  db.exec(`
-    CREATE TABLE edge (id INTEGER PRIMARY KEY, status TEXT);
-    CREATE TABLE source (edge_id INTEGER, establishes TEXT);
-  `);
-  const insert = db.prepare("INSERT INTO edge (id, status) VALUES (?, ?)");
-  const source = db.prepare(
-    "INSERT INTO source (edge_id, establishes) VALUES (?, ?)",
-  );
-  EDGES.forEach((e, i) => {
-    insert.run(i + 1, e.status);
-    for (const s of e.sources) source.run(i + 1, JSON.stringify(s.establishes));
+for (const [table, sql] of [
+  ["edge", SHOWABLE_EDGE_SQL],
+  ["figure", SHOWABLE_FIGURE_SQL],
+]) {
+  test(`the SQL condition of a ${table} selects the rows the function accepts`, () => {
+    // A bare schema, without the real one's CHECKs, so every combination fits.
+    const db = new DatabaseSync(":memory:");
+    db.exec(`
+      CREATE TABLE ${table} (id INTEGER PRIMARY KEY, status TEXT);
+      CREATE TABLE source (${table}_id INTEGER, establishes TEXT);
+    `);
+    const insert = db.prepare(
+      `INSERT INTO ${table} (id, status) VALUES (?, ?)`,
+    );
+    const source = db.prepare(
+      `INSERT INTO source (${table}_id, establishes) VALUES (?, ?)`,
+    );
+    EDGES.forEach((e, i) => {
+      insert.run(i + 1, e.status);
+      for (const s of e.sources) {
+        source.run(i + 1, JSON.stringify(s.establishes));
+      }
+    });
+    const bySql = db
+      .prepare(`SELECT id FROM ${table} WHERE ${sql} ORDER BY id`)
+      .all()
+      .map((row) => row.id);
+    const byFunction = EDGES.flatMap((e, i) =>
+      isShowableFact(e) ? [i + 1] : [],
+    );
+    assert.deepEqual(bySql, byFunction);
+    db.close();
   });
-  const bySql = db
-    .prepare(`SELECT id FROM edge WHERE ${SHOWABLE_EDGE_SQL} ORDER BY id`)
-    .all()
-    .map((row) => row.id);
-  const byFunction = EDGES.flatMap((e, i) =>
-    isShowableEdge(e) ? [i + 1] : [],
-  );
-  assert.deepEqual(bySql, byFunction);
-  db.close();
-});
+}
 
-test("the SQL condition runs against the real schema", () => {
+test("the SQL conditions run against the real schema", () => {
   const db = openDatabase(":memory:");
   const [a, b] = ["Q1", "Q2"].map(
     (qid) =>
@@ -78,6 +88,16 @@ test("the SQL condition runs against the real schema", () => {
     .all()
     .map((row) => row.kind);
   assert.deepEqual(kinds, ["owns"]);
+  db.exec(`INSERT INTO figure (id, entity_id, measure, period, amount, currency, status, origin)
+           VALUES (1, ${b}, 'revenue', '2024', 1e9, 'EUR', 'confirmed', 'curation'),
+                  (2, ${b}, 'revenue', '2023', 9e8, 'EUR', 'candidate', 'wikidata')`);
+  db.exec(`INSERT INTO source (figure_id, position, url, checked_on, establishes)
+           VALUES (1, 1, 'https://example.org', '2026-12-06', '["fact"]')`);
+  const periods = db
+    .prepare(`SELECT period FROM figure WHERE ${SHOWABLE_FIGURE_SQL}`)
+    .all()
+    .map((row) => row.period);
+  assert.deepEqual(periods, ["2024"]);
   db.close();
 });
 

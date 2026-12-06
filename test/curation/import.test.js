@@ -33,6 +33,7 @@ function curation(overrides = {}) {
     entities: [],
     edges: [],
     estimates: [],
+    figures: [],
     ...overrides,
   };
 }
@@ -100,6 +101,7 @@ test("decisions confirm and reject, keeping what Wikidata said otherwise", () =>
     confirmed: 1,
     rejected: 1,
     estimates: 0,
+    figures: { confirmed: 0, rejected: 0 },
   });
   assert.deepEqual(edgeRows(db), [
     {
@@ -338,5 +340,139 @@ test("an invalid curation is refused before anything is written", () => {
     () => importCuration(db, curation({ fortunes: [{ entity: "Q1" }] })),
     /fortunes\.json\[0\]\.label: missing/,
   );
+  db.close();
+});
+
+test("figure decisions confirm with the amount read, reject, and undo when removed", () => {
+  const db = crawled();
+  db.exec(`
+    INSERT INTO figure (entity_id, measure, period, amount, currency, origin, wikidata_statement)
+    VALUES (3, 'revenue', '2024', 310000000, 'EUR', 'wikidata', 'Q3$r'),
+           (3, 'employees', '2024', 900, NULL, 'wikidata', 'Q3$e');
+  `);
+  const read = { url: SOURCE, checked_on: DAY, establishes: ["fact"] };
+  const decided = curation({
+    figures: [
+      {
+        entity: "Q3",
+        measure: "revenue",
+        period: "2024",
+        status: "confirmed",
+        amount: 305_000_000,
+        currency: "EUR",
+        sources: [read],
+      },
+      {
+        entity: "Q3",
+        measure: "employees",
+        period: "2024",
+        status: "rejected",
+        checked_on: DAY,
+      },
+      {
+        entity: "Q3",
+        measure: "circulation",
+        period: "2025",
+        status: "confirmed",
+        amount: 250_000,
+        sources: [read],
+      },
+      {
+        entity: "Q3",
+        measure: "equity",
+        period: "2020",
+        status: "rejected",
+        checked_on: DAY,
+      },
+    ],
+  });
+  const rows = () =>
+    db
+      .prepare(
+        `SELECT measure, period, amount, currency, status, origin,
+                (SELECT count(*) FROM source WHERE figure_id = figure.id) AS sources
+         FROM figure ORDER BY measure`,
+      )
+      .all()
+      .map((row) => ({ ...row }));
+
+  assert.deepEqual(importCuration(db, decided).figures, {
+    confirmed: 2,
+    rejected: 2,
+  });
+  assert.deepEqual(rows(), [
+    {
+      measure: "circulation",
+      period: "2025",
+      amount: 250000,
+      currency: null,
+      status: "confirmed",
+      origin: "curation",
+      sources: 1,
+    },
+    {
+      measure: "employees",
+      period: "2024",
+      amount: 900,
+      currency: null,
+      status: "rejected",
+      origin: "wikidata",
+      sources: 0,
+    },
+    {
+      measure: "revenue",
+      period: "2024",
+      amount: 305000000,
+      currency: "EUR",
+      status: "confirmed",
+      origin: "wikidata",
+      sources: 1,
+    },
+  ]);
+
+  importCuration(db, curation());
+  assert.deepEqual(
+    rows().map((row) => `${row.measure} ${row.status}`),
+    ["employees candidate", "revenue candidate"],
+  );
+  db.close();
+});
+
+test("a price is written on its ownership, and goes with its decision", () => {
+  const db = crawled();
+  const priced = curation({
+    edges: [
+      {
+        from: "Q2",
+        to: "Q3",
+        kind: "owns",
+        status: "confirmed",
+        start_on: "2010",
+        price_amount: 80_000_000,
+        price_currency: "EUR",
+        sources: [
+          {
+            url: SOURCE,
+            checked_on: DAY,
+            establishes: ["fact", "start_on", "price_amount"],
+          },
+        ],
+      },
+    ],
+  });
+  const price = () => ({
+    ...db
+      .prepare(
+        "SELECT price_amount, price_currency FROM edge WHERE from_id = 2 AND to_id = 3",
+      )
+      .get(),
+  });
+  importCuration(db, priced);
+  assert.deepEqual(price(), {
+    price_amount: 80000000,
+    price_currency: "EUR",
+  });
+  importCuration(db, curation());
+  assert.deepEqual(price(), { price_amount: null, price_currency: null });
   db.close();
 });

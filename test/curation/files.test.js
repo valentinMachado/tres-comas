@@ -35,7 +35,13 @@ after(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
-const empty = () => ({ fortunes: [], entities: [], edges: [], estimates: [] });
+const empty = () => ({
+  fortunes: [],
+  entities: [],
+  edges: [],
+  estimates: [],
+  figures: [],
+});
 
 test("the repository's own curation is valid", async () => {
   assert.deepEqual(validateCuration(await readCuration(CURATION_DIR)), []);
@@ -98,6 +104,7 @@ test("a symmetric decision has one key whichever way it is written", () => {
 
 test("every error is reported with where it is", () => {
   const errors = validateCuration({
+    figures: [],
     fortunes: [
       {
         entity: "Q1",
@@ -149,6 +156,7 @@ test("every error is reported with where it is", () => {
 
 test("once each entry is well formed, the entries are checked together", () => {
   const errors = validateCuration({
+    figures: [],
     fortunes: [
       { entity: "Q1", label: "Une", sources: [source()] },
       { entity: "Q1", label: "Bis", sources: [source()] },
@@ -214,6 +222,7 @@ test("the sources establish what the entry states, and only that", () => {
     sources,
   });
   const errors = validateCuration({
+    figures: [],
     ...empty(),
     fortunes: [{ entity: "Q1", label: "Une", sources: [] }],
     edges: [
@@ -256,7 +265,7 @@ test("the sources establish what the entry states, and only that", () => {
     "edges.json[1].sources[1].establishes: controls is not stated by the entry",
     "edges.json[1].sources: none establishes the fact",
     "edges.json[2].sources[0].establishes: share_pct is not stated by the entry",
-    "edges.json[2].sources[0].establishes: owner is not one of fact, controls, share_pct, start_on, end_on",
+    "edges.json[2].sources[0].establishes: owner is not one of fact, controls, share_pct, start_on, end_on, price_amount",
     "estimates.json[0].amount_usd: no source establishes it",
   ]);
 });
@@ -269,6 +278,7 @@ test("a list is expected in each file", () => {
 
 test("an entity may exclude its images by kind, each kind once", () => {
   const errors = validateCuration({
+    figures: [],
     ...empty(),
     entities: [
       { ref: "Q1", exclude_images: ["picture"] },
@@ -284,5 +294,84 @@ test("an entity may exclude its images by kind, each kind once", () => {
     `entities.json[2].exclude_images: ${expected}`,
     `entities.json[3].exclude_images: ${expected}`,
     `entities.json[4].exclude_images: ${expected}`,
+  ]);
+});
+
+test("a figure states an amount that fits its measure, a price its currency", () => {
+  const figure = (fields) => ({
+    entity: "Q2",
+    measure: "revenue",
+    period: "2024",
+    status: "confirmed",
+    amount: 9e8,
+    currency: "EUR",
+    sources: [source()],
+    ...fields,
+  });
+  const checked = validateCuration({
+    ...empty(),
+    edges: [
+      {
+        from: "Q1",
+        to: "Q2",
+        kind: "owns",
+        status: "confirmed",
+        price_amount: 50_000_000,
+        sources: [source("price_amount")],
+      },
+      {
+        from: "Q1",
+        to: "Q3",
+        kind: "board_of",
+        status: "confirmed",
+        price_amount: 1,
+        price_currency: "EUR",
+        sources: [source("price_amount")],
+      },
+      {
+        from: "Q1",
+        to: "Q4",
+        kind: "owns",
+        status: "confirmed",
+        price_amount: 2,
+        price_currency: "EUR",
+        sources: [source()],
+      },
+    ],
+    figures: [
+      figure({}),
+      // A rejection carrying what only a confirmation states.
+      figure({ period: "2024", status: "rejected", checked_on: DAY }),
+      figure({ period: "2023", amount: undefined }),
+      figure({ period: "2022", currency: undefined }),
+      figure({ measure: "employees", amount: 12.5, currency: undefined }),
+      figure({ measure: "audience_share", amount: 3, currency: "EUR" }),
+      figure({
+        measure: "audience_share",
+        period: "2023",
+        amount: 120,
+        currency: undefined,
+      }),
+      figure({
+        measure: "equity",
+        status: "rejected",
+        sources: undefined,
+        checked_on: DAY,
+      }),
+    ].map((entry) => JSON.parse(JSON.stringify(entry))),
+  });
+  assert.deepEqual(checked, [
+    "figures.json[1]: same as entry 0",
+    "edges.json[0]: a price needs both price_amount and price_currency",
+    "edges.json[1].price_amount: only an ownership has a price",
+    "figures.json[1].sources: a rejected figure needs no source",
+    "figures.json[1]: a rejected figure states no amount",
+    "figures.json[2].amount: a confirmed figure states its amount",
+    "figures.json[3].currency: revenue is an amount of money",
+    "figures.json[4].amount: 12.5 does not fit employees (count)",
+    "figures.json[5].currency: audience_share has no currency",
+    "figures.json[6].amount: 120 does not fit audience_share (percent)",
+    "figures.json[7]: a rejected figure states no amount",
+    "edges.json[2].price_amount: no source establishes it",
   ]);
 });

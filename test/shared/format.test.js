@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {
   frenchAmount,
   frenchDate,
+  frenchFigure,
+  frenchNumber,
+  frenchPeriod,
   frenchShare,
   sourceSite,
   wikidataUrl,
@@ -49,4 +52,44 @@ test("only an entity named by its QID has a Wikidata page", () => {
   assert.equal(wikidataUrl("Q90"), "https://www.wikidata.org/wiki/Q90");
   assert.equal(wikidataUrl("chateau-sans-qid"), null);
   assert.equal(wikidataUrl("Q90/../x"), null);
+});
+
+const NNBSP = "\u202f";
+
+test("a small amount, a loss and another currency read the French way", () => {
+  assert.equal(frenchAmount(37_000), `37${NNBSP}000${NNBSP}€`);
+  assert.equal(frenchAmount(-1_234_000_000), `−1,2${NNBSP}Md€`);
+  assert.equal(frenchAmount(5e9, "CHF"), `5${NNBSP}Md${NNBSP}CHF`);
+});
+
+test("a number keeps its thousands apart", () => {
+  assert.equal(frenchNumber(12300), `12${NNBSP}300`);
+  assert.equal(frenchNumber(999), "999");
+  assert.equal(frenchNumber(2.5), "2,5");
+  assert.equal(frenchNumber(-1500), `−1${NNBSP}500`);
+});
+
+test("a figure reads as its measure's unit says", () => {
+  assert.equal(
+    frenchFigure({ measure: "revenue", amount: 3.2e8, currency: "EUR" }),
+    `320${NNBSP}M€`,
+  );
+  assert.equal(
+    frenchFigure({ measure: "revenue", amount: 7e9, currency: "USD" }),
+    `7${NNBSP}Md$`,
+  );
+  assert.equal(
+    frenchFigure({ measure: "employees", amount: 1200, currency: null }),
+    `1${NNBSP}200`,
+  );
+  assert.equal(
+    frenchFigure({ measure: "audience_share", amount: 18.4, currency: null }),
+    `18,4${NNBSP}%`,
+  );
+});
+
+test("a period reads as a year, a month, or the day accounts close", () => {
+  assert.equal(frenchPeriod("2024"), "en 2024");
+  assert.equal(frenchPeriod("2024-06"), "en juin 2024");
+  assert.equal(frenchPeriod("2024-12-31"), "au 31 décembre 2024");
 });

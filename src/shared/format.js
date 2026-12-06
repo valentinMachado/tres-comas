@@ -4,6 +4,8 @@
  * same way.
  */
 
+import { CURRENCIES, MEASURES } from "./measures.js";
+
 const MONTHS = [
   "janvier",
   "février",
@@ -43,7 +45,20 @@ export function frenchDate(iso) {
 }
 
 /**
- * A share in French: `48` → « 48 % », `12.5` → « 12,5 % ».
+ * The period a figure stands for, after its value: a year or a month
+ * (« en 2024 », « en juin 2024 »), or the day accounts are closed
+ * (« au 31 décembre 2024 »).
+ *
+ * @param {string} period
+ * @returns {string}
+ */
+export function frenchPeriod(period) {
+  const words = frenchDate(period);
+  return /^\d{4}-\d{2}-\d{2}$/.test(period) ? `au ${words}` : `en ${words}`;
+}
+
+/**
+ * A share in French:`48` → « 48 % », `12.5` → « 12,5 % ».
  *
  * @param {number} pct
  * @returns {string}
@@ -67,17 +82,50 @@ export function sourceSite(url) {
 
 /**
  * An amount as a ranking words it: « 12,3 Md€ » from a billion up,
- * « 850 M€ » below; « 171 Md$ » in dollars.
+ * « 850 M€ » from a million, « 37 000 € » below; « 171 Md$ » in dollars,
+ * « −1,2 Md€ » for a loss.
  *
  * @param {number} amount
- * @param {"€" | "$"} [currency]
+ * @param {string} [currency] Its symbol (`CURRENCIES`).
  * @returns {string}
  */
 export function frenchAmount(amount, currency = "€") {
-  const [value, unit] =
-    amount >= 1e9 ? [amount / 1e9, "Md"] : [amount / 1e6, "M"];
+  const sign = amount < 0 ? "−" : "";
+  const size = Math.abs(amount);
+  if (size < 1e6) return `${sign}${frenchNumber(size)}${NNBSP}${currency}`;
+  const [value, unit] = size >= 1e9 ? [size / 1e9, "Md"] : [size / 1e6, "M"];
   const rounded = Math.round(value * 10) / 10;
-  return `${String(rounded).replace(".", ",")}${NNBSP}${unit}${currency}`;
+  const symbol = currency.length === 1 ? currency : `${NNBSP}${currency}`;
+  return `${sign}${String(rounded).replace(".", ",")}${NNBSP}${unit}${symbol}`;
+}
+
+/**
+ * A number in French, its thousands apart: `12300` → « 12 300 »,
+ * `2.5` → « 2,5 ».
+ *
+ * @param {number} value
+ * @returns {string}
+ */
+export function frenchNumber(value) {
+  const [whole, decimals] = String(Math.abs(value)).split(".");
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, NNBSP);
+  return `${value < 0 ? "−" : ""}${grouped}${decimals ? `,${decimals}` : ""}`;
+}
+
+/**
+ * A figure in French, as its measure's unit words it (`MEASURES`): an
+ * amount with its currency, a count, a percentage.
+ *
+ * @param {{ measure: string, amount: number, currency: string | null }} figure
+ * @returns {string}
+ */
+export function frenchFigure({ measure, amount, currency }) {
+  const unit = MEASURES[measure]?.unit;
+  if (unit === "money") {
+    return frenchAmount(amount, CURRENCIES[currency]?.symbol ?? currency);
+  }
+  if (unit === "percent") return frenchShare(amount);
+  return frenchNumber(amount);
 }
 
 /**

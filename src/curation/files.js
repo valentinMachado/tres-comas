@@ -14,6 +14,13 @@ import { fileURLToPath } from "node:url";
 import { isCategory } from "../shared/categories.js";
 import { canonicalEnds, isEdgeKind } from "../shared/edge-kinds.js";
 import { IMAGE_KINDS, isImageKind } from "../shared/image-kinds.js";
+import {
+  MEASURES,
+  fitsMeasure,
+  hasCurrency,
+  isCurrency,
+  isMeasure,
+} from "../shared/measures.js";
 import { ESTABLISHABLE, FACT, assertedFields } from "../shared/sources.js";
 
 /** The repository's `curation/` folder. */
@@ -24,13 +31,15 @@ export const CURATION_DIR = fileURLToPath(
 /**
  * The files, keyed by the name the code uses for their list.
  *
- * @type {Readonly<{ fortunes: string, entities: string, edges: string, estimates: string }>}
+ * @type {Readonly<{ fortunes: string, entities: string, edges: string,
+ *   estimates: string, figures: string }>}
  */
 export const CURATION_FILES = Object.freeze({
   fortunes: "fortunes.json",
   entities: "entities.json",
   edges: "edges.json",
   estimates: "estimates.json",
+  figures: "figures.json",
 });
 
 /**
@@ -39,10 +48,11 @@ export const CURATION_FILES = Object.freeze({
  * @property {any[]} entities
  * @property {any[]} edges
  * @property {any[]} estimates
+ * @property {any[]} figures
  */
 
 /**
- * Reads the four files of a curation folder; a missing file is an empty
+ * Reads the files of a curation folder; a missing file is an empty
  * list. Not validated: see `validateCuration`.
  *
  * @param {string} [dir]
@@ -155,6 +165,16 @@ export function isSourceUrl(value) {
 }
 
 /**
+ * The key of a figure decision: one entry per entity, measure and period.
+ *
+ * @param {{ entity: string, measure: string, period: string }} figure
+ * @returns {string}
+ */
+export function figureKey({ entity, measure, period }) {
+  return `${entity} ${measure} ${period}`;
+}
+
+/**
  * The key of an edge decision, its ends canonical: two entries with the same
  * key are one edge.
  *
@@ -204,6 +224,8 @@ const FIELDS = {
     share_pct: { check: isShare, expect: "a number from 0 to 100" },
     start_on: { check: isPartialDateOrNull, expect: "a date or null" },
     end_on: { check: isPartialDateOrNull, expect: "a date or null" },
+    price_amount: { check: isPrice, expect: "a whole number above 0" },
+    price_currency: { check: isCurrency, expect: "a currency code" },
     sources: { check: Array.isArray, expect: SOURCES },
     checked_on: { check: isDay, expect: "YYYY-MM-DD" },
   },
@@ -215,6 +237,28 @@ const FIELDS = {
     amount_usd: { check: Number.isInteger, expect: "a whole number" },
     rank: { check: Number.isInteger, expect: "a whole number" },
     sources: { required: true, check: Array.isArray, expect: SOURCES },
+  },
+  figures: {
+    entity: { required: true, check: isRef, expect: "a QID or a slug" },
+    measure: {
+      required: true,
+      check: isMeasure,
+      expect: `a measure (${Object.keys(MEASURES).join(", ")})`,
+    },
+    period: {
+      required: true,
+      check: isPartialDate,
+      expect: "YYYY, YYYY-MM or YYYY-MM-DD",
+    },
+    status: {
+      required: true,
+      check: isDecision,
+      expect: "confirmed or rejected",
+    },
+    amount: { check: isNumber, expect: "a number" },
+    currency: { check: isCurrency, expect: "a currency code" },
+    sources: { check: Array.isArray, expect: SOURCES },
+    checked_on: { check: isDay, expect: "YYYY-MM-DD" },
   },
 };
 
@@ -240,8 +284,10 @@ const SOURCE_FIELDS = {
 /**
  * Every error in a curation, each prefixed with the file and entry it is in:
  * fields missing, unknown or malformed, duplicates, a fact without a source
- * that establishes it or a value no source establishes, an estimate for an entity that is not a fortune, a slug entity
- * without a kind and a label. Empty when the curation can be imported.
+ * that establishes it or a value no source establishes, an estimate for an
+ * entity that is not a fortune, a slug entity without a kind and a label, a
+ * price without its currency, a figure whose amount or currency does not
+ * fit its measure. Empty when the curation can be imported.
  *
  * @param {Curation} curation
  * @returns {string[]}
@@ -289,6 +335,7 @@ export function validateCuration(curation) {
     "estimates.json",
     errors,
   );
+  duplicates(curation.figures, figureKey, "figures.json", errors);
 
   curation.entities.forEach((entity, index) => {
     if (!isQid(entity.ref) && (entity.kind == null || entity.label == null)) {
@@ -302,26 +349,42 @@ export function validateCuration(curation) {
     if (edge.from === edge.to) {
       errors.push(`${at}: an edge joins two entities`);
     }
-    if (edge.status === "confirmed") {
-      if (edge.sources == null)
-        errors.push(`${at}: a confirmed edge needs sources`);
-      if (edge.checked_on != null) {
-        errors.push(
-          `${at}.checked_on: a confirmed edge dates each source instead`,
-        );
+    checkDecision(edge, "edge", at, errors);
+    if ((edge.price_amount == null) !== (edge.price_currency == null)) {
+      errors.push(`${at}: a price needs both price_amount and price_currency`);
+    }
+    if (edge.price_amount != null && edge.kind !== "owns") {
+      errors.push(`${at}.price_amount: only an ownership has a price`);
+    }
+  });
+  curation.figures.forEach((figure, index) => {
+    const at = `figures.json[${index}]`;
+    checkDecision(figure, "figure", at, errors);
+    if (figure.status !== "confirmed") {
+      if (figure.amount != null || figure.currency != null) {
+        errors.push(`${at}: a rejected figure states no amount`);
       }
-    } else {
-      if (edge.checked_on == null)
-        errors.push(`${at}: a rejected edge needs a checked_on`);
-      if (edge.sources != null) {
-        errors.push(`${at}.sources: a rejected edge needs no source`);
-      }
+      return;
+    }
+    if (figure.amount == null) {
+      errors.push(`${at}.amount: a confirmed figure states its amount`);
+    } else if (!fitsMeasure(figure.measure, figure.amount)) {
+      errors.push(
+        `${at}.amount: ${figure.amount} does not fit ${figure.measure} (${MEASURES[figure.measure].unit})`,
+      );
+    }
+    if (hasCurrency(figure.measure) && figure.currency == null) {
+      errors.push(`${at}.currency: ${figure.measure} is an amount of money`);
+    }
+    if (!hasCurrency(figure.measure) && figure.currency != null) {
+      errors.push(`${at}.currency: ${figure.measure} has no currency`);
     }
   });
   for (const name of /** @type {const} */ ([
     "fortunes",
     "edges",
     "estimates",
+    "figures",
   ])) {
     curation[name].forEach((entry, index) => {
       if (entry.sources != null) {
@@ -343,6 +406,36 @@ export function validateCuration(curation) {
     }
   });
   return errors;
+}
+
+/**
+ * Records an error unless a decision is complete for its status: a
+ * confirmation with sources, each dated, and no date of its own; a
+ * rejection with its date and no source.
+ *
+ * @param {{ status: string, sources?: unknown, checked_on?: unknown }} entry
+ * @param {"edge" | "figure"} noun
+ * @param {string} at
+ * @param {string[]} errors
+ */
+function checkDecision(entry, noun, at, errors) {
+  if (entry.status === "confirmed") {
+    if (entry.sources == null) {
+      errors.push(`${at}: a confirmed ${noun} needs sources`);
+    }
+    if (entry.checked_on != null) {
+      errors.push(
+        `${at}.checked_on: a confirmed ${noun} dates each source instead`,
+      );
+    }
+  } else {
+    if (entry.checked_on == null) {
+      errors.push(`${at}: a rejected ${noun} needs a checked_on`);
+    }
+    if (entry.sources != null) {
+      errors.push(`${at}.sources: a rejected ${noun} needs no source`);
+    }
+  }
 }
 
 /**
@@ -432,6 +525,16 @@ function isRef(value) {
 /** @param {unknown} value */
 function isText(value) {
   return typeof value === "string" && value.trim() !== "";
+}
+
+/** @param {unknown} value */
+function isNumber(value) {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+/** @param {unknown} value */
+function isPrice(value) {
+  return Number.isInteger(value) && value > 0;
 }
 
 /** @param {unknown} value */

@@ -221,12 +221,14 @@ test("the answer gives the fortune and the chain, each link with its sources", (
       share_pct: 100,
       controls: true,
       start_on: "2007",
+      price: { amount: 150_000_000, currency: "EUR" },
       sources: [
         sourceOf("https://example.org/article", "2026-12-01", [
           "fact",
           "controls",
           "share_pct",
           "start_on",
+          "price_amount",
         ]),
       ],
     },
@@ -237,6 +239,7 @@ test("the answer gives the fortune and the chain, each link with its sources", (
       share_pct: 48,
       controls: true,
       start_on: "1989",
+      price: null,
       sources: [
         sourceOf("https://example.org/article", "2026-12-01", [
           "fact",
@@ -253,6 +256,8 @@ test("a value no source establishes never reaches the player", () => {
   const [link] = quiz.answer({ possession: "Q13" }).chain;
   assert.equal(link.share_pct, null);
   assert.equal(link.controls, true);
+  const [priced] = quiz.answer({ possession: "Q14" }).chain;
+  assert.equal(priced.price, null, "a price no source establishes");
 });
 
 test("a relative's answer is the family, through the kinship edge", () => {

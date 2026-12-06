@@ -3,14 +3,17 @@ import assert from "node:assert/strict";
 import {
   EDGE_PROPERTIES,
   edgesOf,
+  figuresOf,
   identityOf,
   imagesOf,
   timeOf,
 } from "../../src/crawl/claims.js";
 import { isEdgeKind } from "../../src/shared/edge-kinds.js";
+import { MEASURES } from "../../src/shared/measures.js";
 import {
   entity,
   fileStatement,
+  quantityStatement,
   statement,
   timeSnak,
 } from "../helpers/wikidata.js";
@@ -142,4 +145,82 @@ test("an entity's images: one per kind, the preferred statement first", () => {
     { kind: "picture", file: "Siege.jpg" },
   ]);
   assert.deepEqual(imagesOf(entity("Q2", "Sans image")), []);
+});
+
+test("every measure with a property names a quantity property once", () => {
+  const properties = Object.values(MEASURES)
+    .map((measure) => measure.property)
+    .filter(Boolean);
+  assert.equal(new Set(properties).size, properties.length);
+  for (const property of properties) assert.match(property, /^P\d+$/);
+});
+
+test("an entity's figures: the latest dated one of each measure, with its reference", () => {
+  const figures = figuresOf(
+    entity("Q1", "Le Groupe", {
+      P2139: [
+        quantityStatement(800e6, { at: "2022-01-01", id: "a" }),
+        quantityStatement(900e6, {
+          at: "2024-01-01",
+          id: "b",
+          reference: "https://example.org/rapport-2024.pdf",
+        }),
+        quantityStatement(950e6, { id: "undated" }),
+        quantityStatement(990e6, { at: "2025-01-01", rank: "deprecated" }),
+      ],
+      P2295: [quantityStatement(-12e6, { at: "2023-12-31", precision: 11 })],
+      P1128: [quantityStatement(4200, { unit: "1", at: "2024-01-01" })],
+    }),
+  );
+  assert.deepEqual(figures, [
+    {
+      measure: "revenue",
+      period: "2024",
+      amount: 900e6,
+      currency: "EUR",
+      statement: "b",
+      reference_url: "https://example.org/rapport-2024.pdf",
+    },
+    {
+      measure: "net_income",
+      period: "2023-12-31",
+      amount: -12e6,
+      currency: "EUR",
+      statement: "stmt--12000000-2023-12-31",
+      reference_url: null,
+    },
+    {
+      measure: "employees",
+      period: "2024",
+      amount: 4200,
+      currency: null,
+      statement: "stmt-4200-2024-01-01",
+      reference_url: null,
+    },
+  ]);
+});
+
+test("a preferred figure wins over a later one", () => {
+  const [figure] = figuresOf(
+    entity("Q1", "Le Groupe", {
+      P2139: [
+        quantityStatement(1e9, { at: "2025-01-01" }),
+        quantityStatement(8e8, { at: "2023-01-01", rank: "preferred" }),
+      ],
+    }),
+  );
+  assert.equal(figure.period, "2023");
+});
+
+test("an amount in an unknown currency, or a count with a unit, is skipped", () => {
+  const figures = figuresOf(
+    entity("Q1", "Le Groupe", {
+      P2139: [quantityStatement(1e9, { unit: "Q999999", at: "2024-01-01" })],
+      P1128: [
+        quantityStatement(10, { unit: "Q4916", at: "2024-01-01" }),
+        quantityStatement(2.5, { unit: "1", at: "2024-01-01" }),
+      ],
+    }),
+  );
+  assert.deepEqual(figures, []);
 });

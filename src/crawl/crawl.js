@@ -6,16 +6,18 @@
  *    Wikidata breadth first, down what they own (`OWNS_DEPTH` levels) and to
  *    their relatives (`KIN_DEPTH`), writing each entity's identity;
  * 2. **edges**: read again the statements of every entity in the database and
- *    write the candidate edges whose two ends are both there. A separate step
- *    because an edge can only be written once both its ends are known;
+ *    write the candidate edges whose two ends are both there, and the
+ *    candidate figures (revenue, staff…) of each. A separate step because an
+ *    edge can only be written once both its ends are known;
  * 3. **images**: read again every entity's logo (P154) and picture (P18),
  *    else the main image of its French Wikipedia article when it is on
  *    Commons, ask Commons for each file's licence and author, and download
  *    its thumbnail next to the database;
  * 4. **import** `curation/`, which confirms and rejects (no network).
  *
- * The crawl never changes a decided edge: a rejected edge stays rejected, so
- * it is never proposed again, and a confirmed one keeps what the review set.
+ * The crawl never changes a decided edge or figure: a rejected one stays
+ * rejected, so it is never proposed again, and a confirmed one keeps what
+ * the review set.
  */
 
 import { createHash } from "node:crypto";
@@ -31,7 +33,13 @@ import {
   overridesOf,
   withOverride,
 } from "../curation/import.js";
-import { articleOf, edgesOf, identityOf, imagesOf } from "./claims.js";
+import {
+  articleOf,
+  edgesOf,
+  figuresOf,
+  identityOf,
+  imagesOf,
+} from "./claims.js";
 import { FILES_PER_REQUEST } from "./commons.js";
 import { ENTITIES_PER_REQUEST } from "./wikidata.js";
 import { TITLES_PER_REQUEST } from "./wikipedia.js";
@@ -296,12 +304,16 @@ function enqueue(state, seed) {
 
 /**
  * The edges step: every entity with a QID, in id order, its statements read
- * again and turned into candidate edges. Its checkpoint is the last entity
- * done.
+ * again and turned into candidate edges and figures. Its checkpoint is the
+ * last entity done.
  *
  * A new edge is a candidate. A candidate seen again takes Wikidata's current
  * share and dates; a decided edge (confirmed, rejected, or added by hand) is
  * left as it is.
+ *
+ * A figure is proposed for the latest period of each measure only
+ * (`figuresOf`): a candidate of an older period, from Wikidata, is deleted
+ * when a later one comes, while a decided figure stays as it is.
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {import("./wikidata.js").Wikidata} wikidata
@@ -321,6 +333,22 @@ export async function collectEdges(db, wikidata, options = {}) {
        start_on = excluded.start_on, end_on = excluded.end_on,
        wikidata_statement = excluded.wikidata_statement
      WHERE edge.status = 'candidate' AND edge.origin = 'wikidata'`,
+  );
+  const upsertFigure = db.prepare(
+    `INSERT INTO figure (entity_id, measure, period, amount, currency, origin,
+                         wikidata_statement, reference_url)
+     VALUES (:entity_id, :measure, :period, :amount, :currency, 'wikidata',
+             :statement, :reference_url)
+     ON CONFLICT (entity_id, measure, period) DO UPDATE SET amount = excluded.amount,
+       currency = excluded.currency, wikidata_statement = excluded.wikidata_statement,
+       reference_url = excluded.reference_url
+     WHERE figure.status = 'candidate' AND figure.origin = 'wikidata'`,
+  );
+  // The candidates from Wikidata the latest periods no longer include.
+  const dropStale = db.prepare(
+    `DELETE FROM figure WHERE entity_id = ? AND status = 'candidate'
+       AND origin = 'wikidata'
+       AND measure || ' ' || period NOT IN (SELECT value FROM json_each(?))`,
   );
 
   let written = 0;
@@ -350,6 +378,14 @@ export async function collectEdges(db, wikidata, options = {}) {
           );
           written++;
         }
+        const figures = figuresOf(entity);
+        for (const figure of figures) {
+          upsertFigure.run({ entity_id: row.id, ...figure });
+        }
+        dropStale.run(
+          row.id,
+          JSON.stringify(figures.map((f) => `${f.measure} ${f.period}`)),
+        );
       }
       after = Number(rows.at(-1).id);
       writeCheckpoint(db, "edges", after, now());

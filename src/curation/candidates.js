@@ -1,15 +1,18 @@
 /**
- * The candidate edges the crawl proposed and nobody has decided yet: what the
- * interactive review asks about one at a time, and what `--json` hands to the
- * `populate` skill in one go (`.claude/skills/populate/SKILL.md`). Each
- * carries what Wikidata says of it and the fortunes it leads up to, so a
- * review can take one fortune at a time.
+ * The candidate edges and figures the crawl proposed and nobody has decided
+ * yet: what the interactive review asks about one at a time, and what
+ * `--json` hands to the `populate` skill in one go
+ * (`.claude/skills/populate/SKILL.md`). Each carries what Wikidata says of
+ * it and the fortunes it leads up to, so a review can take one fortune at a
+ * time.
  */
 
 import { IGNORED_KINDS } from "../crawl/claims.js";
 import { EDGE_KINDS } from "../shared/edge-kinds.js";
+import { frenchDate, frenchFigure } from "../shared/format.js";
+import { MEASURES } from "../shared/measures.js";
 import { fortunesOf } from "../shared/ownership.js";
-import { edgeKey } from "./files.js";
+import { edgeKey, figureKey } from "./files.js";
 
 /**
  * The category the review suggests for an entity of a kind, accepted with
@@ -105,9 +108,90 @@ export function listCandidates(db, curation, { fortune = null } = {}) {
 }
 
 /**
- * The non-interactive review: the candidates as the `populate` skill reads
- * them, each with the decision it awaits, and every fortune with how many
- * candidates lead up to it, so a batch can be chosen. Its shape is
+ * @typedef {object} FigureCandidate
+ * @property {string} entity Its entity's reference.
+ * @property {CandidateEnd} about Its entity, as the database knows it.
+ * @property {string} measure A code of `MEASURES`.
+ * @property {string} period
+ * @property {number} amount Wikidata's amount.
+ * @property {string | null} currency
+ * @property {string | null} statement The Wikidata statement it comes from.
+ * @property {string | null} reference_url The page Wikidata cites for it.
+ * @property {string[]} fortunes The references of the fortunes its entity
+ *   leads up to, as for an edge.
+ */
+
+/**
+ * The candidate figures not yet decided in `curation/figures.json`, by the
+ * entity's name, then in the order of `MEASURES`; with `fortune`, only
+ * those whose entity leads up to it. An entity of a kind in `IGNORED_KINDS`
+ * has none.
+ *
+ * @param {import("node:sqlite").DatabaseSync} db
+ * @param {import("./files.js").Curation} curation
+ * @param {{ fortune?: string | null }} [options]
+ * @returns {FigureCandidate[]}
+ * @throws {Error} When `fortune` names no fortune of the database.
+ */
+export function listFigureCandidates(db, curation, { fortune = null } = {}) {
+  checkFortune(fortuneRefs(db), fortune);
+  const decided = new Set(curation.figures.map(figureKey));
+  const leadsTo = walker(db);
+  const order = Object.keys(MEASURES);
+  return db
+    .prepare(
+      `SELECT coalesce(e.qid, e.slug) AS entity, e.id AS entity_id, e.label,
+         e.kind, e.description, e.category, f.measure, f.period, f.amount,
+         f.currency, f.wikidata_statement AS statement, f.reference_url
+       FROM figure f JOIN entity e ON e.id = f.entity_id
+       WHERE f.status = 'candidate'
+         AND e.kind NOT IN (SELECT value FROM json_each(:ignored))`,
+    )
+    .all({ ignored: JSON.stringify(IGNORED_KINDS) })
+    .filter((row) => !decided.has(figureKey(row)))
+    .toSorted(
+      (a, b) =>
+        a.label.localeCompare(b.label) ||
+        Number(a.entity_id) - Number(b.entity_id) ||
+        order.indexOf(a.measure) - order.indexOf(b.measure),
+    )
+    .map((row) => ({
+      entity: row.entity,
+      about: {
+        label: row.label,
+        kind: row.kind,
+        description: row.description,
+        category: row.category,
+      },
+      measure: row.measure,
+      period: row.period,
+      amount: row.amount,
+      currency: row.currency,
+      statement: row.statement,
+      reference_url: row.reference_url,
+      fortunes: leadsTo(row.entity_id),
+    }))
+    .filter(
+      (candidate) => fortune === null || candidate.fortunes.includes(fortune),
+    );
+}
+
+/**
+ * A figure in words, as the review shows it: « Le Journal — Chiffre
+ * d'affaires (2024) : 310 M€ ».
+ *
+ * @param {{ about: { label: string }, measure: string, period: string,
+ *   amount: number, currency: string | null }} candidate
+ * @returns {string}
+ */
+export function figureSays(candidate) {
+  return `${candidate.about.label} — ${MEASURES[candidate.measure].label} (${frenchDate(candidate.period)}) : ${frenchFigure(candidate)}`;
+}
+
+/**
+ * The non-interactive review: the candidates, edges and figures, as the
+ * `populate` skill reads them, each with the decision it awaits, and every
+ * fortune with how many of each lead up to it, so a batch can be chosen. Its shape is
  * documented in `curation/README.md`.
  *
  * @param {import("node:sqlite").DatabaseSync} db
@@ -118,28 +202,35 @@ export function candidatesReport(db, curation, { fortune = null } = {}) {
   const refs = fortuneRefs(db);
   checkFortune(refs, fortune);
   const all = listCandidates(db, curation);
-  const counts = new Map();
+  const allFigures = listFigureCandidates(db, curation);
+  const counts = { edges: new Map(), figures: new Map() };
   let unattached = 0;
   for (const candidate of all) {
     if (candidate.fortunes.length === 0) unattached++;
-    for (const ref of candidate.fortunes) {
-      counts.set(ref, (counts.get(ref) ?? 0) + 1);
+  }
+  for (const [name, list] of /** @type {const} */ ([
+    ["edges", all],
+    ["figures", allFigures],
+  ])) {
+    for (const candidate of list) {
+      for (const ref of candidate.fortunes) {
+        counts[name].set(ref, (counts[name].get(ref) ?? 0) + 1);
+      }
     }
   }
   const fortunes = [...refs].map(([ref, label]) => ({
     ref,
     label,
-    candidates: counts.get(ref) ?? 0,
+    candidates: counts.edges.get(ref) ?? 0,
+    figures: counts.figures.get(ref) ?? 0,
   }));
-  const shown =
-    fortune === null
-      ? all
-      : all.filter((candidate) => candidate.fortunes.includes(fortune));
+  const keep = (candidate) =>
+    fortune === null || candidate.fortunes.includes(fortune);
   return {
     fortune,
     fortunes,
     unattached,
-    candidates: shown.map((candidate) => ({
+    candidates: all.filter(keep).map((candidate) => ({
       from: candidate.from,
       to: candidate.to,
       kind: candidate.kind,
@@ -155,6 +246,20 @@ export function candidatesReport(db, curation, { fortune = null } = {}) {
         candidate.kind === "owns" && candidate.ends.to.category === null
           ? (CATEGORY_BY_KIND[candidate.ends.to.kind] ?? null)
           : null,
+      fortunes: candidate.fortunes,
+    })),
+    figures: allFigures.filter(keep).map((candidate) => ({
+      entity: candidate.entity,
+      measure: candidate.measure,
+      period: candidate.period,
+      says: figureSays(candidate),
+      about: candidate.about,
+      wikidata: {
+        amount: candidate.amount,
+        currency: candidate.currency,
+        url: wikidataUrl(candidate.statement),
+        reference_url: candidate.reference_url,
+      },
       fortunes: candidate.fortunes,
     })),
   };

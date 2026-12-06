@@ -10,6 +10,7 @@ import { openDatabase } from "../../src/db/database.js";
 import {
   candidatesReport,
   listCandidates,
+  listFigureCandidates,
   wikidataUrl,
 } from "../../src/curation/candidates.js";
 
@@ -27,7 +28,13 @@ after(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-const EMPTY = { fortunes: [], entities: [], edges: [], estimates: [] };
+const EMPTY = {
+  fortunes: [],
+  entities: [],
+  edges: [],
+  estimates: [],
+  figures: [],
+};
 
 /**
  * Two fortunes: Fortune holds a group with a paper Autre also has a share of;
@@ -129,8 +136,8 @@ test("the report says what Wikidata says, and counts by fortune", () => {
   const report = candidatesReport(db, EMPTY, { fortune: "Q10" });
   assert.equal(report.fortune, "Q10");
   assert.deepEqual(report.fortunes, [
-    { ref: "Q10", label: "Autre", candidates: 3 },
-    { ref: "Q1", label: "Famille Fortune", candidates: 4 },
+    { ref: "Q10", label: "Autre", candidates: 3, figures: 0 },
+    { ref: "Q1", label: "Famille Fortune", candidates: 4, figures: 0 },
   ]);
   assert.equal(report.unattached, 1);
   assert.deepEqual(report.candidates[0], {
@@ -159,6 +166,63 @@ test("the report says what Wikidata says, and counts by fortune", () => {
   // Le Journal already has its category: none suggested.
   assert.equal(report.candidates[1].suggested_category, null);
   assert.equal(report.candidates[1].wikidata.share_pct, 20);
+  db.close();
+});
+
+test("a figure is a candidate until decided, with the fortunes of its entity", () => {
+  const db = crawled();
+  db.exec(`
+    INSERT INTO figure (entity_id, measure, period, amount, currency, origin,
+                        wikidata_statement, reference_url) VALUES
+      (3, 'employees', '2024', 900, NULL, 'wikidata', 'Q3$e', NULL),
+      (3, 'revenue', '2024', 310000000, 'EUR', 'wikidata', 'Q3$r', 'https://example.org/rapport.pdf'),
+      (11, 'revenue', '2024-06-30', 2.5e8, 'EUR', 'wikidata', 'Q11$r', NULL),
+      (12, 'revenue', '2023', 1e6, 'EUR', 'wikidata', 'Q12$r', NULL);
+  `);
+  const decided = {
+    ...EMPTY,
+    figures: [
+      {
+        entity: "Q12",
+        measure: "revenue",
+        period: "2023",
+        status: "rejected",
+        checked_on: DAY,
+      },
+    ],
+  };
+  assert.deepEqual(
+    listFigureCandidates(db, decided).map(
+      (f) => `${f.entity} ${f.measure} [${f.fortunes}]`,
+    ),
+    ["Q11 revenue [Q10]", "Q3 revenue [Q10,Q1]", "Q3 employees [Q10,Q1]"],
+  );
+
+  const report = candidatesReport(db, decided, { fortune: "Q1" });
+  assert.deepEqual(
+    report.fortunes.map((f) => f.figures),
+    [3, 2],
+  );
+  assert.deepEqual(report.figures[0], {
+    entity: "Q3",
+    measure: "revenue",
+    period: "2024",
+    says: "Le Journal — Chiffre d'affaires (2024) : 310\u202fM€",
+    about: {
+      label: "Le Journal",
+      kind: "media",
+      description: "quotidien",
+      category: "media",
+    },
+    wikidata: {
+      amount: 310000000,
+      currency: "EUR",
+      url: "https://www.wikidata.org/wiki/Q3",
+      reference_url: "https://example.org/rapport.pdf",
+    },
+    fortunes: ["Q10", "Q1"],
+  });
+  assert.equal(report.figures.length, 2);
   db.close();
 });
 

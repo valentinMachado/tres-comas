@@ -6,8 +6,8 @@ network), so a database rebuilt from nothing finds every decision again. After
 an import the database says exactly what the files say: remove an entry and
 its effect goes.
 
-`npm run review` writes `edges.json` (and categories in `entities.json`) for
-you, asking the sources one at a time until each value entered is
+`npm run review` writes `edges.json` and `figures.json` (and categories in
+`entities.json`) for you, asking the sources one at a time until each value entered is
 established. The rest is entered by hand, a source added to a decision
 already taken included. Keys are English; texts are French, the
 texts people read. `npm run import` lists every error with its file and entry.
@@ -21,7 +21,7 @@ Dates: `checked_on` is a full day, `YYYY-MM-DD`; `start_on`, `end_on`,
 
 ## Sources
 
-A fact (a fortune, an edge, an estimate) carries `sources`, a list, as on
+A fact (a fortune, an edge, an estimate, a figure) carries `sources`, a list, as on
 Wikipedia: one page often states the holding and another the share. Each
 source says what it **establishes**: `"fact"`, the fact itself, and the
 names of the entry's fields it states.
@@ -53,11 +53,12 @@ names of the entry's fields it states.
 
 What a source may establish, by file:
 
-| File             | `establishes`                                         |
-| ---------------- | ----------------------------------------------------- |
-| `edges.json`     | `fact`, `controls`, `share_pct`, `start_on`, `end_on` |
-| `fortunes.json`  | `fact` (the fortune is in the ranking)                |
-| `estimates.json` | `fact`, `amount_eur`, `amount_usd`, `rank`            |
+| File             | `establishes`                                                         |
+| ---------------- | --------------------------------------------------------------------- |
+| `edges.json`     | `fact`, `controls`, `share_pct`, `start_on`, `end_on`, `price_amount` |
+| `fortunes.json`  | `fact` (the fortune is in the ranking)                                |
+| `estimates.json` | `fact`, `amount_eur`, `amount_usd`, `rank`                            |
+| `figures.json`   | `fact` (the amount, for its period)                                   |
 
 The import refuses an entry whose sources do not establish exactly what it
 states: some source establishes the fact, and each value it gives
@@ -113,18 +114,20 @@ Review decisions, and links Wikidata lacks (a `member_of`, a `board_of`, an
 ownership it misses). One entry per `from`, `to` and `kind`; for `spouse_of`
 and `sibling_of` the order does not matter.
 
-| Key          | Required       | Meaning                                                                 |
-| ------------ | -------------- | ----------------------------------------------------------------------- |
-| `from`       | yes            | the holder, the member, the parent                                      |
-| `to`         | yes            | the held, the family, the child                                         |
-| `kind`       | yes            | `owns`, `member_of`, `parent_of`, `spouse_of`, `sibling_of`, `board_of` |
-| `status`     | yes            | `confirmed` or `rejected` (a rejected edge is never proposed again)     |
-| `controls`   |                | `true` when the holder decides: only then asked (SOURCES.md rule 10)    |
-| `share_pct`  |                | the share held, 0 to 100; left out, Wikidata's is kept                  |
-| `start_on`   |                | since when; left out, Wikidata's is kept                                |
-| `end_on`     |                | until when (`null`: still so)                                           |
-| `sources`    | when confirmed | what establishes the fact and each value given; never on a rejection    |
-| `checked_on` | when rejected  | when it was rejected (a rejection needs no source)                      |
+| Key              | Required       | Meaning                                                                 |
+| ---------------- | -------------- | ----------------------------------------------------------------------- |
+| `from`           | yes            | the holder, the member, the parent                                      |
+| `to`             | yes            | the held, the family, the child                                         |
+| `kind`           | yes            | `owns`, `member_of`, `parent_of`, `spouse_of`, `sibling_of`, `board_of` |
+| `status`         | yes            | `confirmed` or `rejected` (a rejected edge is never proposed again)     |
+| `controls`       |                | `true` when the holder decides: only then asked (SOURCES.md rule 10)    |
+| `share_pct`      |                | the share held, 0 to 100; left out, Wikidata's is kept                  |
+| `start_on`       |                | since when; left out, Wikidata's is kept                                |
+| `end_on`         |                | until when (`null`: still so)                                           |
+| `price_amount`   |                | for `owns`, what the holder paid for what it holds, a whole number      |
+| `price_currency` |                | with `price_amount`, its currency as the source states it (`EUR`…)      |
+| `sources`        | when confirmed | what establishes the fact and each value given; never on a rejection    |
+| `checked_on`     | when rejected  | when it was rejected (a rejection needs no source)                      |
 
 ### The candidates, as JSON
 
@@ -137,7 +140,9 @@ the interactive review too. This is what the `populate` skill
 ```json
 {
   "fortune": "Q10",
-  "fortunes": [{ "ref": "Q10", "label": "Autre", "candidates": 3 }],
+  "fortunes": [
+    { "ref": "Q10", "label": "Autre", "candidates": 3, "figures": 0 }
+  ],
   "unattached": 1,
   "candidates": [
     {
@@ -168,20 +173,21 @@ the interactive review too. This is what the `populate` skill
       "suggested_category": "sport",
       "fortunes": ["Q10"]
     }
-  ]
+  ],
+  "figures": []
 }
 ```
 
-| Key                  | Meaning                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------------------- |
-| `fortune`            | the `--fortune` asked, or `null`                                                         |
-| `fortunes`           | every fortune, with how many candidates lead up to it (the filter aside)                 |
-| `unattached`         | how many candidates lead up to no fortune                                                |
-| `from`, `to`, `kind` | the key of the decision `edges.json` awaits                                              |
-| `ends`               | both ends as the database has them, with the category decided, if any                    |
-| `wikidata`           | what Wikidata says: its share and dates, and the item's page (never a source)            |
-| `suggested_category` | for ownership of an entity with no category yet, the one its kind suggests (else `null`) |
-| `fortunes`           | the fortunes the candidate leads up to, by the linked walk over every edge not rejected  |
+| Key                  | Meaning                                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `fortune`            | the `--fortune` asked, or `null`                                                                                     |
+| `fortunes`           | every fortune, with how many candidate edges (`candidates`) and figures (`figures`) lead up to it (the filter aside) |
+| `unattached`         | how many candidates lead up to no fortune                                                                            |
+| `from`, `to`, `kind` | the key of the decision `edges.json` awaits                                                                          |
+| `ends`               | both ends as the database has them, with the category decided, if any                                                |
+| `wikidata`           | what Wikidata says: its share and dates, and the item's page (never a source)                                        |
+| `suggested_category` | for ownership of an entity with no category yet, the one its kind suggests (else `null`)                             |
+| `fortunes`           | the fortunes the candidate leads up to, by the linked walk over every edge not rejected                              |
 
 A candidate may lead up to several fortunes (a paper two of them hold
 shares in): it is in each one's batch, and decided once.
@@ -201,3 +207,55 @@ written as the ranking states it: `amount_usd` when it gives dollars only
 | `amount_usd` |          | the amount, in dollars           |
 | `rank`       |          | the rank                         |
 | `sources`    | yes      | the ranking's page               |
+
+## figures.json
+
+The figures of an entity, one entry per entity, measure and period: what
+the crawl proposed from Wikidata, confirmed or rejected, and figures
+Wikidata lacks (share capital, audience share, circulation, an older
+year). The measures and their units are `src/shared/measures.js`.
+
+| Key          | Required       | Meaning                                                                                                        |
+| ------------ | -------------- | -------------------------------------------------------------------------------------------------------------- |
+| `entity`     | yes            | the entity, by reference                                                                                       |
+| `measure`    | yes            | `revenue`, `net_income`, `employees`, `market_cap`, `equity`, `share_capital`, `audience_share`, `circulation` |
+| `period`     | yes            | the year, month or day it stands for (a financial year's closing day)                                          |
+| `status`     | yes            | `confirmed` or `rejected` (a rejected figure is never proposed again)                                          |
+| `amount`     | when confirmed | as the page read states it: never Wikidata's by default, never converted                                       |
+| `currency`   | for money      | the ISO code the page states it in (`EUR`, `USD`…), only for an amount of money                                |
+| `sources`    | when confirmed | what establishes the amount (`fact`); never on a rejection                                                     |
+| `checked_on` | when rejected  | when it was rejected                                                                                           |
+
+An amount fits its measure: any number for money (a loss is negative), a
+whole number for a count (`employees`, `circulation`), 0 to 100 for a
+percentage (`audience_share`). A rejection states no amount.
+
+### The figures, as JSON
+
+`review --json` lists the candidate figures beside the edges, under
+`figures`, and each fortune counts both (`candidates`, `figures`):
+
+```json
+{
+  "entity": "Q3",
+  "measure": "revenue",
+  "period": "2024",
+  "says": "Le Journal — Chiffre d'affaires (2024) : 310 M€",
+  "about": {
+    "label": "Le Journal",
+    "kind": "media",
+    "description": "quotidien",
+    "category": "media"
+  },
+  "wikidata": {
+    "amount": 310000000,
+    "currency": "EUR",
+    "url": "https://www.wikidata.org/wiki/Q3",
+    "reference_url": "https://example.org/rapport.pdf"
+  },
+  "fortunes": ["Q1"]
+}
+```
+
+`wikidata.reference_url` is the page Wikidata's statement cites: where to
+read the amount first, never a source by itself (docs/SOURCES.md).

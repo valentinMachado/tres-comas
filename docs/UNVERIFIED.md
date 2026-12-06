@@ -103,6 +103,13 @@ length of 45 to 90, about 3.5 s to lay out). Not looked at closely:
   fact (`sourcesView`, `citeView`).
 - `npm run demo` was only queried with curl: its data has no image files, so
   no image is ever drawn.
+- The figures in a node's panel (P14a, « En chiffres »: each measure's
+  latest value, its period and sources, the earlier years under
+  « Années précédentes ») and the price paid in an edge's panel (« Prix
+  payé ») have never been seen: only the API is tested. The demo shows
+  them on Le Quotidien and on Holdingco's line to it. How the panel reads
+  with eight measures and long source titles, in both themes and on a
+  phone, is unknown.
 
 ## Quiz API
 
@@ -143,6 +150,17 @@ scripted curator have exercised.
   underscores in the names it gives, how many of the 458 nodes of the map
   without an image it gives one to, are checked against fakes only. The
   `frwiki` sitelink now asked of Wikidata with every entity is too.
+- The candidate figures (P14a: `figuresOf` in the edges step, the latest
+  period of each measure, its currency and the page Wikidata cites) are
+  checked against fakes only, until the next crawl: how many entities get
+  figures, how many statements are skipped for a missing point in time or
+  an unknown currency, are unknown. Their review, interactive or by
+  `--json`, has run on scripted input only.
+- The migration to schema 5 (the `figure` table, the price on `edge`, the
+  `source` table rebuilt with `figure_id`) has run on a copy of the real
+  database (2026-12-06: its 1,265 sources kept, `integrity_check` ok,
+  `review --json` and the server reading it); not yet on `data/`, which
+  `npm run import` will migrate.
 - The migration to schema 4 (the `image` table rebuilt for the `article`
   kind) has run on a copy of the real database (2026-12-06: its 788
   images kept, `integrity_check` ok), and since on `data/` itself (at

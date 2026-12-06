@@ -189,13 +189,14 @@ The answer to a question, after the player has chosen:
       "share_pct": 100,
       "controls": true,
       "start_on": "2007",
+      "price": { "amount": 150000000, "currency": "EUR" },
       "sources": [
         {
           "url": "https://example.org/article",
           "title": null,
           "published_on": null,
           "checked_on": "2026-12-01",
-          "establishes": ["fact", "controls", "start_on"]
+          "establishes": ["fact", "controls", "start_on", "price_amount"]
         },
         {
           "url": "https://example.org/report",
@@ -211,7 +212,9 @@ The answer to a question, after the player has chosen:
 ```
 
 The possession comes in full, unmasked. `chain` goes from the possession up to
-the fortune, each link with its sources. Neither
+the fortune, each link with its sources. A link's `price` is what the holder
+paid, in the currency the source states (never converted), null unless a
+source establishes it; the quiz's page does not show it yet. Neither
 parameter answers 400; a possession that cannot be asked about (unknown,
 without a category of possessions, ambiguous) answers 404.
 
@@ -359,7 +362,24 @@ A node's detail, for the panel.
         "establishes": ["fact"]
       }
     ]
-  }
+  },
+  "figures": [
+    {
+      "measure": "revenue",
+      "period": "2024",
+      "amount": 320000000,
+      "currency": "EUR",
+      "sources": [
+        {
+          "url": "https://example.org/rapport-2024",
+          "title": null,
+          "published_on": null,
+          "checked_on": "2026-12-06",
+          "establishes": ["fact"]
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -374,6 +394,12 @@ A node's detail, for the panel.
   year), with its sources; null when none was entered. Of a year's rankings,
   one with an amount in euros comes first, then one in dollars
   (`amount_usd`, as read, never converted), then one with a rank only.
+- **`figures`** are the entity's confirmed figures with a source of the
+  fact (`SHOWABLE_FIGURE_SQL`), every period kept: in the order of
+  `MEASURES` (`src/shared/measures.js`), the latest period of each measure
+  first. `period` is a year, a month or the day the accounts close;
+  `currency` is the ISO code the source states for an amount of money
+  (never converted), null for a count or a percentage. Empty when none.
 - Without `ref`, `400 { "error": "bad-request", "param": "ref" }`; a
   reference the map does not show, `404 { "error": "not-found" }`.
 
@@ -390,6 +416,7 @@ this direction, and this kind.
   "share_pct": 49,
   "controls": false,
   "start_on": null,
+  "price": null,
   "sources": [
     {
       "url": "https://example.org/article",
@@ -401,6 +428,10 @@ this direction, and this kind.
   ]
 }
 ```
+
+- `price` is what the holder paid for what it holds, `{ amount, currency }`
+  as the source states it, null unless a source establishes it, as in the
+  quiz's chain.
 
 - A missing parameter answers 400, `{ "error": "bad-request" }` with its
   `param`, the first missing of `from`, `to`, `kind`; an edge the map does

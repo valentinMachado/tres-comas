@@ -227,6 +227,48 @@ test("an edge's detail carries its sources, each dated", () => {
   assert.equal(map.edge({ from: "Q2", to: "Q21", kind: "owns" }), null);
 });
 
+test("a node's detail carries its confirmed, sourced figures, by measure, the latest first", () => {
+  const rapport = (year) => ({
+    url: `https://example.org/rapport-${year}`,
+    title: null,
+    published_on: null,
+    checked_on: "2026-12-06",
+    establishes: ["fact"],
+  });
+  assert.deepEqual(map.node("Q11").figures, [
+    {
+      measure: "revenue",
+      period: "2024",
+      amount: 320000000,
+      currency: "EUR",
+      sources: [rapport(2024)],
+    },
+    {
+      measure: "revenue",
+      period: "2023",
+      amount: 300000000,
+      currency: "EUR",
+      sources: [rapport(2023)],
+    },
+    {
+      measure: "employees",
+      period: "2024",
+      amount: 1200,
+      currency: null,
+      sources: [rapport(2024)],
+    },
+  ]);
+  assert.deepEqual(map.node("Q12").figures, []);
+});
+
+test("an edge's detail carries its price only when a source states it", () => {
+  assert.deepEqual(map.edge({ from: "Q10", to: "Q11", kind: "owns" }).price, {
+    amount: 150000000,
+    currency: "EUR",
+  });
+  assert.equal(map.edge({ from: "Q4", to: "Q14", kind: "owns" }).price, null);
+});
+
 test("a node's preview asks who owns it, or what a fortune owns, and names the map it is on", () => {
   assert.equal(map.preview("Q11").heading, "Qui possède Le Quotidien ?");
   assert.match(map.preview("Q11").description, /sur la carte de Personne Un/);

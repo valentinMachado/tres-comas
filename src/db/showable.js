@@ -8,27 +8,40 @@
 import { FACT } from "../shared/sources.js";
 
 /**
- * The SQL condition an `edge` row meets when it may be shown. It names the
- * table `edge` itself, so a query using it reads `FROM edge` without an
+ * The SQL condition a row of a reviewed fact's table meets when it may be
+ * shown: confirmed, with a source establishing the fact itself. It names
+ * the table itself, so a query using it reads `FROM <table>` without an
  * alias.
+ *
+ * @param {"edge" | "figure"} table
+ * @returns {string}
  */
-export const SHOWABLE_EDGE_SQL = `edge.status = 'confirmed' AND EXISTS (
+function showableSql(table) {
+  return `${table}.status = 'confirmed' AND EXISTS (
   SELECT 1 FROM source, json_each(source.establishes) AS established
-  WHERE source.edge_id = edge.id AND established.value = '${FACT}')`;
+  WHERE source.${table}_id = ${table}.id AND established.value = '${FACT}')`;
+}
+
+/** The SQL condition an `edge` row meets when it may be shown. */
+export const SHOWABLE_EDGE_SQL = showableSql("edge");
+
+/** The SQL condition a `figure` row meets when it may be shown. */
+export const SHOWABLE_FIGURE_SQL = showableSql("figure");
 
 /**
- * Whether an edge may be shown: confirmed by review, with a source that
- * establishes the fact itself, dated (CLAUDE.md rule 9). A candidate from
- * Wikidata, or a rejected edge, never is.
+ * Whether a reviewed fact may be shown: confirmed by review, with a source
+ * that establishes the fact itself, dated (CLAUDE.md rule 9). A candidate
+ * from Wikidata, or a rejected one, never is. An edge and a figure follow
+ * the same rule (`SHOWABLE_EDGE_SQL`, `SHOWABLE_FIGURE_SQL`).
  *
  * @param {{ status: string,
- *   sources: ReadonlyArray<import("../shared/sources.js").Source> }} edge
+ *   sources: ReadonlyArray<import("../shared/sources.js").Source> }} fact
  * @returns {boolean}
  */
-export function isShowableEdge(edge) {
+export function isShowableFact(fact) {
   return (
-    edge.status === "confirmed" &&
-    edge.sources.some((source) => source.establishes.includes(FACT))
+    fact.status === "confirmed" &&
+    fact.sources.some((source) => source.establishes.includes(FACT))
   );
 }
 

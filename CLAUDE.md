@@ -140,7 +140,7 @@ src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(
 src/crawl/             the crawl: http.js (the only network code), Wikidata, Wikipedia and Commons clients, statements to edges and images, the pass
 src/deploy/            pack.js: the archive the VM installs (deploy.sh and deploy/nginx.conf at the root)
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
-src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, finding and sharing (search, previews, filters), the map (strokes, swatches, sizes, levels, layout, curves, labels) and the force layout
+src/shared/            pure code shared by server and page: categories, edge kinds, measures and currencies, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, finding and sharing (search, previews, filters), the map (strokes, swatches, sizes, levels, layout, curves, labels) and the force layout
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
 public/                the page, served as it is: the map, its panel and its search (js/map.js, js/panel.js, js/search.js, css/site.css); the quiz set aside (js/filters.js, js/game.js, css/studio.css)
 test/                  mirrors src/
@@ -166,13 +166,19 @@ seen only in a headless Chrome on the demo. The images in the discs
 both, its Wikipedia article's image from Commons (a fallback of the crawl,
 not yet run for real), else its initials; seen only in a headless Chrome
 on a copy of the real database. The four-choice quiz is set aside, its
-code kept, no link to it.
+code kept, no link to it. The figures of the entities (P14a): revenue,
+net income, staff, market capitalisation, equity, share capital, audience
+share and circulation (`src/shared/measures.js`), each dated by its
+period, reviewed like an edge (`curation/figures.json`, candidates from
+Wikidata's latest period), and the price paid on an ownership; shown in
+the panel, never seen in a browser; the discs keep their sizes.
 Behind it, the API of the map and the quiz
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI (interactive, or `--json` for the `populate` skill). The
 real crawl has run once, whole: about 1,260 entities, 1,500 candidate edges
-and 788 thumbnails in `data/`, now at schema 4. `curation/` holds 29 French fortunes with
+and 788 thumbnails in `data/`, at schema 4 while the code is at schema 5
+(`npm run import` migrates it; no figure yet, until the next crawl). `curation/` holds 29 French fortunes with
 their 2026 estimates (Challenges in euros, Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,

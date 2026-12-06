@@ -23,6 +23,7 @@ import {
   fakeWikidata,
   fakeWikipedia,
   fileStatement,
+  quantityStatement,
   statement,
 } from "../helpers/wikidata.js";
 
@@ -82,6 +83,7 @@ function curation(overrides = {}) {
     entities: [],
     edges: [],
     estimates: [],
+    figures: [],
     ...overrides,
   };
 }
@@ -296,6 +298,92 @@ test("an edge is written once both ends are known, as a candidate", async () => 
     { ...share },
     { share_pct: 60, start_on: "2010-01-01", origin: "wikidata" },
   );
+  db.close();
+});
+
+/**
+ * The figures of a database, one line each.
+ *
+ * @param {import("node:sqlite").DatabaseSync} db
+ */
+function figures(db) {
+  return db
+    .prepare(
+      `SELECT e.qid, f.measure, f.period, f.amount, f.currency, f.status,
+              f.reference_url
+       FROM figure f JOIN entity e ON e.id = f.entity_id
+       ORDER BY e.qid, f.measure, f.period`,
+    )
+    .all()
+    .map(
+      (f) =>
+        `${f.qid} ${f.measure} ${f.period} ${f.amount} ${f.currency} (${f.status})` +
+        (f.reference_url ? ` ${f.reference_url}` : ""),
+    );
+}
+
+test("the edges step proposes each entity's latest figures, and only those", async () => {
+  const db = openDatabase(":memory:");
+  const items = world();
+  const company = items.find((item) => item.id === "Q2");
+  company.claims.P2139 = [
+    quantityStatement(8e8, { at: "2023-01-01" }),
+    quantityStatement(9e8, {
+      at: "2024-01-01",
+      reference: "https://example.org/rapport-2024.pdf",
+    }),
+  ];
+  company.claims.P1128 = [
+    quantityStatement(1200, { unit: "1", at: "2024-01-01" }),
+  ];
+  const wikidata = fakeWikidata(items);
+  await discover(db, wikidata, curation());
+  await collectEdges(db, wikidata);
+  assert.deepEqual(figures(db), [
+    "Q2 employees 2024 1200 null (candidate)",
+    "Q2 revenue 2024 900000000 EUR (candidate) https://example.org/rapport-2024.pdf",
+  ]);
+
+  company.claims.P2139.push(quantityStatement(1e9, { at: "2025-01-01" }));
+  await collectEdges(db, wikidata);
+  assert.deepEqual(figures(db), [
+    "Q2 employees 2024 1200 null (candidate)",
+    "Q2 revenue 2025 1000000000 EUR (candidate)",
+  ]);
+  db.close();
+});
+
+test("a decided figure is never changed by the crawl", async () => {
+  const db = openDatabase(":memory:");
+  const items = world();
+  const company = items.find((item) => item.id === "Q2");
+  company.claims.P2139 = [quantityStatement(9e8, { at: "2024-01-01" })];
+  const wikidata = fakeWikidata(items);
+  const decided = curation({
+    figures: [
+      {
+        entity: "Q2",
+        measure: "revenue",
+        period: "2024",
+        status: "confirmed",
+        amount: 899_000_000,
+        currency: "EUR",
+        sources: [{ url: SOURCE, checked_on: DAY, establishes: ["fact"] }],
+      },
+    ],
+  });
+  await discover(db, wikidata, decided);
+  await collectEdges(db, wikidata);
+  importCuration(db, decided);
+  company.claims.P2139 = [
+    quantityStatement(9.5e8, { at: "2024-01-01" }),
+    quantityStatement(1e9, { at: "2025-01-01" }),
+  ];
+  await collectEdges(db, wikidata);
+  assert.deepEqual(figures(db), [
+    "Q2 revenue 2024 899000000 EUR (confirmed)",
+    "Q2 revenue 2025 1000000000 EUR (candidate)",
+  ]);
   db.close();
 });
 

@@ -1,7 +1,7 @@
 /**
- * The review: the candidate edges Wikidata suggested, shown one at a time,
- * each confirmed with the sources pasted by the curator, each saying what it
- * establishes, or rejected. Every
+ * The review: the candidate edges Wikidata suggested, then its candidate
+ * figures, shown one at a time, each confirmed with the sources pasted by
+ * the curator, each saying what it establishes, or rejected. Every
  * answer is written to `curation/` at once, so quitting loses nothing; the
  * database changes only through `importCuration`, run at the end.
  *
@@ -11,8 +11,15 @@
 
 import { CATEGORIES, isCategory } from "../shared/categories.js";
 import { EDGE_KINDS } from "../shared/edge-kinds.js";
-import { ESTABLISHABLE, assertedFields } from "../shared/sources.js";
-import { CATEGORY_BY_KIND, listCandidates, wikidataUrl } from "./candidates.js";
+import { fitsMeasure, hasCurrency, isCurrency } from "../shared/measures.js";
+import { ESTABLISHABLE, FACT, assertedFields } from "../shared/sources.js";
+import {
+  CATEGORY_BY_KIND,
+  figureSays,
+  listCandidates,
+  listFigureCandidates,
+  wikidataUrl,
+} from "./candidates.js";
 import { isSourceUrl, readCuration, writeCurationFile } from "./files.js";
 import { importCuration } from "./import.js";
 
@@ -25,20 +32,31 @@ import { importCuration } from "./import.js";
  */
 
 /**
- * Runs a review over the candidates of a database, writing the decisions to
- * the curation folder `dir`, then imports it into the database. With
- * `fortune`, only the candidates leading up to that fortune.
+ * @typedef {object} Tally
+ * @property {number} confirmed
+ * @property {number} rejected
+ * @property {number} left
+ */
+
+/**
+ * Runs a review over the candidates of a database, the edges then the
+ * figures, writing the decisions to the curation folder `dir`, then imports
+ * it into the database. With `fortune`, only the candidates leading up to
+ * that fortune.
  *
  * @param {import("node:sqlite").DatabaseSync} db
  * @param {string} dir
  * @param {ReviewIo} io
  * @param {{ fortune?: string | null }} [options]
- * @returns {Promise<{ confirmed: number, rejected: number, left: number }>}
+ * @returns {Promise<Tally & { figures: Tally }>} The edges' tally, with the
+ *   figures'.
  */
 export async function review(db, dir, { ask, print, today }, options = {}) {
   const curation = await readCuration(dir);
   const candidates = listCandidates(db, curation, options);
+  const figures = listFigureCandidates(db, curation, options);
   const tally = { confirmed: 0, rejected: 0, left: candidates.length };
+  const figureTally = { confirmed: 0, rejected: 0, left: figures.length };
   const prompt = async (question) => {
     try {
       return (await ask(question)).trim();
@@ -46,29 +64,56 @@ export async function review(db, dir, { ask, print, today }, options = {}) {
       return null;
     }
   };
+  const question = "Confirmer ? (o = oui, n = non, p = passer, q = quitter) ";
+  let quit = false;
 
   print(`${candidates.length} arête(s) candidate(s) à revoir.`);
   for (const [index, candidate] of candidates.entries()) {
     print("");
     print(`[${index + 1}/${candidates.length}] ${describe(candidate)}`);
-    const answer = await choose(
-      prompt,
-      "Confirmer ? (o = oui, n = non, p = passer, q = quitter) ",
-      ["o", "n", "p", "q"],
-    );
-    if (answer === null || answer === "q") break;
+    const answer = await choose(prompt, question, ["o", "n", "p", "q"]);
+    if (answer === null || answer === "q") {
+      quit = true;
+      break;
+    }
     if (answer === "p") continue;
 
     const decision =
       answer === "n"
         ? rejection(candidate, today())
         : await confirmation(candidate, curation, prompt, today());
-    if (decision === null) break;
+    if (decision === null) {
+      quit = true;
+      break;
+    }
     curation.edges.push(decision);
     await writeCurationFile(dir, "edges", curation.edges);
     await writeCurationFile(dir, "entities", curation.entities);
     tally[decision.status]++;
     tally.left--;
+  }
+
+  if (!quit) {
+    print("");
+    print(`${figures.length} chiffre(s) candidat(s) à revoir.`);
+  }
+  for (const [index, candidate] of quit ? [] : figures.entries()) {
+    print("");
+    print(`[${index + 1}/${figures.length}] ${describeFigure(candidate)}`);
+    const answer = await choose(prompt, question, ["o", "n", "p", "q"]);
+    if (answer === null || answer === "q") break;
+    if (answer === "p") continue;
+
+    const { entity, measure, period } = candidate;
+    const decision =
+      answer === "n"
+        ? { entity, measure, period, status: "rejected", checked_on: today() }
+        : await figureConfirmation(candidate, prompt, today());
+    if (decision === null) break;
+    curation.figures.push(decision);
+    await writeCurationFile(dir, "figures", curation.figures);
+    figureTally[decision.status]++;
+    figureTally.left--;
   }
 
   const counts = importCuration(db, curation);
@@ -77,7 +122,66 @@ export async function review(db, dir, { ask, print, today }, options = {}) {
     `${tally.confirmed} confirmée(s), ${tally.rejected} rejetée(s), ${tally.left} restante(s). ` +
       `Importé : ${counts.confirmed} confirmée(s) et ${counts.rejected} rejetée(s) en tout.`,
   );
-  return tally;
+  print(
+    `Chiffres : ${figureTally.confirmed} confirmé(s), ${figureTally.rejected} rejeté(s), ${figureTally.left} restant(s). ` +
+      `Importé : ${counts.figures.confirmed} confirmé(s) et ${counts.figures.rejected} rejeté(s) en tout.`,
+  );
+  return { ...tally, figures: figureTally };
+}
+
+/**
+ * A candidate figure in two lines: what Wikidata states; then the page it
+ * cites, where to read the amount, and its item.
+ *
+ * @param {import("./candidates.js").FigureCandidate} candidate
+ * @returns {string}
+ */
+function describeFigure(candidate) {
+  const details = [candidate.entity];
+  if (candidate.reference_url) {
+    details.push(`cité par Wikidata : ${candidate.reference_url}`);
+  }
+  if (candidate.statement) details.push(wikidataUrl(candidate.statement));
+  return `${figureSays(candidate)}
+    ${details.join(" · ")}`;
+}
+
+/**
+ * Asks what a figure's confirmation needs: the amount as the page read
+ * states it (Wikidata's by default), its currency for an amount of money,
+ * then the sources. Null when the curator quits on the way.
+ *
+ * @param {import("./candidates.js").FigureCandidate} candidate
+ * @param {(question: string) => Promise<string | null>} prompt
+ * @param {string} day
+ * @returns {Promise<Record<string, unknown> | null>}
+ */
+async function figureConfirmation(candidate, prompt, day) {
+  const { entity, measure, period } = candidate;
+  const decision = { entity, measure, period, status: "confirmed" };
+  let amount;
+  do {
+    const answer = await prompt(`Montant lu [${candidate.amount}] : `);
+    if (answer === null) return null;
+    amount =
+      answer === ""
+        ? candidate.amount
+        : Number(answer.replace(/\s/g, "").replace(",", "."));
+  } while (!fitsMeasure(measure, amount));
+  decision.amount = amount;
+  if (hasCurrency(measure)) {
+    let currency;
+    do {
+      const answer = await prompt(`Monnaie [${candidate.currency ?? ""}] : `);
+      if (answer === null) return null;
+      currency = answer === "" ? candidate.currency : answer.toUpperCase();
+    } while (!isCurrency(currency));
+    decision.currency = currency;
+  }
+  const sources = await askSources([FACT], prompt, day);
+  if (sources === null) return null;
+  decision.sources = sources;
+  return decision;
 }
 
 /**

@@ -61,6 +61,8 @@ import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
  * @property {string | null} description In full: the map masks nothing.
  * @property {import("./graph.js").Image | null} image
  * @property {MapFortune | null} fortune
+ * @property {import("./graph.js").Figure[]} figures Its confirmed figures,
+ *   in the order of `MEASURES`, the latest period of each first.
  */
 
 /**
@@ -73,6 +75,8 @@ import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
  * @property {number | null} share_pct
  * @property {boolean} controls
  * @property {string | null} start_on
+ * @property {{ amount: number, currency: string } | null} price What the
+ *   holder paid, when a source states it.
  * @property {import("../shared/sources.js").Source[]} sources
  */
 
@@ -247,6 +251,7 @@ export function createMap(db) {
               sources: fortune.sources,
             }
           : null,
+        figures: data.graph.figures.get(id) ?? [],
       };
     },
 

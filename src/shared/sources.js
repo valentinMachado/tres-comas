@@ -1,6 +1,6 @@
 /**
  * The sources of a fact, as on Wikipedia: a fact (an edge, a fortune, an
- * estimate) carries a list of sources, and each source says what it
+ * estimate, a figure) carries a list of sources, and each source says what it
  * establishes: the fact itself (`FACT`) and the fields of the fact it states
  * (a share, a start date, control…). One page often states the holding and
  * another the share; the answer then cites each value to its own source.
@@ -17,12 +17,24 @@ export const FACT = "fact";
  * What a source may establish, by the `curation/` file its fact is in: the
  * fact, and the fields of an entry that state something a source must back.
  *
- * @type {Readonly<Record<"edges" | "fortunes" | "estimates", ReadonlyArray<string>>>}
+ * A figure's amount is its fact: the source that states it establishes the
+ * fact, and nothing else is to back. A price's currency goes with its
+ * amount.
+ *
+ * @type {Readonly<Record<"edges" | "fortunes" | "estimates" | "figures", ReadonlyArray<string>>>}
  */
 export const ESTABLISHABLE = Object.freeze({
-  edges: Object.freeze([FACT, "controls", "share_pct", "start_on", "end_on"]),
+  edges: Object.freeze([
+    FACT,
+    "controls",
+    "share_pct",
+    "start_on",
+    "end_on",
+    "price_amount",
+  ]),
   fortunes: Object.freeze([FACT]),
   estimates: Object.freeze([FACT, "amount_eur", "amount_usd", "rank"]),
+  figures: Object.freeze([FACT]),
 });
 
 /**

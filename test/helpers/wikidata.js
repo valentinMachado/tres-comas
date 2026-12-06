@@ -35,6 +35,50 @@ export function statement(value, options = {}) {
 }
 
 /**
+ * A statement whose value is a quantity, as Wikidata states a revenue or a
+ * staff count.
+ *
+ * @param {number} amount
+ * @param {{ unit?: string, at?: string, precision?: number, rank?: string,
+ *   id?: string, reference?: string }} [options] `unit`: a QID, or "1" for a
+ *   plain number; `at`: the point in time (P585), `YYYY-MM-DD`;
+ *   `reference`: a reference URL (P854).
+ */
+export function quantityStatement(amount, options = {}) {
+  const unit = options.unit ?? "Q4916";
+  const qualifiers = {};
+  if (options.at) {
+    qualifiers.P585 = [timeSnak(options.at, options.precision ?? 9)];
+  }
+  return {
+    id: options.id ?? `stmt-${amount}-${options.at}`,
+    rank: options.rank ?? "normal",
+    mainsnak: {
+      snaktype: "value",
+      datavalue: {
+        type: "quantity",
+        value: {
+          amount: `${amount < 0 ? "" : "+"}${amount}`,
+          unit: unit === "1" ? "1" : `http://www.wikidata.org/entity/${unit}`,
+        },
+      },
+    },
+    qualifiers,
+    references: options.reference
+      ? [
+          {
+            snaks: {
+              P854: [
+                { snaktype: "value", datavalue: { value: options.reference } },
+              ],
+            },
+          },
+        ]
+      : [],
+  };
+}
+
+/**
  * A time snak at day precision.
  *
  * @param {string} day `YYYY-MM-DD`

@@ -13,7 +13,13 @@ import { openDatabase } from "../../src/db/database.js";
  *
  * Each confirmed edge has a source establishing what it states, but two: Q1
  * holds Q10 by two sources, the second for the share alone; Q4's 70 % of
- * Q13 is established by none, so it never reaches a player.
+ * Q13 is established by none, so it never reaches a player. Holdingco paid
+ * a price for Le Quotidien that a source states; Personne Quatre's price
+ * for Le Soir is established by none.
+ *
+ * Figures: Le Quotidien's revenue for 2024 and 2023 and its staff for 2024
+ * are confirmed and sourced; its revenue for 2025 is a candidate, and its
+ * net income is confirmed without a source of the fact: neither is shown.
  *
  * @returns {import("node:sqlite").DatabaseSync}
  */
@@ -63,10 +69,11 @@ export function quizDatabase() {
       (12, 3, 19, 'owns', NULL, 1, '2001', '2020', 'confirmed', 'curation'),
       (13, 10, 21, 'owns', 100, 1, NULL, NULL, 'confirmed', 'curation'),
       (14, 2, 21, 'owns', NULL, 0, NULL, NULL, 'candidate', 'wikidata');
+    UPDATE edge SET price_amount = 150000000, price_currency = 'EUR' WHERE id IN (2, 5);
     INSERT INTO source (edge_id, position, url, checked_on, establishes) VALUES
       (1, 1, ${article}, '["fact","controls","start_on"]'),
       (1, 2, 'https://example.org/report', '2026-12-02', '["share_pct"]'),
-      (2, 1, ${article}, '["fact","controls","share_pct","start_on"]'),
+      (2, 1, ${article}, '["fact","controls","share_pct","start_on","price_amount"]'),
       (3, 1, ${article}, '["fact","controls"]'),
       (4, 1, ${article}, '["fact","controls"]'),
       (5, 1, ${article}, '["fact","controls","share_pct","start_on"]'),
@@ -77,6 +84,16 @@ export function quizDatabase() {
       (11, 1, ${article}, '["fact"]'),
       (12, 1, ${article}, '["fact","controls","start_on","end_on"]'),
       (13, 1, ${article}, '["fact","controls","share_pct"]');
+    INSERT INTO figure (id, entity_id, measure, period, amount, currency, status, origin) VALUES
+      (1, 11, 'revenue', '2024', 320000000, 'EUR', 'confirmed', 'curation'),
+      (2, 11, 'revenue', '2023', 300000000, 'EUR', 'confirmed', 'wikidata'),
+      (3, 11, 'employees', '2024', 1200, NULL, 'confirmed', 'curation'),
+      (4, 11, 'revenue', '2025', 340000000, 'EUR', 'candidate', 'wikidata'),
+      (5, 11, 'net_income', '2024', -5000000, 'EUR', 'confirmed', 'curation');
+    INSERT INTO source (figure_id, position, url, checked_on, establishes) VALUES
+      (1, 1, 'https://example.org/rapport-2024', '2026-12-06', '["fact"]'),
+      (2, 1, 'https://example.org/rapport-2023', '2026-12-06', '["fact"]'),
+      (3, 1, 'https://example.org/rapport-2024', '2026-12-06', '["fact"]');
     INSERT INTO image (entity_id, kind, file, commons_url, license, author, retrieved_on) VALUES
       (11, 'logo', 'Q11-logo-0123456789ab.png', 'https://commons.wikimedia.org/wiki/File:A.svg',
        'Public domain', NULL, '2026-12-02'),

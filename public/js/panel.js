@@ -3,10 +3,13 @@ import { EDGE_KINDS } from "/shared/edge-kinds.js";
 import {
   frenchAmount,
   frenchDate,
+  frenchFigure,
+  frenchPeriod,
   frenchShare,
   wikidataUrl,
 } from "/shared/format.js";
 import { STROKES, edgeKey, strokeOf, swatchOf } from "/shared/map.js";
+import { CURRENCIES, MEASURES } from "/shared/measures.js";
 import { citeView, creditView, h, outLink, sourcesView } from "./dom.js";
 
 /**
@@ -30,7 +33,8 @@ import { citeView, creditView, h, outLink, sourcesView } from "./dom.js";
 
 /**
  * The panel of a node: name, category, description, image with its credit,
- * its fortune's facts when it is one, its links, its Wikidata page.
+ * its fortune's facts when it is one, its figures, its links, its Wikidata
+ * page.
  *
  * @param {import("../../src/server/map.js").NodeDetail} node
  * @param {PanelContext} context
@@ -97,6 +101,7 @@ export function nodePanel(node, context) {
           : `${fortune.possessions} possession${fortune.possessions > 1 ? "s" : ""} dans la base.`,
       ),
     ],
+    figuresView(node.figures),
     homes.length > 0 && [
       h("h3", {}, homes.length > 1 ? "Ses fortunes" : "Sa fortune"),
       h(
@@ -197,6 +202,17 @@ export function edgePanel(edge, context) {
         citeView(edge.sources, "start_on"),
         ".",
       ),
+    edge.price &&
+      h(
+        "p",
+        {},
+        `Prix payé : ${frenchAmount(
+          edge.price.amount,
+          CURRENCIES[edge.price.currency]?.symbol ?? edge.price.currency,
+        )}`,
+        citeView(edge.sources, "price_amount"),
+        ".",
+      ),
     h("p", {}, sourcesView(edge.sources)),
     (sites ?? []).map((cited) =>
       h(
@@ -275,6 +291,61 @@ export function linkPanel(link, context) {
       "p",
       { class: "note" },
       "Chaque lien est sourcé dans la fiche de ce qui le porte.",
+    ),
+  ];
+}
+
+/**
+ * A node's figures (`NodeDetail.figures`, the latest period of each
+ * measure first): each measure's latest value with its period and
+ * sources, the earlier periods folded under it. Nothing without figures.
+ *
+ * @param {import("../../src/server/graph.js").Figure[]} figures
+ */
+function figuresView(figures) {
+  if (figures.length === 0) return false;
+  /** @type {Map<string, import("../../src/server/graph.js").Figure[]>} */
+  const byMeasure = new Map();
+  for (const figure of figures) {
+    byMeasure.set(figure.measure, [
+      ...(byMeasure.get(figure.measure) ?? []),
+      figure,
+    ]);
+  }
+  const line = (figure) => [
+    h("strong", {}, frenchFigure(figure)),
+    ` ${frenchPeriod(figure.period)}. `,
+    sourcesView(figure.sources),
+  ];
+  return [
+    h("h3", {}, "En chiffres"),
+    h(
+      "dl",
+      { class: "figures" },
+      [...byMeasure].map(([measure, [latest, ...earlier]]) => [
+        h("dt", {}, MEASURES[measure]?.label ?? measure),
+        h(
+          "dd",
+          {},
+          line(latest),
+          earlier.length > 0 &&
+            h(
+              "details",
+              {},
+              h("summary", {}, "Années précédentes"),
+              h(
+                "ul",
+                {},
+                earlier.map((figure) => h("li", {}, line(figure))),
+              ),
+            ),
+        ),
+      ]),
+    ),
+    h(
+      "p",
+      { class: "note" },
+      "Tels que publiés, chacun dans sa monnaie : aucun n'est converti.",
     ),
   ];
 }

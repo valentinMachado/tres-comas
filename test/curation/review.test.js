@@ -88,7 +88,12 @@ test("each answer lands in curation/, and the import follows", async () => {
     "n",
   ]);
   const tally = await review(db, dir, io);
-  assert.deepEqual(tally, { confirmed: 2, rejected: 1, left: 0 });
+  assert.deepEqual(tally, {
+    confirmed: 2,
+    rejected: 1,
+    left: 0,
+    figures: { confirmed: 0, rejected: 0, left: 0 },
+  });
   assert.match(printed[2], /\[1\/3\] Fortune — possède → Holding/);
 
   const curation = await readCuration(dir);
@@ -155,6 +160,7 @@ test("quitting keeps what was decided, and the next review skips it", async () =
     confirmed: 0,
     rejected: 1,
     left: 2,
+    figures: { confirmed: 0, rejected: 0, left: 0 },
   });
   assert.equal((await readCuration(dir)).edges.length, 1);
 
@@ -164,6 +170,7 @@ test("quitting keeps what was decided, and the next review skips it", async () =
     confirmed: 0,
     rejected: 0,
     left: 2,
+    figures: { confirmed: 0, rejected: 0, left: 0 },
   });
   assert.match(second.printed[0], /^2 arête/);
   assert.equal((await readCuration(dir)).edges.length, 1);
@@ -188,11 +195,74 @@ test("with a fortune, the review asks only what leads up to it", async () => {
     confirmed: 0,
     rejected: 3,
     left: 0,
+    figures: { confirmed: 0, rejected: 0, left: 0 },
   });
   assert.match(printed[0], /^3 arête/);
   assert.equal(
     db.prepare("SELECT status FROM edge WHERE from_id = 5").get().status,
     "candidate",
+  );
+  db.close();
+});
+
+test("after the edges, each figure is confirmed with the amount read, or rejected", async () => {
+  const { dir, db } = await setUp();
+  db.exec(`
+    INSERT INTO figure (entity_id, measure, period, amount, currency, origin,
+                        wikidata_statement, reference_url) VALUES
+      (3, 'revenue', '2024', 310000000, 'EUR', 'wikidata', 'Q3$r', '${REPORT}'),
+      (3, 'employees', '2024', 900, NULL, 'wikidata', 'Q3$e', NULL),
+      (2, 'net_income', '2024', -5000000, 'EUR', 'wikidata', 'Q2$n', NULL);
+  `);
+  const { io, printed } = scripted([
+    // The three edges, passed.
+    "p",
+    "p",
+    "p",
+    // Holding's net income: rejected.
+    "n",
+    // Le Journal's revenue: the page says 305 M€, a bad amount refused first.
+    "o",
+    "beaucoup",
+    "305 000 000",
+    "",
+    REPORT,
+    "",
+    // Le Journal's staff: passed.
+    "p",
+  ]);
+  const tally = await review(db, dir, io);
+  assert.deepEqual(tally.figures, { confirmed: 1, rejected: 1, left: 1 });
+  assert.ok(printed.includes("3 chiffre(s) candidat(s) à revoir."));
+  assert.ok(
+    printed.some((line) =>
+      line.startsWith(
+        "[2/3] Le Journal — Chiffre d'affaires (2024) : 310\u202fM€\n    Q3 · cité par Wikidata : https://www.example.org/report",
+      ),
+    ),
+  );
+  assert.deepEqual((await readCuration(dir)).figures, [
+    {
+      entity: "Q2",
+      measure: "net_income",
+      period: "2024",
+      status: "rejected",
+      checked_on: DAY,
+    },
+    {
+      entity: "Q3",
+      measure: "revenue",
+      period: "2024",
+      status: "confirmed",
+      amount: 305000000,
+      currency: "EUR",
+      sources: [{ url: REPORT, checked_on: DAY, establishes: ["fact"] }],
+    },
+  ]);
+  assert.equal(
+    db.prepare("SELECT amount FROM figure WHERE status = 'confirmed'").get()
+      .amount,
+    305000000,
   );
   db.close();
 });

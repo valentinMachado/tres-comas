@@ -224,4 +224,64 @@ export const MIGRATIONS = Object.freeze([
   DROP TABLE image;
   ALTER TABLE image_new RENAME TO image;
   `,
+  `
+  -- A figure of an entity (its revenue, its staff, a medium's circulation…)
+  -- for one period: the year or the day it stands for (Wikidata's "point in
+  -- time"). The measure is a code of src/shared/measures.js; the currency,
+  -- for an amount of money, its ISO code as the source states it, never
+  -- converted. Reviewed like an edge: a candidate from Wikidata, confirmed
+  -- or rejected by curation/figures.json. reference_url is the page
+  -- Wikidata's statement cites: a lead for the review, never a source.
+  CREATE TABLE figure (
+    id                 INTEGER PRIMARY KEY,
+    entity_id          INTEGER NOT NULL REFERENCES entity (id),
+    measure            TEXT NOT NULL,
+    period             TEXT NOT NULL CHECK (period GLOB '[0-9][0-9][0-9][0-9]*'),
+    amount             REAL NOT NULL,
+    currency           TEXT,
+    status             TEXT NOT NULL DEFAULT 'candidate'
+                       CHECK (status IN ('candidate', 'confirmed', 'rejected')),
+    origin             TEXT NOT NULL CHECK (origin IN ('wikidata', 'curation')),
+    wikidata_statement TEXT,
+    reference_url      TEXT,
+    -- The day a rejection was decided: it needs no source, only a date.
+    checked_on         TEXT CHECK (checked_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    CHECK (status <> 'rejected' OR checked_on IS NOT NULL),
+    UNIQUE (entity_id, measure, period)
+  ) STRICT;
+
+  -- What the holder paid for what it holds, as a source states it.
+  ALTER TABLE edge ADD COLUMN price_amount INTEGER;
+  ALTER TABLE edge ADD COLUMN price_currency TEXT;
+
+  -- A source may back a figure: the CHECK naming the one fact a source
+  -- belongs to changes, so the table is rebuilt.
+  CREATE TABLE source_new (
+    id           INTEGER PRIMARY KEY,
+    edge_id      INTEGER REFERENCES edge (id),
+    fortune_id   INTEGER REFERENCES fortune (entity_id),
+    estimate_id  INTEGER REFERENCES fortune_estimate (id),
+    figure_id    INTEGER REFERENCES figure (id),
+    position     INTEGER NOT NULL CHECK (position >= 1),
+    url          TEXT NOT NULL,
+    title        TEXT,
+    published_on TEXT,
+    checked_on   TEXT NOT NULL CHECK (checked_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    establishes  TEXT NOT NULL
+                 CHECK (json_valid(establishes) AND json_type(establishes) = 'array'),
+    CHECK ((edge_id IS NOT NULL) + (fortune_id IS NOT NULL)
+           + (estimate_id IS NOT NULL) + (figure_id IS NOT NULL) = 1),
+    UNIQUE (edge_id, position),
+    UNIQUE (fortune_id, position),
+    UNIQUE (estimate_id, position),
+    UNIQUE (figure_id, position)
+  ) STRICT;
+  INSERT INTO source_new (id, edge_id, fortune_id, estimate_id, position, url,
+                          title, published_on, checked_on, establishes)
+    SELECT id, edge_id, fortune_id, estimate_id, position, url, title,
+           published_on, checked_on, establishes
+    FROM source;
+  DROP TABLE source;
+  ALTER TABLE source_new RENAME TO source;
+  `,
 ]);

@@ -36,7 +36,7 @@ try {
         },
       );
   console.log(
-    `${DATABASE_FILE}: ${counts.fortunes} fortunes, ${counts.confirmed} confirmed and ${counts.rejected} rejected edges, ${counts.estimates} estimates`,
+    `${DATABASE_FILE}: ${counts.fortunes} fortunes, ${counts.confirmed} confirmed and ${counts.rejected} rejected edges, ${counts.estimates} estimates, ${counts.figures.confirmed} confirmed and ${counts.figures.rejected} rejected figures`,
   );
 } finally {
   db.close();

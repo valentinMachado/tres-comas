@@ -1,9 +1,11 @@
 import { IMAGE_KINDS } from "../shared/image-kinds.js";
+import { MEASURES, fitsMeasure, hasCurrency } from "../shared/measures.js";
 
 /**
  * Reading Wikidata entities, as `wbgetentities` returns them
  * (`formatversion=2`), into what the database stores: an entity's identity,
- * the candidate edges its statements suggest, and its Commons images. Pure: no network, no
+ * the candidate edges and figures its statements suggest, and its Commons
+ * images. Pure: no network, no
  * database.
  */
 
@@ -90,6 +92,38 @@ const PROPORTION = "P1107";
 const INCEPTION = "P571";
 const INSTANCE_OF = "P31";
 const PERCENT_UNIT = "http://www.wikidata.org/entity/Q11229";
+const POINT_IN_TIME = "P585";
+const REFERENCE_URL = "P854";
+const ENTITY_PREFIX = "http://www.wikidata.org/entity/";
+
+/**
+ * The currency of an amount by Wikidata's unit item, as an ISO code of
+ * `CURRENCIES` (codes read from each item's P498 on 2026-12-06). An amount
+ * in another unit is skipped: no figure is shown in a currency nobody
+ * checked.
+ *
+ * @type {Readonly<Record<string, string>>}
+ */
+export const CURRENCY_BY_UNIT = Object.freeze({
+  Q4916: "EUR",
+  Q4917: "USD",
+  Q25224: "GBP",
+  Q25344: "CHF",
+  Q1104069: "CAD",
+  Q259502: "AUD",
+  Q31015: "HKD",
+  Q190951: "SGD",
+  Q8146: "JPY",
+  Q39099: "CNY",
+  Q80524: "INR",
+  Q173117: "BRL",
+  Q25417: "DKK",
+  Q132643: "NOK",
+  Q122922: "SEK",
+});
+
+/** The units Wikidata gives a plain count: none, or the item "1" (Q199). */
+const COUNT_UNITS = new Set(["1", `${ENTITY_PREFIX}Q199`]);
 
 /**
  * @typedef {object} Identity What the crawl writes into `entity`.
@@ -165,6 +199,99 @@ export function edgesOf(entity) {
     }
   }
   return edges;
+}
+
+/**
+ * @typedef {object} CandidateFigure A figure as Wikidata states it.
+ * @property {string} measure A code of `MEASURES`.
+ * @property {string} period The point in time it stands for, cut at its
+ *   precision (`timeOf`).
+ * @property {number} amount
+ * @property {string | null} currency An ISO code for an amount of money.
+ * @property {string} statement The Wikidata statement id.
+ * @property {string | null} reference_url The first page the statement
+ *   cites: where the review looks first, never itself a source.
+ */
+
+/**
+ * The figures an entity's statements give, one per measure with a Wikidata
+ * property: the latest period only, among the preferred statements when
+ * there are any. A statement without a point in time, or whose unit is not
+ * a known currency (money) or a plain number (count), gives none: a figure
+ * is dated and its currency read, or it is not proposed.
+ *
+ * @param {any} entity A `wbgetentities` entity.
+ * @returns {CandidateFigure[]}
+ */
+export function figuresOf(entity) {
+  const figures = [];
+  for (const [measure, { property }] of Object.entries(MEASURES)) {
+    if (!property) continue;
+    const read = statementsOf(entity, property)
+      .map((statement) => ({ statement, figure: figureOf(measure, statement) }))
+      .filter(({ figure }) => figure !== null);
+    const preferred = read.filter(
+      ({ statement }) => statement.rank === "preferred",
+    );
+    const latest = (preferred.length > 0 ? preferred : read).reduce(
+      (best, next) =>
+        best === null || next.figure.period > best.figure.period ? next : best,
+      null,
+    );
+    if (latest) figures.push(latest.figure);
+  }
+  return figures;
+}
+
+/**
+ * One statement of a measure's property as a figure, or null when it is not
+ * dated, its amount does not fit the measure, or its unit is not one the
+ * measure takes.
+ *
+ * @param {string} measure
+ * @param {any} statement
+ * @returns {CandidateFigure | null}
+ */
+function figureOf(measure, statement) {
+  const snak = statement.mainsnak;
+  if (snak?.snaktype !== "value") return null;
+  const { amount, unit } = snak.datavalue?.value ?? {};
+  const value = Number(amount);
+  if (amount == null || !fitsMeasure(measure, value)) return null;
+  let currency = null;
+  if (hasCurrency(measure)) {
+    const item = String(unit ?? "").replace(ENTITY_PREFIX, "");
+    currency = CURRENCY_BY_UNIT[item] ?? null;
+    if (currency === null) return null;
+  } else if (!COUNT_UNITS.has(unit ?? "1")) {
+    return null;
+  }
+  const period = qualifierTime(statement, POINT_IN_TIME);
+  if (!period) return null;
+  return {
+    measure,
+    period,
+    amount: value,
+    currency,
+    statement: statement.id,
+    reference_url: referenceUrlOf(statement),
+  };
+}
+
+/**
+ * The first reference URL (P854) a statement's references give, or null.
+ *
+ * @param {any} statement
+ * @returns {string | null}
+ */
+function referenceUrlOf(statement) {
+  for (const reference of statement.references ?? []) {
+    for (const snak of reference.snaks?.[REFERENCE_URL] ?? []) {
+      const url = snak?.snaktype === "value" ? snak.datavalue?.value : null;
+      if (typeof url === "string" && /^https?:\/\//.test(url)) return url;
+    }
+  }
+  return null;
 }
 
 /**

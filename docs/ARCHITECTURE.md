@@ -74,8 +74,9 @@ ownership chain, richer-than, the date of a purchase) are in
   layout (about 3.5 s on the real database, the repulsion being O(n²)) are
   kept until the database changes (`PRAGMA data_version`). The quiz and
   the map read the rows through one module, `src/server/graph.js` (the
-  entities, fortunes, current edges, servable images, and the image a node
-  shows).
+  entities, fortunes, current edges with their price, showable figures,
+  servable images, and the image a node shows). A node's detail carries
+  its figures, an edge's its price.
 - **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
   network. See below.
 - **Curation** (`src/curation/`, `curation/`): what people decided, kept in
@@ -91,11 +92,14 @@ imports `node:sqlite`).
 
 - **The model** is a graph (`management/design-donnees.md`): `entity`
   (anything shown or owning), `edge` (owns, member_of, kinship, board_of;
-  each with its status and origin, a rejection with its date), `fortune` (an
-  entity that can be an answer), `fortune_estimate` (hand-entered amounts),
-  `source` (the sources of an edge, a fortune or an estimate, numbered, each
-  with what it establishes: `src/shared/sources.js`), `image` (Commons
-  thumbnails) and `crawl_checkpoint`. The answer to a question is
+  each with its status and origin, a rejection with its date, an ownership
+  with the price paid when a source states it), `figure` (an entity's
+  figure for one period: revenue, staff, circulation…, reviewed like an
+  edge), `fortune` (an entity that can be an answer), `fortune_estimate`
+  (hand-entered amounts), `source` (the sources of an edge, a fortune, an
+  estimate or a figure, numbered, each with what it establishes:
+  `src/shared/sources.js`), `image` (Commons thumbnails) and
+  `crawl_checkpoint`. The answer to a question is
   worked out by walking the edges, never stored.
 - **The schema** is `MIGRATIONS` in `migrations.js`: an ordered list of steps,
   never edited once shipped. `migrate(db)` runs the steps a file has not had,
@@ -104,10 +108,11 @@ imports `node:sqlite`).
   commits, so a step may rebuild a table (CLAUDE.md rule 10).
 - **`openDatabase(file)`** migrates (the crawl); with `{ readOnly: true }` (the
   server) it refuses a file that is not at the code's `SCHEMA_VERSION`.
-- **What may be shown** is `showable.js`: `isShowableEdge` (confirmed, with a
-  source of the fact itself, dated) and `isServableImage` (with its
-  licence), each beside the SQL condition selecting the same rows; a test
-  holds each pair to agreement.
+- **What may be shown** is `showable.js`: `isShowableFact` (an edge or a
+  figure confirmed, with a source of the fact itself, dated) and
+  `isServableImage` (with its licence), each beside the SQL conditions
+  selecting the same rows (`SHOWABLE_EDGE_SQL`, `SHOWABLE_FIGURE_SQL`,
+  `SERVABLE_IMAGE_SQL`); a test holds each pair to agreement.
 - **Categories** of possession are a fixed table keyed by code,
   `src/shared/categories.js`, not a database table: the page reads it too.
   The schema does not check `entity.category`; whatever writes it asks
@@ -122,6 +127,13 @@ imports `node:sqlite`).
   `isEdgeKind`. A symmetric kind (spouses, siblings) is stored once, its ends
   in a fixed order (`canonicalEnds`). Each kind also says which end the other
   belongs to and whether it makes the answer to a question.
+- **Measures**, the figures an entity may carry (revenue, net income,
+  staff, market capitalisation, equity, share capital, audience share,
+  circulation), are a fixed table too, `src/shared/measures.js`: each with
+  its words, its unit (an amount of money in the currency the source
+  states, never converted; a count; a percentage) and the Wikidata
+  property the crawl reads it from, or none when only the curation enters
+  it. `CURRENCIES` lists the currencies an amount may be in.
 - **Guesses and clues**, the ways a question goes and what of a possession it
   shows, are fixed tables in `src/shared/questions.js`, read by the server
   and the page.
@@ -159,7 +171,12 @@ discover, refreshing everything.
    the candidate edges whose two ends are both there written
    (`EDGE_PROPERTIES`, keyed by property). A candidate takes Wikidata's latest
    share and dates; a decided edge is never touched, so a rejected one is
-   never proposed again.
+   never proposed again. The same statements give the candidate figures
+   (`figuresOf`): for each measure with a property, the latest period only
+   (its point in time, P585; the preferred statements first), with its
+   currency (`CURRENCY_BY_UNIT`) and the page the statement cites, a lead
+   for the review; a candidate of an older period is deleted when a later
+   one comes, a decided figure never touched.
 3. **images**: the logo (P154) and picture (P18) of every entity read again
    (`imagesOf`: one per kind, the preferred statement first, the kinds in
    `src/shared/image-kinds.js`); for an entity Wikidata gives neither, the
@@ -194,7 +211,9 @@ variable when set.
 is named by its QID, or by a slug for one Wikidata lacks.
 
 - **`importCuration`** (`src/curation/import.js`) is the only writer of edge
-  decisions, of `entity.category`, of `fortune` and `fortune_estimate`. It
+  and figure decisions, of `entity.category`, of `fortune` and
+  `fortune_estimate`. A confirmed figure takes the amount the curation read,
+  never Wikidata's. It
   validates first (`validateCuration`: every error with its file and entry),
   then writes in one transaction, and leaves the database saying exactly what
   the files say: a decision removed from `edges.json` puts its edge back
@@ -206,12 +225,16 @@ is named by its QID, or by a slug for one Wikidata lacks.
   candidates one at a time: `o` asks, for ownership, whether it gives
   control, the share, and the held entity's category, then the sources
   (http, not Wikidata), each with what it establishes, until every value
-  entered is established; `n` rejects. Each answer is written to `curation/` at once; the
+  entered is established; `n` rejects. Then the candidate figures: `o`
+  asks the amount the page states (Wikidata's by default), its currency
+  for an amount of money, then the sources. A price paid is entered by
+  hand, never asked. Each answer is written to `curation/` at once; the
   database changes only through the import at the end. Its prompts are
   French, read by the curator.
 - **The candidates** (`src/curation/candidates.js`) are those still
-  `candidate` in the database and not yet decided in `edges.json`, each with
-  the fortunes it leads up to: the linked walk (`fortunesOf`) over every edge
+  `candidate` in the database and not yet decided in `edges.json` (or
+  `figures.json`, `listFigureCandidates`, a figure leading up to its
+  entity's fortunes), each with the fortunes it leads up to: the linked walk (`fortunesOf`) over every edge
   not rejected, so a candidate counts towards the fortune it would link a
   possession to. `--fortune <ref>` keeps one fortune's batch, in the review
   as in `--json`, which prints them (`candidatesReport`, its shape in
@@ -278,7 +301,10 @@ server runs, and calls the API (`js/api.js`).
   description, image and credit, a fortune's facts, its fortunes, its
   links; an edge's fact, since when, each value with the numbers of its
   sources (`citeView`, `js/dom.js`), the sources and their dates
-  (`sourcesView`); a link between fortunes, the nodes that carry it, worked
+  (`sourcesView`), the price paid when a source states it; a
+  node's figures under « En chiffres », each measure's latest with its
+  period and sources, the earlier periods folded below it; a link between
+  fortunes, the nodes that carry it, worked
   out from the graph already loaded. Escape closes it.
 - **Look**: `css/site.css`, every colour, size and duration a custom
   property of `:root`, defined for the light theme and again for the dark

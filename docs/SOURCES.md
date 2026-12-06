@@ -6,8 +6,10 @@ sources as it takes, each saying what it establishes: the fact, the
 control, the share, the dates (the format is in
 [curation/README.md](../curation/README.md#sources)). It holds for a person
 running `npm run review` and for Claude following the `populate` skill
-alike. Settled on 2026-12-02; the sites' access and owners below were given
-from memory and are **to be checked** before relying on them.
+alike. A figure and the price paid for a holding follow the same rules,
+with their own (§ The sources of a figure and of a price). Settled on
+2026-12-02; the sites' access and owners below were given from memory and
+are **to be checked** before relying on them.
 
 ## Rules
 
@@ -149,6 +151,34 @@ from memory and are **to be checked** before relying on them.
     « funds » waits for the design of notable links (P15a). Decided by the
     user on 2026-12-06.
 
+## The sources of a figure and of a price
+
+A figure (`curation/figures.json`: revenue, net income, staff, market
+capitalisation, equity, share capital, audience share, circulation) and
+the price paid for a holding (`price_amount` on an `owns` edge) follow the
+rules above, with these. Settled on 2026-12-06 with the design of P14
+(`management/README.md`).
+
+11. **The page states the amount for its period.** A revenue is read in the
+    accounts of the year it stands for (the annual report, the universal
+    registration document, the accounts filed at the registry), a staff
+    count as the company gives it for a date, a circulation from the ACPM,
+    an audience share from Médiamétrie as a page publishes it. The amount
+    is written as the page gives it, in its currency (never converted) and
+    for the period it names: a page giving 2023's revenue does not confirm
+    a candidate for 2024.
+12. **The page Wikidata cites is a lead.** The crawl keeps the URL a
+    Wikidata statement cites (`reference_url`): it is read like any page,
+    and cited when it states the amount; Wikidata's own amount is never
+    written by default, since it may be rounded or from another scope.
+13. **The group's consolidated figures, unless the page says otherwise.**
+    A group's revenue is its consolidated revenue, as its accounts state
+    it; a figure of one subsidiary goes on the subsidiary.
+14. **A price is what the page says was paid**, for what it says was
+    bought: the amount, its currency, and the date in `start_on` when the
+    same page or another states it. An estimate (« environ », « selon nos
+    informations ») is reported, never entered as the price.
+
 ## The sources
 
 Role: _primary_ (the holder's or the State's own record), _press_, _map_,
@@ -160,6 +190,8 @@ _ranking_ (amounts only), _lead_ (to follow to a citable page), _none_.
 | Groups' annual reports                               | primary | free       | organisation chart, declared shareholding           | investor sites                                                                          |
 | Senate inquiry on media concentration (2022)         | primary | free       | media                                               | owners' hearings included                                                               |
 | Arcom                                                | primary | free       | licensed channels and radios                        |                                                                                         |
+| ACPM                                                 | primary | free       | figures: the press's circulation                    | acpm.fr                                                                                 |
+| Médiamétrie                                          | primary | partial    | figures: audience shares of channels and radios     | its own releases; the press carrying them cites them                                    |
 | BODACC                                               | primary | free       | sales, mergers, changes of control                  | bodacc.fr; the exact date of an operation; needs JavaScript                             |
 | National business register (INPI, data.inpi.fr)      | primary | free       | articles, filed accounts, officers                  | shareholding not always there; beneficial owners no longer public; needs JavaScript     |
 | Annuaire des entreprises (data.gouv)                 | primary | free       | officers: `board_of` edges                          | not the shareholding                                                                    |

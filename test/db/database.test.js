@@ -49,6 +49,7 @@ test("a new file is brought to the current schema", () => {
     "crawl_checkpoint",
     "edge",
     "entity",
+    "figure",
     "fortune",
     "fortune_estimate",
     "image",
@@ -267,6 +268,61 @@ test("a database of the one-source schema keeps its rows, its sources moved", ()
   assert.equal(
     db.prepare("SELECT amount_eur FROM fortune_estimate").get().amount_eur,
     1000000000,
+  );
+  assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
+  db.close();
+});
+
+test("a database of schema 4 keeps its sources, and its edges gain a price", () => {
+  const db = new DatabaseSync(":memory:");
+  migrate(db, MIGRATIONS.slice(0, 4));
+  db.exec(`
+    INSERT INTO entity (id, qid, kind, label) VALUES
+      (1, 'Q1', 'person', 'Personne'), (2, 'Q2', 'media', 'Journal');
+    INSERT INTO edge (id, from_id, to_id, kind, controls, status, origin)
+      VALUES (7, 1, 2, 'owns', 1, 'confirmed', 'curation');
+    INSERT INTO source (id, edge_id, position, url, title, checked_on, establishes)
+      VALUES (3, 7, 1, 'https://example.org/a', 'Le Journal', '2026-12-01', '["fact"]');
+  `);
+  migrate(db);
+
+  assert.deepEqual(
+    { ...db.prepare("SELECT * FROM source").get() },
+    {
+      id: 3,
+      edge_id: 7,
+      fortune_id: null,
+      estimate_id: null,
+      figure_id: null,
+      position: 1,
+      url: "https://example.org/a",
+      title: "Le Journal",
+      published_on: null,
+      checked_on: "2026-12-01",
+      establishes: '["fact"]',
+    },
+  );
+  assert.deepEqual(
+    { ...db.prepare("SELECT price_amount, price_currency FROM edge").get() },
+    { price_amount: null, price_currency: null },
+  );
+  db.exec(`INSERT INTO figure (id, entity_id, measure, period, amount, currency, origin)
+           VALUES (1, 2, 'revenue', '2024', 300000000, 'EUR', 'wikidata')`);
+  db.exec(`INSERT INTO source (figure_id, position, url, checked_on, establishes)
+           VALUES (1, 1, 'https://example.org/rapport', '2026-12-06', '["fact"]')`);
+  assert.throws(
+    () =>
+      db.exec(`INSERT INTO source (edge_id, figure_id, position, url, checked_on, establishes)
+               VALUES (7, 1, 2, 'https://example.org/b', '2026-12-06', '["fact"]')`),
+    /CHECK/,
+    "a source is the source of one fact",
+  );
+  assert.throws(
+    () =>
+      db.exec(`INSERT INTO figure (entity_id, measure, period, amount, origin, status)
+               VALUES (2, 'revenue', '2023', 1, 'wikidata', 'rejected')`),
+    /CHECK/,
+    "a rejection is dated",
   );
   assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
   db.close();
