@@ -17248,5 +17248,75 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q3288164",
+    "to": "Q126894642",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://ojim.fr/wp-content/uploads/2025/02/FIMALAC-OJIM-02-2025.pdf",
+        "title": "OJIM, infographie « Fimalac » (février 2025)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3288164",
+    "to": "Q101229425",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://ojim.fr/wp-content/uploads/2025/02/FIMALAC-OJIM-02-2025.pdf",
+        "title": "OJIM, infographie « Fimalac » (février 2025)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.ojim.fr/portraits/marc-ladreit-de-lacharriere/",
+        "title": "OJIM, portrait de Marc Ladreit de Lacharrière",
+        "published_on": "2026-07-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q101229425",
+    "to": "Q126894642",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://ojim.fr/wp-content/uploads/2025/02/FIMALAC-OJIM-02-2025.pdf",
+        "title": "OJIM, infographie « Fimalac » (février 2025)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3288164",
+    "to": "Q3564338",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://ojim.fr/wp-content/uploads/2025/02/FIMALAC-OJIM-02-2025.pdf",
+        "title": "OJIM, infographie « Fimalac » (février 2025)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.ojim.fr/portraits/marc-ladreit-de-lacharriere/",
+        "title": "OJIM, portrait de Marc Ladreit de Lacharrière",
+        "published_on": "2026-07-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
