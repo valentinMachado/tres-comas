@@ -16049,5 +16049,217 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q110574279",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q141864393",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q55597183",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q98669451",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/app/uploads/sites/3/2026/03/m6-document-d-enregistrement-universel-2025-def.pdf",
+        "title": "DEU 2025 de M6",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q135434861",
+    "to": "Q108795952",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q112735156",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q3113644",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q116304278",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q68678969",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q116304279",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q16530593",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q108795952",
+    "to": "Q115688041",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/bfm-locales-cma-media-renonce-a-la-vente-et-ferme-deux-chaines/",
+        "title": "The Media Leader",
+        "published_on": "2026-09-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q133262866",
+    "to": "Q133262748",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2025/225C1736/20A33085C2E0B203BC2A14CDA3B12A0B27CC65E147DCB922E681BE5A652E4D79.pdf",
+        "title": "Avis AMF 225C1736",
+        "published_on": "2025-10-10",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2025/225C2012/D6D3131E607F42ED988B819AEEE5088E9A85AEC16B0638BF6BDB1533BC03E531.pdf",
+        "title": "Avis AMF 225C2012",
+        "published_on": "2025-11-28",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
