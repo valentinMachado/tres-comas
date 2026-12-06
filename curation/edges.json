@@ -19499,5 +19499,67 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q3438372",
+    "to": "Q129561189",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/350-millions-de-dollars-le-milliardaire-rodolphe-saade-patron-du-groupe-rmc-bfm-poursuit-son-ascension-en-signant-un-contrat-historique_a547534/1",
+        "title": "Purepeople",
+        "published_on": "2026-02-19",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3438372",
+    "to": "Q126720250",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/350-millions-de-dollars-le-milliardaire-rodolphe-saade-patron-du-groupe-rmc-bfm-poursuit-son-ascension-en-signant-un-contrat-historique_a547534/1",
+        "title": "Purepeople",
+        "published_on": "2026-02-19",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3438372",
+    "to": "Q126720293",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/350-millions-de-dollars-le-milliardaire-rodolphe-saade-patron-du-groupe-rmc-bfm-poursuit-son-ascension-en-signant-un-contrat-historique_a547534/1",
+        "title": "Purepeople",
+        "published_on": "2026-02-19",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q445651",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2016",
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/news-medias/cma-cgm-announces-close-of-voluntary-general-offer-for-nol-and-intends-to-commence-compulsory-acquisition-process",
+        "title": "Communiqué de CMA CGM",
+        "published_on": "2016-07-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   }
 ]
