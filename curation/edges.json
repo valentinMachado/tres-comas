@@ -5726,17 +5726,8 @@
     "from": "Q17462014",
     "to": "Q31165",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "sources": [
-      {
-        "url": "https://www.cbnews.fr/medias/famille-arnault-s-invite-capital-webedia",
-        "title": "CB News",
-        "published_on": "2024-06-19",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   },
   {
     "from": "Q17462014",
@@ -17238,6 +17229,21 @@
       {
         "url": "https://br.webedia-group.com/webedia-networks",
         "title": "Webedia Brasil, Webedia Networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q97578245",
+    "to": "Q31165",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.webedia-group.com/webedia-networks/",
+        "title": "Webedia, nos marques médias et communautés thématiques",
         "checked_on": "2026-12-06",
         "establishes": ["fact", "controls"]
       }
