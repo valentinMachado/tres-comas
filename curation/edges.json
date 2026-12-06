@@ -17797,5 +17797,22 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q105724647",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2023",
+    "sources": [
+      {
+        "url": "https://www.sothebys.com/en/articles/sothebys-to-move-into-marcel-breuers-brutalist-building",
+        "title": "Sotheby’s, « Sotheby’s Acquires Marcel Breuer’s Modernist Museum »",
+        "published_on": "2023-06-01",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   }
 ]
