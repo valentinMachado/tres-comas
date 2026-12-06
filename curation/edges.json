@@ -15630,12 +15630,18 @@
     "kind": "owns",
     "status": "confirmed",
     "controls": true,
-    "share_pct": 100,
+    "share_pct": 51,
     "sources": [
       {
         "url": "https://www.canalplusgroup.com/uploads/Canal_Annual_Report_2025_a6dcc129e8.pdf",
         "title": "Rapport annuel 2025 de Canal+",
         "published_on": "2026-03-17",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
         "checked_on": "2026-12-06",
         "establishes": ["fact", "controls", "share_pct"]
       }
@@ -15671,8 +15677,15 @@
         "published_on": "2026-03-17",
         "checked_on": "2026-12-06",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "start_on"]
       }
-    ]
+    ],
+    "start_on": "2023"
   },
   {
     "from": "Q17009345",
@@ -15812,6 +15825,189 @@
   {
     "from": "Q123631903",
     "to": "Q126957292",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q2832372",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2832372",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q3035625",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3035625",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q3200200",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3200200",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q1032458",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q1032458",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q2935863",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q2935863",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q1032455",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q1032455",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q3314997",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3314997",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4845890",
+    "to": "Q3517345",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pl.canalplus.com/resources/external/CanalPlusPolska_Obowiazek_informacyjny_art14a_art47c_URTV_092026%20.pdf",
+        "title": "CANAL+ Polska, informations légales (art. 14a et 47c de la loi polonaise sur la radio et la télévision)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2663746",
+    "to": "Q3517345",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2935852",
+    "to": "Q4845890",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
