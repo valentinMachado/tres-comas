@@ -18176,5 +18176,288 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q218115",
+    "to": "Q60171052",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2011",
+    "sources": [
+      {
+        "url": "https://www.chanel.com/fr/developpement-durable/promouvoir-lautonomie-des-femmes/",
+        "title": "Chanel",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q218115",
+    "to": "Q20651411",
+    "kind": "owns",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA75010015",
+        "title": "Base Mérimée (ministère de la Culture)",
+        "published_on": "2026-10-19",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q218115",
+    "to": "Q125562731",
+    "kind": "owns",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.chanel.com/fr/mentions-legales/",
+        "title": "Chanel, mentions légales",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q557074",
+    "to": "Q134786702",
+    "kind": "sibling_of",
+    "sources": [
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/arthur-heilbronn-wertheimer-proprietaires-chanel",
+        "title": "Journal du Luxe",
+        "published_on": "2025-09-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q732167",
+    "to": "Q134786702",
+    "kind": "sibling_of",
+    "sources": [
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/arthur-heilbronn-wertheimer-proprietaires-chanel",
+        "title": "Journal du Luxe",
+        "published_on": "2025-09-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.swissinfo.ch/eng/chanel-owner-shakes-up-nyc-power-base-for-$86-billion-empire/92190286",
+        "title": "Swissinfo (Bloomberg)",
+        "published_on": "2026-10-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q557074",
+    "to": "Q732167",
+    "kind": "sibling_of",
+    "sources": [
+      {
+        "url": "https://www.swissinfo.ch/eng/chanel-owner-shakes-up-nyc-power-base-for-$86-billion-empire/92190286",
+        "title": "Swissinfo (Bloomberg)",
+        "published_on": "2026-10-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q557074",
+    "to": "Q134789439",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/arthur-heilbronn-wertheimer-proprietaires-chanel",
+        "title": "Journal du Luxe",
+        "published_on": "2025-09-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q732167",
+    "to": "Q134789705",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://www.swissinfo.ch/eng/chanel-owner-shakes-up-nyc-power-base-for-$86-billion-empire/92190286",
+        "title": "Swissinfo (Bloomberg)",
+        "published_on": "2026-10-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/arthur-heilbronn-wertheimer-proprietaires-chanel",
+        "title": "Journal du Luxe",
+        "published_on": "2025-09-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q732167",
+    "to": "Q134789615",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://www.swissinfo.ch/eng/chanel-owner-shakes-up-nyc-power-base-for-$86-billion-empire/92190286",
+        "title": "Swissinfo (Bloomberg)",
+        "published_on": "2026-10-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q134789615",
+    "to": "Q134789705",
+    "kind": "sibling_of",
+    "sources": [
+      {
+        "url": "https://www.swissinfo.ch/eng/chanel-owner-shakes-up-nyc-power-base-for-$86-billion-empire/92190286",
+        "title": "Swissinfo (Bloomberg)",
+        "published_on": "2026-10-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q6120939",
+    "to": "Q557074",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q6120939",
+    "to": "Q732167",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q22692033",
+    "to": "Q557074",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/arthur-heilbronn-wertheimer-proprietaires-chanel",
+        "title": "Journal du Luxe",
+        "published_on": "2025-09-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q22692033",
+    "to": "Q732167",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/arthur-heilbronn-wertheimer-proprietaires-chanel",
+        "title": "Journal du Luxe",
+        "published_on": "2025-09-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "status": "confirmed",
+    "from": "Q22692033",
+    "to": "Q134786702",
+    "kind": "parent_of",
+    "sources": [
+      {
+        "url": "https://fortune.com/2019/08/14/chanels-owners-as-discreet-as-little-black-dress-coco-chanel-karl-lagerfeld/",
+        "title": "Fortune (Bloomberg)",
+        "published_on": "2019-08-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.journalduluxe.fr/fr/business/arthur-heilbronn-wertheimer-proprietaires-chanel",
+        "title": "Journal du Luxe",
+        "published_on": "2025-09-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
