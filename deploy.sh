@@ -225,10 +225,12 @@ fi
 # answer tells whether the data and the code agree.
 log "Check"
 sleep 2
-if curl -fsS "http://127.0.0.1:$PORT/api/pool-size" >/dev/null 2>&1; then
-  ok "the quiz answers on port $PORT."
+# /api/map also lays the map out, which takes seconds once per database:
+# asked here, no visitor waits for it.
+if curl -fsS --max-time 60 "http://127.0.0.1:$PORT/api/map" >/dev/null 2>&1; then
+  ok "the map answers on port $PORT."
 else
-  warn "no answer from /api/pool-size: pm2 logs $APP_NAME"
+  warn "no answer from /api/map: pm2 logs $APP_NAME"
   DB_INSTALL_FAILED=1
 fi
 

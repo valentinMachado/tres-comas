@@ -1,0 +1,568 @@
+/*
+ * The map's look (docs/DESIGN.md): readable and plain, ink on paper, light
+ * by default and dark when the system asks. Every colour, size and duration
+ * is a custom property defined here for both themes; no component names a
+ * literal one. The swatches are the palette checked by the `dataviz`
+ * skill's validator against --paper in each theme (src/shared/map.js,
+ * SWATCHES); four light ones sit under 3:1, hence the ring around every
+ * disc and the category written in the panel and the legend.
+ */
+
+:root {
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --ink-soft: #5f5f66;
+  --hairline: rgb(0 0 0 / 0.12);
+  --ring: rgb(0 0 0 / 0.35);
+  --line: #8b8b93;
+  --accent: #b45309;
+  --veil: rgb(251 250 247 / 0.86);
+  --shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.12);
+  /* Logos are drawn for white, in both themes. */
+  --image-ground: #ffffff;
+
+  --swatch-fortune: var(--ink);
+  --swatch-media: #257de0;
+  --swatch-industry: #f47230;
+  --swatch-retail: #00b894;
+  --swatch-art: #f2a600;
+  --swatch-prestige: #ee7fac;
+  --swatch-food: #008a17;
+  --swatch-luxury: #6a4ce2;
+  --swatch-wine: #ec4647;
+  --swatch-other: #9a9aa2;
+  --swatch-waypoint: #c4c4ca;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --size-small: 0.8rem;
+  --size-body: 0.95rem;
+  --size-large: 1.25rem;
+  /* Labels on the map, in screen pixels whatever the zoom. */
+  --size-label: 11px;
+  --size-label-fortune: 13px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --radius: 0.6rem;
+  --radius-chip: 999px;
+  --topbar: 3.25rem;
+  --drawer: 24rem;
+  --sheet: 60dvh;
+  --image-height: 8rem;
+  --dim: 0.12;
+
+  --fast: 150ms;
+  --slow: 300ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18181b;
+    --surface: #232327;
+    --ink: #ececf1;
+    --ink-soft: #a1a1aa;
+    --hairline: rgb(255 255 255 / 0.12);
+    --ring: rgb(0 0 0 / 0.6);
+    --line: #7a7a84;
+    --accent: #f5b942;
+    --veil: rgb(24 24 27 / 0.86);
+    --shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.5);
+
+    --swatch-media: #338ced;
+    --swatch-industry: #e76624;
+    --swatch-retail: #00a888;
+    --swatch-art: #d28e05;
+    --swatch-prestige: #e24d8b;
+    --swatch-food: #0aac23;
+    --swatch-luxury: #9887ef;
+    --swatch-wine: #eb6263;
+    --swatch-other: #85858e;
+    --swatch-waypoint: #55555d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  font: var(--size-body) / 1.45 var(--font);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The bar on top */
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: var(--topbar);
+  padding: var(--space-2) var(--space-3);
+  background: var(--veil);
+  border-bottom: 1px solid var(--hairline);
+  backdrop-filter: blur(6px);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: var(--size-large);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.tagline {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.source-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+}
+
+.source-filter select {
+  max-width: 14rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+}
+
+.source-filter[hidden] {
+  display: none;
+}
+
+/* The map */
+
+.map-frame {
+  position: fixed;
+  inset: 0;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.map:active {
+  cursor: grabbing;
+}
+
+.notice {
+  max-width: 28rem;
+  margin: calc(var(--topbar) + var(--space-4)) auto 0;
+  padding: var(--space-3);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.node {
+  cursor: pointer;
+}
+
+.node circle {
+  fill: var(--swatch);
+  stroke: var(--ring);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.node-label {
+  fill: var(--ink);
+  font-size: calc(var(--size-label) / var(--k, 1));
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: calc(3px / var(--k, 1));
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.is-fortune .node-label {
+  font-size: calc(var(--size-label-fortune) / var(--k, 1));
+  font-weight: 600;
+}
+
+/* Until the semantic zoom (P13b), the minor labels wait for a close view. */
+.map.far .minor {
+  display: none;
+}
+
+.node.selected circle,
+.node:focus-visible circle {
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+
+.node:focus-visible,
+.edge:focus-visible {
+  outline: none;
+}
+
+.edge {
+  cursor: pointer;
+}
+
+.edge-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 10px;
+  vector-effect: non-scaling-stroke;
+}
+
+.stroke-minority {
+  stroke-dasharray: 6 4;
+}
+
+.stroke-family {
+  stroke-dasharray: 1.5 3;
+  stroke-linecap: round;
+}
+
+.stroke-board {
+  stroke-dasharray: 8 3 1.5 3;
+}
+
+.arrow {
+  fill: var(--line);
+}
+
+.edge-share {
+  fill: var(--ink-soft);
+  font-size: calc(var(--size-label) / var(--k, 1));
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: calc(3px / var(--k, 1));
+  pointer-events: none;
+}
+
+.edge.selected .edge-line,
+.edge:focus-visible .edge-line,
+.edge:hover .edge-line,
+.edge.touching .edge-line {
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.filtering .edge:not(.lit),
+.filtering .node:not(.lit),
+.filtering .edge-share:not(.lit) {
+  opacity: var(--dim);
+}
+
+.zoom {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.zoom button,
+.quiet {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* The legend, folded away at the bottom left */
+
+.legend {
+  position: fixed;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1;
+  max-width: min(20rem, calc(100vw - 6rem));
+  max-height: calc(100dvh - var(--topbar) - 2 * var(--space-3));
+  overflow: auto;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: var(--size-small);
+}
+
+.legend summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.legend ul {
+  margin: var(--space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend-disc,
+.legend-line {
+  flex: none;
+  width: 2rem;
+  height: 0.75rem;
+}
+
+.legend-disc circle {
+  fill: var(--swatch);
+  stroke: var(--ring);
+}
+
+.colophon {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-soft);
+}
+
+/* Each swatch, as SWATCHES names them. */
+.swatch-fortune {
+  --swatch: var(--swatch-fortune);
+}
+.swatch-media {
+  --swatch: var(--swatch-media);
+}
+.swatch-industry {
+  --swatch: var(--swatch-industry);
+}
+.swatch-retail {
+  --swatch: var(--swatch-retail);
+}
+.swatch-art {
+  --swatch: var(--swatch-art);
+}
+.swatch-prestige {
+  --swatch: var(--swatch-prestige);
+}
+.swatch-food {
+  --swatch: var(--swatch-food);
+}
+.swatch-luxury {
+  --swatch: var(--swatch-luxury);
+}
+.swatch-wine {
+  --swatch: var(--swatch-wine);
+}
+.swatch-other {
+  --swatch: var(--swatch-other);
+}
+.swatch-waypoint {
+  --swatch: var(--swatch-waypoint);
+}
+
+/* The panel: a drawer on the right on a computer, a sheet on a phone */
+
+.panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 3;
+  max-height: var(--sheet);
+  overflow: auto;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border-top: 1px solid var(--hairline);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: rise var(--slow) ease-out;
+}
+
+@media (min-width: 48rem) {
+  .panel {
+    inset: var(--topbar) 0 0 auto;
+    width: var(--drawer);
+    max-height: none;
+    border-top: 0;
+    border-left: 1px solid var(--hairline);
+    border-radius: 0;
+    animation-name: slide;
+  }
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel-close {
+  float: right;
+  margin: 0 0 var(--space-2) var(--space-2);
+}
+
+.panel h2 {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--size-large);
+  line-height: 1.25;
+}
+
+.panel h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panel p {
+  margin: 0 0 var(--space-2);
+}
+
+.panel figure {
+  margin: 0 0 var(--space-2);
+}
+
+.panel img {
+  display: block;
+  max-width: 100%;
+  max-height: var(--image-height);
+  border-radius: calc(var(--radius) / 2);
+  background: var(--image-ground);
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+}
+
+.category::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+  background: var(--swatch, transparent);
+}
+
+.kind,
+.description,
+.note,
+.source,
+.credit {
+  color: var(--ink-soft);
+}
+
+.source,
+.credit,
+.note {
+  font-size: var(--size-small);
+}
+
+.cite {
+  font-size: 0.7em;
+}
+
+.badge {
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-chip);
+  font-size: var(--size-small);
+  font-style: normal;
+}
+
+.links {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A fade replaces the motion, never a state (docs/DESIGN.md). */
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: fade var(--slow);
+  }
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: reduce) {
+  .panel {
+    animation-name: fade;
+  }
+}

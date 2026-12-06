@@ -6,43 +6,49 @@ gets its entry here; one a person has checked leaves it.
 
 ## Page
 
-Of the page (`public/`), only « Les coulisses » has been looked at in a
-browser, on a desktop, over the real database (2026-12-06). The tests check
-that the rest is served and that every module it imports is, nothing it
-draws. In particular:
+The map of P13a (`js/map.js`, `js/panel.js`, `css/site.css`) was opened
+once by the user in a desktop browser on the real database (2026-12-06):
+it draws, « not too bad, still illegible », which the semantic zoom (P13b)
+is for; the legend was empty (an array handed to `show` whole), fixed but
+not seen since. The tests check that the page, its style and every module
+it imports are served, and the server's map and layout, nothing it draws.
+Its layout was measured on a copy of the real database (906 nodes, 952
+edges, no two discs overlapping, the median edge 77 units long for a rest
+length of 45 to 90, about 3.5 s to lay out). Not looked at closely:
 
-- The rules screen: the chips, the legends changing with the way the question
-  goes, the count of `/api/pool-size` as the rules change, the start button
-  disabled at zero, the rules remembered from one visit to the next.
-- The board: the tiles in two rows, one column on a phone; the clock's bar,
-  its red last seconds, and the keys A–D and 1–4; the suspense beat, the
-  right and wrong colours; the score's bump and the streak.
-- The reveal: the host's lines read in context, the chain of ownership and
-  its links, the Commons credit under an image, the scroll to the next
-  button.
-- The end screen, « Rejouer » drawing questions not yet seen, and
-  « Quitter » mid-question.
-- The sounds (Web Audio), and the switch that turns them off.
-- `prefers-reduced-motion`: fades instead of motion.
-- « Les coulisses » (`js/backstage.js`), seen on a desktop: the first
-  frame, unfolding, the layout, labels, arrows, colours and legend, the
-  panel and its sources, the source filter, pan and zoom. Not seen: pinch
-  on a real phone (`touch-action: none`), keyboard focus on SVG nodes and
-  edges, the « voir dans les coulisses » link of the end screen and the way
-  back to it, `prefers-reduced-motion` (the layout jumps to rest).
-- Several sources per fact on the answer screen (`sourcesView`,
-  `citeView` in `js/dom.js`): the « [1][2] » after a value and the list
-  « Sources : [1] … ; [2] … » wrapping on a phone; only the panel of
-  « Les coulisses » has been seen.
+- The first frame: the whole map framed under the bar on top, how the 33
+  constellations sit, whether the layout reads (`LAYOUT`, `STROKES`'
+  lengths), and how long the 225 KB of `/api/map` and ~5,000 SVG elements
+  take to draw, on a computer and on a phone.
+- The light and dark themes (`prefers-color-scheme`): the swatches against
+  the paper, the ring around light discs, the labels' halo, the accent of
+  what is selected.
+- Labels and shares at a constant size on screen (`--k` in a `calc()` of an
+  SVG `font-size`), the minor ones hidden below `CLOSE`; the arrows, whose
+  size follows the zoom (a marker ignores `non-scaling-stroke`).
+- The Bézier curves, two edges between the same pair bending apart, the
+  dash patterns of each stroke, the share on every `owns` edge that has one.
+- The panel: a drawer on the right on a computer, a sheet from the bottom on
+  a phone, its slide (a fade under `prefers-reduced-motion`), its content
+  for a fortune, a possession and an edge, Escape and the close button, the
+  images and their credits.
+- The legend folding away; the source filter lighting and dimming.
+- Pan and zoom with the mouse, the wheel, a finger, a pinch on a real phone
+  (`touch-action: none`), the three buttons; keyboard focus on SVG nodes
+  and edges (906 + 952 tab stops).
+- The quiz is no longer reachable from the page, so none of it can be seen
+  until it returns: the rules screen, the board, the reveal, the end
+  screen, the sounds, its `prefers-reduced-motion`, its several sources per
+  fact (`sourcesView`, `citeView`).
 - `npm run demo` was only queried with curl: its data has no image files, so
-  no image is ever drawn, and its few possessions make short games.
+  no image is ever drawn.
 
 ## Quiz API
 
 - Called by the page, but no browser has yet run a game against it.
 - The quiz's linked walk runs once per entity on every request: fast on
-  test data, unmeasured on a real crawl. (The constellation's, on the real
-  database of 2026-12-06: 0.13 s for the fortunes, 85–145 ms per fortune.)
+  test data, unmeasured on a real crawl. (The map's, on the real database
+  of 2026-12-06: about 0.15 s, the layout taking the rest of its 3.5 s.)
 - The quiz has never run on a database a real crawl filled: drawn from test
   data only.
   How many possessions are askable once `OWNS_DEPTH` reaches deep groups, how
@@ -72,9 +78,9 @@ scripted curator have exercised.
   request and its `extmetadata` (licence, author), title normalisation and
   redirects, the thumbnail URLs and their extensions (an SVG rendered to
   PNG), Commons' rate limits on thumbnails, are checked against fakes only.
-- Thumbnails and their credits have been seen in the panel of « Les
-  coulisses » only; no licence or author text has been compared with its
-  Commons page.
+- Thumbnails and their credits have been seen in the panel of the earlier
+  mindmap only (« Les coulisses », replaced in P13a); no licence or author
+  text has been compared with its Commons page.
 
 ## Deployment
 

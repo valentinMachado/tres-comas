@@ -38,11 +38,11 @@ ownership chain, richer-than, the date of a purchase) are in
   handler without listening, so the tests drive it on a free port.
   `index.js` only boots: it opens the database read-only when the file
   exists. It serves `public/`, `src/shared/` under `/shared/` (for the page
-  to import), `GET /api/health`, the quiz's API, the constellation's, and the
+  to import), `GET /api/health`, the quiz's API, the map's, and the
   thumbnails under `/images/<image.file>`: only a file an `image` row names
   and gives a licence (`SERVABLE_IMAGE_SQL`), read from the disk and cached
   for good (a new upload gets a new name). Without a database, no image is
-  served and the quiz answers 503.
+  served and the API answers 503.
 - **Quiz** (`src/server/quiz.js`, contract in [API.md](API.md)): draws a
   game's questions under the player's filters (which way the question goes,
   the clue, categories, fortunes), counts what the filters allow, and gives
@@ -54,13 +54,21 @@ ownership chain, richer-than, the date of a purchase) are in
   description has its owners' names masked (`redact`, `src/shared/text.js`),
   and a name that would itself be masked (« Groupe Arnault », a relative
   bearing the family's name) is never shown in a question, either way.
-- **Constellation** (`src/server/constellation.js`, same contract): the
-  fortunes, and each fortune's constellation, everything the linked walk
-  (`fortunesOf` with `linked`) leads up to it from over the showable,
-  current edges, minority shares and board seats included. The quiz and the
-  constellation read the rows through one module, `src/server/graph.js`
-  (the entities, fortunes, current edges, servable images, and the image a
-  node shows).
+- **Map** (`src/server/map.js`, same contract): the whole graph, every
+  fortune's constellation together (everything the linked walk,
+  `fortunesOf` with `linked`, leads up to it from over the showable,
+  current edges, minority shares and board seats included), each node with
+  its place, and the detail of a node or an edge. The places are worked out
+  by the server, never the page: `layoutMap` (`src/shared/map.js`) lays the
+  fortunes out first, each as wide as its constellation, then every other
+  node around them, the fortunes fixed, with the force simulation of
+  `src/shared/forces.js` (repulsion, links, no overlap) and a fixed seed
+  (`seededRandom`), so every visitor sees the same map. The graph and its
+  layout (about 3.5 s on the real database, the repulsion being O(n²)) are
+  kept until the database changes (`PRAGMA data_version`). The quiz and
+  the map read the rows through one module, `src/server/graph.js` (the
+  entities, fortunes, current edges, servable images, and the image a node
+  shows).
 - **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
   network. See below.
 - **Curation** (`src/curation/`, `curation/`): what people decided, kept in
@@ -203,9 +211,37 @@ is named by its QID, or by a slug for one Wikidata lacks.
 
 ## Page
 
-`public/`, one page whose screens replace each other in `#stage`
-(`js/main.js`). It imports the shared tables and rules from `/shared/`, the
-same files the server runs, and calls the quiz's API (`js/api.js`).
+`public/`, served as it is (`index.html`, `css/site.css`, `js/main.js`). It
+imports the shared tables and rules from `/shared/`, the same files the
+server runs, and calls the API (`js/api.js`).
+
+- **The map** (`js/map.js`), full screen from the home page: an SVG drawn by
+  hand from `/api/map`, every node where the server put it. A disc's
+  colour is its swatch (`SWATCHES`, `swatchOf`: a fortune in ink, eight
+  categories with a hue of their own, the others sharing one, holdings and
+  groups small grey waypoints); a line is a quadratic Bézier curve
+  (`curveOf`, `bendsOf`: two lines between the same pair bend apart), styled
+  by what it means (`STROKES`: control, minority share, family, board
+  seat), with an arrow towards what is held and its share when one is
+  sourced. Labels and shares keep their size on screen whatever the zoom
+  (`--k`); below a zoom (`CLOSE`) only the fortunes are named, a stopgap
+  until the semantic zoom. The view pans and zooms with the mouse, the
+  wheel, one finger or two, and three buttons; the legend folds away. A
+  site chosen in the bar on top lights the edges one of whose sources is on
+  it, and dims the rest.
+- **The panel** (`js/panel.js`): a click on a node or an edge asks for its
+  detail (`/api/map/node`, `/api/map/edge`, once each) and shows it in a
+  drawer on the right, a sheet from the bottom on a phone: name, category,
+  description, image and credit, a fortune's facts, its fortunes, its
+  links; an edge's fact, since when, each value with the numbers of its
+  sources (`citeView`, `js/dom.js`), the sources and their dates
+  (`sourcesView`). Escape closes it.
+- **Look**: `css/site.css`, every colour, size and duration a custom
+  property of `:root`, defined for the light theme and again for the dark
+  one (docs/DESIGN.md).
+
+**The quiz, set aside.** No link leads to it while the map is built; its
+code stays, with its own look (`css/studio.css`), until its redesign:
 
 - **Rules** (`js/filters.js`): which way the question goes, the clue, the
   categories and the fortunes, from `/api/catalog`, with the count of
@@ -218,33 +254,14 @@ same files the server runs, and calls the quiz's API (`js/api.js`).
   right. The reveal shows the host's line (`src/shared/host.js`: lines by
   category and outcome, filled only with the answer's facts) and the answer:
   the chain of ownership from the fortune down, each value followed by the
-  numbers of its sources (`citeView`, `js/dom.js`) and each link by its
-  sources (`sourcesView`), the image with its licence, author and
-  Commons page. The score is worked out from the answers (`tally`), never
-  kept beside them. The refs asked are kept in `localStorage` and sent as
-  `exclude`.
-- **End** (`showEnd`): the score, the host's verdict, each answer again.
-- **End** links each answer to « Les coulisses », its fortune unfolded and
-  the possession marked; back from there, the end again.
-- **« Les coulisses »** (`js/backstage.js`): the mindmap, opened from the
-  rules screen or the end. An SVG drawn by hand: the fortunes from
-  `/api/constellation`, a click unfolding one (`/api/constellation/fortune`,
-  asked once) or folding it. What is on screen, how a line is drawn
-  (`STROKES`: control, minority share with its %, family, board seat), how
-  big a fortune is and which sites the visible edges cite are
-  `src/shared/constellation.js`; the layout is `src/shared/forces.js`, a
-  force simulation of its own (repulsion, links, gravity, no overlap),
-  ticked once per frame until it rests, run to rest at once under
-  `prefers-reduced-motion`. A click on a node or an edge opens the panel
-  (name, description, image and credit, a fortune's facts, its links; an
-  edge's fact, since when, each value with the numbers of its sources, the
-  sources and their dates), and a site chosen lights the edges one of
-  whose sources is on it. The view pans and zooms with the mouse,
-  the wheel, one finger or two, and three buttons.
+  numbers of its sources and each link by its sources, the image with its
+  licence, author and Commons page. The score is worked out from the
+  answers (`tally`), never kept beside them. The refs asked are kept in
+  `localStorage` and sent as `exclude`.
+- **End** (`showEnd`): the score, the host's verdict, each answer again,
+  each with a link that will lead to the map once the quiz returns.
 - **Sound** (`js/sound.js`): tones made with the Web Audio API, switchable
   off.
-- **Look**: `css/studio.css`, every colour, size and duration a custom
-  property of `:root` (docs/DESIGN.md).
 
 `npm run demo` serves the page over the tests' database (`quizDatabase`,
 made-up data) before a real crawl has filled `data/`.
@@ -276,7 +293,7 @@ npm run pack  → data/tres-comas-data.tar.gz        ──scp──▶  incomin
   `.sha256` and unpacked into `data.next/`, checked, then swapped for
   `data/` (the old one kept in `data.previous/`); the same archive is not
   installed twice (`--force-db` to). The server restarts as the only pm2
-  process, with a bounded V8 heap, and `/api/pool-size` is asked once. The
+  process, with a bounded V8 heap, and `/api/map` is asked once (which lays the map out before any visitor). The
   server opens the database read-only and refuses another schema version, so
   an archive built by older code shows as a failed check.
 - **nginx and TLS** are not touched by the script: `deploy/nginx.conf` is

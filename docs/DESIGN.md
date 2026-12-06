@@ -1,9 +1,10 @@
 # Design
 
 The look and the voice of the site: a map of what France's billionaires own,
-readable and plain. This is the direction the page is moving to (phases P13a
-to P13d); until they land, `public/` still shows the earlier TV quiz set,
-and the quiz keeps it while it is set aside.
+readable and plain. The page has its look, its full-screen map, its curves
+and its panel (P13a); the semantic zoom, the search, the node's URL, the
+filters and the images in the discs are still to come (P13b to P13d). The
+quiz, set aside, keeps the earlier TV quiz set.
 
 ## Readable and plain
 
@@ -12,9 +13,14 @@ and the quiz keeps it while it is set aside.
 - **Type**: the system's own fonts, nothing to download. The name « Tres
   Comas » is set in type, without a logo.
 - **Colour**: ink and paper, one accent for what is chosen or searched.
-  Fortunes are ink discs; each category of possession has one muted colour
-  (`--category-*`), checked for contrast in both themes; holdings and groups
-  are small grey waypoints.
+  Fortunes are ink discs; the eight most frequent categories of possession
+  have a hue each (`--swatch-*`, `SWATCHES` in `src/shared/map.js`), from a
+  palette checked for colour blindness and contrast against the paper of
+  both themes; a ninth hue would be told apart from none, so the other
+  categories, and a node with none yet, share a grey. Every disc has a thin
+  ring, since some hues are pale on the light paper, and the panel and the
+  legend always name the category. Holdings and groups are small grey
+  waypoints.
 - **The voice**: the satire is in the words (the tagline, empty states, the
   panel's lines, the host's lines of the quiz), never in the drawing and
   never in a fact (CONVENTIONS §2).

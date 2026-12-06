@@ -96,7 +96,7 @@ from memory and are **to be checked** before relying on them.
 
 10. **Control is who decides, not a threshold.** `controls: true` is what
     makes a holding the answer to a question (`src/shared/ownership.js`): a
-    holding without it is drawn in « Les coulisses » as a minority stake, and
+    holding without it is drawn on the map as a minority stake, and
     never asked about. It is set when the page read says the holder decides:
     the whole or a majority (« filiale de », « propriété de », « appartient
     à », « la totalité », its own brand), a declared control, or the first

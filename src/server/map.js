@@ -1,0 +1,248 @@
+import { isPossessionCategory } from "../shared/categories.js";
+import { layoutMap, radiiOf, sitesOf } from "../shared/map.js";
+import { fortunesOf } from "../shared/ownership.js";
+import { sourcedValue } from "../shared/sources.js";
+import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
+
+/**
+ * The map (docs/DESIGN.md; contract in docs/API.md): the whole graph the
+ * database shows of the fortunes, laid out once, and the detail of a node or
+ * an edge. Only the showable edges still current are sent, minority shares
+ * and board seats included: the quiz asks only about control, the map shows
+ * every confirmed link. A candidate edge never leaves.
+ *
+ * A fortune's constellation is everything the linked walk
+ * (`fortunesOf(…, { linked: true })`) leads up to it from: what it owns at
+ * any depth and any share, its members and relatives, the companies their
+ * board seats link it to. It is the walk the quiz uses, read the other way,
+ * so the two never disagree on what belongs to whom. The map is every
+ * constellation together, a node shared by two fortunes once.
+ *
+ * The graph and its layout are worked out again only when the database
+ * changed (SQLite's `data_version`, which moves when another connection
+ * commits): the layout costs about a second on the real graph, and every
+ * visitor gets the same places.
+ */
+
+/**
+ * A fortune's facts, in a node's detail.
+ *
+ * @typedef {object} MapFortune
+ * @property {string} label The answer as the ranking words it.
+ * @property {boolean} foreign
+ * @property {number} possessions How many things with a category of
+ *   possessions (`isPossessionCategory`) its constellation shows.
+ * @property {{ ranking: string, year: number, amount_eur: number | null,
+ *   amount_usd: number | null, rank: number | null,
+ *   sources: import("../shared/sources.js").Source[] } | null} estimate Its
+ *   latest estimate, when one was entered: of a year's rankings, one with an
+ *   amount in euros first, then one in dollars, so a ranking that gives only
+ *   a rank does not hide an amount another gives. A value no source
+ *   establishes is null.
+ * @property {import("../shared/sources.js").Source[]} sources Where its
+ *   inclusion comes from.
+ */
+
+/**
+ * A node's detail, for the panel.
+ *
+ * @typedef {object} NodeDetail
+ * @property {string} ref
+ * @property {string} label
+ * @property {string} kind
+ * @property {string | null} category
+ * @property {string | null} description In full: the map masks nothing.
+ * @property {import("./graph.js").Image | null} image
+ * @property {MapFortune | null} fortune
+ */
+
+/**
+ * An edge's detail, for the panel.
+ *
+ * @typedef {object} EdgeDetail
+ * @property {string} from
+ * @property {string} to
+ * @property {string} kind
+ * @property {number | null} share_pct
+ * @property {boolean} controls
+ * @property {string | null} start_on
+ * @property {import("../shared/sources.js").Source[]} sources
+ */
+
+/**
+ * The map over a database.
+ *
+ * @param {import("node:sqlite").DatabaseSync} db Opened read-only.
+ */
+export function createMap(db) {
+  const readGraph = createGraphReader(db);
+  const estimatesQuery = db.prepare(
+    `SELECT id, fortune_id, ranking, year, amount_eur, amount_usd, rank
+     FROM fortune_estimate
+     ORDER BY year DESC, amount_eur IS NULL, amount_usd IS NULL, ranking`,
+  );
+  const versionQuery = db.prepare("PRAGMA data_version");
+  /** @type {(ReturnType<typeof build> & { version: number }) | null} */
+  let cache = null;
+
+  /** The map as the database is now, built again only when it changed. */
+  function current() {
+    const { data_version: version } = versionQuery.get();
+    if (cache?.version !== version) cache = { version, ...build() };
+    return cache;
+  }
+
+  /** The graph, each node's fortunes, the estimates, and the laid-out map. */
+  function build() {
+    const graph = readGraph();
+    const edges = graph.edges.filter((edge) => edge.showable);
+    const refOf = (id) => graph.entities.get(id).ref;
+
+    /** @type {Map<number, number[]>} The fortunes each node belongs to. */
+    const homes = new Map([...graph.fortunes.keys()].map((f) => [f, [f]]));
+    for (const id of new Set(edges.flatMap((edge) => [edge.from, edge.to]))) {
+      if (graph.isFortune(id)) continue;
+      const reached = fortunesOf(id, edges, graph.isFortune, { linked: true });
+      if (reached.size > 0) homes.set(id, [...reached.keys()]);
+    }
+    const shown = edges.filter(
+      (edge) => homes.has(edge.from) && homes.has(edge.to),
+    );
+
+    /** @type {Map<number, number>} */
+    const possessions = new Map([...graph.fortunes.keys()].map((f) => [f, 0]));
+    for (const [id, fortunes] of homes) {
+      if (graph.isFortune(id)) continue;
+      if (!isPossessionCategory(graph.entities.get(id).category)) continue;
+      for (const f of fortunes) possessions.set(f, possessions.get(f) + 1);
+    }
+
+    /** @type {Map<number, MapFortune["estimate"]>} */
+    const estimates = new Map();
+    for (const { id, fortune_id, ...estimate } of estimatesQuery.all()) {
+      if (estimates.has(fortune_id)) continue;
+      const sources = graph.estimateSources.get(id) ?? [];
+      estimates.set(fortune_id, {
+        ranking: estimate.ranking,
+        year: estimate.year,
+        amount_eur: sourcedValue(sources, "amount_eur", estimate.amount_eur),
+        amount_usd: sourcedValue(sources, "amount_usd", estimate.amount_usd),
+        rank: sourcedValue(sources, "rank", estimate.rank),
+        sources,
+      });
+    }
+
+    const ids = [...homes.keys()];
+    const radii = radiiOf(
+      ids.map((id) => ({
+        category: graph.entities.get(id).category,
+        fortune: graph.isFortune(id)
+          ? {
+              amount_eur: estimates.get(id)?.amount_eur ?? null,
+              possessions: possessions.get(id),
+            }
+          : null,
+      })),
+    );
+    const mapEdges = shown.map((edge) => {
+      const { kind, share_pct, controls, sources } = sourcedEdge(edge);
+      return {
+        from: refOf(edge.from),
+        to: refOf(edge.to),
+        kind,
+        share_pct,
+        controls,
+        sites: sitesOf(sources),
+      };
+    });
+    const places = layoutMap(
+      ids.map((id, i) => ({
+        id: refOf(id),
+        r: radii[i],
+        fortune: graph.isFortune(id),
+        fortunes: homes.get(id).map(refOf),
+      })),
+      mapEdges,
+    );
+    const nodes = ids.map((id, i) => {
+      const entity = graph.entities.get(id);
+      return {
+        ref: entity.ref,
+        label: entity.label,
+        category: entity.category,
+        fortune: graph.isFortune(id),
+        fortunes: homes.get(id).map(refOf),
+        ...places.get(entity.ref),
+        r: Math.round(radii[i] * 10) / 10,
+      };
+    });
+    const idOf = new Map(ids.map((id) => [refOf(id), id]));
+    return {
+      graph,
+      shown,
+      possessions,
+      estimates,
+      idOf,
+      payload: { nodes, edges: mapEdges },
+    };
+  }
+
+  return {
+    /**
+     * The whole map: every node with its place and radius, fortunes first in
+     * the order of their labels, and every edge between them.
+     *
+     * @returns {{ nodes: import("../shared/map.js").MapNode[],
+     *   edges: import("../shared/map.js").MapEdge[] }}
+     */
+    graph() {
+      return current().payload;
+    },
+
+    /**
+     * A node's detail, or null when the map does not show it.
+     *
+     * @param {string} ref
+     * @returns {NodeDetail | null}
+     */
+    node(ref) {
+      const data = current();
+      const id = data.idOf.get(ref);
+      if (id === undefined) return null;
+      const entity = data.graph.entities.get(id);
+      const fortune = data.graph.fortunes.get(id);
+      return {
+        ref: entity.ref,
+        label: entity.label,
+        kind: entity.kind,
+        category: entity.category,
+        description: entity.description,
+        image: imageOf(data.graph, id),
+        fortune: fortune
+          ? {
+              label: fortune.label,
+              foreign: fortune.is_foreign === 1,
+              possessions: data.possessions.get(id),
+              estimate: data.estimates.get(id) ?? null,
+              sources: fortune.sources,
+            }
+          : null,
+      };
+    },
+
+    /**
+     * An edge's detail, or null when the map does not show it.
+     *
+     * @param {{ from: string, to: string, kind: string }} key
+     * @returns {EdgeDetail | null}
+     */
+    edge({ from, to, kind }) {
+      const data = current();
+      const ends = [data.idOf.get(from), data.idOf.get(to)];
+      const edge = data.shown.find(
+        (e) => e.from === ends[0] && e.to === ends[1] && e.kind === kind,
+      );
+      return edge ? { from, to, ...sourcedEdge(edge) } : null;
+    },
+  };
+}

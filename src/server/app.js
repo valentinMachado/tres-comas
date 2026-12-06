@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { SERVABLE_IMAGE_SQL } from "../db/showable.js";
 import { isPossessionCategory } from "../shared/categories.js";
 import { isClue, isGuess } from "../shared/questions.js";
-import { createConstellation } from "./constellation.js";
+import { createMap } from "./map.js";
 import { createQuiz } from "./quiz.js";
 
 /** Content types of the files `public/` serves, by extension. */
@@ -57,7 +57,7 @@ export function createApp({ publicDir, db = null, imagesDir, random }) {
   const root = path.resolve(publicDir);
   const api = db && {
     quiz: createQuiz(db, { random }),
-    constellation: createConstellation(db),
+    map: createMap(db),
   };
   const servable = db?.prepare(
     `SELECT file FROM image WHERE file = ? AND ${SERVABLE_IMAGE_SQL}`,
@@ -143,10 +143,10 @@ async function serveFile(req, res, file, headers = {}) {
 
 /**
  * The API's routes (docs/API.md), each answering a query with a status and
- * a JSON body, from the quiz or the constellation over the database.
+ * a JSON body, from the quiz or the map over the database.
  *
  * @type {Record<string, (api: { quiz: ReturnType<typeof createQuiz>,
- *   constellation: ReturnType<typeof createConstellation> },
+ *   map: ReturnType<typeof createMap> },
  *   params: URLSearchParams) => [number, unknown]>}
  */
 const API_ROUTES = {
@@ -184,12 +184,21 @@ const API_ROUTES = {
     } else return [400, { error: "bad-request", param: "possession" }];
     return answer ? [200, answer] : [404, { error: "not-found" }];
   },
-  "/api/constellation": ({ constellation }) => [200, constellation.overview()],
-  "/api/constellation/fortune": ({ constellation }, params) => {
+  "/api/map": ({ map }) => [200, map.graph()],
+  "/api/map/node": ({ map }, params) => {
     const ref = params.get("ref");
     if (!ref) return [400, { error: "bad-request", param: "ref" }];
-    const graph = constellation.fortune(ref);
-    return graph ? [200, graph] : [404, { error: "not-found" }];
+    const node = map.node(ref);
+    return node ? [200, node] : [404, { error: "not-found" }];
+  },
+  "/api/map/edge": ({ map }, params) => {
+    const key = {};
+    for (const param of ["from", "to", "kind"]) {
+      key[param] = params.get(param);
+      if (!key[param]) return [400, { error: "bad-request", param }];
+    }
+    const edge = map.edge(key);
+    return edge ? [200, edge] : [404, { error: "not-found" }];
   },
 };
 

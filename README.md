@@ -1,8 +1,8 @@
 # Tres Comas
 
-It trickles down, they say. This quiz traces the trickle back to its source:
-guess which French billionaire owns this newspaper, this brand, this football
-club or this château.
+It trickles down, they say. This site traces the trickle back to its source:
+a map of what France's billionaires own, newspapers, brands, football clubs
+and châteaux, link by link.
 
 The tone is satire; the facts are not. Every ownership shown carries its sources,
 each with the date it was last checked, and each value the source that
@@ -25,12 +25,12 @@ npm run pack     # data/ + images into one archive for the VM (docs/ARCHITECTURE
 
 ## Status
 
-The game with four choices (its rules screen, ten questions against the
-clock, each answer with its sourced chain of ownership), the server and its
-API, the database, and the crawl that fills it from Wikidata and the
-hand-kept files of [curation/](curation/README.md). « Les coulisses », the
-data as a mindmap: the fortunes as a constellation, each unfolding into what
-it holds, every link with its source. How the code is laid out:
+The home page is the map: every fortune and everything the database shows
+of them, laid out once by the server, every node and link a click away from
+its sources. The game with four choices is set aside until its redesign
+(its code stays). Behind them, the server and its API, the database, and
+the crawl that fills it from Wikidata and the hand-kept files of
+[curation/](curation/README.md). How the code is laid out:
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Deploy

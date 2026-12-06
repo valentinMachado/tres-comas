@@ -138,3 +138,23 @@ test("a new chain unrolls from the node it hangs from", () => {
   assert.ok(distance(layout, "root", "middle") <= 80);
   assert.ok(distance(layout, "middle", "leaf") <= 80);
 });
+
+test("a fixed node never moves, and the others still keep off it", () => {
+  const layout = createLayout({ random: seededRandom() });
+  layout.set(
+    [
+      { id: "anchor", r: 20, x: 50, y: -30, fixed: true },
+      { id: "p", r: 8, x: 52, y: -30 },
+      { id: "q", r: 8 },
+    ],
+    [
+      { source: "anchor", target: "p", length: 60 },
+      { source: "anchor", target: "q", length: 60 },
+    ],
+  );
+  layout.settle();
+  assert.deepEqual([layout.get("anchor").x, layout.get("anchor").y], [50, -30]);
+  for (const leaf of ["p", "q"]) {
+    assert.ok(distance(layout, "anchor", leaf) >= 28, leaf);
+  }
+});

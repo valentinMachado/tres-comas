@@ -1,7 +1,7 @@
 # The API
 
 The HTTP contract of `src/server/`, as the code has it: the quiz, and the
-constellation of « Les coulisses ». Every route is `GET`,
+map. Every route is `GET`,
 answers JSON, reads only the database (CLAUDE.md rule 5) and is never cached
 (`cache-control: no-store`). Without a database, each answers
 `503 { "error": "no-database" }`.
@@ -33,8 +33,8 @@ as false): a share Wikidata gave and nobody sourced never reaches a player.
 
 The draw follows `management/design-donnees.md` § « Tirer une question »; the
 code is `src/server/quiz.js`, the walk up the graph `src/shared/ownership.js`.
-The constellation follows § « Mode exploration »; its code is
-`src/server/constellation.js`. Both read the rows through
+The map follows `docs/DESIGN.md`; its code is `src/server/map.js`, its
+layout `layoutMap` in `src/shared/map.js`. Both read the rows through
 `src/server/graph.js`.
 
 ## References
@@ -214,76 +214,35 @@ the fortune, each link with its sources. Neither
 parameter answers 400; a possession that cannot be asked about (unknown,
 without a category of possessions, ambiguous) answers 404.
 
-## `GET /api/constellation`
+## `GET /api/map`
 
-The starting view of « Les coulisses »: every fortune, as a node, in the
-order of their labels.
+The whole map: every fortune and everything the database shows of them,
+each node with its place, and every edge between them.
 
 ```json
 {
   "nodes": [
     {
-      "ref": "Q1",
-      "label": "Personne Un",
-      "kind": "person",
+      "ref": "Q4",
+      "label": "Personne Quatre",
       "category": null,
-      "description": null,
-      "image": null,
-      "fortune": {
-        "label": "Personne Un et sa famille",
-        "foreign": false,
-        "possessions": 3,
-        "estimate": {
-          "ranking": "challenges",
-          "year": 2026,
-          "amount_eur": 100000000000,
-          "amount_usd": null,
-          "rank": 1,
-          "sources": [
-            {
-              "url": "https://example.org/2026",
-              "title": null,
-              "published_on": null,
-              "checked_on": "2026-07-01",
-              "establishes": ["fact", "amount_eur", "rank"]
-            }
-          ]
-        },
-        "sources": [
-          {
-            "url": "https://example.org/ranking",
-            "title": null,
-            "published_on": null,
-            "checked_on": "2026-11-01",
-            "establishes": ["fact"]
-          }
-        ]
-      }
+      "fortune": true,
+      "fortunes": ["Q4"],
+      "x": -52.6,
+      "y": 118.3,
+      "r": 31.2
+    },
+    {
+      "ref": "Q14",
+      "label": "Le Club",
+      "category": "sport",
+      "fortune": false,
+      "fortunes": ["Q4", "Q5"],
+      "x": -10.4,
+      "y": 160.9,
+      "r": 7
     }
-  ]
-}
-```
-
-- A **node** is an entity: `label` is its own name, `description` comes in
-  full (nothing is masked here), `image` is a card's (logo first, with its
-  credit). `fortune` is null unless the entity is one.
-- **`possessions`** counts the things with a category of possessions
-  (`isPossessionCategory`: neither a holding nor a group) in the fortune's
-  constellation (below), minority shares included.
-- **`estimate`** is the fortune's latest (`fortune_estimate`, the highest
-  year), with its sources; null when none was entered. Of a year's rankings,
-  one with an amount in euros comes first, then one in dollars
-  (`amount_usd`, as read, never converted), then one with a rank only.
-
-## `GET /api/constellation/fortune?ref=<ref>`
-
-A fortune's constellation: its nodes (the fortune first) and the edges
-between them.
-
-```json
-{
-  "fortune": "Q4",
-  "nodes": [{ "ref": "Q4", "label": "Personne Quatre", "fortune": {} }],
+  ],
   "edges": [
     {
       "from": "Q5",
@@ -291,30 +250,115 @@ between them.
       "kind": "owns",
       "share_pct": 49,
       "controls": false,
-      "start_on": null,
-      "sources": [
-        {
-          "url": "https://example.org/article",
-          "title": null,
-          "published_on": null,
-          "checked_on": "2026-12-01",
-          "establishes": ["fact", "share_pct"]
-        }
-      ]
+      "sites": ["example.org"]
     }
   ]
 }
 ```
 
-- **What belongs** to a fortune's constellation: everything the linked walk
-  (`fortunesOf` with `linked`) leads up to it from, over the showable edges
-  still current: what it owns at any depth and any share, its members and
-  relatives, the companies a member's board seat links it to. The quiz's
-  walk read the other way, so the two agree.
-- **Edges** are the showable, current ones touching it, minority shares and
-  board seats included; an edge from another fortune comes too (a minority
-  share it holds in one of these possessions), with that fortune among the
-  nodes, so the page links the two constellations. A candidate, rejected or
-  ended edge is never sent.
+- **What is on the map**: each fortune's constellation, everything the
+  linked walk (`fortunesOf` with `linked`) leads up to it from, over the
+  showable edges still current: what it owns at any depth and any share, its
+  members and relatives, the companies a member's board seat links it to.
+  The quiz's walk read the other way, so the two agree. A node in two
+  constellations is there once; `fortunes` names them (a fortune names
+  itself). The fortunes come first, in the order of their labels.
+- **Edges** are the showable, current ones between two nodes of the map,
+  minority shares and board seats included. A candidate, rejected or ended
+  edge is never sent. A value no source establishes is null (`controls`
+  false); `sites` are the sites of its sources (`sitesOf`), for the filter
+  by source. The sources themselves come with the edge's detail.
+- **`x`, `y`, `r`** are the layout's units: the server lays the map out with
+  `layoutMap` (a fixed seed), so every visitor gets the same places. `r` is
+  a fortune's by its estimate in euros when every fortune has one, else by
+  its count of possessions; a holding or a group is a small waypoint.
+- The map and its layout are worked out once and kept until the database
+  changes (SQLite's `data_version`): the first call after a change takes a
+  few seconds on the real database, the next ones none.
+
+## `GET /api/map/node?ref=<ref>`
+
+A node's detail, for the panel.
+
+```json
+{
+  "ref": "Q1",
+  "label": "Personne Un",
+  "kind": "person",
+  "category": null,
+  "description": null,
+  "image": null,
+  "fortune": {
+    "label": "Personne Un et sa famille",
+    "foreign": false,
+    "possessions": 3,
+    "estimate": {
+      "ranking": "challenges",
+      "year": 2026,
+      "amount_eur": 100000000000,
+      "amount_usd": null,
+      "rank": 1,
+      "sources": [
+        {
+          "url": "https://example.org/2026",
+          "title": null,
+          "published_on": null,
+          "checked_on": "2026-07-01",
+          "establishes": ["fact", "amount_eur", "rank"]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://example.org/ranking",
+        "title": null,
+        "published_on": null,
+        "checked_on": "2026-11-01",
+        "establishes": ["fact"]
+      }
+    ]
+  }
+}
+```
+
+- `description` comes in full (nothing is masked here), `image` is the
+  node's (logo first, with its credit). `fortune` is null unless the entity
+  is one.
+- **`possessions`** counts the things with a category of possessions
+  (`isPossessionCategory`: neither a holding nor a group) in the fortune's
+  constellation, minority shares included.
+- **`estimate`** is the fortune's latest (`fortune_estimate`, the highest
+  year), with its sources; null when none was entered. Of a year's rankings,
+  one with an amount in euros comes first, then one in dollars
+  (`amount_usd`, as read, never converted), then one with a rank only.
 - Without `ref`, `400 { "error": "bad-request", "param": "ref" }`; a
-  reference naming no fortune, `404 { "error": "not-found" }`.
+  reference the map does not show, `404 { "error": "not-found" }`.
+
+## `GET /api/map/edge?from=<ref>&to=<ref>&kind=<kind>`
+
+An edge's detail, for the panel: the edge of the map with these ends, in
+this direction, and this kind.
+
+```json
+{
+  "from": "Q5",
+  "to": "Q14",
+  "kind": "owns",
+  "share_pct": 49,
+  "controls": false,
+  "start_on": null,
+  "sources": [
+    {
+      "url": "https://example.org/article",
+      "title": null,
+      "published_on": null,
+      "checked_on": "2026-12-01",
+      "establishes": ["fact", "share_pct"]
+    }
+  ]
+}
+```
+
+- A missing parameter answers 400, `{ "error": "bad-request" }` with its
+  `param`, the first missing of `from`, `to`, `kind`; an edge the map does
+  not show, `404 { "error": "not-found" }`.

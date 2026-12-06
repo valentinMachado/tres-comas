@@ -1,0 +1,383 @@
+import { isCategory } from "./categories.js";
+import { EDGE_KINDS } from "./edge-kinds.js";
+import { createLayout, seededRandom } from "./forces.js";
+import { sourceSite } from "./format.js";
+
+/**
+ * The map (docs/DESIGN.md § The map), as both sides need it: how a line is
+ * drawn, how big a node is, where every node sits, the curve of an edge,
+ * and which sites the edges cite. The server lays the map out once per
+ * graph (`layoutMap`) and sends the positions; the page draws them. Pure, so
+ * it is tested without a browser.
+ */
+
+/**
+ * A node as `GET /api/map` sends it (docs/API.md).
+ *
+ * @typedef {object} MapNode
+ * @property {string} ref
+ * @property {string} label
+ * @property {string | null} category
+ * @property {boolean} fortune Whether it is a fortune.
+ * @property {string[]} fortunes The fortunes whose constellation holds it:
+ *   itself for a fortune.
+ * @property {number} x
+ * @property {number} y
+ * @property {number} r
+ */
+
+/**
+ * An edge as `GET /api/map` sends it.
+ *
+ * @typedef {object} MapEdge
+ * @property {string} from
+ * @property {string} to
+ * @property {string} kind
+ * @property {number | null} share_pct
+ * @property {boolean} controls
+ * @property {string[]} sites The sites its sources are on (`sitesOf`).
+ */
+
+/**
+ * How a line is drawn, by what the edge means, with the legend's words
+ * (French, read by players) and the length the layout gives it. The CSS
+ * names the style `stroke-<code>`.
+ *
+ * @type {Readonly<Record<string, Readonly<{ label: string, length: number }>>>}
+ */
+export const STROKES = Object.freeze({
+  control: Object.freeze({ label: "contrôle", length: 50 }),
+  minority: Object.freeze({ label: "participation minoritaire", length: 90 }),
+  family: Object.freeze({ label: "famille", length: 45 }),
+  board: Object.freeze({ label: "siège au conseil", length: 90 }),
+});
+
+/**
+ * The stroke of an edge, from its kind (`EDGE_KINDS`): a share that makes
+ * the thing the owner's is control, one that does not is a minority share,
+ * a kinship or a membership is family, and a seat that hands nothing over
+ * is a board seat.
+ *
+ * @param {{ kind: string, controls?: boolean }} edge
+ * @returns {keyof typeof STROKES}
+ */
+export function strokeOf(edge) {
+  const kind = EDGE_KINDS[edge.kind];
+  if (!kind || kind.belongs === "never") return "board";
+  if (kind.holder !== "from") return "family";
+  return kind.belongs === "controls" && !edge.controls ? "minority" : "control";
+}
+
+/**
+ * The key an edge is known by: its ends and kind, as the database keys it.
+ *
+ * @param {{ from: string, to: string, kind: string }} edge
+ * @returns {string}
+ */
+export function edgeKey(edge) {
+  return `${edge.from}|${edge.to}|${edge.kind}`;
+}
+
+/**
+ * The radii of nodes, in the layout's units: a holding or a group is a small
+ * waypoint, any other node a disc, a fortune a larger one by its measure.
+ */
+export const RADII = Object.freeze({
+  waypoint: 4,
+  node: 7,
+  fortuneMin: 16,
+  fortuneMax: 40,
+});
+
+/** The categories drawn as waypoints: links of a chain, not possessions. */
+const WAYPOINTS = new Set(["holding", "group"]);
+
+/**
+ * The swatches a node is painted with, in the legend's order, with its
+ * words. A swatch names the CSS custom property `--swatch-<code>`, defined
+ * for both themes. Eight categories have a hue of their own, the most
+ * frequent on the real map (2026-12-06), in the order of a palette checked
+ * for colour blindness and contrast (the `dataviz` skill's validator); a
+ * ninth hue would be told apart from none, so the other categories, and a
+ * node with none yet, share `other`.
+ *
+ * @type {Readonly<Record<string, Readonly<{ label: string }>>>}
+ */
+export const SWATCHES = Object.freeze({
+  fortune: Object.freeze({ label: "Fortune" }),
+  media: Object.freeze({ label: "Médias" }),
+  industry: Object.freeze({ label: "Industrie et services" }),
+  retail: Object.freeze({ label: "Distribution" }),
+  art: Object.freeze({ label: "Art et fondations" }),
+  prestige: Object.freeze({ label: "Immobilier et prestige" }),
+  food: Object.freeze({ label: "Agroalimentaire" }),
+  luxury: Object.freeze({ label: "Luxe et mode" }),
+  wine: Object.freeze({ label: "Vins et spiritueux" }),
+  other: Object.freeze({ label: "Autre, ou pas encore classé" }),
+  waypoint: Object.freeze({ label: "Holding ou groupe" }),
+});
+
+/**
+ * The swatch of a node (`SWATCHES`).
+ *
+ * @param {{ fortune: boolean, category: string | null }} node
+ * @returns {keyof typeof SWATCHES}
+ */
+export function swatchOf(node) {
+  if (node.fortune) return "fortune";
+  if (WAYPOINTS.has(node.category)) return "waypoint";
+  if (isCategory(node.category) && Object.hasOwn(SWATCHES, node.category)) {
+    return node.category;
+  }
+  return "other";
+}
+
+/**
+ * How big each node is drawn. A fortune grows with what it is worth when
+ * every fortune has an estimate in euros, and otherwise with how many
+ * possessions it has: a scale only some fortunes have would compare amounts
+ * with counts. Area, not radius, follows the measure.
+ *
+ * @param {ReadonlyArray<{ category: string | null,
+ *   fortune: { amount_eur: number | null, possessions: number } | null }>} nodes
+ * @returns {number[]} Each node's radius, in the order given.
+ */
+export function radiiOf(nodes) {
+  const fortunes = nodes.flatMap((node) =>
+    node.fortune ? [node.fortune] : [],
+  );
+  const byAmount = fortunes.every((fortune) => fortune.amount_eur > 0);
+  const measure = (fortune) =>
+    byAmount ? fortune.amount_eur : fortune.possessions;
+  const largest = Math.max(0, ...fortunes.map(measure));
+  const span = RADII.fortuneMax - RADII.fortuneMin;
+  return nodes.map((node) => {
+    if (!node.fortune) {
+      return WAYPOINTS.has(node.category) ? RADII.waypoint : RADII.node;
+    }
+    if (largest === 0) return RADII.fortuneMin;
+    return RADII.fortuneMin + span * Math.sqrt(measure(node.fortune) / largest);
+  });
+}
+
+/**
+ * The layout's settings.
+ *
+ * - `seed`: the seed of its randomness, so a graph always lands the same.
+ * - `spread`: how far a constellation reaches, per square root of its
+ *   nodes, which spaces the fortunes in the first step.
+ * - `charge`: how hard nodes repel in the second step, weaker than
+ *   `FORCES.charge` so that ~900 nodes keep their edges near their length.
+ * - `ticks`: the most ticks either step runs.
+ */
+export const LAYOUT = Object.freeze({
+  seed: 1,
+  spread: 22,
+  charge: 30,
+  ticks: 600,
+});
+
+/**
+ * Where every node of the map sits, in two steps (management/
+ * design-visualisation.md § La disposition). First the fortunes alone, each
+ * as wide as its constellation, two fortunes that share a node or an edge
+ * held together; then every node, the fortunes fixed where the first step
+ * left them, each other node starting among its fortunes and pulled by its
+ * edges. The same graph and seed give the same places.
+ *
+ * @param {ReadonlyArray<{ id: string, r: number, fortune: boolean,
+ *   fortunes: ReadonlyArray<string> }>} nodes
+ * @param {ReadonlyArray<{ from: string, to: string, kind: string,
+ *   controls?: boolean }>} edges Edges to an unknown node are ignored.
+ * @param {{ seed?: number }} [options]
+ * @returns {Map<string, { x: number, y: number }>} Rounded to a tenth.
+ */
+export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
+  const random = seededRandom(seed);
+  const known = new Map(nodes.map((node) => [node.id, node]));
+  const fortunes = nodes.filter((node) => node.fortune);
+
+  /** @type {Map<string, number>} */
+  const size = new Map(fortunes.map((f) => [f.id, 0]));
+  /** @type {Map<string, [string, string]>} */
+  const pairs = new Map();
+  const pair = (a, b) => {
+    if (a === b || !size.has(a) || !size.has(b)) return;
+    const ends = /** @type {[string, string]} */ ([a, b].sort());
+    pairs.set(ends.join("|"), ends);
+  };
+  for (const node of nodes) {
+    for (const f of node.fortunes) {
+      if (size.has(f)) size.set(f, size.get(f) + 1);
+    }
+    for (let i = 0; i < node.fortunes.length; i++) {
+      for (let j = i + 1; j < node.fortunes.length; j++) {
+        pair(node.fortunes[i], node.fortunes[j]);
+      }
+    }
+  }
+  for (const edge of edges) {
+    for (const a of known.get(edge.from)?.fortunes ?? []) {
+      for (const b of known.get(edge.to)?.fortunes ?? []) pair(a, b);
+    }
+  }
+
+  const reach = (id) => LAYOUT.spread * Math.sqrt(size.get(id) + 1);
+  const sky = createLayout({ random });
+  sky.set(
+    fortunes.map((f) => ({ id: f.id, r: reach(f.id) })),
+    [...pairs.values()].map(([a, b]) => ({
+      source: a,
+      target: b,
+      length: reach(a) + reach(b),
+    })),
+  );
+  sky.settle(LAYOUT.ticks);
+
+  const ground = createLayout({ random, gravity: 0, charge: LAYOUT.charge });
+  ground.set(
+    nodes.map((node) => {
+      if (node.fortune) {
+        const { x, y } = sky.get(node.id);
+        return { id: node.id, r: node.r, x, y, fixed: true };
+      }
+      const homes = node.fortunes.map((f) => sky.get(f)).filter(Boolean);
+      if (homes.length === 0) return { id: node.id, r: node.r };
+      const angle = random() * 2 * Math.PI;
+      const distance = random() * reach(node.fortunes[0]);
+      return {
+        id: node.id,
+        r: node.r,
+        x: average(homes, "x") + Math.cos(angle) * distance,
+        y: average(homes, "y") + Math.sin(angle) * distance,
+      };
+    }),
+    edges.map((edge) => ({
+      source: edge.from,
+      target: edge.to,
+      length: STROKES[strokeOf(edge)].length,
+    })),
+  );
+  ground.settle(LAYOUT.ticks);
+
+  const round = (value) => Math.round(value * 10) / 10;
+  return new Map(
+    [...ground.nodes()].map((body) => [
+      body.id,
+      { x: round(body.x), y: round(body.y) },
+    ]),
+  );
+}
+
+/**
+ * The mean of a field over points.
+ *
+ * @param {ReadonlyArray<Record<string, number>>} points
+ * @param {string} field
+ */
+function average(points, field) {
+  return points.reduce((sum, point) => sum + point[field], 0) / points.length;
+}
+
+/**
+ * How much the curves bend: the first edge between two nodes by `first`
+ * (its control point's distance from the chord, in chord lengths), each
+ * other edge between the same pair `step` further, so none overlaps another.
+ */
+export const BEND = Object.freeze({ first: 0.12, step: 0.16 });
+
+/**
+ * How much each edge bends (`BEND`), keyed by `edgeKey`: the edges between
+ * the same two nodes, whichever way they point, each bend further, all to
+ * the same side as seen from the pair's first node.
+ *
+ * @param {Iterable<{ from: string, to: string, kind: string }>} edges
+ * @returns {Map<string, number>}
+ */
+export function bendsOf(edges) {
+  /** @type {Map<string, number>} */
+  const seen = new Map();
+  /** @type {Map<string, number>} */
+  const bends = new Map();
+  for (const edge of edges) {
+    const forward = edge.from < edge.to;
+    const pairKey = forward
+      ? `${edge.from}|${edge.to}`
+      : `${edge.to}|${edge.from}`;
+    const index = seen.get(pairKey) ?? 0;
+    seen.set(pairKey, index + 1);
+    const bend = BEND.first + BEND.step * index;
+    bends.set(edgeKey(edge), forward ? bend : -bend);
+  }
+  return bends;
+}
+
+/**
+ * The quadratic Bézier curve of an edge, from rim to rim so an arrow's tip
+ * touches the node it points at, and the point halfway along it (where its
+ * share is written).
+ *
+ * @param {{ x: number, y: number, r: number }} from
+ * @param {{ x: number, y: number, r: number }} to
+ * @param {number} bend Its control point's distance from the chord, in chord
+ *   lengths, to the left of the way from `from` to `to`.
+ * @returns {{ d: string, mid: { x: number, y: number } }} `d` as an SVG
+ *   path's.
+ */
+export function curveOf(from, to, bend) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const control = {
+    x: (from.x + to.x) / 2 + dy * bend,
+    y: (from.y + to.y) / 2 - dx * bend,
+  };
+  const toward = (a, b, distance) => {
+    const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    return {
+      x: a.x + ((b.x - a.x) / length) * distance,
+      y: a.y + ((b.y - a.y) / length) * distance,
+    };
+  };
+  const start = toward(from, control, from.r);
+  const end = toward(to, control, to.r + 1);
+  const round = (value) => Math.round(value * 10) / 10;
+  const point = (p) => `${round(p.x)} ${round(p.y)}`;
+  return {
+    d: `M${point(start)} Q${point(control)} ${point(end)}`,
+    mid: {
+      x: round((start.x + 2 * control.x + end.x) / 4),
+      y: round((start.y + 2 * control.y + end.y) / 4),
+    },
+  };
+}
+
+/**
+ * The sites a fact's sources are on, each once, in the sources' order.
+ *
+ * @param {ReadonlyArray<{ url: string }>} sources
+ * @returns {string[]}
+ */
+export function sitesOf(sources) {
+  const sites = sources.map((source) => sourceSite(source.url));
+  return [...new Set(sites.filter((site) => site != null))];
+}
+
+/**
+ * The sites the edges cite as sources, each with how many edges it backs,
+ * the most cited first.
+ *
+ * @param {Iterable<{ sites: ReadonlyArray<string> }>} edges
+ * @returns {Array<{ site: string, count: number }>}
+ */
+export function sourcesOf(edges) {
+  /** @type {Map<string, number>} */
+  const counts = new Map();
+  for (const edge of edges) {
+    for (const site of edge.sites) {
+      counts.set(site, (counts.get(site) ?? 0) + 1);
+    }
+  }
+  return [...counts]
+    .map(([site, count]) => ({ site, count }))
+    .sort((a, b) => b.count - a.count || a.site.localeCompare(b.site));
+}

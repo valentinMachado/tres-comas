@@ -3,7 +3,7 @@ import { IMAGE_KINDS } from "../shared/image-kinds.js";
 import { sourcedValue } from "../shared/sources.js";
 
 /**
- * The graph as the server reads it, for the quiz and the constellation
+ * The graph as the server reads it, for the quiz and the map
  * alike: one set of queries, so both see the same rows and only what may be
  * shown leaves either (`SHOWABLE_EDGE_SQL`, `SERVABLE_IMAGE_SQL`).
  */
@@ -127,7 +127,7 @@ export function createGraphReader(db) {
 /**
  * What a player may read of an edge: its kind, and each value with a source
  * that establishes it (a share kept from Wikidata is null), with its
- * sources. The quiz's chain and the constellation send it alike.
+ * sources. The quiz's chain and the map send it alike.
  *
  * @param {Graph["edges"][number]} edge
  * @returns {{ kind: string, share_pct: number | null, controls: boolean,

@@ -26,7 +26,7 @@ function importsOf(source, url) {
 
 test("the page links its style and script, and both are served", async () => {
   const html = await (await fetch(`${base}/`)).text();
-  for (const path of ["/css/studio.css", "/js/main.js"]) {
+  for (const path of ["/css/site.css", "/js/main.js"]) {
     assert.ok(html.includes(path), path);
     const res = await fetch(base + path);
     assert.equal(res.status, 200, path);

@@ -126,26 +126,40 @@ test("GET /api/answer answers either way, and refuses a question it cannot make 
   assert.equal((await get("/api/answer")).status, 400);
 });
 
-test("GET /api/constellation gives the fortunes, never cached", async () => {
-  const { status, headers, body } = await get("/api/constellation");
+test("GET /api/map gives the whole map, laid out, never cached", async () => {
+  const { status, headers, body } = await get("/api/map");
   assert.equal(status, 200);
   assert.equal(headers.get("cache-control"), "no-store");
-  assert.equal(body.nodes.length, 5);
-  assert.ok(body.nodes.every((node) => node.fortune));
+  assert.equal(body.nodes.filter((node) => node.fortune).length, 5);
+  for (const node of body.nodes) {
+    assert.ok(Number.isFinite(node.x) && Number.isFinite(node.y), node.ref);
+  }
+  assert.ok(body.edges.length > 0);
 });
 
-test("GET /api/constellation/fortune gives a fortune's constellation, or says why not", async () => {
-  const { status, body } = await get("/api/constellation/fortune?ref=Q4");
+test("GET /api/map/node gives a node's detail, or says why not", async () => {
+  const { status, body } = await get("/api/map/node?ref=Q11");
   assert.equal(status, 200);
-  assert.equal(body.fortune, "Q4");
-  assert.equal(body.edges.length, 5);
+  assert.equal(body.label, "Le Quotidien");
 
-  const missing = await get("/api/constellation/fortune");
+  const missing = await get("/api/map/node");
   assert.equal(missing.status, 400);
   assert.deepEqual(missing.body, { error: "bad-request", param: "ref" });
-  const unknown = await get("/api/constellation/fortune?ref=Q11");
+  const unknown = await get("/api/map/node?ref=Q999");
   assert.equal(unknown.status, 404);
   assert.deepEqual(unknown.body, { error: "not-found" });
+});
+
+test("GET /api/map/edge gives an edge's detail, or says why not", async () => {
+  const { status, body } = await get("/api/map/edge?from=Q5&to=Q14&kind=owns");
+  assert.equal(status, 200);
+  assert.equal(body.share_pct, 49);
+
+  const missing = await get("/api/map/edge?from=Q5&to=Q14");
+  assert.equal(missing.status, 400);
+  assert.deepEqual(missing.body, { error: "bad-request", param: "kind" });
+  const reversed = await get("/api/map/edge?from=Q14&to=Q5&kind=owns");
+  assert.equal(reversed.status, 404);
 });
 
 test("without a database, the quiz answers 503 and the page is still served", async () => {
@@ -155,8 +169,9 @@ test("without a database, the quiz answers 503 and the page is still served", as
       "/api/questions",
       "/api/catalog",
       "/api/answer",
-      "/api/constellation",
-      "/api/constellation/fortune?ref=Q1",
+      "/api/map",
+      "/api/map/node?ref=Q1",
+      "/api/map/edge?from=Q1&to=Q10&kind=owns",
     ]) {
       const { status, body } = await get(path, url);
       assert.equal(status, 503, path);

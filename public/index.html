@@ -3,37 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Tres Comas</title>
     <meta
       name="description"
-      content="Le quiz qui remonte le ruissellement jusqu'à sa source : à quelle fortune française appartient ce média, cette marque, ce club ou ce château ?"
+      content="Ce que possèdent les milliardaires français, lien par lien : médias, marques, clubs, châteaux, fondations. Chaque fait avec sa source et la date de sa vérification."
     />
-    <link rel="stylesheet" href="/css/studio.css" />
+    <link rel="stylesheet" href="/css/site.css" />
     <script type="module" src="/js/main.js"></script>
   </head>
   <body>
-    <div class="studio">
-      <header class="marquee">
-        <h1>Tres Comas</h1>
-        <p class="tagline">
-          Ça ruisselle, paraît-il. Ce soir, on remonte à la source.
-        </p>
-        <button id="sound" type="button" class="quiet" aria-pressed="true">
-          Son
-        </button>
-      </header>
-      <main id="stage">
-        <noscript>
-          <p class="panel">Le plateau a besoin de JavaScript pour s'allumer.</p>
-        </noscript>
-      </main>
-      <footer class="colophon">
-        <p>
-          Satire dans le ton, jamais dans les faits : chaque détention vient
-          avec sa source et la date de sa vérification. Données de Wikidata,
-          vérifiées à la main ; images de Wikimedia Commons, avec leur licence.
-        </p>
-      </footer>
-    </div>
+    <header class="topbar">
+      <h1>Tres Comas</h1>
+      <p class="tagline">Ça ruisselle, paraît-il. Voici d'où.</p>
+      <label class="source-filter" hidden>
+        Source
+        <select id="sites"></select>
+      </label>
+    </header>
+    <main id="map" class="map-frame">
+      <noscript>
+        <p class="notice">La carte a besoin de JavaScript pour s'afficher.</p>
+      </noscript>
+    </main>
+    <details id="legend" class="legend">
+      <summary>Légende</summary>
+      <div id="legend-body"></div>
+      <p class="colophon">
+        Satire dans le ton, jamais dans les faits : chaque lien vient avec sa
+        source et la date de sa vérification. Données de Wikidata, vérifiées à
+        la main ; images de Wikimedia Commons, avec leur licence.
+      </p>
+    </details>
+    <aside id="panel" class="panel" hidden></aside>
   </body>
 </html>

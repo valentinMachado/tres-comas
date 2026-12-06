@@ -132,16 +132,16 @@ Git and workflow
 ```
 src/server/app.js      createApp({ publicDir, db }): the request handler, without listening; src/shared/ under /shared/
 src/server/quiz.js     the quiz: questions under filters, pool size, catalog, answers (docs/API.md)
-src/server/constellation.js  « Les coulisses »: the fortunes, a fortune's subgraph (docs/API.md)
-src/server/graph.js    the rows both read: entities, fortunes, current edges, servable images
+src/server/map.js      the map: the whole graph laid out (kept until the database changes), a node's or an edge's detail (docs/API.md)
+src/server/graph.js    the rows the quiz and the map read: entities, fortunes, current edges, servable images
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
 src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
 src/deploy/            pack.js: the archive the VM installs (deploy.sh and deploy/nginx.conf at the root)
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
-src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, the mindmap's graph and force layout
+src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, the map (strokes, swatches, sizes, layout, curves) and the force layout
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
-public/                the page, served as it is: rules, game, end and « Les coulisses » screens (js/), the studio's look (css/)
+public/                the page, served as it is: the map and its panel (js/map.js, js/panel.js, css/site.css); the quiz set aside (js/filters.js, js/game.js, css/studio.css)
 test/                  mirrors src/
 docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
 management/            backlog and plans, French, gitignored
@@ -149,14 +149,15 @@ management/            backlog and plans, French, gitignored
 
 ## Current state
 
-**Where it stands.** The four-choice game in `public/`: the rules screen
-(way, clue, categories, fortunes, with the questions available), ten
-questions against the clock with the host's lines, each answer with its
-sourced chain and its image's credit, and the end screen; « Les coulisses »,
-the mindmap (constellation, unfolding, sourced edges, source filter, pan
-and zoom), reached from the rules and from each answer of the end screen;
-the mindmap seen in a desktop browser on the real database, the quiz never
-opened (`docs/UNVERIFIED.md`). Behind it, the quiz's API
+**Where it stands.** The home page is the map (P13a, `docs/DESIGN.md`): the
+whole graph from `/api/map`, laid out once by the server, light and dark
+themes, Bézier edges with every sourced share, the panel as a drawer or a
+sheet, the folding legend, the source filter, pan and zoom; seen once on
+a desktop, drawn but still illegible with every node shown
+(`docs/UNVERIFIED.md`). Still to come: the semantic
+zoom (P13b), search, `/e/<ref>` and filters (P13c), images in the discs
+(P13d). The four-choice quiz is set aside, its code kept, no link to it.
+Behind it, the API of the map and the quiz
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI (interactive, or `--json` for the `populate` skill). The

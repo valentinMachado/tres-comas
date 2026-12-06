@@ -1,8 +1,10 @@
 /**
- * A force-directed layout, the mindmap's own (no dependency, CLAUDE.md rule
+ * A force-directed layout, the map's own (no dependency, CLAUDE.md rule
  * 17): nodes push each other away, links pull their ends to a length, a weak
  * gravity keeps the whole near the origin, and nodes never overlap. Pure and
- * driven tick by tick, so the page animates it and the tests run it to rest.
+ * driven tick by tick; the server runs it to rest once per graph
+ * (`layoutMap`, src/shared/map.js), with a seeded `random`, so every visitor
+ * sees the same map.
  *
  * The scheme is the usual one (velocity Verlet with friction, a heat
  * `alpha` that cools at each tick and scales every force): the layout moves
@@ -38,14 +40,16 @@ export const FORCES = Object.freeze({
 });
 
 /**
- * A node as the layout is given it: its id and radius, and where to put it
- * if it is new (otherwise next to a linked node already placed).
+ * A node as the layout is given it: its id and radius, where to put it if it
+ * is new (otherwise next to a linked node already placed), and whether it
+ * stays there: a fixed node pushes and pulls the others, and never moves.
  *
  * @typedef {object} LayoutNode
  * @property {string} id
  * @property {number} r
  * @property {number} [x]
  * @property {number} [y]
+ * @property {boolean} [fixed]
  */
 
 /**
@@ -67,14 +71,15 @@ export const FORCES = Object.freeze({
  * @property {number} y
  * @property {number} vx
  * @property {number} vy
+ * @property {boolean} fixed
  */
 
 /**
  * Creates a layout, empty until `set` gives it a graph.
  *
  * @param {Partial<typeof FORCES> & { random?: () => number }} [options]
- *   `random` as `Math.random` (where a new node lands); the tests give
- *   their own.
+ *   `random` as `Math.random` (where a new node lands, how a tie is
+ *   broken); `seededRandom` makes the layout the same on every run.
  */
 export function createLayout({ random = Math.random, ...overrides } = {}) {
   const forces = { ...FORCES, ...overrides };
@@ -116,14 +121,24 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
       let waiting = [];
       for (const node of given.values()) {
         const body = bodies.get(node.id);
-        if (body) body.r = node.r;
-        else waiting.push(node);
+        if (body) {
+          body.r = node.r;
+          body.fixed = node.fixed === true;
+        } else waiting.push(node);
       }
       const added = waiting.length;
       const edgeList = [...edges];
       const spread = 40 * Math.sqrt(given.size);
       const place = (node, x, y) =>
-        bodies.set(node.id, { id: node.id, r: node.r, x, y, vx: 0, vy: 0 });
+        bodies.set(node.id, {
+          id: node.id,
+          r: node.r,
+          x,
+          y,
+          vx: 0,
+          vy: 0,
+          fixed: node.fixed === true,
+        });
       const anchorOf = (node) =>
         edgeList
           .map((e) =>
@@ -142,7 +157,9 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
         const left = [];
         for (const node of waiting) {
           const anchor = anchorOf(node);
-          if (node.x != null && node.y != null) {
+          if (node.fixed && node.x != null && node.y != null) {
+            place(node, node.x, node.y);
+          } else if (node.x != null && node.y != null) {
             place(node, node.x + jitter(1), node.y + jitter(1));
           } else if (anchor) {
             place(
@@ -192,9 +209,13 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
         const pull = ((distance - length) / distance) * heat * forces.link;
         dx *= pull;
         dy *= pull;
-        // The busier end moves less: a hub is not dragged by each leaf.
-        const share =
-          degree.get(source) / (degree.get(source) + degree.get(target));
+        // The busier end moves less: a hub is not dragged by each leaf; a
+        // fixed end not at all.
+        const share = target.fixed
+          ? 0
+          : source.fixed
+            ? 1
+            : degree.get(source) / (degree.get(source) + degree.get(target));
         target.vx -= dx * share;
         target.vy -= dy * share;
         source.vx += dx * (1 - share);
@@ -219,17 +240,23 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
 
           const distance = Math.hypot(dx, dy);
           const overlap = a.r + b.r + forces.padding - distance;
-          if (overlap > 0) {
-            const shove = ((overlap / distance) * forces.collide) / 2;
-            a.x -= dx * shove;
-            a.y -= dy * shove;
-            b.x += dx * shove;
-            b.y += dy * shove;
+          if (overlap > 0 && !(a.fixed && b.fixed)) {
+            const shove = (overlap / distance) * forces.collide;
+            const share = a.fixed ? 0 : b.fixed ? 1 : 0.5;
+            a.x -= dx * shove * share;
+            a.y -= dy * shove * share;
+            b.x += dx * shove * (1 - share);
+            b.y += dy * shove * (1 - share);
           }
         }
       }
 
       for (const body of all) {
+        if (body.fixed) {
+          body.vx = 0;
+          body.vy = 0;
+          continue;
+        }
         body.vx -= body.x * forces.gravity * heat;
         body.vy -= body.y * forces.gravity * heat;
         body.vx *= 1 - forces.friction;
@@ -270,5 +297,23 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
     nodes() {
       return bodies.values();
     },
+  };
+}
+
+/**
+ * A seeded stand-in for `Math.random` (mulberry32): the same seed gives the
+ * same numbers, so a layout run twice on the same graph lands the same.
+ *
+ * @param {number} seed
+ * @returns {() => number} Numbers in [0, 1).
+ */
+export function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
