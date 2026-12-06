@@ -21,7 +21,7 @@ const run = promisify(execFile);
 
 let root;
 before(async () => {
-  root = await mkdtemp(path.join(tmpdir(), "ruissellement-candidates-"));
+  root = await mkdtemp(path.join(tmpdir(), "tres-comas-candidates-"));
 });
 after(async () => {
   await rm(root, { recursive: true, force: true });

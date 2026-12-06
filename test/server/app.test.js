@@ -26,7 +26,7 @@ test("GET / serves public/index.html as HTML", async () => {
   const res = await fetch(`${base}/`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get("content-type"), /^text\/html/);
-  assert.match(await res.text(), /Les sources du ruissellement/);
+  assert.match(await res.text(), /<title>Tres Comas<\/title>/);
 });
 
 test("an unknown API route answers 404 in JSON", async () => {

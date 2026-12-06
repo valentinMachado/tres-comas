@@ -93,7 +93,7 @@ after(() =>
 
 /** A new, empty images folder in the system's temporary directory. */
 async function imagesDir() {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "ruissellement-images-"));
+  const dir = await mkdtemp(path.join(os.tmpdir(), "tres-comas-images-"));
   folders.push(dir);
   return dir;
 }

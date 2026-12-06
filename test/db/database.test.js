@@ -29,7 +29,7 @@ function schemaOf(db) {
 }
 
 before(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "ruissellement-db-"));
+  dir = await mkdtemp(path.join(tmpdir(), "tres-comas-db-"));
 });
 
 after(async () => {

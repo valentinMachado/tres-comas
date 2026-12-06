@@ -29,7 +29,7 @@ const source = (...fields) => ({
 
 let dir;
 before(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "ruissellement-curation-"));
+  dir = await mkdtemp(path.join(tmpdir(), "tres-comas-curation-"));
 });
 after(async () => {
   await rm(dir, { recursive: true, force: true });

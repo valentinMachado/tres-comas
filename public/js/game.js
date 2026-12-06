@@ -31,7 +31,7 @@ const KEYS = [
  * The `shown.ref` of the questions of earlier games, sent as `exclude` so a
  * new game asks something else (docs/API.md); the most recent kept.
  */
-const SEEN_KEY = "ruissellement.seen";
+const SEEN_KEY = "tres-comas.seen";
 const SEEN_MAX = 150;
 
 /** From the last seconds on, the clock ticks aloud and turns red. */

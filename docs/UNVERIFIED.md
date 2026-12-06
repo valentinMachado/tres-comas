@@ -93,5 +93,5 @@ Nothing of it has run on the VM or been seen from the internet:
   mode), with the `tar` of this machine; the VM's `tar` reads the result
   but that has not been tried.
 - `deploy/nginx.conf`, the DNS record, and certbot's certificate for
-  `les-sources-du-ruissellement.mache.lol` are not set up; whether port 3001
+  `tres-comas.mache.lol` are not set up; whether port 3001
   is free on the VM is the user's word, not checked.

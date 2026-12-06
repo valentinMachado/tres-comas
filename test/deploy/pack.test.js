@@ -18,13 +18,13 @@ import { openDatabase } from "../../src/db/database.js";
 let dir;
 
 before(() => {
-  dir = mkdtempSync(path.join(tmpdir(), "ruissellement-test-"));
+  dir = mkdtempSync(path.join(tmpdir(), "tres-comas-test-"));
 });
 
 after(() => rmSync(dir, { recursive: true, force: true }));
 
 test("packData archives the database, WAL pages included, with its images and its hash", () => {
-  const file = path.join(dir, "src", "ruissellement.sqlite");
+  const file = path.join(dir, "src", "tres-comas.sqlite");
   mkdirSync(path.join(dir, "src", "images"), { recursive: true });
   writeFileSync(path.join(dir, "src", "images", "a.jpg"), "jpeg");
   // Left open: its last write is still in the -wal, as after a crawl.
@@ -52,7 +52,7 @@ test("packData archives the database, WAL pages included, with its images and it
     readFileSync(path.join(unpacked, "images", "a.jpg"), "utf8"),
     "jpeg",
   );
-  const copy = openDatabase(path.join(unpacked, "ruissellement.sqlite"), {
+  const copy = openDatabase(path.join(unpacked, "tres-comas.sqlite"), {
     readOnly: true,
   });
   assert.equal(copy.prepare("SELECT n FROM probe").get().n, 42);

@@ -22,7 +22,7 @@ async function listen(app) {
 }
 
 before(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "ruissellement-served-"));
+  dir = await mkdtemp(path.join(tmpdir(), "tres-comas-served-"));
   db = openDatabase(":memory:");
   db.exec(`
     INSERT INTO entity (id, qid, kind, label) VALUES (1, 'Q1', 'media', 'Le Journal');

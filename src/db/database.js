@@ -9,7 +9,7 @@ import { MIGRATIONS } from "./migrations.js";
  */
 export const DATABASE_FILE =
   process.env.DATABASE ??
-  fileURLToPath(new URL("../../data/ruissellement.sqlite", import.meta.url));
+  fileURLToPath(new URL("../../data/tres-comas.sqlite", import.meta.url));
 
 /**
  * The folder of a database's images: `images/` next to the file, so a

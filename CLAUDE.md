@@ -6,11 +6,12 @@ every rule below with the reason behind it.
 
 ## What this is
 
-**Les sources du ruissellement**: a satirical quiz about what France's
-billionaires own. The game shows a thing (a newspaper, a brand, a football
-club, a vineyard, a foundation, a relative) and the player guesses whose it is:
-among four answers, among the whole list, or blind. It looks like a TV quiz
-show. The tone is satire; the facts are exact and sourced. See [README.md](README.md).
+**Tres Comas** (formerly « Les sources du ruissellement »): a satirical quiz
+about what France's billionaires own. The game shows a thing (a newspaper, a
+brand, a football club, a vineyard, a foundation, a relative) and the player
+guesses whose it is: among four answers, among the whole list, or blind. It
+looks like a TV quiz show. The tone is satire; the facts are exact and
+sourced. See [README.md](README.md).
 
 ## Read before editing
 
@@ -32,10 +33,10 @@ bug: fix the document in the same change.
 ```bash
 npm start              # src/server/index.js on PORT (default 3000): reads only, never the network
 npm run demo           # the page over the tests' made-up database, in memory
-npm run crawl          # Wikidata + curation/ into data/ruissellement.sqlite: the user runs it, never you
+npm run crawl          # Wikidata + curation/ into data/tres-comas.sqlite: the user runs it, never you
 npm run import         # curation/ into the database, no network
 npm run review         # the review CLI: candidates one by one, writes curation/ (--fortune <ref>; --json prints them)
-npm run pack           # data/ruissellement.sqlite + data/images/ into one archive for the VM
+npm run pack           # data/tres-comas.sqlite + data/images/ into one archive for the VM
 npm test               # node --test over test/**/*.test.js
 npm run lint           # eslint . — must be clean
 npm run format:check   # prettier — must be clean (npm run format to fix)
@@ -181,7 +182,7 @@ first was paid, partial or old, or where a primary source gave the share. `npm r
 test data. The plan is in
 `management/README.md`, the data model in `management/design-donnees.md`.
 
-**Deployment.** `deploy.sh` (idempotent, pm2 `les_sources` on port 3001) and
-`deploy/nginx.conf` are written for `les-sources-du-ruissellement.mache.lol`:
+**Deployment.** `deploy.sh` (idempotent, pm2 `tres_comas` on port 3001) and
+`deploy/nginx.conf` are written for `tres-comas.mache.lol`:
 the database travels as the archive of `npm run pack`, sent with scp. Nothing
 is deployed yet; none of it has run on the VM (`docs/UNVERIFIED.md`).

@@ -4,13 +4,13 @@
 #
 # The crawl never runs here (CLAUDE.md rule 5): the database is built on the
 # developer's machine, packed with `npm run pack`, and sent with scp. This
-# script installs that archive (data/ruissellement.sqlite and data/images/,
+# script installs that archive (data/tres-comas.sqlite and data/images/,
 # which travel together) and restarts the server, which only reads them.
 #
 # Idempotent: run it as often as needed, a reboot included. Each step looks
 # at the state before acting.
 #
-#   scp data/ruissellement-data.tar.gz{,.sha256} vm:~/les-sources-du-ruissellement/incoming/
+#   scp data/tres-comas-data.tar.gz{,.sha256} vm:~/tres-comas/incoming/
 #   ./deploy.sh                 # code, dependencies, database if new, server
 #   ./deploy.sh --no-pull       # leave the repository as it is
 #   ./deploy.sh --force-db      # reinstall the database even if it matches
@@ -19,7 +19,7 @@
 #
 set -euo pipefail
 
-APP_NAME="${APP_NAME:-les_sources}"
+APP_NAME="${APP_NAME:-tres_comas}"
 PORT="${PORT:-3001}"
 SWAP_SIZE="${SWAP_SIZE:-2G}"
 SWAP_FILE="${SWAP_FILE:-/swapfile}"
@@ -27,7 +27,7 @@ SWAP_FILE="${SWAP_FILE:-/swapfile}"
 SWAPPINESS=10
 # V8 sizes its heap from the physical RAM and ignores the swap: bounded here.
 HEAP_MB="${HEAP_MB:-150}"
-ARCHIVE_NAME="ruissellement-data.tar.gz"
+ARCHIVE_NAME="tres-comas-data.tar.gz"
 
 DO_PULL=1
 SKIP_SWAP=0
@@ -163,7 +163,7 @@ ARCHIVE="$INCOMING/$ARCHIVE_NAME"
 STAMP="$DATA/.installed-sha256"
 DB_INSTALL_FAILED=0
 if [ ! -f "$ARCHIVE" ]; then
-  if [ -f "$DATA/ruissellement.sqlite" ]; then
+  if [ -f "$DATA/tres-comas.sqlite" ]; then
     ok "no new archive in incoming/, keeping the installed database."
   else
     die "no database: scp $ARCHIVE_NAME and its .sha256 into $INCOMING/ (npm run pack builds them)."
@@ -182,7 +182,7 @@ else
     rm -rf "$NEXT"
     mkdir -p "$NEXT"
     if tar -xzf "$ARCHIVE" -C "$NEXT" \
-       && [ -s "$NEXT/ruissellement.sqlite" ] && [ -d "$NEXT/images" ]; then
+       && [ -s "$NEXT/tres-comas.sqlite" ] && [ -d "$NEXT/images" ]; then
       echo "$actual" > "$NEXT/.installed-sha256"
       # The server holds the file open: stop it for the swap of folders.
       pm2 stop "$APP_NAME" >/dev/null 2>&1 || true

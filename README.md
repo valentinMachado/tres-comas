@@ -1,4 +1,4 @@
-# Les sources du ruissellement
+# Tres Comas
 
 It trickles down, they say. This quiz traces the trickle back to its source:
 guess which French billionaire owns this newspaper, this brand, this football
@@ -18,7 +18,7 @@ npm start        # http://localhost:3000/ (PORT to change it)
 npm run demo     # the same page over the tests' made-up data, no crawl needed
 npm test
 
-npm run crawl    # fills data/ruissellement.sqlite from Wikidata and curation/
+npm run crawl    # fills data/tres-comas.sqlite from Wikidata and curation/
 npm run review   # confirms or rejects what the crawl suggested (--fortune <ref>, --json)
 npm run pack     # data/ + images into one archive for the VM (docs/ARCHITECTURE.md § Deployment)
 ```

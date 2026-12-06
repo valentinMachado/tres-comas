@@ -27,7 +27,7 @@ Look at the state, then go to the first step not done:
 
 - `curation/fortunes.json` empty, or the user asks for fortunes or
   estimates → **1**.
-- Fortunes entered but `data/ruissellement.sqlite` missing, or the user
+- Fortunes entered but `data/tres-comas.sqlite` missing, or the user
   added fortunes since their last crawl → **2**.
 - Otherwise → **3**, with the fortune the user names, else the one with the
   most candidates.

@@ -17,12 +17,12 @@ import { DatabaseSync } from "node:sqlite";
 import { DATABASE_FILE, imagesDirOf } from "../db/database.js";
 
 /** The archive's name, and the file beside it holding its SHA-256. */
-export const ARCHIVE_NAME = "ruissellement-data.tar.gz";
+export const ARCHIVE_NAME = "tres-comas-data.tar.gz";
 
 /**
  * Packs a database and its images into one archive for the VM: the server
  * there only reads them (CLAUDE.md rule 5), so they are built here and
- * travel together. The archive holds `ruissellement.sqlite` and `images/`.
+ * travel together. The archive holds `tres-comas.sqlite` and `images/`.
  *
  * The database is copied with `VACUUM INTO`, which writes one self-contained
  * file: the crawl keeps it in WAL mode, and the live file may still hold
@@ -36,12 +36,12 @@ export function packData(databaseFile, outDir) {
   if (!existsSync(databaseFile)) {
     throw new Error(`${databaseFile} not found: run the crawl first`);
   }
-  const staging = mkdtempSync(path.join(tmpdir(), "ruissellement-pack-"));
+  const staging = mkdtempSync(path.join(tmpdir(), "tres-comas-pack-"));
   try {
     const source = new DatabaseSync(databaseFile, { readOnly: true });
     try {
       source.exec(
-        `VACUUM INTO '${path.join(staging, "ruissellement.sqlite").replaceAll("'", "''")}'`,
+        `VACUUM INTO '${path.join(staging, "tres-comas.sqlite").replaceAll("'", "''")}'`,
       );
     } finally {
       source.close();

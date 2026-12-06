@@ -110,7 +110,7 @@ imports `node:sqlite`).
 - **Guesses and clues**, the ways a question goes and what of a possession it
   shows, are fixed tables in `src/shared/questions.js`, read by the server
   and the page.
-- **The file** is `data/ruissellement.sqlite` (`DATABASE_FILE`), or the one
+- **The file** is `data/tres-comas.sqlite` (`DATABASE_FILE`), or the one
   the `DATABASE` environment variable names. Its thumbnails are in `images/`
   next to it (`imagesDirOf`), so the two travel together.
 
@@ -251,22 +251,22 @@ made-up data) before a real crawl has filled `data/`.
 
 ## Deployment
 
-`les-sources-du-ruissellement.mache.lol`, on the VM that serves the author's
-other apps (movie_quizz is the model): nginx and certbot in front, one pm2
-process behind. The VM never crawls (rule 5): the database is built on the
+`tres-comas.mache.lol`, on the VM that serves the author's other apps
+(movie_quizz is the model): nginx and certbot in front, one pm2 process
+behind. The VM never crawls (rule 5): the database is built on the
 developer's machine, and the server there only reads it.
 
 ```
-developer's machine                              VM (~/les-sources-du-ruissellement)
-npm run crawl → data/ruissellement.sqlite
+developer's machine                                   VM (~/tres-comas)
+npm run crawl → data/tres-comas.sqlite
                 data/images/
-npm run pack  → data/ruissellement-data.tar.gz   ──scp──▶  incoming/
-                data/ruissellement-data.tar.gz.sha256      ./deploy.sh
-                                                           └ data/ (installed), pm2 « les_sources » on :3001
-                                                           nginx :443 ─▶ 127.0.0.1:3001
+npm run pack  → data/tres-comas-data.tar.gz        ──scp──▶  incoming/
+                data/tres-comas-data.tar.gz.sha256           ./deploy.sh
+                                                                └ data/ (installed), pm2 « tres_comas » on :3001
+                                                                nginx :443 ─▶ 127.0.0.1:3001
 ```
 
-- **Pack** (`src/deploy/pack.js`): `ruissellement.sqlite` and `images/` in one
+- **Pack** (`src/deploy/pack.js`): `tres-comas.sqlite` and `images/` in one
   archive, so a database and its thumbnails (`imagesDirOf`) travel together.
   The database is copied with `VACUUM INTO`, one self-contained file even
   when the crawl left pages in its WAL.

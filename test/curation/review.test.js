@@ -14,7 +14,7 @@ const DAY = "2026-12-02";
 let root;
 let count = 0;
 before(async () => {
-  root = await mkdtemp(path.join(tmpdir(), "ruissellement-review-"));
+  root = await mkdtemp(path.join(tmpdir(), "tres-comas-review-"));
 });
 after(async () => {
   await rm(root, { recursive: true, force: true });

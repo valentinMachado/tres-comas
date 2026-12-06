@@ -4,7 +4,7 @@
  * choice is remembered.
  */
 
-const STORAGE_KEY = "ruissellement.sound";
+const STORAGE_KEY = "tres-comas.sound";
 
 /**
  * Each sound as notes: frequency in hertz, start and length in seconds, and

@@ -1,5 +1,5 @@
 {
-  "name": "les-sources-du-ruissellement",
+  "name": "tres-comas",
   "version": "0.1.0",
   "private": true,
   "description": "A quiz tracing the trickle back to its source: guess which French billionaire owns this media outlet, brand, club or château.",
@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/valentinMachado/les-sources-du-ruissellement.git"
+    "url": "git+https://github.com/valentinMachado/tres-comas.git"
   },
   "license": "ISC",
   "engines": {

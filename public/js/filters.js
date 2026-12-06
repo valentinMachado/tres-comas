@@ -4,7 +4,7 @@ import { GAME } from "/shared/score.js";
 import { getJson, queryOf } from "./api.js";
 import { h, show } from "./dom.js";
 
-const STORAGE_KEY = "ruissellement.filters";
+const STORAGE_KEY = "tres-comas.filters";
 
 /**
  * A game's rules as the player chose them (`Filters` of src/server/quiz.js):
