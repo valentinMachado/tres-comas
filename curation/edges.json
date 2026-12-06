@@ -17318,5 +17318,128 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q30712837",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q30712827",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q7574036",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q15841867",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q938171",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q775931",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2010",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q140363642",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q5256878",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
