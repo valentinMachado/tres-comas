@@ -20350,5 +20350,12 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q504998",
+    "to": "Q103436867",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
