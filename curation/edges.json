@@ -18505,5 +18505,80 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2467627",
+    "to": "Q25395534",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q3352745",
+    "to": "Q3021073",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.scaleway.com/en/news/scaleway-takes-dedibox-its-btob-dedicated-server-range-to-new-heights/",
+        "title": "Scaleway",
+        "published_on": "2020-02-20",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q3021073",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q3021804",
+    "to": "Q136011099",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/le-pdg-de-lvmh-bernard-arnault-sort-avec-une-partie-de-son-clan-sa-ressemblance-avec-sa-fille-saute-aux-yeux_a539015/1",
+        "title": "Purepeople",
+        "published_on": "2025-06-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q136011099",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/le-pdg-de-lvmh-bernard-arnault-sort-avec-une-partie-de-son-clan-sa-ressemblance-avec-sa-fille-saute-aux-yeux_a539015/1",
+        "title": "Purepeople",
+        "published_on": "2025-06-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q105037467",
+    "to": "Q136011099",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/le-pdg-de-lvmh-bernard-arnault-sort-avec-une-partie-de-son-clan-sa-ressemblance-avec-sa-fille-saute-aux-yeux_a539015/1",
+        "title": "Purepeople",
+        "published_on": "2025-06-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
