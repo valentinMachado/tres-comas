@@ -17306,6 +17306,21 @@
     ]
   },
   {
+    "from": "Q15714038",
+    "to": "Q125459006",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1702780/000162828024019009/atus-20240429.htm",
+        "title": "Circulaire 2024 d’Altice USA",
+        "published_on": "2024-04-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
     "from": "Q3288164",
     "to": "Q101229425",
     "kind": "parent_of",
@@ -19583,5 +19598,145 @@
         "establishes": ["fact", "controls", "start_on"]
       }
     ]
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131964900",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q137778036",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477699",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477611",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477701",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477612",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477647",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477650",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477654",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477811",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477864",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477865",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477868",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477638",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477639",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477632",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477604",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477685",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q654762",
+    "to": "Q131477710",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q131477710",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
