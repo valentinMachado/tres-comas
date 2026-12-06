@@ -207,3 +207,12 @@ test("an edge's detail carries its sources, each dated", () => {
   assert.equal(map.edge({ from: "Q5", to: "Q14", kind: "board_of" }), null);
   assert.equal(map.edge({ from: "Q2", to: "Q21", kind: "owns" }), null);
 });
+
+test("a node's preview asks who owns it, or what a fortune owns, and names the map it is on", () => {
+  assert.equal(map.preview("Q11").heading, "Qui possède Le Quotidien ?");
+  assert.match(map.preview("Q11").description, /sur la carte de Personne Un/);
+  assert.equal(map.preview("Q1").heading, "Que possède Personne Un ?");
+  assert.equal(map.preview("Q18").heading, "Fille Un", "a relative");
+  assert.equal(map.preview("Q17"), null, "only a candidate edge");
+  assert.equal(map.preview("Q999"), null);
+});

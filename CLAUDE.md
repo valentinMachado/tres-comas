@@ -132,16 +132,17 @@ Git and workflow
 ```
 src/server/app.js      createApp({ publicDir, db }): the request handler, without listening; src/shared/ under /shared/
 src/server/quiz.js     the quiz: questions under filters, pool size, catalog, answers (docs/API.md)
-src/server/map.js      the map: the whole graph laid out (kept until the database changes), a node's or an edge's detail (docs/API.md)
+src/server/map.js      the map: the whole graph laid out (kept until the database changes), a node's or an edge's detail, a node's preview (docs/API.md)
+src/server/page.js     the page at / and /e/<ref>: index.html with its title and Open Graph tags
 src/server/graph.js    the rows the quiz and the map read: entities, fortunes, current edges, servable images
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
 src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
 src/deploy/            pack.js: the archive the VM installs (deploy.sh and deploy/nginx.conf at the root)
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
-src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, the map (strokes, swatches, sizes, levels, layout, curves, labels) and the force layout
+src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, finding and sharing (search, previews, filters), the map (strokes, swatches, sizes, levels, layout, curves, labels) and the force layout
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
-public/                the page, served as it is: the map and its panel (js/map.js, js/panel.js, css/site.css); the quiz set aside (js/filters.js, js/game.js, css/studio.css)
+public/                the page, served as it is: the map, its panel and its search (js/map.js, js/panel.js, js/search.js, css/site.css); the quiz set aside (js/filters.js, js/game.js, css/studio.css)
 test/                  mirrors src/
 docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
 management/            backlog and plans, French, gitignored
@@ -156,8 +157,12 @@ sheet, the folding legend, the source filter, pan and zoom; seen once on
 a desktop. The semantic zoom (P13b): levels from the server fading in by
 zoom (`REVEAL`), pinned paths, labels placed around their disc, the lines
 between fortunes, companies sized by what they hold; seen once, « ça va
-bien », some labels still overlap (`docs/UNVERIFIED.md`). Still to come: search, `/e/<ref>` and
-filters (P13c), images in the discs (P13d). The four-choice quiz is set aside, its code kept, no link to it.
+bien », some labels still overlap (`docs/UNVERIFIED.md`). Finding and
+sharing (P13c): the search, `/e/<ref>` with its title and preview tags
+served from the database (one fixed preview image, `public/og.png`), the
+browser's history, the filters by category, kind of line and source;
+seen only in a headless Chrome on the demo. Still to come: images in the
+discs (P13d). The four-choice quiz is set aside, its code kept, no link to it.
 Behind it, the API of the map and the quiz
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`

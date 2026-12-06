@@ -2,8 +2,8 @@
 
 The look and the voice of the site: a map of what France's billionaires own,
 readable and plain. The page has its look, its full-screen map, its curves,
-its panel (P13a) and its semantic zoom (P13b); the search, the node's URL,
-the filters and the images in the discs are still to come (P13c, P13d). The
+its panel (P13a), its semantic zoom (P13b), the search, the node's URL and
+the filters (P13c); the images in the discs are still to come (P13d). The
 quiz, set aside, keeps the earlier TV quiz set.
 
 ## Readable and plain
@@ -58,9 +58,14 @@ the same place, for every visitor.
   says its category and its fortune; choosing it centres and zooms on it,
   lights its path and opens its panel.
 - **Every node has a URL**, `/e/<ref>`, whose title and preview name it (« Qui
-  possède Le Monde ? »), read from the database by the server.
-- **Filters**: by category, by kind of line, by source site. A filter dims
-  the rest rather than hiding it, so the map keeps its shape.
+  possède Le Monde ? »), read from the database by the server; the back
+  button follows what was opened. The preview's image is the site's own,
+  the same for every node (`public/og.png`: the name, the tagline, a
+  made-up constellation), since a node's Commons image would travel
+  without its credit.
+- **Filters**, folded under a button in the bar: by category, by kind of
+  line, by source site. A filter dims the rest rather than hiding it, so
+  the map keeps its shape.
 
 ## The panel
 

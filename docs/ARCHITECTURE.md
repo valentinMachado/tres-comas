@@ -37,7 +37,9 @@ ownership chain, richer-than, the date of a purchase) are in
 - **Server** (`src/server/`): `createApp({ publicDir })` builds the request
   handler without listening, so the tests drive it on a free port.
   `index.js` only boots: it opens the database read-only when the file
-  exists. It serves `public/`, `src/shared/` under `/shared/` (for the page
+  exists. It serves `public/`, the page at `/` and at `/e/<ref>` with its
+  title and preview tags naming the node (`src/server/page.js`, words of
+  `previewOf` in `src/shared/find.js`, read from the map), `src/shared/` under `/shared/` (for the page
   to import), `GET /api/health`, the quiz's API, the map's, and the
   thumbnails under `/images/<image.file>`: only a file an `image` row names
   and gives a licence (`SERVABLE_IMAGE_SQL`), read from the disk and cached
@@ -242,8 +244,19 @@ server runs, and calls the API (`js/api.js`).
   wherever it overlaps no label placed before it and no disc shown, and
   waits when none is free (`placeLabels`). The
   view pans and zooms with the mouse, the wheel, one finger or two, and
-  three buttons; the legend folds away. A site chosen in the bar on top
-  lights the edges one of whose sources is on it, and dims the rest.
+  three buttons; the legend folds away.
+- **Finding and sharing** (`src/shared/find.js`, pure): the search box
+  (`js/search.js`) matches the names of the graph loaded, ignoring accents
+  and case (`searchNodes`), each result with its category and fortunes; a
+  choice opens the node and centres the view on it (`focusOn`, past the
+  zoom its level shows whole, `wholeAt`), beside the panel. A node open
+  is at `/e/<ref>` (`pathOf`, `refOfPath`): each item opened is pushed to
+  the browser's history with the tab's title (`previewOf`), and the back
+  button opens again what was open. The filters, folded under their
+  button in the bar (a category, a kind of line, a source site), light
+  what they let through (`litOf`: a line of the kind and site asked
+  touching a node lit, a node of the category asked touching a line lit)
+  and dim the rest.
 - **The panel** (`js/panel.js`): a click on a node or an edge asks for its
   detail (`/api/map/node`, `/api/map/edge`, once each) and shows it in a
   drawer on the right, a sheet from the bottom on a phone: name, category,

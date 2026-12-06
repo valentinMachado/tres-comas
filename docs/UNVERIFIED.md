@@ -56,7 +56,29 @@ length of 45 to 90, about 3.5 s to lay out). Not looked at closely:
   a phone, its slide (a fade under `prefers-reduced-motion`), its content
   for a fortune, a possession and an edge, Escape and the close button, the
   images and their credits.
-- The legend folding away; the source filter lighting and dimming.
+- The legend folding away.
+- Finding and sharing (P13c), seen only in a headless Chrome on the demo's
+  data (`/e/Q11` on a desktop: the node centred left of the drawer, its
+  path pinned, the panel open, the title « Qui possède Le Quotidien ? »);
+  nobody has typed in the search or used the filters:
+  - the search box: results as one types, ignoring accents, each with its
+    category and fortunes, arrows, Enter and Escape, a click choosing; the
+    view centring and zooming on the node chosen (`FOCUS`, `wholeAt`),
+    with the panel open beside it; on the real map, whether the zoom
+    reached is the right one;
+  - the URL: `/e/<ref>` opened directly, the back and forward buttons
+    walking through what was opened, the tab's title following;
+  - the preview of a shared link (`og:*` tags, `public/og.png`) as a
+    messaging app or a social site shows it: never tried, nothing is
+    deployed; `og:url` and `og:image` rely on nginx forwarding `Host` and
+    `X-Forwarded-Proto`;
+  - the filters (category, kind of line, source) folded under their
+    button: lighting what they let through, dimming the rest, together,
+    the count on the button, « Tout montrer »; the panel's button lighting
+    a site still working through them;
+  - the bar on a phone: a headless Chrome cannot be narrower than about
+    500 pixels, so the name, the search and the filters on one line at
+    390 pixels are unseen.
 - Pan and zoom with the mouse, the wheel, a finger, a pinch on a real phone
   (`touch-action: none`), the three buttons; keyboard focus on SVG nodes
   and edges (906 + 952 tab stops).

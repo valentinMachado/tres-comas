@@ -162,6 +162,50 @@ test("GET /api/map/edge gives an edge's detail, or says why not", async () => {
   assert.equal(reversed.status, 404);
 });
 
+/** The content of a page's meta tag. */
+const metaOf = (html, name) =>
+  new RegExp(`(?:name|property)="${name}"\\s+content="([^"]*)"`).exec(
+    html,
+  )?.[1];
+
+test("GET /e/<ref> serves the page titled with the node, its preview absolute", async () => {
+  const res = await fetch(`${base}/e/Q11`, {
+    headers: { "x-forwarded-proto": "https" },
+  });
+  const origin = base.replace("http:", "https:");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /^text\/html/);
+  const html = await res.text();
+  assert.match(
+    html,
+    /<title>Qui possède Le Quotidien \? · Tres Comas<\/title>/,
+  );
+  assert.equal(metaOf(html, "og:title"), "Qui possède Le Quotidien ?");
+  assert.match(metaOf(html, "og:description"), /^Le Quotidien, sur la carte/);
+  assert.equal(metaOf(html, "description"), metaOf(html, "og:description"));
+  assert.equal(metaOf(html, "og:url"), `${origin}/e/Q11`);
+  assert.equal(metaOf(html, "og:image"), `${origin}/og.png`);
+  assert.ok(html.includes('src="/js/main.js"'), "the page's own script");
+});
+
+test("GET / carries the site's preview, and an unknown node 404s with it", async () => {
+  const home = await (await fetch(`${base}/`)).text();
+  assert.match(home, /<title>Tres Comas<\/title>/);
+  assert.match(metaOf(home, "og:image"), /^http:\/\/localhost:\d+\/og\.png$/);
+  const unknown = await fetch(`${base}/e/Q999`);
+  assert.equal(unknown.status, 404);
+  assert.match(await unknown.text(), /<title>Tres Comas<\/title>/);
+  const head = await fetch(`${base}/e/Q1`, { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+});
+
+test("the site's preview image is served", async () => {
+  const res = await fetch(`${base}/og.png`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "image/png");
+});
+
 test("without a database, the quiz answers 503 and the page is still served", async () => {
   const [bare, url] = await listen(createApp({ publicDir }));
   try {
@@ -178,6 +222,9 @@ test("without a database, the quiz answers 503 and the page is still served", as
       assert.deepEqual(body, { error: "no-database" });
     }
     assert.equal((await fetch(`${url}/`)).status, 200);
+    const page = await fetch(`${url}/e/Q1`);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /<title>Tres Comas<\/title>/);
   } finally {
     bare.close();
   }

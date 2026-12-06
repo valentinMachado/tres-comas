@@ -10,5 +10,9 @@ showMap({
   frame: /** @type {HTMLElement} */ (document.getElementById("map")),
   panel: /** @type {HTMLElement} */ (document.getElementById("panel")),
   legend: /** @type {HTMLElement} */ (document.getElementById("legend-body")),
-  sites: /** @type {HTMLSelectElement} */ (document.getElementById("sites")),
+  search: /** @type {HTMLInputElement} */ (document.getElementById("search")),
+  results: /** @type {HTMLElement} */ (document.getElementById("results")),
+  filters: /** @type {HTMLDetailsElement} */ (
+    document.getElementById("filters")
+  ),
 });

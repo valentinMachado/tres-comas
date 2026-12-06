@@ -254,6 +254,17 @@ export function revealOf(level, k) {
 }
 
 /**
+ * The zoom from which a level shows whole (`REVEAL`), so a node searched
+ * for is seen among its own.
+ *
+ * @param {number} level
+ * @returns {number} In screen pixels per unit of the layout.
+ */
+export function wholeAt(level) {
+  return REVEAL.at[Math.min(level, REVEAL.at.length - 1)] * REVEAL.fade;
+}
+
+/**
  * The links between fortunes seen from afar: two fortunes whose
  * constellations share a node (a possession, a relative), with the nodes
  * that carry the link, in the order given, and the lowest level among them,

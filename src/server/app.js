@@ -3,8 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SERVABLE_IMAGE_SQL } from "../db/showable.js";
 import { isPossessionCategory } from "../shared/categories.js";
+import { previewOf, refOfPath } from "../shared/find.js";
 import { isClue, isGuess } from "../shared/questions.js";
 import { createMap } from "./map.js";
+import { originOf, pageOf } from "./page.js";
 import { createQuiz } from "./quiz.js";
 
 /** Content types of the files `public/` serves, by extension. */
@@ -94,6 +96,10 @@ export function createApp({ publicDir, db = null, imagesDir, random }) {
       });
     }
 
+    if (pathname === "/" || pathname === "/index.html" || refOfPath(pathname)) {
+      return servePage(req, res, refOfPath(pathname));
+    }
+
     const file = pathname.startsWith(SHARED_PATH)
       ? inside(SHARED_DIR, pathname.slice(SHARED_PATH.length - 1))
       : inside(
@@ -103,6 +109,36 @@ export function createApp({ publicDir, db = null, imagesDir, random }) {
     if (!file) return send(res, 404, { error: "not-found" });
     return serveFile(req, res, file);
   };
+
+  /**
+   * Answers with the page, its title and preview naming the node of
+   * `/e/<ref>` (`previewOf`), or the site's own at `/`. A node the map does
+   * not show answers 404 with the site's page, which still opens the map;
+   * without a database, every node's page is the site's.
+   *
+   * @param {import("node:http").IncomingMessage} req
+   * @param {import("node:http").ServerResponse} res
+   * @param {string | null} ref
+   */
+  async function servePage(req, res, ref) {
+    let html;
+    try {
+      html = await readFile(path.join(root, "index.html"), "utf8");
+    } catch {
+      return send(res, 404, { error: "not-found" });
+    }
+    const named = ref && api ? api.map.preview(ref) : null;
+    const status = ref && api && !named ? 404 : 200;
+    const page = pageOf(html, named ?? previewOf(null, {}), {
+      origin: originOf(req),
+      path: new URL(req.url ?? "/", "http://localhost").pathname,
+    });
+    res.writeHead(status, {
+      "content-type": CONTENT_TYPES[".html"],
+      "cache-control": "no-cache",
+    });
+    res.end(req.method === "HEAD" ? undefined : page);
+  }
 }
 
 /**

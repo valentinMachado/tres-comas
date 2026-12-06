@@ -1,4 +1,5 @@
 import { isPossessionCategory } from "../shared/categories.js";
+import { isOwned, previewOf } from "../shared/find.js";
 import {
   holdingsOf,
   isWaypoint,
@@ -196,6 +197,7 @@ export function createMap(db) {
     const idOf = new Map(ids.map((id) => [refOf(id), id]));
     return {
       graph,
+      byRef: new Map(nodes.map((node) => [node.ref, node])),
       shown,
       possessions,
       estimates,
@@ -245,6 +247,23 @@ export function createMap(db) {
             }
           : null,
       };
+    },
+
+    /**
+     * What a node's page says of it when shared (`previewOf`: « Qui
+     * possède Le Monde ? »), or null when the map does not show it.
+     *
+     * @param {string} ref
+     * @returns {ReturnType<typeof previewOf> | null}
+     */
+    preview(ref) {
+      const { byRef, payload } = current();
+      const node = byRef.get(ref);
+      if (!node) return null;
+      return previewOf(node, {
+        labelOf: (fortune) => byRef.get(fortune)?.label,
+        owned: isOwned(ref, payload.edges),
+      });
     },
 
     /**

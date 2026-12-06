@@ -285,6 +285,30 @@ each node with its place, and every edge between them.
   changes (SQLite's `data_version`): the first call after a change takes a
   few seconds on the real database, the next ones none.
 
+## The page: `/` and `/e/<ref>`
+
+Not JSON: `public/index.html`, sent by `src/server/page.js` with its
+`<title>`, its description and its preview tags (Open Graph: `og:title`,
+`og:description`, `og:url`, `og:image`) saying what the URL names, read
+from the database, never the network. `/e/<ref>` names a node of the map
+(`ref` encoded as a path segment, `pathOf` in `src/shared/find.js`); the
+page's script then opens it.
+
+- **The words** are `previewOf` (`src/shared/find.js`), which the page
+  also uses for the tab's title: « Qui possède Le Quotidien ? » for what
+  an ownership leads into (`isOwned`), « Que possède Personne Un ? » for a
+  fortune, the name alone for anything else (a relative); the description
+  names the fortunes whose map holds it. `/` has the site's own (`SITE`,
+  the same words as `index.html`).
+- **The image** is the site's, `public/og.png` (1200 × 630), the same for
+  every node: a node's Commons thumbnail would be shown without its
+  author's credit. `og:url` and `og:image` are absolute, from the host
+  asked and the scheme nginx forwards (`X-Forwarded-Proto`).
+- A node the map does not show answers 404 with the site's page, which
+  still opens the map; without a database, every `/e/<ref>` is the site's
+  page, 200. The first `/e/<ref>` after a change of the database waits for
+  the map's layout, as `/api/map` does. Sent `cache-control: no-cache`.
+
 ## `GET /api/map/node?ref=<ref>`
 
 A node's detail, for the panel.

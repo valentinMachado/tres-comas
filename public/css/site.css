@@ -153,24 +153,133 @@ button {
   text-overflow: ellipsis;
 }
 
-.source-filter {
+/* The search, over the map loaded (js/search.js) */
+
+.search {
+  position: relative;
+  flex: 0 1 18rem;
+  min-width: 8rem;
+}
+
+.search[hidden],
+.filters[hidden] {
+  display: none;
+}
+
+.search input {
+  width: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.results {
+  position: absolute;
+  inset: calc(100% + var(--space-1)) 0 auto;
+  min-width: min(20rem, calc(100vw - 2 * var(--space-3)));
+  max-height: 60dvh;
+  margin: 0;
+  padding: var(--space-1) 0;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.results[hidden] {
+  display: none;
+}
+
+.results li {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  flex-direction: column;
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+}
+
+.results li[aria-selected="true"],
+.results li:hover {
+  background: var(--hairline);
+}
+
+.results .empty {
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.result-meta {
   color: var(--ink-soft);
   font-size: var(--size-small);
 }
 
-.source-filter select {
-  max-width: 14rem;
-  padding: var(--space-1) var(--space-2);
+/* The filters, folded under their button */
+
+.filters {
+  position: relative;
+  font-size: var(--size-small);
+}
+
+.filters summary {
+  padding: var(--space-1) var(--space-3);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-chip);
   background: var(--surface);
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
 }
 
-.source-filter[hidden] {
+.filters summary::-webkit-details-marker {
   display: none;
+}
+
+.filters-body {
+  position: absolute;
+  inset: calc(100% + var(--space-1)) 0 auto auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(18rem, calc(100vw - 2 * var(--space-3)));
+  padding: var(--space-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.filters select {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.filters .note {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* On a phone, the name, the search and the filters fill the bar. */
+@media (max-width: 48rem) {
+  .tagline {
+    display: none;
+  }
+
+  .search {
+    flex: 1;
+  }
 }
 
 /* The map */

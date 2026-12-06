@@ -1,4 +1,14 @@
 import { EDGE_KINDS } from "/shared/edge-kinds.js";
+import {
+  NO_FILTERS,
+  categoriesOf,
+  isOwned,
+  litOf,
+  pathOf,
+  previewOf,
+  refOfPath,
+  strokesOf,
+} from "/shared/find.js";
 import { frenchShare } from "/shared/format.js";
 import {
   STROKES,
@@ -13,11 +23,13 @@ import {
   sourcesOf,
   strokeOf,
   swatchOf,
+  wholeAt,
 } from "/shared/map.js";
 import { fortunesOf } from "/shared/ownership.js";
 import { getJson } from "./api.js";
 import { h, show, svg } from "./dom.js";
 import { edgePanel, linkPanel, nodePanel, sentenceOf } from "./panel.js";
+import { searchBox } from "./search.js";
 
 /**
  * The map, full screen (docs/DESIGN.md § The map): the whole graph from
@@ -28,9 +40,12 @@ import { edgePanel, linkPanel, nodePanel, sentenceOf } from "./panel.js";
  * until the zoom reaches the nodes that carry them. What is chosen, its
  * path up to its fortunes and its neighbours always show (`pinned`). Labels
  * claim their room by importance and never overlap (`placeLabels`). A click
- * on a node or an edge asks for its detail and opens the panel; a site
- * chosen lights the edges one of whose sources is on it. The view pans and
- * zooms with the mouse, the wheel, one finger or two, and three buttons.
+ * on a node or an edge asks for its detail and opens the panel. The
+ * search centres the view on a node and opens it; a node open is at
+ * `/e/<ref>`, the browser's history following each item opened. The
+ * filters (a category, a kind of line, a site) light what they ask and dim
+ * the rest (`litOf`). The view pans and zooms with the mouse, the wheel,
+ * one finger or two, and three buttons.
  */
 
 /** How far the view zooms out and in, relative to the frame of the whole map. */
@@ -58,6 +73,13 @@ const DRAG = 6;
 const MARGIN = 40;
 
 /**
+ * How close the view comes to a node it centres on: past the zoom its
+ * level shows whole (`wholeAt`), and at least this many times the frame
+ * of the whole map.
+ */
+const FOCUS = Object.freeze({ beyond: 1.25, framed: 3 });
+
+/**
  * What the panel shows: a node, an edge (by `edgeKey`), or a link between
  * two fortunes (by its key, `fortuneLinksOf`); none closes it.
  *
@@ -71,9 +93,19 @@ const MARGIN = 40;
  * @param {HTMLElement} elements.frame Where the map is drawn.
  * @param {HTMLElement} elements.panel The panel, hidden until a click.
  * @param {HTMLElement} elements.legend The legend's body.
- * @param {HTMLSelectElement} elements.sites The source filter.
+ * @param {HTMLInputElement} elements.search The search box.
+ * @param {HTMLElement} elements.results The search's results.
+ * @param {HTMLDetailsElement} elements.filters The filters, holding the
+ *   selects `#categories`, `#strokes` and `#sites`, and `#unfilter`.
  */
-export async function showMap({ frame, panel, legend, sites }) {
+export async function showMap({
+  frame,
+  panel,
+  legend,
+  search,
+  results,
+  filters,
+}) {
   show(frame, h("p", { class: "notice" }, "On déplie la carte…"));
   const { status, body } = await getJson("/api/map");
   if (status !== 200) {
@@ -119,8 +151,10 @@ export async function showMap({ frame, panel, legend, sites }) {
   let pinned = { nodes: new Set(), edges: new Set() };
   /** Whether the labels are waiting for the next frame to be placed. */
   let placing = false;
-  /** The site lit, or "". */
-  let site = "";
+  /** What the filters ask (`litOf`). */
+  let asked = /** @type {import("/shared/find.js").Filters} */ ({
+    ...NO_FILTERS,
+  });
 
   /** @type {Map<string, { g: SVGElement, label: SVGElement }>} */
   const nodeViews = new Map();
@@ -221,20 +255,55 @@ export async function showMap({ frame, panel, legend, sites }) {
   );
   show(legend, legendView());
 
-  const offered = sourcesOf(edges.values());
-  show(
-    sites,
-    h("option", { value: "" }, "toutes"),
-    offered.map(({ site: name, count }) =>
-      h(
-        "option",
-        { value: name },
-        `${name} (${count} fait${count > 1 ? "s" : ""})`,
-      ),
+  const selects = {
+    category: /** @type {HTMLSelectElement} */ (
+      filters.querySelector("#categories")
     ),
-  );
-  sites.addEventListener("change", () => light(sites.value));
-  sites.closest("label")?.removeAttribute("hidden");
+    stroke: /** @type {HTMLSelectElement} */ (
+      filters.querySelector("#strokes")
+    ),
+    site: /** @type {HTMLSelectElement} */ (filters.querySelector("#sites")),
+  };
+  const counted = (count, word) => `${count} ${word}${count > 1 ? "s" : ""}`;
+  const offered = {
+    category: categoriesOf(nodes.values()).map(({ code, label, count }) => ({
+      value: code,
+      text: `${label} (${counted(count, "nœud")})`,
+    })),
+    stroke: strokesOf(edges.values()).map(({ code, label, count }) => ({
+      value: code,
+      text: `${label} (${counted(count, "trait")})`,
+    })),
+    site: sourcesOf(edges.values()).map(({ site, count }) => ({
+      value: site,
+      text: `${site} (${counted(count, "fait")})`,
+    })),
+  };
+  const anyOf = { category: "toutes", stroke: "tous", site: "toutes" };
+  for (const [name, select] of Object.entries(selects)) {
+    show(
+      select,
+      h("option", { value: "" }, anyOf[name]),
+      offered[name].map(({ value, text }) => h("option", { value }, text)),
+    );
+    select.addEventListener("change", () =>
+      filterBy({ ...asked, [name]: select.value }),
+    );
+  }
+  filters
+    .querySelector("#unfilter")
+    ?.addEventListener("click", () => filterBy({ ...NO_FILTERS }));
+  filters.removeAttribute("hidden");
+
+  searchBox({
+    input: search,
+    results,
+    nodes,
+    choose: (ref) => {
+      select({ node: ref });
+      focusOn(ref);
+    },
+  });
 
   // Panning, pinching and the wheel, with the mouse and the finger.
   /** @type {Map<number, { x: number, y: number }>} */
@@ -294,8 +363,21 @@ export async function showMap({ frame, panel, legend, sites }) {
     if (event.key === "Escape" && !panel.hidden) select({});
   });
   window.addEventListener("resize", () => paintView());
+  window.addEventListener("popstate", (event) => {
+    const item = event.state?.item ?? itemOfPath();
+    select(item, { remember: false });
+    if (item.node) focusOn(item.node);
+  });
 
   fit();
+  const opened = itemOfPath();
+  history.replaceState({ item: opened }, "", location.href);
+  if (opened.node) {
+    select(opened, { remember: false });
+    focusOn(opened.node);
+  } else if (refOfPath(location.pathname)) {
+    history.replaceState({ item: {} }, "", "/");
+  }
 
   /**
    * A node as drawn: a disc painted with its swatch, shown with its level,
@@ -673,27 +755,111 @@ export async function showMap({ frame, panel, legend, sites }) {
   }
 
   /**
-   * Lights the edges a site establishes, and the nodes they join; the rest
-   * dims. "" lights everything.
+   * Lights what the filters ask (`litOf`): the nodes and lines they let
+   * through; the rest dims.
    *
-   * @param {string} chosen A site, as `sourceSite` names it.
+   * @param {import("/shared/find.js").Filters} wanted
    */
-  function light(chosen) {
-    site = chosen;
-    sites.value = site;
-    canvas.classList.toggle("filtering", site !== "");
-    const lit = new Set();
+  function filterBy(wanted) {
+    asked = wanted;
+    for (const [name, select] of Object.entries(selects)) {
+      select.value = asked[name];
+    }
+    const active = Object.values(asked).filter((value) => value !== "").length;
+    filters.querySelector("summary").textContent =
+      active > 0 ? `Filtres (${active})` : "Filtres";
+    const lit = litOf(nodes.values(), edges.values(), asked);
+    canvas.classList.toggle("filtering", lit != null);
     for (const [key, { g, share }] of edgeViews) {
-      const on = site !== "" && edges.get(key).sites.includes(site);
+      const on = lit?.edges.has(key) ?? false;
       g.classList.toggle("lit", on);
       share?.classList.toggle("lit", on);
-      if (on) lit.add(edges.get(key).from).add(edges.get(key).to);
     }
     for (const [ref, { g, label }] of nodeViews) {
-      g.classList.toggle("lit", lit.has(ref));
-      label.classList.toggle("lit", lit.has(ref));
+      const on = lit?.nodes.has(ref) ?? false;
+      g.classList.toggle("lit", on);
+      label.classList.toggle("lit", on);
     }
-    if (selected.edge) select(selected);
+    if (selected.edge) select(selected, { remember: false });
+  }
+
+  /**
+   * Lights the lines a site establishes, alone or with the other filters;
+   * "" lets every site through.
+   *
+   * @param {string} site A site, as `sourceSite` names it.
+   */
+  function light(site) {
+    filterBy({ ...asked, site });
+  }
+
+  /**
+   * Centres the view on a node, close enough to see it among its own
+   * (`FOCUS`), in the room the panel leaves: left of the drawer, above the
+   * sheet, under the bar on top.
+   *
+   * @param {string} ref
+   */
+  function focusOn(ref) {
+    const node = nodes.get(ref);
+    if (!node) return;
+    const box = canvas.getBoundingClientRect();
+    const top =
+      /** @type {HTMLElement | null} */ (document.querySelector(".topbar"))
+        ?.offsetHeight ?? 0;
+    let right = box.width;
+    let bottom = box.height;
+    if (!panel.hidden) {
+      const room = panel.getBoundingClientRect();
+      if (room.left > box.width / 2) right = room.left;
+      else if (room.top > box.height / 2) bottom = room.top;
+    }
+    const k = Math.min(
+      Math.max(
+        view.k,
+        wholeAt(node.level) * FOCUS.beyond,
+        framed * FOCUS.framed,
+      ),
+      ZOOM.max * framed,
+    );
+    view.k = k;
+    view.x = right / 2 - node.x * k;
+    view.y = top + (bottom - top) / 2 - node.y * k;
+    paintView();
+  }
+
+  /** The item the page's URL names: a node at `/e/<ref>` the map shows. */
+  function itemOfPath() {
+    const ref = refOfPath(location.pathname);
+    return ref && nodes.has(ref) ? { node: ref } : {};
+  }
+
+  /**
+   * Puts the item in the URL and the browser's history: a node at
+   * `/e/<ref>` with its title (`previewOf`), anything else at `/`.
+   *
+   * @param {Item} item
+   */
+  function remember(item) {
+    document.title = titleOf(item);
+    if (JSON.stringify(history.state?.item ?? {}) === JSON.stringify(item)) {
+      return;
+    }
+    history.pushState({ item }, "", item.node ? pathOf(item.node) : "/");
+  }
+
+  /**
+   * The page's title for an item: a node's (`previewOf`, « Qui possède Le
+   * Monde ? · Tres Comas »), else the site's.
+   *
+   * @param {Item} item
+   */
+  function titleOf(item) {
+    const node = item.node ? nodes.get(item.node) : null;
+    return previewOf(node ?? null, {
+      labelOf: (ref) => nodes.get(ref)?.label,
+      owned: node ? isOwned(node.ref, edges.values()) : false,
+    }).title;
   }
 
   /** What the panel's content needs of the map. */
@@ -702,7 +868,7 @@ export async function showMap({ frame, panel, legend, sites }) {
       node: (ref) => nodes.get(ref),
       edgesOf: (ref) => touching.get(ref) ?? [],
       select,
-      site,
+      site: asked.site,
       light,
     };
   }
@@ -749,12 +915,16 @@ export async function showMap({ frame, panel, legend, sites }) {
   /**
    * Shows a node, an edge or a link between fortunes in the panel, marks it
    * and pins what leads to it; `{}` closes it. The detail of a node or an
-   * edge is asked for once.
+   * edge is asked for once. Unless told, the item goes in the URL and the
+   * browser's history (`remember`).
    *
    * @param {Item} item
+   * @param {{ remember?: boolean }} [options]
    */
-  async function select(item) {
+  async function select(item, { remember: keep = true } = {}) {
     selected = item;
+    if (keep) remember(item);
+    else document.title = titleOf(item);
     pinned = pinsOf(item);
     for (const [ref, { g, label }] of nodeViews) {
       g.classList.toggle("selected", ref === item.node);

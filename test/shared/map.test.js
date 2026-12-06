@@ -19,6 +19,7 @@ import {
   placeLabels,
   radiiOf,
   revealOf,
+  wholeAt,
   sitesOf,
   sourcesOf,
   strokeOf,
@@ -119,6 +120,14 @@ test("a holding or a group is a waypoint, a possession is not", () => {
   assert.ok(isWaypoint("group"));
   assert.ok(!isWaypoint("media"));
   assert.ok(!isWaypoint(null));
+});
+
+test("a level shows whole from the zoom wholeAt gives", () => {
+  for (let level = 0; level < REVEAL.at.length + 2; level++) {
+    const k = Math.max(wholeAt(level), 1e-6);
+    assert.ok(revealOf(level, k) > 1 - 1e-9, String(level));
+    if (level > 0) assert.ok(revealOf(level, k * 0.9) < 1, String(level));
+  }
 });
 
 test("a level fades in past its threshold, the fortunes always shown", () => {
