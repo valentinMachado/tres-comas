@@ -560,6 +560,12 @@
         "title": "Groupe Dassault",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.journaldesfemmes.fr/societe/actu/1134770-mentions-legales/",
+        "title": "Journal des Femmes, Mentions légales",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
       }
     ]
   },
@@ -17510,6 +17516,222 @@
   {
     "from": "Q70442343",
     "to": "Q60846001",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q981270",
+    "to": "Q3219157",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q981270",
+    "to": "Q17434850",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q981270",
+    "to": "Q3350961",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q981270",
+    "to": "Q11984920",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3219157",
+    "to": "Q17434850",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3219157",
+    "to": "Q3350961",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3219157",
+    "to": "Q11984920",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q17434850",
+    "to": "Q3350961",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q17434850",
+    "to": "Q11984920",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q11984920",
+    "to": "Q3350961",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ouest-france.fr/economie/apres-le-deces-de-serge-dassault-la-succession-en-bonne-voie-5789747",
+        "title": "Ouest-France (AFP), « Après le décès de Serge Dassault, la succession en bonne voie »",
+        "published_on": "2018-05-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2931134",
+    "to": "Q136766820",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.journaldesfemmes.fr/societe/actu/1134770-mentions-legales/",
+        "title": "Journal des Femmes, Mentions légales",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q136766820",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2931134",
+    "to": "Q136768386",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.journaldesfemmes.fr/societe/actu/1134770-mentions-legales/",
+        "title": "Journal des Femmes, Mentions légales",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q136768386",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2931134",
+    "to": "Q136766939",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.journaldesfemmes.fr/societe/actu/1134770-mentions-legales/",
+        "title": "Journal des Femmes, Mentions légales",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q136766939",
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
