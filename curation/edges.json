@@ -16011,5 +16011,43 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q444172",
+    "to": "Q110710336",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 99.99,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0272",
+        "title": "DEU 2025 de Bolloré SE",
+        "published_on": "2026-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q444172",
+    "to": "Q2891630",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q1490400",
+    "to": "Q28174173",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q3933904",
+    "to": "Q4640068",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
