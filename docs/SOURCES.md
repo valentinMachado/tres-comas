@@ -166,14 +166,21 @@ rules above, with these. Settled on 2026-12-06 with the design of P14
     an audience share from Médiamétrie as a page publishes it. The amount
     is written as the page gives it, in its currency (never converted) and
     for the period it names: a page giving 2023's revenue does not confirm
-    a candidate for 2024.
+    a candidate for 2024. A bound (« plus de 215 000 collaborateurs ») or a
+    rounded headline (« 6,2 milliards ») is not an amount: the exact figure
+    is looked for in the accounts' tables.
 12. **The page Wikidata cites is a lead.** The crawl keeps the URL a
     Wikidata statement cites (`reference_url`): it is read like any page,
     and cited when it states the amount; Wikidata's own amount is never
     written by default, since it may be rounded or from another scope.
 13. **The group's consolidated figures, unless the page says otherwise.**
     A group's revenue is its consolidated revenue, as its accounts state
-    it; a figure of one subsidiary goes on the subsidiary.
+    it; a figure of one subsidiary goes on the subsidiary. The net income is
+    the group's share (« part du groupe », attributable to the owners of the
+    parent), the line the accounts and the press headline; the equity is the
+    balance sheet's total equity, minority interests included. When
+    Wikidata's amount is the other line, the candidate is confirmed with the
+    amount the page gives for this one.
 14. **A price is what the page says was paid**, for what it says was
     bought: the amount, its currency, and the date in `start_on` when the
     same page or another states it. An estimate (« environ », « selon nos

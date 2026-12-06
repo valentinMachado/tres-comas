@@ -1,1 +1,587 @@
-[]
+[
+  {
+    "entity": "Q504998",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 80807000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjp9QIvOtkhB_8D_Documentsfinanciers-31d%C3%A9cembre2025.pdf",
+        "title": "Documents financiers 2025 de LVMH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q504998",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 10878000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjp9QIvOtkhB_8D_Documentsfinanciers-31d%C3%A9cembre2025.pdf",
+        "title": "Documents financiers 2025 de LVMH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q504998",
+    "measure": "equity",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 68949000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjp9QIvOtkhB_8D_Documentsfinanciers-31d%C3%A9cembre2025.pdf",
+        "title": "Documents financiers 2025 de LVMH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q504998",
+    "measure": "equity",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 69287000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://lvmh-com.cdn.prismic.io/lvmh-com/Z5kVRZbqstJ999KV_Documentsfinanciers-31d%C3%A9cembre2024.pdf",
+        "title": "Documents financiers 2024 de LVMH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q648458",
+    "measure": "revenue",
+    "period": "2022",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "entity": "Q648458",
+    "measure": "revenue",
+    "period": "2022-09-30",
+    "status": "confirmed",
+    "amount": 1242833000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1977102/000119312523233488/d541624df1.htm",
+        "title": "Prospectus F-1 de Birkenstock",
+        "published_on": "2023-09-12",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q648458",
+    "measure": "net_income",
+    "period": "2022-09-30",
+    "status": "confirmed",
+    "amount": 187100000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1977102/000119312523233488/d541624df1.htm",
+        "title": "Prospectus F-1 de Birkenstock",
+        "published_on": "2023-09-12",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q843887",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 15170000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2025-02/1739473955/hermes_20250214_cp_resultatsannuels2024_vf.pdf",
+        "title": "Résultats annuels 2024 d'Hermès",
+        "published_on": "2025-02-14",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q843887",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 4603000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2025-02/1739473955/hermes_20250214_cp_resultatsannuels2024_vf.pdf",
+        "title": "Résultats annuels 2024 d'Hermès",
+        "published_on": "2025-02-14",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q931207",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 19566000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=Kering_Document_financier_2023_e44ac4f47b.pdf",
+        "title": "Document financier 2023 de Kering",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q931207",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 2983000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=Kering_Document_financier_2023_e44ac4f47b.pdf",
+        "title": "Document financier 2023 de Kering",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q931207",
+    "measure": "employees",
+    "period": "2023-12-31",
+    "status": "confirmed",
+    "amount": 48964,
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=Kering_Document_financier_2023_e44ac4f47b.pdf",
+        "title": "Document financier 2023 de Kering",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q156077",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 41182500000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.loreal-finance.com/fr/communique/resultats-annuels-2023",
+        "title": "Résultats annuels 2023 de L'Oréal",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q156077",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 6184000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.loreal-finance.com/fr/communique/resultats-annuels-2023",
+        "title": "Résultats annuels 2023 de L'Oréal",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q156077",
+    "measure": "equity",
+    "period": "2023-12-31",
+    "status": "confirmed",
+    "amount": 29081600000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.loreal-finance.com/system/files/2026-02/CPFY25FRV.12.02%2017.00.pdf",
+        "title": "Résultats annuels 2025 de L'Oréal",
+        "published_on": "2026-02-12",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q156077",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 44052000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.loreal-finance.com/system/files/2026-02/CPFY25FRV.12.02%2017.00.pdf",
+        "title": "Résultats annuels 2025 de L'Oréal",
+        "published_on": "2026-02-12",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q156077",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 6127200000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.loreal-finance.com/system/files/2026-02/CPFY25FRV.12.02%2017.00.pdf",
+        "title": "Résultats annuels 2025 de L'Oréal",
+        "published_on": "2026-02-12",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q156077",
+    "measure": "equity",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 35003800000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.loreal-finance.com/system/files/2026-02/CPFY25FRV.12.02%2017.00.pdf",
+        "title": "Résultats annuels 2025 de L'Oréal",
+        "published_on": "2026-02-12",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q158205",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 43070000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.sanofi.com/assets/dotcom/content-app/events/quaterly-results/2023/2023-q4-2023-results/2024_02_01_Q4_FY_2023_Income_Statement_Appendix.xlsx",
+        "title": "Comptes 2023 de Sanofi (annexe)",
+        "published_on": "2024-02-01",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q158205",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 5400000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.sanofi.com/assets/dotcom/content-app/events/quaterly-results/2023/2023-q4-2023-results/2024_02_01_Q4_FY_2023_Income_Statement_Appendix.xlsx",
+        "title": "Comptes 2023 de Sanofi (annexe)",
+        "published_on": "2024-02-01",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q158205",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 43626000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.sanofi.com/assets/dotcom/pressreleases/2026/2026-01-29-06-30-00-3228191-en.pdf",
+        "title": "Résultats 2025 de Sanofi",
+        "published_on": "2026-01-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q158205",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 7813000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.sanofi.com/assets/dotcom/pressreleases/2026/2026-01-29-06-30-00-3228191-en.pdf",
+        "title": "Résultats 2025 de Sanofi",
+        "published_on": "2026-01-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2412906",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 2356100000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://groupe-tf1.fr/sites/default/files//2025-04/tf1_urd_2024_uk_0.pdf",
+        "title": "Universal Registration Document 2024 de TF1",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2412906",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 205500000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://groupe-tf1.fr/sites/default/files//2025-04/tf1_urd_2024_uk_0.pdf",
+        "title": "Universal Registration Document 2024 de TF1",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2412906",
+    "measure": "employees",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 3115,
+    "sources": [
+      {
+        "url": "https://groupe-tf1.fr/sites/default/files//2025-04/tf1_urd_2024_uk_0.pdf",
+        "title": "Universal Registration Document 2024 de TF1",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2412906",
+    "measure": "market_cap",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 1544000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://groupe-tf1.fr/sites/default/files//2025-04/tf1_urd_2024_uk_0.pdf",
+        "title": "Universal Registration Document 2024 de TF1",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2412906",
+    "measure": "equity",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 2099900000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://groupe-tf1.fr/sites/default/files//2025-04/tf1_urd_2024_uk_0.pdf",
+        "title": "Universal Registration Document 2024 de TF1",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2412906",
+    "measure": "share_capital",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 42200000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://groupe-tf1.fr/sites/default/files//2025-04/tf1_urd_2024_uk_0.pdf",
+        "title": "Universal Registration Document 2024 de TF1",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q895325",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 56017000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2025/03/FCMKW132181_20250306.pdf",
+        "title": "Bouygues, résultats 2024",
+        "published_on": "2025-03-06",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q895325",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 1040000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2025/03/FCMKW132181_20250306.pdf",
+        "title": "Bouygues, résultats 2024",
+        "published_on": "2025-03-06",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q895325",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 56752000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2025/03/FCMKW132181_20250306.pdf",
+        "title": "Bouygues, résultats 2024",
+        "published_on": "2025-03-06",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q895325",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 1058000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2025/03/FCMKW132181_20250306.pdf",
+        "title": "Bouygues, résultats 2024",
+        "published_on": "2025-03-06",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1172038",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 5951400000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2024/02/FCMKW131447_20240201.pdf",
+        "title": "Dassault Systèmes, résultats 2023",
+        "published_on": "2024-02-01",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1172038",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 1050900000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2024/02/FCMKW131447_20240201.pdf",
+        "title": "Dassault Systèmes, résultats 2023",
+        "published_on": "2024-02-01",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 20577000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2025/03/FCECO077674_20250304.pdf",
+        "title": "Thales, résultats 2024",
+        "published_on": "2025-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 1420000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2025/03/FCECO077674_20250304.pdf",
+        "title": "Thales, résultats 2024",
+        "published_on": "2025-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  }
+]
