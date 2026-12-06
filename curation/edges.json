@@ -18459,5 +18459,51 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q218115",
+    "to": "Q141842904",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 30,
+    "sources": [
+      {
+        "url": "https://watchesbysjx.com/2026/01/chanel-kross-manufacture.html",
+        "title": "SJX",
+        "published_on": "2026-01-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct"]
+      },
+      {
+        "url": "https://timeandtidewatches.com/chanel-kross-manufacture-investment-news/",
+        "title": "Time+Tide",
+        "published_on": "2026-01-27",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q732167",
+    "to": "Q20309625",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.racingpost.com/news/wertheimers-call-time-on-career-of-star-miler-solow-ae9v90b6ltgy/",
+        "title": "Racing Post",
+        "published_on": "2017-05-22",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q557074",
+    "to": "Q1083357",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
