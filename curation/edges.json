@@ -19936,5 +19936,49 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3273359",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q191311",
+    "to": "Q4745956",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q2974618",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q1239347",
+    "to": "Q3237813",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q67812838",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 39.73,
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_SSC_Report_2025_2.pdf",
+        "title": "Rapport annuel 2025 d’EPH",
+        "published_on": "2026-04-22",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
   }
 ]
