@@ -15552,5 +15552,59 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q60171051",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.groupe-casino.fr/wp-content/uploads/2025/07/1-07-25-Information-presse-La-Fondation-groupe-Casino-et-Ulule-soutiennent-les-initiatives-locales.pdf",
+        "title": "Communiqué de la Fondation groupe Casino",
+        "published_on": "2025-07-01",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q77327436",
+    "to": "Q77327213",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://zpravy.aktualne.cz/ekonomika/kde-bude-zit-kretinsky-podivejte-se-do-sidla-miliardare-jen/r~c0da976615c911ea8d520cc47ab5f122/",
+        "title": "Aktuálně.cz",
+        "published_on": "2019-12-08",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q63119243",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://modernism-in-architecture.org/buildings/villa-preiss",
+        "title": "Modernism in Architecture",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q154020",
+    "to": "Q115703369",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
