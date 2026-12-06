@@ -18086,5 +18086,26 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q931207",
+    "to": "Q5112657",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q19509",
+    "to": "Q119520370",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q136332825",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
