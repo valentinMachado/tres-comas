@@ -1237,17 +1237,8 @@
     "from": "Q1023867",
     "to": "Q1799045",
     "kind": "owns",
-    "status": "confirmed",
-    "controls": true,
-    "sources": [
-      {
-        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2024-07/24%20077%20-%20Publique%20-%20d%C3%A9cision%2024DCC141%20%2B%20engagements%20VF.pdf",
-        "title": "Autorité de la concurrence, décision 24-DCC-141",
-        "published_on": "2024-06-28",
-        "checked_on": "2026-12-03",
-        "establishes": ["fact", "controls"]
-      }
-    ]
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   },
   {
     "from": "Q3339193",
@@ -16247,6 +16238,13 @@
     "status": "confirmed",
     "sources": [
       {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307507804_20231005.pdf",
+        "title": "Avis AMF 223C1557",
+        "published_on": "2023-10-04",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://bdif.amf-france.org/back/api/v1/documents/2025/225C1736/20A33085C2E0B203BC2A14CDA3B12A0B27CC65E147DCB922E681BE5A652E4D79.pdf",
         "title": "Avis AMF 225C1736",
         "published_on": "2025-10-10",
@@ -16259,6 +16257,70 @@
         "published_on": "2025-11-28",
         "checked_on": "2026-12-06",
         "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q133262866",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307507804_20231005.pdf",
+        "title": "Avis AMF 223C1557",
+        "published_on": "2023-10-04",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q135434861",
+    "to": "Q1799045",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/subsidiaries",
+        "title": "CMA CGM, Brands and Subsidiaries",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q138792895",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2017",
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/subsidiaries",
+        "title": "CMA CGM, Brands and Subsidiaries",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q2990217",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2007",
+    "sources": [
+      {
+        "url": "https://www.cmacgm-group.com/en/subsidiaries",
+        "title": "CMA CGM, Brands and Subsidiaries",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
       }
     ]
   }
