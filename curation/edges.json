@@ -19390,5 +19390,48 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27449963",
+    "to": "Q102338522",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.epinfrastructure.cz/wp-content/uploads/EPIF_Interim_FS_30-06-2026.pdf",
+        "title": "Comptes consolidés semestriels 2026 d’EP Infrastructure",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q4162216",
+    "to": "Q102338522",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q11774225",
+    "to": "Q29650171",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q116172580",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q104245554",
+    "to": "Q137274020",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
