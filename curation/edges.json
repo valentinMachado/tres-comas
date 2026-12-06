@@ -15401,6 +15401,13 @@
         "published_on": "2026-03-31",
         "checked_on": "2026-12-04",
         "establishes": ["fact", "share_pct"]
+      },
+      {
+        "url": "https://fr.billboard.com/believe-desormais-actionnaire-majoritaire-de-play-two/",
+        "title": "Billboard France",
+        "published_on": "2025-10-15",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
       }
     ]
   },
@@ -18576,6 +18583,124 @@
         "url": "https://www.purepeople.com/article/le-pdg-de-lvmh-bernard-arnault-sort-avec-une-partie-de-son-clan-sa-ressemblance-avec-sa-fille-saute-aux-yeux_a539015/1",
         "title": "Purepeople",
         "published_on": "2025-06-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q4036210",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2982355",
+    "to": "Q131350182",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0111",
+        "title": "DEU 2025 de Bouygues",
+        "published_on": "2026-03-19",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q895325",
+    "to": "Q4036210",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q895325",
+    "to": "Q131350182",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q109037535",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3328476",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q48752309",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q7252210",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3412661",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q80455410",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q48752251",
+    "to": "Q20022895",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q69533892",
+    "to": "Q115523512",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q680669",
+    "to": "Q133804952",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.superyachtfan.com/yacht/baton-rouge/owner/",
+        "title": "SuperYachtFan",
         "checked_on": "2026-12-06",
         "establishes": ["fact"]
       }
