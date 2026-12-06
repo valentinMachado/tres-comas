@@ -19738,5 +19738,130 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q131477852",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q131477856",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q131477858",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q131477640",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q131477680",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q104603227",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q1451167",
+    "to": "Q132778721",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1972",
+    "sources": [
+      {
+        "url": "https://www.pinaultcollection.com/fr/le-regard-du-collectionneur",
+        "title": "Pinault Collection",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q503176",
+    "to": "Q28494290",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q96071935",
+    "to": "Q28494290",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q20442391",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q18571708",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q156077",
+    "to": "Q134890657",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/france/",
+        "title": "L’Oréal France",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q156077",
+    "to": "Q2932784",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2012-04-26",
+    "sources": [
+      {
+        "url": "https://www.loreal.com/en/france/",
+        "title": "L’Oréal France",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.loreal.com/-/media/project/loreal/brand-sites/corp/master/lcorp/press-releases/group/historical-press-releases/loral-acquires-100-of-cadum/tt3ntc1214pz-1-462.pdf",
+        "title": "L’Oréal, « L’Oréal Acquires 100% Of Cadum »",
+        "published_on": "2012-04-26",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
   }
 ]
