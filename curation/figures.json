@@ -583,5 +583,723 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 22136000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/03/FCECO081123_20260303.pdf",
+        "title": "Thales, résultats annuels 2025",
+        "published_on": "2026-03-03",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1675000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/03/FCECO081123_20260303.pdf",
+        "title": "Thales, résultats annuels 2025",
+        "published_on": "2026-03-03",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q895325",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 56877000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.bouygues.com/app/uploads/2026/02/le-communique-de-presse.pdf",
+        "title": "Bouygues, résultats 2025",
+        "published_on": "2026-02-26",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q895325",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1138000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.bouygues.com/app/uploads/2026/02/le-communique-de-presse.pdf",
+        "title": "Bouygues, résultats 2025",
+        "published_on": "2026-02-26",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q27893",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 61352000000,
+    "currency": "USD",
+    "sources": [
+      {
+        "url": "https://cdn.arcelormittal.com/media/g5obzl05/annual-report-2025.pdf",
+        "title": "Rapport annuel 2025 d'ArcelorMittal",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q27893",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 3152000000,
+    "currency": "USD",
+    "sources": [
+      {
+        "url": "https://cdn.arcelormittal.com/media/g5obzl05/annual-report-2025.pdf",
+        "title": "Rapport annuel 2025 d'ArcelorMittal",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q6479764",
+    "measure": "revenue",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 6080000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.aperam.com/sites/default/files/documents/Aperam_AnnualReport_2025.pdf",
+        "title": "Rapport annuel 2025 d'Aperam",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q6479764",
+    "measure": "net_income",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 9000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.aperam.com/sites/default/files/documents/Aperam_AnnualReport_2025.pdf",
+        "title": "Rapport annuel 2025 d'Aperam",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q6479764",
+    "measure": "equity",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 3210000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.aperam.com/sites/default/files/documents/Aperam_AnnualReport_2025.pdf",
+        "title": "Rapport annuel 2025 d'Aperam",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1127887",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 10510000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.vivendi.com/wp-content/uploads/2024/03/20240307_VIV_Rapport-financier-et-Etats-financiers-consolides-audites-de-lexercice-2023.pdf",
+        "title": "Rapport financier 2023 de Vivendi",
+        "published_on": "2024-03-07",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1127887",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 405000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.vivendi.com/wp-content/uploads/2024/03/20240307_VIV_Rapport-financier-et-Etats-financiers-consolides-audites-de-lexercice-2023.pdf",
+        "title": "Rapport financier 2023 de Vivendi",
+        "published_on": "2024-03-07",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2663746",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 6058000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.vivendi.com/wp-content/uploads/2024/03/20240321_VIV_VIVENDI_DEU_FR_2023_MEL_21.03.24_bd.pdf",
+        "title": "DEU 2023 de Vivendi",
+        "published_on": "2024-03-21",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2663746",
+    "measure": "employees",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 7582,
+    "sources": [
+      {
+        "url": "https://www.vivendi.com/wp-content/uploads/2024/03/20240321_VIV_VIVENDI_DEU_FR_2023_MEL_21.03.24_bd.pdf",
+        "title": "DEU 2023 de Vivendi",
+        "published_on": "2024-03-21",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3117481",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 1315600000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/content/uploads/2024/03/M6_Document_d_enregistrement_universel_2023_vdef.pdf",
+        "title": "DEU 2023 du Groupe M6",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3117481",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 234100000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/content/uploads/2024/03/M6_Document_d_enregistrement_universel_2023_vdef.pdf",
+        "title": "DEU 2023 du Groupe M6",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q309865",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 29099000000,
+    "currency": "SEK",
+    "sources": [
+      {
+        "url": "https://www.tele2.com/files/Main/3372/3917601/full-year-and-q4-report-2023.pdf",
+        "title": "Tele2, rapport annuel et du quatrième trimestre 2023",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q309865",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 3731000000,
+    "currency": "SEK",
+    "sources": [
+      {
+        "url": "https://www.tele2.com/files/Main/3372/3917601/full-year-and-q4-report-2023.pdf",
+        "title": "Tele2, rapport annuel et du quatrième trimestre 2023",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q4162216",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 26997000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_SSC_Report_2025_2.pdf",
+        "title": "Rapport annuel consolidé 2025 d'EPH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q4162216",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 2679000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_SSC_Report_2025_2.pdf",
+        "title": "Rapport annuel consolidé 2025 d'EPH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q4162216",
+    "measure": "equity",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 12094000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://eph-assets-bucket.bydevel.cz/prod/files/Annual-Reports/EPH_SSC_Report_2025_2.pdf",
+        "title": "Rapport annuel consolidé 2025 d'EPH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q104245554",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 27549000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://epgroup.eu/documents/aboutus/EP_Group_AR_2024.pdf",
+        "title": "Rapport annuel 2024 d'EP Group",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q104245554",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 352000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://epgroup.eu/documents/aboutus/EP_Group_AR_2024.pdf",
+        "title": "Rapport annuel 2024 d'EP Group",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q104245554",
+    "measure": "equity",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 13823000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://epgroup.eu/documents/aboutus/EP_Group_AR_2024.pdf",
+        "title": "Rapport annuel 2024 d'EP Group",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q154037",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 201196000000,
+    "currency": "USD",
+    "sources": [
+      {
+        "url": "https://totalenergies.com/system/files/documents/totalenergies_universal-registration-document-2025_2026_en.pdf",
+        "title": "Universal Registration Document 2025 de TotalEnergies",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q154037",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 13127000000,
+    "currency": "USD",
+    "sources": [
+      {
+        "url": "https://totalenergies.com/system/files/documents/totalenergies_universal-registration-document-2025_2026_en.pdf",
+        "title": "Universal Registration Document 2025 de TotalEnergies",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q154037",
+    "measure": "equity",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 117523000000,
+    "currency": "USD",
+    "sources": [
+      {
+        "url": "https://totalenergies.com/system/files/documents/totalenergies_universal-registration-document-2025_2026_en.pdf",
+        "title": "Universal Registration Document 2025 de TotalEnergies",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q154037",
+    "measure": "market_cap",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 122700000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://totalenergies.com/system/files/documents/totalenergies_universal-registration-document-2025_2026_en.pdf",
+        "title": "Universal Registration Document 2025 de TotalEnergies",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q460487",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 7426000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/03/Communique-financier-Resultats-2025.pdf",
+        "title": "Dassault Aviation, résultats 2025",
+        "published_on": "2026-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q460487",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 977000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/03/Communique-financier-Resultats-2025.pdf",
+        "title": "Dassault Aviation, résultats 2025",
+        "published_on": "2026-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q460487",
+    "measure": "employees",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 15024,
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/03/Communique-financier-Resultats-2025.pdf",
+        "title": "Dassault Aviation, résultats 2025",
+        "published_on": "2026-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q460487",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 6240000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/03/Communique-financier-Resultats-2025.pdf",
+        "title": "Dassault Aviation, résultats 2025",
+        "published_on": "2026-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q460487",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 924000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/03/Communique-financier-Resultats-2025.pdf",
+        "title": "Dassault Aviation, résultats 2025",
+        "published_on": "2026-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q460487",
+    "measure": "employees",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 14589,
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/03/Communique-financier-Resultats-2025.pdf",
+        "title": "Dassault Aviation, résultats 2025",
+        "published_on": "2026-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q460487",
+    "measure": "share_capital",
+    "period": "2026-03-04",
+    "status": "confirmed",
+    "amount": 62717627.2,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2026/03/Communique-financier-Resultats-2025.pdf",
+        "title": "Dassault Aviation, résultats 2025",
+        "published_on": "2026-03-04",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2904021",
+    "measure": "revenue",
+    "period": "2022",
+    "status": "confirmed",
+    "amount": 3589000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.biomerieux.com/content/dam/biomerieux-com/investor/regulated-informations/2023/releases/PR_bioM%C3%A9rieux_Results_FY_2022.pdf",
+        "title": "bioMérieux, résultats 2022",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2904021",
+    "measure": "net_income",
+    "period": "2022",
+    "status": "confirmed",
+    "amount": 452000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.biomerieux.com/content/dam/biomerieux-com/investor/regulated-informations/2023/releases/PR_bioM%C3%A9rieux_Results_FY_2022.pdf",
+        "title": "bioMérieux, résultats 2022",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q324846",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 6514600000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://cdnmedia.eurofins.com/corporate-eurofins/media/44308941/eurofins-scientific-2023-annual-report.pdf",
+        "title": "Rapport annuel 2023 d'Eurofins Scientific",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q157064",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 8817200000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://about.puma.com/sites/default/files/financial-report/2024/puma-annual-report-2024-en-final.pdf",
+        "title": "Rapport annuel 2024 de Puma",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q157064",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 281600000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://about.puma.com/sites/default/files/financial-report/2024/puma-annual-report-2024-en-final.pdf",
+        "title": "Rapport annuel 2024 de Puma",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q157064",
+    "measure": "equity",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 2828600000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://about.puma.com/sites/default/files/financial-report/2024/puma-annual-report-2024-en-final.pdf",
+        "title": "Rapport annuel 2024 de Puma",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q144617",
+    "measure": "revenue",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 14442000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.gruppotim.it/en/press-archive/corporate/2025/PR-BOD-1Q-05-03-2025.html",
+        "title": "TIM, résultats 2024",
+        "published_on": "2025-03-05",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q144617",
+    "measure": "net_income",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": -610000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.gruppotim.it/en/press-archive/corporate/2025/PR-BOD-1Q-05-03-2025.html",
+        "title": "TIM, résultats 2024",
+        "published_on": "2025-03-05",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q160229",
+    "measure": "revenue",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 40652000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.telefonica.com/en/wp-content/uploads/sites/5/2024/02/Consolidated-Annual-Accounts-2023.pdf",
+        "title": "Comptes consolidés 2023 de Telefónica",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q160229",
+    "measure": "net_income",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": -892000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.telefonica.com/en/wp-content/uploads/sites/5/2024/02/Consolidated-Annual-Accounts-2023.pdf",
+        "title": "Comptes consolidés 2023 de Telefónica",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
