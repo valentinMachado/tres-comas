@@ -18810,5 +18810,88 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q504998",
+    "to": "Q131522986",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 21.95,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q504998",
+    "to": "Q138684184",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 61,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0195",
+        "title": "DEU 2025 de LVMH",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q504998",
+    "to": "Q39086893",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q115168505",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q32055",
+    "to": "Q112319949",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q191485",
+    "to": "Q112319949",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q16851797",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q504998",
+    "to": "Q16621413",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.rossimoda.com/en/the-company-today/",
+        "title": "Rossimoda",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]

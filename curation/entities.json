@@ -3099,5 +3099,20 @@
   {
     "ref": "Q20789668",
     "category": "prestige"
+  },
+  {
+    "ref": "Q131522986",
+    "category": "holding"
+  },
+  {
+    "ref": "Q138684184",
+    "kind": "company",
+    "label": "DFS Okinawa",
+    "description": "société exploitant la DFS Galleria d’Okinawa, au Japon",
+    "category": null
+  },
+  {
+    "ref": "Q16621413",
+    "category": "prestige"
   }
 ]

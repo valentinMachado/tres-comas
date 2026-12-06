@@ -165,13 +165,14 @@ foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
 Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
-Hermès and a first batch of the small fortunes done: 905 confirmed, 461
+Hermès and a first batch of the small fortunes done: 908 confirmed, 466
 rejected). Since 2026-12-04 nothing is out of scope for its country or its
 size (`docs/SOURCES.md` rule 8): the earlier « out of scope » rejections are
 undone, the crawl has walked below them, and a second pass over what they
 brought back is under way (Courbit, Kretinsky, Bolloré, Saadé, Mittal,
 Ladreit de Lacharrière, Dassault, Drahi, Mulliez, Pinault, Bettencourt,
-Wertheimer, Niel and Bouygues done as far as a readable page allows).
+Wertheimer, Niel, Bouygues and Arnault done as far as a readable page
+allows).
 Intermediates carry the category `holding` or `group`, which the quiz does
 not ask (`src/shared/categories.js`).
 Every fact carries a list of sources, each saying what it establishes
