@@ -176,9 +176,12 @@ Behind it, the API of the map and the quiz
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI (interactive, or `--json` for the `populate` skill). The
-real crawl has run once, whole: about 1,260 entities, 1,500 candidate edges
-and 788 thumbnails in `data/`, at schema 4 while the code is at schema 5
-(`npm run import` migrates it; no figure yet, until the next crawl). `curation/` holds 29 French fortunes with
+last crawl (schema 5) left about 4,000 entities, 3,060 candidate edges,
+1,395 thumbnails and 350 candidate figures in `data/`; the review of the
+figures (P14b) is under way: the largest groups' revenue, net income,
+equity and staff from their own accounts, the TV channels' 2025 audience
+shares and four dailies' circulation entered (99 confirmed, about 250
+left, mostly small subsidiaries). `curation/` holds 29 French fortunes with
 their 2026 estimates (Challenges in euros, Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,

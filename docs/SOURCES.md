@@ -168,7 +168,11 @@ rules above, with these. Settled on 2026-12-06 with the design of P14
     for the period it names: a page giving 2023's revenue does not confirm
     a candidate for 2024. A bound (« plus de 215 000 collaborateurs ») or a
     rounded headline (« 6,2 milliards ») is not an amount: the exact figure
-    is looked for in the accounts' tables.
+    is looked for in the accounts' tables. An audience share is
+    Médiamétrie's for individuals aged 4 and over, over the period it names
+    (the Médiamat annuel for a year); a circulation is the ACPM's
+    « diffusion France payée » for a month or a year. An ACPM period that
+    names no months (« 2025-2026 ») is not entered.
 12. **The page Wikidata cites is a lead.** The crawl keeps the URL a
     Wikidata statement cites (`reference_url`): it is read like any page,
     and cited when it states the amount; Wikidata's own amount is never

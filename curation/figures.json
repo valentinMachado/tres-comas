@@ -1301,5 +1301,323 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "entity": "Q214683",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 18.7,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q117649",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 2.5,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q971163",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 3,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q155096",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.8,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q612022",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.1,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q517444",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 2.8,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3083542",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 3.4,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3207314",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 2,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1952735",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.2,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q59312334",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.7,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2818183",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.8,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3346328",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.7,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3415244",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.8,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1032540",
+    "measure": "audience_share",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1.4,
+    "sources": [
+      {
+        "url": "https://www.mediametrie.fr/en/audiences-and-results/tv/annual-mediamat/2025-yearly-mediamat",
+        "title": "Médiamétrie, Médiamat annuel 2025",
+        "published_on": "2025-12-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q216047",
+    "measure": "circulation",
+    "period": "2026-10",
+    "status": "confirmed",
+    "amount": 406958,
+    "sources": [
+      {
+        "url": "https://www.acpm.fr/les-membres/support/2719827805-1-1/le-figaro",
+        "title": "ACPM, Le Figaro",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q12461",
+    "measure": "circulation",
+    "period": "2026-10",
+    "status": "confirmed",
+    "amount": 580700,
+    "sources": [
+      {
+        "url": "https://www.acpm.fr/les-membres/support/2130229712-1-1/le-monde",
+        "title": "ACPM, Le Monde",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q142348",
+    "measure": "circulation",
+    "period": "2026-10",
+    "status": "confirmed",
+    "amount": 209561,
+    "sources": [
+      {
+        "url": "https://www.acpm.fr/les-membres/support/1637300198-1-1/le-parisien",
+        "title": "ACPM, Le Parisien",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q13717",
+    "measure": "circulation",
+    "period": "2026-10",
+    "status": "confirmed",
+    "amount": 124672,
+    "sources": [
+      {
+        "url": "https://www.acpm.fr/les-membres/support/1780933874-1-1/liberation",
+        "title": "ACPM, Libération",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q843887",
+    "measure": "share_capital",
+    "period": "2025-02-14",
+    "status": "confirmed",
+    "amount": 53840400.12,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2025-02/1739473955/hermes_20250214_cp_resultatsannuels2024_vf.pdf",
+        "title": "Résultats annuels 2024 d'Hermès",
+        "published_on": "2025-02-14",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1127887",
+    "measure": "share_capital",
+    "period": "2024-03-07",
+    "status": "confirmed",
+    "amount": 5664549687.5,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.vivendi.com/wp-content/uploads/2024/03/20240307_VIV_Rapport-financier-et-Etats-financiers-consolides-audites-de-lexercice-2023.pdf",
+        "title": "Rapport financier 2023 de Vivendi",
+        "published_on": "2024-03-07",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
