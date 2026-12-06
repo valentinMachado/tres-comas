@@ -15083,5 +15083,364 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q214683",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q971163",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q155096",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q59312334",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3207314",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q164039",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q310011",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3552557",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q123485026",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q111191650",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q140431577",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q80455720",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q28873050",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q48752251",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q110810712",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q69533892",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3533194",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q48752251",
+    "to": "Q2907241",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q115523512",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 27.4,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0081",
+        "title": "DEU 2025 de TF1",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-04",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q800110",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q59158115",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q2870887",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3512130",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3501311",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q1994338",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-04"
   }
 ]
