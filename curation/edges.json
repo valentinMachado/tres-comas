@@ -9989,8 +9989,15 @@
         "title": "OGC Nice",
         "checked_on": "2026-12-04",
         "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
       }
-    ]
+    ],
+    "share_pct": 61.73
   },
   {
     "from": "Q673231",
@@ -18889,6 +18896,242 @@
       {
         "url": "https://www.rossimoda.com/en/the-company-today/",
         "title": "Rossimoda",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338613",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338616",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q95422882",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338617",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q1416984",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q30338618",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q18656",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 28.92,
+    "start_on": "2024-12-18",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1549107/000110465926110384/manu-20260630x20f.htm",
+        "title": "Rapport annuel 20-F 2026 de Manchester United",
+        "published_on": "2026-09-24",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q172721",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 33.33,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/news/ineos-group/mercedes-amg-petronas-formula-one-team-welcomes-ineos-as-a-one-third-equal-shareholder-alongside-daimler-and-toto-wolff/",
+        "title": "INEOS",
+        "published_on": "2020-12-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct"]
+      },
+      {
+        "url": "https://www.ineos.com/sports/f1/",
+        "title": "INEOS",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q673231",
+    "to": "Q104481392",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.ineos.com/news/ineos-group/petrochina-and-ineos-complete-transaction-to-form-trading-and-refining-joint-ventures-related-to-the-refining-operations/",
+        "title": "INEOS",
+        "published_on": "2011-07-03",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.ineos.com/globalassets/investor-relations/public/annual-reports/2025-ineos-group-holdings-sa-annual-report.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Group Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1440023",
+    "to": "Q60969042",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.superyachtfan.com/yacht/sherpa/owner/",
+        "title": "SuperYachtFan",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q18656",
+    "to": "Q2986336",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1549107/000110465926110384/manu-20260630x20f.htm",
+        "title": "Rapport annuel 20-F 2026 de Manchester United",
+        "published_on": "2026-09-24",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q18656",
+    "to": "Q83457",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1549107/000110465926110384/manu-20260630x20f.htm",
+        "title": "Rapport annuel 20-F 2026 de Manchester United",
+        "published_on": "2026-09-24",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q18656",
+    "to": "Q2044156",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1549107/000110465926110384/manu-20260630x20f.htm",
+        "title": "Rapport annuel 20-F 2026 de Manchester United",
+        "published_on": "2026-09-24",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q18656",
+    "to": "Q2657185",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1549107/000110465926110384/manu-20260630x20f.htm",
+        "title": "Rapport annuel 20-F 2026 de Manchester United",
+        "published_on": "2026-09-24",
         "checked_on": "2026-12-06",
         "establishes": ["fact", "controls"]
       }

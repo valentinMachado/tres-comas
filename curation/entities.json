@@ -3114,5 +3114,61 @@
   {
     "ref": "Q16621413",
     "category": "prestige"
+  },
+  {
+    "ref": "Q30338613",
+    "category": null
+  },
+  {
+    "ref": "Q30338616",
+    "category": null
+  },
+  {
+    "ref": "Q95422882",
+    "category": null
+  },
+  {
+    "ref": "Q30338617",
+    "category": "holding"
+  },
+  {
+    "ref": "Q1416984",
+    "category": null
+  },
+  {
+    "ref": "Q30338618",
+    "category": null
+  },
+  {
+    "ref": "Q18656",
+    "category": "sport"
+  },
+  {
+    "ref": "Q172721",
+    "category": "sport"
+  },
+  {
+    "ref": "Q104481392",
+    "category": "industry"
+  },
+  {
+    "ref": "Q60969042",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q2986336",
+    "category": "media"
+  },
+  {
+    "ref": "Q83457",
+    "category": null
+  },
+  {
+    "ref": "Q2044156",
+    "category": null
+  },
+  {
+    "ref": "Q2657185",
+    "category": null
   }
 ]
