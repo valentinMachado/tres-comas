@@ -2745,5 +2745,61 @@
   {
     "ref": "Q2990217",
     "category": "industry"
+  },
+  {
+    "ref": "Q631839",
+    "category": "industry"
+  },
+  {
+    "ref": "Q631845",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1234590",
+    "category": "industry"
+  },
+  {
+    "ref": "Q29123967",
+    "category": "group"
+  },
+  {
+    "ref": "Q29123965",
+    "category": "group"
+  },
+  {
+    "ref": "Q11822675",
+    "category": "group"
+  },
+  {
+    "ref": "Q491289",
+    "category": "industry"
+  },
+  {
+    "ref": "Q131451293",
+    "category": "industry"
+  },
+  {
+    "ref": "Q9627607",
+    "category": "industry"
+  },
+  {
+    "ref": "Q131451260",
+    "category": "industry"
+  },
+  {
+    "ref": "Q8203400",
+    "category": "industry"
+  },
+  {
+    "ref": "Q2137188",
+    "category": "industry"
+  },
+  {
+    "ref": "Q57541247",
+    "category": "industry"
+  },
+  {
+    "ref": "Q7674527",
+    "category": "industry"
   }
 ]

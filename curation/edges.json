@@ -16323,5 +16323,264 @@
         "establishes": ["fact", "controls", "start_on"]
       }
     ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q631839",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q631845",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q1234590",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q29123967",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q29123965",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q11822675",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q491289",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q131451293",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/a2025exhibit81.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal, pièce 8.1 (principales filiales)",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q9627607",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q131451260",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q8203400",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q29123967",
+    "to": "Q2137188",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q29123965",
+    "to": "Q57541247",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q57541247",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q11822675",
+    "to": "Q7674527",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q7674527",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q132402972",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q22084533",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q3148829",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
