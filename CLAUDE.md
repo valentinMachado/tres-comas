@@ -165,7 +165,7 @@ foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
 Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
-Hermès and a first batch of the small fortunes done: 899 confirmed, 461
+Hermès and a first batch of the small fortunes done: 905 confirmed, 461
 rejected). Since 2026-12-04 nothing is out of scope for its country or its
 size (`docs/SOURCES.md` rule 8): the earlier « out of scope » rejections are
 undone, the crawl has walked below them, and a second pass over what they

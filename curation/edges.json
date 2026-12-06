@@ -18705,5 +18705,110 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q503176",
+    "to": "Q108916153",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.christies.com/en/locations/amsterdam",
+        "title": "Christie’s, Christie’s Amsterdam",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q503176",
+    "to": "Q109378729",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.christies.com/en/locations/paris",
+        "title": "Christie’s, Christie’s Paris",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q503176",
+    "to": "Q15712734",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.christies.com/en/locations/london",
+        "title": "Christie’s, Christie’s London",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q503176",
+    "to": "Q96071935",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.christies.com/en/locations/new-york",
+        "title": "Christie’s, Christie’s New York",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2990078",
+    "to": "Q20789668",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2019-08",
+    "sources": [
+      {
+        "url": "https://www.tourmag.com/Ponant-et-Paul-Gauguin-Croisieres-celebrent-leur-union_a100912.html",
+        "title": "TourMaG",
+        "published_on": "2019-10-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      },
+      {
+        "url": "https://www.tourmag.com/Ponant-devient-Ponant-Explorations-Group_a126212.html",
+        "title": "TourMaG",
+        "published_on": "2025-03-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.ponant.com/ponant-explorations-group",
+        "title": "Ponant Explorations Group",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1810082",
+    "to": "Q115553783",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lepoint.fr/html/mentions_legales/",
+        "title": "Mentions légales de lepoint.fr",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
