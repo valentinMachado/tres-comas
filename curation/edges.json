@@ -19136,5 +19136,150 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q7139161",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://lactalis.ca/about",
+        "title": "Lactalis Canada",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.lactalis.ca/fr/communiqu%C3%A9-de-presse/lusine-de-lactalis-canada-a-victoriaville-au-quebec-celebre-son-75e-anniversaire/",
+        "title": "Lactalis Canada",
+        "published_on": "2022-09-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q7139161",
+    "to": "Q140963527",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lactalis.ca/fr/communiqu%C3%A9-de-presse/lusine-de-lactalis-canada-a-victoriaville-au-quebec-celebre-son-75e-anniversaire/",
+        "title": "Lactalis Canada",
+        "published_on": "2022-09-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q123678591",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lactalis.com.br/quem-somos/",
+        "title": "Lactalis Brasil",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q4348894",
+    "to": "Q139183297",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2026-03",
+    "sources": [
+      {
+        "url": "https://www.skanemejerier.se/wp-content/uploads/2026/05/final_18-maj_ENG_FINAL_SkM-HBR-2025-2026.pdf",
+        "title": "Rapport de durabilité 2025 de Skånemejerier",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ],
+    "end_on": null
+  },
+  {
+    "from": "Q1799825",
+    "to": "Q142246263",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2990078",
+    "to": "Q246341",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ponant.com/navires/l-austral",
+        "title": "Ponant",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.tourmag.com/Ponant-devient-Ponant-Explorations-Group_a126212.html",
+        "title": "TourMaG",
+        "published_on": "2025-03-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2990078",
+    "to": "Q65120775",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.ponant.com/navires/le-commandant-charcot",
+        "title": "Ponant",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.tourmag.com/Ponant-devient-Ponant-Explorations-Group_a126212.html",
+        "title": "TourMaG",
+        "published_on": "2025-03-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q1810082",
+    "to": "Q74751351",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2004",
+    "sources": [
+      {
+        "url": "https://www.livreshebdo.fr/article/zep-premier-laureat-du-prix-wolinski-bd-du-point",
+        "title": "Livres Hebdo",
+        "published_on": "2015-12-09",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.livreshebdo.fr/article/nine-antico-laureate-du-prix-wolinski-de-la-bd-du-point-2025",
+        "title": "Livres Hebdo",
+        "published_on": "2025-12-04",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "start_on"]
+      }
+    ]
   }
 ]

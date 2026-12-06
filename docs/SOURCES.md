@@ -38,6 +38,12 @@ from memory and are **to be checked** before relying on them.
    holds it. Such an item gets no category, so the quiz never asks it. The
    user left the decision to Claude on 2026-12-04.
 
+   **A ship in a company's fleet is the company's.** When the company's own
+   site or the press lists a ship in its fleet (Ponant's L'Austral and Le
+   Commandant Charcot), the holding is confirmed, with control, though no
+   page says who is its registered owner: decided by the user on
+   2026-12-06.
+
 2. **Never Wikidata, never Wikipedia.** Wikidata is where the candidates
    come from, so it cannot confirm them (`isSourceUrl` refuses it).
    Wikipedia is no better: it is a way to find the source it cites, which is
