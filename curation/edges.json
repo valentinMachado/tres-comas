@@ -17735,5 +17735,21 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2864808",
+    "to": "Q137738021",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2023",
+    "sources": [
+      {
+        "url": "https://www.artcurial.com/a-propos-d-artcurial",
+        "title": "Artcurial, À propos",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
   }
 ]
