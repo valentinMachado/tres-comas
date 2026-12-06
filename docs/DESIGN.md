@@ -3,8 +3,8 @@
 The look and the voice of the site: a map of what France's billionaires own,
 readable and plain. The page has its look, its full-screen map, its curves,
 its panel (P13a), its semantic zoom (P13b), the search, the node's URL and
-the filters (P13c); the images in the discs are still to come (P13d). The
-quiz, set aside, keeps the earlier TV quiz set.
+the filters (P13c), the images in the discs (P13d). The quiz, set aside,
+keeps the earlier TV quiz set.
 
 ## Readable and plain
 
@@ -48,9 +48,15 @@ the same place, for every visitor.
   share shows it, room allowing; an arrow, the same size at any zoom,
   points at what is held. The legend says so and
   folds away.
-- **Images**: a node's Commons logo or picture fills its disc once the zoom
-  is close enough; without one, its initials on its category's colour. Only
-  images with a known licence are shown, credited in the panel.
+- **Images**: once a disc is large enough on screen, it shows its image:
+  a photo cropped to the disc, a logo whole on white (logos are drawn for
+  white, in both themes), the ring kept over either. The image is the
+  node's Commons logo, else its picture, else the main image of its
+  French Wikipedia article when that one is free and on Commons. Without
+  one, or until it has loaded, its initials, white on its category's
+  colour (on ink, in the paper's colour, for a fortune). Only images with
+  a known licence are shown, credited in the panel; none is downloaded
+  before its disc is seen.
 
 ## Finding and sharing
 

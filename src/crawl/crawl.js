@@ -9,8 +9,9 @@
  *    write the candidate edges whose two ends are both there. A separate step
  *    because an edge can only be written once both its ends are known;
  * 3. **images**: read again every entity's logo (P154) and picture (P18),
- *    ask Commons for each file's licence and author, and download its
- *    thumbnail next to the database;
+ *    else the main image of its French Wikipedia article when it is on
+ *    Commons, ask Commons for each file's licence and author, and download
+ *    its thumbnail next to the database;
  * 4. **import** `curation/`, which confirms and rejects (no network).
  *
  * The crawl never changes a decided edge: a rejected edge stays rejected, so
@@ -30,9 +31,10 @@ import {
   overridesOf,
   withOverride,
 } from "../curation/import.js";
-import { edgesOf, identityOf, imagesOf } from "./claims.js";
+import { articleOf, edgesOf, identityOf, imagesOf } from "./claims.js";
 import { FILES_PER_REQUEST } from "./commons.js";
 import { ENTITIES_PER_REQUEST } from "./wikidata.js";
+import { TITLES_PER_REQUEST } from "./wikipedia.js";
 
 /** Levels of ownership walked down from a fortune. */
 export const OWNS_DEPTH = 3;
@@ -127,6 +129,7 @@ function confirmedOwnership(curation) {
  * @typedef {object} Sources What the crawl reads from the network.
  * @property {import("./wikidata.js").Wikidata} wikidata
  * @property {import("./commons.js").Commons} commons
+ * @property {import("./wikipedia.js").Wikipedia} wikipedia
  */
 
 /**
@@ -370,6 +373,13 @@ const IMAGE_FILE = /^Q\d+-[a-z]+-[0-9a-f]{12}\.(png|jpg|gif|webp)(\.part)?$/;
  * their thumbnails downloaded into `imagesDir`. Its checkpoint is the last
  * entity done.
  *
+ * An entity Wikidata gives neither a logo nor a picture falls back on the
+ * main image of its French Wikipedia article (the `article` kind), when the
+ * article has one that is free and on Commons: the licence is then known
+ * like any other's. One Wikidata gives an image of, even an excluded one,
+ * never does, so an exclusion is not undone by the same file coming back
+ * by the article.
+ *
  * A thumbnail is downloaded again only when the Commons file or its upload
  * changed (the stored name carries a hash of both) or the file is missing;
  * the licence and author are refreshed on every pass. An image Wikidata no
@@ -387,7 +397,7 @@ const IMAGE_FILE = /^Q\d+-[a-z]+-[0-9a-f]{12}\.(png|jpg|gif|webp)(\.part)?$/;
  */
 export async function collectImages(
   db,
-  { wikidata, commons },
+  { wikidata, commons, wikipedia },
   curation,
   options,
 ) {
@@ -422,13 +432,35 @@ export async function collectImages(
     if (rows.length === 0) break;
     const entities = await wikidata.entities(rows.map((row) => row.qid));
     const wanted = [];
+    /**
+     * The claims of the entities falling back on their article, by title.
+     *
+     * @type {Map<string, import("./claims.js").ImageClaim[][]>}
+     */
+    const fallbacks = new Map();
     for (const row of rows) {
       const entity = entities.get(row.qid);
       if (!entity) continue;
-      const claims = imagesOf(entity).filter(
+      const found = imagesOf(entity);
+      const claims = found.filter(
         ({ kind }) => !excluded.get(row.qid)?.has(kind),
       );
+      const article = articleOf(entity);
+      if (
+        found.length === 0 &&
+        article &&
+        !excluded.get(row.qid)?.has("article")
+      ) {
+        fallbacks.set(article, [...(fallbacks.get(article) ?? []), claims]);
+      }
       wanted.push({ row, claims });
+    }
+    for (const [title, file] of await articleImages(wikipedia, [
+      ...fallbacks.keys(),
+    ])) {
+      for (const claims of fallbacks.get(title)) {
+        claims.push({ kind: "article", file });
+      }
     }
     const infos = await imageInfos(
       commons,
@@ -483,6 +515,25 @@ export async function collectImages(
   }
   writeCheckpoint(db, "images", null, now());
   await sweepImages(db, imagesDir);
+}
+
+/**
+ * The main image of each article, asked in as few requests as the French
+ * Wikipedia allows.
+ *
+ * @param {import("./wikipedia.js").Wikipedia} wikipedia
+ * @param {string[]} titles
+ * @returns {Promise<Map<string, string>>}
+ */
+async function articleImages(wikipedia, titles) {
+  const images = new Map();
+  for (let i = 0; i < titles.length; i += TITLES_PER_REQUEST) {
+    const chunk = titles.slice(i, i + TITLES_PER_REQUEST);
+    for (const [title, file] of await wikipedia.pageImages(chunk)) {
+      images.set(title, file);
+    }
+  }
+  return images;
 }
 
 /**

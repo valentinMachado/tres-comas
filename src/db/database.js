@@ -44,7 +44,7 @@ export function openDatabase(file, { readOnly = false } = {}) {
       const version = schemaVersion(db);
       if (version !== SCHEMA_VERSION) {
         throw new Error(
-          `${file} is at schema version ${version}, this code reads ${SCHEMA_VERSION}: run the crawl to migrate it`,
+          `${file} is at schema version ${version}, this code reads ${SCHEMA_VERSION}: run "npm run import" (no network) or the crawl to migrate it`,
         );
       }
     } else {

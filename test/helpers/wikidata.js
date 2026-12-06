@@ -52,13 +52,16 @@ export function timeSnak(day, precision = 11) {
  * @param {string} id
  * @param {string} label
  * @param {Record<string, any[]>} [claims]
+ * @param {{ article?: string }} [options] The title of its French
+ *   Wikipedia article.
  */
-export function entity(id, label, claims = {}) {
+export function entity(id, label, claims = {}, { article } = {}) {
   return {
     id,
     labels: { fr: { language: "fr", value: label } },
     descriptions: {},
     claims,
+    sitelinks: article ? { frwiki: { site: "frwiki", title: article } } : {},
   };
 }
 
@@ -151,6 +154,27 @@ export function fakeCommons(files) {
       if (failing.has(name)) throw new Error("HTTP 404");
       downloads.push(name);
       return new TextEncoder().encode(`bytes of ${name}`);
+    },
+  };
+}
+
+/**
+ * A Wikipedia client over a table of articles' main images, by title: only
+ * those on Commons, as the real client keeps; it records the titles asked.
+ *
+ * @param {Record<string, string>} images
+ */
+export function fakeWikipedia(images = {}) {
+  const asked = [];
+  return {
+    asked,
+    async pageImages(titles) {
+      asked.push(...titles);
+      return new Map(
+        titles
+          .filter((t) => Object.hasOwn(images, t))
+          .map((t) => [t, images[t]]),
+      );
     },
   };
 }

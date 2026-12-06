@@ -98,7 +98,7 @@ those it has (a QID, with only the fields to change).
 | `description`    | a short description shown                                          |
 | `category`       | a code of `src/shared/categories.js`, or `null` for none           |
 | `inception`      | when it was founded                                                |
-| `exclude_images` | the kinds of image never to show: `["logo"]`, `["picture"]`, both  |
+| `exclude_images` | the kinds of image never to show: `logo`, `picture`, `article`     |
 
 A holding that only carries shares is `holding`, the head of a group above
 its companies `group`: the mindmap names them, the quiz never asks them. An

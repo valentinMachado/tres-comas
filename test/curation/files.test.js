@@ -279,7 +279,7 @@ test("an entity may exclude its images by kind, each kind once", () => {
     ],
   });
   const expected =
-    "a list of image kinds (logo, picture), each once is expected";
+    "a list of image kinds (logo, picture, article), each once is expected";
   assert.deepEqual(errors, [
     `entities.json[2].exclude_images: ${expected}`,
     `entities.json[3].exclude_images: ${expected}`,

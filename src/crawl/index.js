@@ -7,6 +7,7 @@ import { createCommons } from "./commons.js";
 import { runCrawl } from "./crawl.js";
 import { createHttp } from "./http.js";
 import { createWikidata } from "./wikidata.js";
+import { createWikipedia } from "./wikipedia.js";
 
 const importOnly = process.argv.includes("--import-only");
 /** Wikimedia asks a client to name a contact: the project's repository. */
@@ -26,6 +27,7 @@ try {
         {
           wikidata: createWikidata({ http }),
           commons: createCommons({ http }),
+          wikipedia: createWikipedia({ http }),
         },
         curation,
         {

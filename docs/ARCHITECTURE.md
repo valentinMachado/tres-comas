@@ -28,6 +28,7 @@ ownership chain, richer-than, the date of a purchase) are in
             network                                 no network
  Wikidata ─────────▶ crawl ─────────────▶ data/*.sqlite ──▶ server ──▶ page
  Commons ──────────▶ src/crawl/           data/images/      reads only   public/
+ fr.wikipedia ─────▶
  curation/*.json ──▶ writes, resumes  ▲                     src/server/
  (hand-kept, git)
                                       │
@@ -158,8 +159,12 @@ discover, refreshing everything.
    never proposed again.
 3. **images**: the logo (P154) and picture (P18) of every entity read again
    (`imagesOf`: one per kind, the preferred statement first, the kinds in
-   `src/shared/image-kinds.js`), their licence, author and Commons page asked
-   of Commons (`commons.js`), and a thumbnail `THUMB_WIDTH` pixels wide
+   `src/shared/image-kinds.js`); for an entity Wikidata gives neither, the
+   main image of its French Wikipedia article (the `article` kind, by its
+   sitelink, `articleOf`), asked of `wikipedia.js` only when it is free
+   (`pilicense=free`, which leaves out the logos kept there under fair use)
+   and on Commons (`imagerepository` shared); their licence, author and
+   Commons page asked of Commons (`commons.js`), and a thumbnail `THUMB_WIDTH` pixels wide
    downloaded into `images/`, written whole or not at all. The stored name is
    `<QID>-<kind>-<hash>.<ext>`, the hash of the thumbnail's URL and upload
    time: a thumbnail is downloaded again only when it changed or its file is
@@ -171,8 +176,8 @@ discover, refreshing everything.
 4. **import** `curation/` (below).
 
 `src/crawl/http.js` is the only module that calls the network, and
-`wikidata.js` and `commons.js` share one client of it: `fetch` and `sleep`
-are injected (the tests simulate Wikidata and Commons), one request at a time
+`wikidata.js`, `wikipedia.js` and `commons.js` share one client of it: `fetch` and `sleep`
+are injected (the tests simulate Wikidata, Wikipedia and Commons), one request at a time
 with a pause, `maxlag`, retries with back-off on 429, 5xx and network errors,
 thumbnails from `upload.wikimedia.org` and `thumb.wikimedia.org` only and
 5 MiB at most.
@@ -242,7 +247,14 @@ server runs, and calls the API (`js/api.js`).
   their room by importance (`byImportance`: fortunes, then size, then
   depth): a node's label goes under its disc, else above, right or left,
   wherever it overlaps no label placed before it and no disc shown, and
-  waits when none is free (`placeLabels`). The
+  waits when none is free (`placeLabels`). Close up, a disc shows the
+  image the map sends with its node, filling it as its kind asks
+  (`IMAGE_KINDS`' `fit`: a photo cropped to the disc, a logo whole on a
+  white backdrop), or its initials until the image has loaded, or for good
+  without one (`initialsOf`), both fading in by the disc's radius on
+  screen (`PICTURES`, `pictureOf`). An image is asked for only the first
+  time its disc is shown, on screen and that large, so the far view
+  downloads none. The
   view pans and zooms with the mouse, the wheel, one finger or two, and
   three buttons; the legend folds away.
 - **Finding and sharing** (`src/shared/find.js`, pure): the search box

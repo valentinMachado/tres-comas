@@ -10,6 +10,7 @@ import {
   strokesOf,
 } from "/shared/find.js";
 import { frenchShare } from "/shared/format.js";
+import { IMAGE_KINDS } from "/shared/image-kinds.js";
 import {
   STROKES,
   SWATCHES,
@@ -18,6 +19,8 @@ import {
   curveOf,
   edgeKey,
   fortuneLinksOf,
+  initialsOf,
+  pictureOf,
   placeLabels,
   revealOf,
   sourcesOf,
@@ -39,7 +42,10 @@ import { searchBox } from "./search.js";
  * ends, and the lines between fortunes that share a node show from afar
  * until the zoom reaches the nodes that carry them. What is chosen, its
  * path up to its fortunes and its neighbours always show (`pinned`). Labels
- * claim their room by importance and never overlap (`placeLabels`). A click
+ * claim their room by importance and never overlap (`placeLabels`). Close
+ * up, a disc shows its image, or its initials when it has none (`PICTURES`,
+ * `pictureOf`); an image is asked for only once its disc is shown, on
+ * screen and large enough, so a far view downloads none. A click
  * on a node or an edge asks for its detail and opens the panel. The
  * search centres the view on a node and opens it; a node open is at
  * `/e/<ref>`, the browser's history following each item opened. The
@@ -62,6 +68,13 @@ const LABEL = Object.freeze({
   gap: 3,
   pad: 2,
 });
+
+/**
+ * How much of its disc an image fills: a photo is cropped to the whole
+ * disc; a logo is shown whole in the square this part of the radius
+ * spans, inside the ring.
+ */
+const LOGO = 0.62;
 
 /** The arrow's length on screen, in pixels, whatever the zoom. */
 const ARROW = 7;
@@ -156,7 +169,13 @@ export async function showMap({
     ...NO_FILTERS,
   });
 
-  /** @type {Map<string, { g: SVGElement, label: SVGElement }>} */
+  /**
+   * Each node as drawn, with its image once asked for and how visible its
+   * picture was last painted (`pictureOf`).
+   *
+   * @type {Map<string, { g: SVGElement, label: SVGElement,
+   *   picture: SVGElement | null, painted: number }>}
+   */
   const nodeViews = new Map();
   /** @typedef {{ x: number, y: number }} Point */
   /** @type {Map<string, { g: SVGElement, share: SVGElement | null, mid: Point }>} */
@@ -193,6 +212,12 @@ export async function showMap({
           orient: "auto-start-reverse",
         },
         svg("path", { d: "M0,0 L10,5 L0,10 z", class: "arrow" }),
+      ),
+      // One clip for every photo: a disc the size of the image's own box.
+      svg(
+        "clipPath",
+        { id: "disc", clipPathUnits: "objectBoundingBox" },
+        svg("circle", { cx: 0.5, cy: 0.5, r: 0.5 }),
       ),
     ),
     world,
@@ -381,23 +406,35 @@ export async function showMap({
 
   /**
    * A node as drawn: a disc painted with its swatch, shown with its level,
-   * and its name, kept apart to be drawn over everything and placed beside
-   * the disc where it fits (`placeAll`).
+   * its initials, shown close up until its image has loaded (or for good
+   * without one), and its name, kept apart to be drawn over everything and
+   * placed beside the disc where it fits (`placeAll`).
    *
    * @param {import("/shared/map.js").MapNode} node
    */
   function nodeView(node) {
+    const initials = initialsOf(node.label);
     const g = svg(
       "g",
       {
         class: `node swatch-${swatchOf(node)}${node.fortune ? " is-fortune" : ""}`,
         transform: `translate(${node.x} ${node.y})`,
-        style: levelStyle("reveal", node.level),
+        style: `${levelStyle("reveal", node.level)}; --picture: 0`,
         tabindex: 0,
         role: "button",
         "aria-label": node.label,
       },
-      svg("circle", { r: node.r }),
+      svg("circle", { class: "disc", r: node.r }),
+      svg(
+        "text",
+        {
+          class: "monogram",
+          "font-size": node.r * (initials.length > 1 ? 0.8 : 1),
+          "aria-hidden": "true",
+        },
+        initials,
+      ),
+      svg("circle", { class: "ring", r: node.r }),
     );
     const label = svg(
       "text",
@@ -408,7 +445,39 @@ export async function showMap({
       node.label,
     );
     activate(g, { node: node.ref });
-    return { g, label };
+    return { g, label, picture: null, painted: 0 };
+  }
+
+  /**
+   * A node's image, filling its disc as its kind asks (`IMAGE_KINDS`'
+   * `fit`); the disc keeps its initials until the image has loaded, and for
+   * good if it fails.
+   *
+   * @param {import("/shared/map.js").MapNode} node
+   * @param {SVGElement} g The node's group.
+   */
+  function pictureView(node, g) {
+    const cover = IMAGE_KINDS[node.image.kind]?.fit === "cover";
+    const half = cover ? node.r : node.r * LOGO;
+    const image = svg("image", {
+      href: node.image.url,
+      x: -half,
+      y: -half,
+      width: 2 * half,
+      height: 2 * half,
+      preserveAspectRatio: cover ? "xMidYMid slice" : "xMidYMid meet",
+      "clip-path": cover ? "url(#disc)" : null,
+      decoding: "async",
+      onload: () => g.classList.add("has-picture"),
+      onerror: () => picture.remove(),
+    });
+    const picture = svg(
+      "g",
+      { class: "picture", "aria-hidden": "true" },
+      cover ? null : svg("circle", { class: "backdrop", r: node.r }),
+      image,
+    );
+    return picture;
   }
 
   /**
@@ -623,6 +692,7 @@ export async function showMap({
     const onScreen = (b) =>
       b.x + b.w > 0 && b.y + b.h > 0 && b.x < box.width && b.y < box.height;
     const at = (x, y) => ({ x: x * view.k + view.x, y: y * view.k + view.y });
+    paintPictures(onScreen, at);
     const sizeOf = (text, kind) => ({
       w: widthOf(text, kind) + 2 * LABEL.pad,
       h: parseFloat(LABEL[kind].split(" ").pop()) * 1.3,
@@ -691,6 +761,34 @@ export async function showMap({
     }
     for (const [key, { share }] of edgeViews) {
       share?.classList.toggle("placed", kept.has(`e:${key}`));
+    }
+  }
+
+  /**
+   * Shows each disc's image or initials as much as its size on screen
+   * allows (`pictureOf`), and asks for an image the first time its disc is
+   * shown, on screen and large enough: the images of a far view, or of a
+   * part of the map never visited, are never downloaded.
+   *
+   * @param {(box: { x: number, y: number, w: number, h: number }) => boolean} onScreen
+   * @param {(x: number, y: number) => { x: number, y: number }} at
+   */
+  function paintPictures(onScreen, at) {
+    for (const [ref, drawn] of nodeViews) {
+      const node = nodes.get(ref);
+      const shown = pictureOf(node.r, view.k);
+      if (shown !== drawn.painted) {
+        drawn.g.style.setProperty("--picture", String(shown));
+        drawn.painted = shown;
+      }
+      if (shown === 0 || !node.image || drawn.picture) continue;
+      if (!pinned.nodes.has(ref) && revealOf(node.level, view.k) === 0)
+        continue;
+      const p = at(node.x, node.y);
+      const r = node.r * view.k;
+      if (!onScreen({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r })) continue;
+      drawn.picture = pictureView(node, drawn.g);
+      drawn.g.querySelector(".monogram").before(drawn.picture);
     }
   }
 

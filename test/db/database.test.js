@@ -340,3 +340,29 @@ test("a database's images are in images/ next to it", () => {
   const file = path.join(dir, "base.sqlite");
   assert.equal(imagesDirOf(file), path.join(dir, "images"));
 });
+
+test("a database of the two image kinds keeps its images", () => {
+  const db = new DatabaseSync(":memory:");
+  migrate(db, MIGRATIONS.slice(0, 3));
+  db.exec(`
+    INSERT INTO entity (id, qid, kind, label) VALUES (1, 'Q1', 'media', 'Journal');
+    INSERT INTO image (id, entity_id, kind, file, commons_url, license, author, retrieved_on)
+      VALUES (5, 1, 'logo', 'Q1-logo-0123456789ab.png', 'https://commons.wikimedia.org/wiki/File:L.svg',
+              'Public domain', NULL, '2026-12-02');
+  `);
+  migrate(db);
+  assert.deepEqual(
+    { ...db.prepare("SELECT id, kind, file, license FROM image").get() },
+    {
+      id: 5,
+      kind: "logo",
+      file: "Q1-logo-0123456789ab.png",
+      license: "Public domain",
+    },
+  );
+  db.prepare(
+    `INSERT INTO image (entity_id, kind, file, commons_url, retrieved_on)
+     VALUES (1, 'article', 'Q1-article-0123456789ab.jpg', 'https://commons.wikimedia.org/', '2026-12-06')`,
+  ).run();
+  db.close();
+});

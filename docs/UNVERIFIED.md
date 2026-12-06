@@ -57,6 +57,21 @@ length of 45 to 90, about 3.5 s to lay out). Not looked at closely:
   for a fortune, a possession and an edge, Escape and the close button, the
   images and their credits.
 - The legend folding away.
+- The images in the discs (P13d), seen only in a headless Chrome on a
+  copy of the real database, at two views of a desktop (the whole map:
+  no image; Antoine Arnault opened: fortunes' portraits, a few initials,
+  Hermès's logo on its white backdrop). Unseen: the fade in and out while
+  zooming, a logo's legibility in a small disc, the initials' contrast on
+  the pale hues (the art's amber, the waypoints' grey) and in the dark
+  theme, a cropped portrait's framing, an image failing to load (the
+  initials should stay), the selected ring over an image, a phone.
+- What the images cost, measured by working out what each view asks for
+  on the real map (448 of its 906 nodes have an image, 13.3 MB of
+  thumbnails 400 pixels wide), never in a browser's network panel: a
+  desktop view of 1440 × 900 asks for at most 3 images (230 KB) framing
+  the whole map and at most 68 (2.1 MB) at any zoom, about 5 to 30 (0.3
+  to 1 MB) in the middle; a phone's 390 × 844 at most 53 (1.6 MB).
+  Images are cached for good once loaded.
 - Finding and sharing (P13c), seen only in a headless Chrome on the demo's
   data (`/e/Q11` on a desktop: the node centred left of the drawer, its
   path pinned, the panel open, the title « Qui possède Le Quotidien ? »);
@@ -120,10 +135,15 @@ scripted curator have exercised.
 - The `populate` skill (`.claude/skills/populate/SKILL.md`) has never run:
   neither its reading of the web (web-fetch, then Claude in Chrome) nor a
   batch carried to its import.
-- The images step has never run against the real Commons: the `imageinfo`
-  request and its `extmetadata` (licence, author), title normalisation and
-  redirects, the thumbnail URLs and their extensions (an SVG rendered to
-  PNG), Commons' rate limits on thumbnails, are checked against fakes only.
+- The images step's fallback on the Wikipedia article (the `article` kind)
+  has never run against the real French Wikipedia: the `pageimages`
+  request with `pilicense=free`, the `imagerepository` of its files, the
+  underscores in the names it gives, how many of the 458 nodes of the map
+  without an image it gives one to, are checked against fakes only. The
+  `frwiki` sitelink now asked of Wikidata with every entity is too.
+- The migration to schema 4 (the `image` table rebuilt for the `article`
+  kind) has run on a copy of the real database only (2026-12-06: its 788
+  images kept, `integrity_check` ok), never on `data/` itself.
 - Thumbnails and their credits have been seen in the panel of the earlier
   mindmap only (« Les coulisses », replaced in P13a); no licence or author
   text has been compared with its Commons page.

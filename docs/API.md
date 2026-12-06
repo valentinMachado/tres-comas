@@ -141,7 +141,8 @@ asked is not an error (`delivered < requested`); none answers
   name is masked in its description. With `clue=label`, or with nothing else
   to show, such a possession is not asked. The answer names it.
 - An **image** comes with its licence, author and Commons page, to be shown
-  with it.
+  with it. Only a logo or a picture is a clue (`CLUES`); the image of a
+  Wikipedia article, which may be either, never is.
 - A fortune (each choice when `guess=fortune`, `shown` when
   `guess=possession`) is `ref`, `label` (the answer as the ranking words it)
   and `foreign`.
@@ -231,7 +232,8 @@ each node with its place, and every edge between them.
       "level": 0,
       "x": -52.6,
       "y": 118.3,
-      "r": 31.2
+      "r": 31.2,
+      "image": null
     },
     {
       "ref": "Q14",
@@ -242,7 +244,8 @@ each node with its place, and every edge between them.
       "level": 1,
       "x": -10.4,
       "y": 160.9,
-      "r": 7
+      "r": 7,
+      "image": { "url": "/images/Q14-logo-0123456789ab.png", "kind": "logo" }
     }
   ],
   "edges": [
@@ -270,6 +273,12 @@ each node with its place, and every edge between them.
   edge is never sent. A value no source establishes is null (`controls`
   false); `sites` are the sites of its sources (`sitesOf`), for the filter
   by source. The sources themselves come with the edge's detail.
+- **`image`** is the one its disc shows close up: the first of
+  `IMAGE_KINDS`' order it has with a licence (a logo, else a picture, else
+  the image of its Wikipedia article), without its credit, which comes
+  with the node's detail and is shown in the panel; null without one, the
+  page then drawing its initials. The page asks for the file only once the
+  disc is large enough on screen (`PICTURES`).
 - **`level`** is how deep the node sits below the fortunes, for the
   semantic zoom: the fewest hops down from a fortune (`levelsOf`, the
   linked walk read downward), a hop out of a holding or a group costing
@@ -355,7 +364,8 @@ A node's detail, for the panel.
 ```
 
 - `description` comes in full (nothing is masked here), `image` is the
-  node's (logo first, with its credit). `fortune` is null unless the entity
+  node's, the same as the map's, with its credit (logo first, then the
+  picture, then the article's image). `fortune` is null unless the entity
   is one.
 - **`possessions`** counts the things with a category of possessions
   (`isPossessionCategory`: neither a holding nor a group) in the fortune's

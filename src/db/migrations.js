@@ -203,4 +203,25 @@ export const MIGRATIONS = Object.freeze([
   DROP TABLE fortune_estimate;
   ALTER TABLE fortune_estimate_new RENAME TO fortune_estimate;
   `,
+  `
+  -- The main image of the French Wikipedia article, a kind of its own
+  -- (src/shared/image-kinds.js): the kind's CHECK is rebuilt.
+  CREATE TABLE image_new (
+    id           INTEGER PRIMARY KEY,
+    entity_id    INTEGER NOT NULL REFERENCES entity (id),
+    file         TEXT NOT NULL UNIQUE,
+    kind         TEXT NOT NULL CHECK (kind IN ('logo', 'picture', 'article')),
+    commons_url  TEXT NOT NULL,
+    license      TEXT,
+    author       TEXT,
+    retrieved_on TEXT NOT NULL CHECK (retrieved_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    UNIQUE (entity_id, kind)
+  ) STRICT;
+  INSERT INTO image_new (id, entity_id, file, kind, commons_url, license,
+                         author, retrieved_on)
+    SELECT id, entity_id, file, kind, commons_url, license, author, retrieved_on
+    FROM image;
+  DROP TABLE image;
+  ALTER TABLE image_new RENAME TO image;
+  `,
 ]);

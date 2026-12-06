@@ -21,6 +21,9 @@
   --shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.12);
   /* Logos are drawn for white, in both themes. */
   --image-ground: #ffffff;
+  /* A disc's initials, white with a halo on every hue but the fortunes'. */
+  --monogram: #ffffff;
+  --monogram-halo: rgb(0 0 0 / 0.3);
 
   --swatch-fortune: var(--ink);
   --swatch-media: #257de0;
@@ -66,6 +69,7 @@
     --ink-soft: #a1a1aa;
     --hairline: rgb(255 255 255 / 0.12);
     --ring: rgb(0 0 0 / 0.6);
+    --monogram-halo: rgb(0 0 0 / 0.45);
     --line: #7a7a84;
     --accent: #f5b942;
     --veil: rgb(24 24 27 / 0.86);
@@ -314,11 +318,50 @@ button {
   cursor: pointer;
 }
 
-.node circle {
+.node .disc {
   fill: var(--swatch);
+}
+
+/* Over the image, so it rings a photo or a logo as it rings a colour. */
+.node .ring {
+  fill: none;
   stroke: var(--ring);
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
+}
+
+/*
+ * Close up, a disc shows its image, or its initials until the image has
+ * loaded or when it has none (js/map.js sets --picture by size on screen).
+ */
+.node .picture,
+.node .monogram {
+  opacity: var(--picture, 0);
+  pointer-events: none;
+}
+
+.node .backdrop {
+  fill: var(--image-ground);
+}
+
+.node .monogram {
+  fill: var(--monogram);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--monogram-halo);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.node.is-fortune .monogram {
+  fill: var(--paper);
+  stroke: none;
+}
+
+.node.has-picture .monogram {
+  display: none;
 }
 
 .node-label {
@@ -365,8 +408,8 @@ button {
   --seen: visible !important;
 }
 
-.node.selected circle,
-.node:focus-visible circle {
+.node.selected .ring,
+.node:focus-visible .ring {
   stroke: var(--accent);
   stroke-width: 3px;
 }

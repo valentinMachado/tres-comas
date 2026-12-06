@@ -3,12 +3,19 @@ import assert from "node:assert/strict";
 import { openDatabase } from "../../src/db/database.js";
 import { IMAGE_KINDS, isImageKind } from "../../src/shared/image-kinds.js";
 
-test("every kind has a Wikidata property and a French label", () => {
+test("every kind has a French label, a fit, and a property but the article's", () => {
   for (const [code, kind] of Object.entries(IMAGE_KINDS)) {
     assert.ok(isImageKind(code));
-    assert.match(kind.property, /^P\d+$/);
+    if (code === "article") assert.equal(kind.property, null);
+    else assert.match(kind.property, /^P\d+$/);
     assert.equal(typeof kind.label, "string");
+    assert.ok(["cover", "contain"].includes(kind.fit));
   }
+  assert.equal(
+    Object.keys(IMAGE_KINDS).at(-1),
+    "article",
+    "the fallback comes last in the order a node shows its images",
+  );
   assert.equal(isImageKind("banner"), false);
   assert.equal(isImageKind("toString"), false);
 });

@@ -4,6 +4,7 @@ import { isCategory } from "../../src/shared/categories.js";
 import { EDGE_KINDS } from "../../src/shared/edge-kinds.js";
 import {
   BEND,
+  PICTURES,
   RADII,
   STROKES,
   SWATCHES,
@@ -14,8 +15,10 @@ import {
   edgeKey,
   fortuneLinksOf,
   holdingsOf,
+  initialsOf,
   isWaypoint,
   layoutMap,
+  pictureOf,
   placeLabels,
   radiiOf,
   revealOf,
@@ -329,4 +332,32 @@ test("a node's swatch: a fortune, eight categories of their own, the rest shared
   assert.equal(swatchOf({ fortune: false, category: "group" }), "waypoint");
   const own = Object.keys(SWATCHES).filter((code) => isCategory(code));
   assert.equal(own.length, 8, "as many hues as the checked palette has");
+});
+
+test("a disc shows its image or initials once large enough on screen, whatever its size", () => {
+  assert.equal(pictureOf(RADII.fortuneMax, 0.1), 0, "a far fortune: none");
+  assert.equal(pictureOf(10, PICTURES.from / 10), 0, "starts at `from`");
+  assert.equal(pictureOf(10, PICTURES.whole / 10), 1, "whole at `whole`");
+  const between = pictureOf(10, (PICTURES.from + PICTURES.whole) / 20);
+  assert.ok(between > 0 && between < 1);
+  assert.equal(
+    pictureOf(RADII.waypoint, 4),
+    pictureOf(RADII.waypoint * 2, 2),
+    "only the radius on screen counts",
+  );
+});
+
+test("the initials skip articles and the kind, keep an acronym, leave brackets out", () => {
+  assert.equal(initialsOf("Le Monde"), "M");
+  assert.equal(initialsOf("Famille Mulliez"), "M");
+  assert.equal(initialsOf("Groupe Bolloré"), "B");
+  assert.equal(initialsOf("Fondation Louis Vuitton"), "FL");
+  assert.equal(initialsOf("Éditions Grasset"), "ÉG");
+  assert.equal(initialsOf("L'Oréal"), "O");
+  assert.equal(initialsOf("TF1"), "TF");
+  assert.equal(initialsOf("Kering"), "K");
+  assert.equal(initialsOf("Château Cheval Blanc (vignoble)"), "CC");
+  assert.equal(initialsOf("Les Échos"), "É");
+  assert.equal(initialsOf("Le Groupe"), "LG", "a name of only skipped words");
+  assert.equal(initialsOf("—"), "");
 });

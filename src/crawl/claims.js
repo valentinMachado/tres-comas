@@ -175,8 +175,9 @@ export function edgesOf(entity) {
  */
 
 /**
- * The Commons file of each kind of image an entity has: one per kind, from
- * the statement Wikidata ranks preferred, else the first one.
+ * The Commons file of each kind of image Wikidata gives an entity (the
+ * kinds with a `property`): one per kind, from the statement Wikidata ranks
+ * preferred, else the first one.
  *
  * @param {any} entity A `wbgetentities` entity.
  * @returns {ImageClaim[]}
@@ -184,6 +185,7 @@ export function edgesOf(entity) {
 export function imagesOf(entity) {
   const images = [];
   for (const [kind, { property }] of Object.entries(IMAGE_KINDS)) {
+    if (!property) continue;
     const files = statementsOf(entity, property)
       .toSorted(
         (a, b) =>
@@ -287,4 +289,17 @@ function shareOf(statement) {
   if (!Number.isFinite(value)) return null;
   const pct = unit === PERCENT_UNIT ? value : value * 100;
   return pct >= 0 && pct <= 100 ? Math.round(pct * 100) / 100 : null;
+}
+
+/**
+ * The title of an entity's French Wikipedia article, where the crawl looks
+ * for an image when Wikidata gives none; null without one.
+ *
+ * @param {any} entity A `wbgetentities` entity asked with its `frwiki`
+ *   sitelink.
+ * @returns {string | null}
+ */
+export function articleOf(entity) {
+  const title = entity?.sitelinks?.frwiki?.title;
+  return typeof title === "string" && title.trim() !== "" ? title : null;
 }

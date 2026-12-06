@@ -192,6 +192,7 @@ export function createMap(db) {
         level: graph.isFortune(id) ? 0 : (levels.get(id) ?? deepest),
         ...places.get(entity.ref),
         r: Math.round(radii[i] * 10) / 10,
+        image: discImageOf(graph, id),
       };
     });
     const idOf = new Map(ids.map((id) => [refOf(id), id]));
@@ -281,4 +282,17 @@ export function createMap(db) {
       return edge ? { from, to, ...sourcedEdge(edge) } : null;
     },
   };
+}
+
+/**
+ * The image a node's disc shows (`imageOf`), without its credit, which the
+ * panel gives with the node's detail.
+ *
+ * @param {import("./graph.js").Graph} graph
+ * @param {number} id
+ * @returns {{ url: string, kind: string } | null}
+ */
+function discImageOf(graph, id) {
+  const image = imageOf(graph, id);
+  return image && { url: image.url, kind: image.kind };
 }

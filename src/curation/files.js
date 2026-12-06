@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isCategory } from "../shared/categories.js";
 import { canonicalEnds, isEdgeKind } from "../shared/edge-kinds.js";
-import { isImageKind } from "../shared/image-kinds.js";
+import { IMAGE_KINDS, isImageKind } from "../shared/image-kinds.js";
 import { ESTABLISHABLE, FACT, assertedFields } from "../shared/sources.js";
 
 /** The repository's `curation/` folder. */
@@ -188,7 +188,7 @@ const FIELDS = {
     inception: { check: isPartialDate, expect: "YYYY, YYYY-MM or YYYY-MM-DD" },
     exclude_images: {
       check: isImageKindList,
-      expect: "a list of image kinds (logo, picture), each once",
+      expect: `a list of image kinds (${Object.keys(IMAGE_KINDS).join(", ")}), each once`,
     },
   },
   edges: {

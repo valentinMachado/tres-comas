@@ -21,6 +21,11 @@ db.exec(`
     (3, 1, 'https://example.org/forbes', '2026-03-10', '["fact","amount_usd","rank"]'),
     (4, 1, 'https://example.org/fiche', '2026-07-06', '["fact","rank"]'),
     (5, 1, 'https://example.org/forbes', '2026-03-10', '["fact","amount_usd","rank"]');
+  INSERT INTO image (entity_id, kind, file, commons_url, license, author, retrieved_on) VALUES
+    (11, 'article', 'Q11-article-0123456789ab.png', 'https://commons.wikimedia.org/wiki/File:D.svg',
+     'CC0', NULL, '2026-12-06'),
+    (14, 'article', 'Q14-article-0123456789ab.jpg', 'https://commons.wikimedia.org/wiki/File:E.jpg',
+     'CC BY 4.0', 'Une photographe', '2026-12-06');
 `);
 const map = createMap(db);
 const folder = mkdtempSync(path.join(tmpdir(), "tres-comas-map-"));
@@ -177,6 +182,20 @@ test("a ranking that gives only a rank does not hide another's amount in dollars
   assert.equal(estimate.ranking, "forbes");
   assert.equal(estimate.amount_eur, null);
   assert.equal(estimate.amount_usd, 7300000000);
+});
+
+test("each node carries the image its disc shows, the article's last, without its credit", () => {
+  const all = nodes();
+  assert.deepEqual(all.get("Q11").image, {
+    url: "/images/Q11-logo-0123456789ab.png",
+    kind: "logo",
+  });
+  assert.deepEqual(all.get("Q14").image, {
+    url: "/images/Q14-article-0123456789ab.jpg",
+    kind: "article",
+  });
+  assert.equal(all.get("Q13").image, null);
+  assert.equal(map.node("Q14").image.author, "Une photographe", "the panel's");
 });
 
 test("a node's detail comes in full: unmasked description, category, servable image", () => {

@@ -26,6 +26,9 @@ import { sourceSite } from "./format.js";
  * @property {number} x
  * @property {number} y
  * @property {number} r
+ * @property {{ url: string, kind: string } | null} image The image its disc
+ *   shows close up (`PICTURES`), its credit in the node's detail; null
+ *   without one, the disc then showing its initials (`initialsOf`).
  */
 
 /**
@@ -262,6 +265,84 @@ export function revealOf(level, k) {
  */
 export function wholeAt(level) {
   return REVEAL.at[Math.min(level, REVEAL.at.length - 1)] * REVEAL.fade;
+}
+
+/**
+ * When a disc shows its image (docs/DESIGN.md § The map), or its initials
+ * when it has none, by its radius on screen in pixels: from `from`, fading
+ * in until whole at `whole`. Smaller, a picture is a smudge and two letters
+ * cannot be read. The page asks for an image only once its disc is shown,
+ * on screen and this large, so a far view downloads none. Set by eye.
+ */
+export const PICTURES = Object.freeze({ from: 10, whole: 16 });
+
+/**
+ * How visible a disc's image or initials are (`PICTURES`): 0 hidden, 1
+ * whole, between the two while they fade in.
+ *
+ * @param {number} r The disc's radius, in units of the layout.
+ * @param {number} k The zoom, in screen pixels per unit of the layout.
+ * @returns {number}
+ */
+export function pictureOf(r, k) {
+  const part = (r * k - PICTURES.from) / (PICTURES.whole - PICTURES.from);
+  return Math.min(1, Math.max(0, part));
+}
+
+/** Words a name's initials skip: articles, and what only says the kind. */
+const UNINITIALLED = new Set([
+  "le",
+  "la",
+  "les",
+  "l",
+  "de",
+  "du",
+  "des",
+  "d",
+  "et",
+  "en",
+  "au",
+  "aux",
+  "the",
+  "of",
+  "and",
+  "famille",
+  "groupe",
+  "group",
+  "société",
+]);
+
+/**
+ * The initials a disc without an image shows: the first letters of the
+ * first two words that matter (« Le Monde » M, « Famille Mulliez » M,
+ * « Fondation Louis Vuitton » FL), or an acronym's first two (« TF1 »
+ * TF); what is in brackets is left out.
+ *
+ * @param {string} label
+ * @returns {string} One or two characters, upper case; empty for a name
+ *   with no letter or digit.
+ */
+export function initialsOf(label) {
+  const words = label
+    .replace(/\([^)]*\)/g, " ")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+  const kept = words.filter((word) => !UNINITIALLED.has(word.toLowerCase()));
+  const chosen = kept.length > 0 ? kept : words;
+  if (chosen.length === 0) return "";
+  if (chosen.length === 1) {
+    const [word] = chosen;
+    const acronym = /^[\p{Lu}\p{N}]{2,}$/u.test(word);
+    return Array.from(word)
+      .slice(0, acronym ? 2 : 1)
+      .join("")
+      .toUpperCase();
+  }
+  return chosen
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toUpperCase();
 }
 
 /**

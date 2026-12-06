@@ -13,7 +13,8 @@ export const ENTITIES_PER_REQUEST = 50;
  * @typedef {object} Wikidata
  * @property {(qids: string[]) => Promise<Map<string, any>>} entities The
  *   entities asked for, keyed by the QID asked (a redirect yields the entity
- *   it leads to; a missing entity is left out).
+ *   it leads to; a missing entity is left out), with their labels,
+ *   descriptions, statements and French Wikipedia sitelink.
  * @property {(owners: string[]) => Promise<{ item: string, owner: string }[]>} ownedBy
  *   The items a current, non-deprecated P127 (owned by) or P749 (parent
  *   organization) statement says each owner holds.
@@ -38,8 +39,9 @@ export function createWikidata({ http }) {
       url.search = new URLSearchParams({
         action: "wbgetentities",
         ids: qids.join("|"),
-        props: "labels|descriptions|claims",
+        props: "labels|descriptions|claims|sitelinks",
         languages: "fr|mul|en",
+        sitefilter: "frwiki",
         format: "json",
         formatversion: "2",
         maxlag: "5",

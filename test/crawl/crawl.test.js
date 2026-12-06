@@ -21,6 +21,7 @@ import {
   entity,
   fakeCommons,
   fakeWikidata,
+  fakeWikipedia,
   fileStatement,
   statement,
 } from "../helpers/wikidata.js";
@@ -326,7 +327,11 @@ test("a decided edge is never changed by the crawl, nor proposed again", async (
       },
     ],
   });
-  const sources = { wikidata, commons: fakeCommons({}) };
+  const sources = {
+    wikidata,
+    commons: fakeCommons({}),
+    wikipedia: fakeWikipedia(),
+  };
   const options = { imagesDir: await imagesDir() };
   await runCrawl(db, sources, decided, options);
   await runCrawl(db, sources, decided, options);
@@ -345,7 +350,11 @@ test("a decided edge is never changed by the crawl, nor proposed again", async (
 });
 
 test("an interrupted pass resumes at its step, without redoing the finished ones", async () => {
-  const sources = { wikidata: fakeWikidata(world()), commons: fakeCommons({}) };
+  const sources = {
+    wikidata: fakeWikidata(world()),
+    commons: fakeCommons({}),
+    wikipedia: fakeWikipedia(),
+  };
   const options = { imagesDir: await imagesDir() };
   const walked = openDatabase(":memory:");
   await discover(walked, sources.wikidata, curation());
@@ -394,9 +403,14 @@ test("an invalid curation stops the crawl before any request", async () => {
   const wikidata = fakeWikidata(world());
   const broken = curation({ edges: [{ from: "Q1", to: "Q2", kind: "owns" }] });
   await assert.rejects(
-    runCrawl(db, { wikidata, commons: fakeCommons({}) }, broken, {
-      imagesDir: await imagesDir(),
-    }),
+    runCrawl(
+      db,
+      { wikidata, commons: fakeCommons({}), wikipedia: fakeWikipedia() },
+      broken,
+      {
+        imagesDir: await imagesDir(),
+      },
+    ),
     /status: missing/,
   );
   assert.deepEqual(wikidata.asked, []);
@@ -455,7 +469,11 @@ test("the images step stores each thumbnail with its licence and author", async 
   const dir = await imagesDir();
   const files = commonsFiles();
   const commons = fakeCommons(files);
-  const sources = { wikidata: fakeWikidata(illustrated()), commons };
+  const sources = {
+    wikidata: fakeWikidata(illustrated()),
+    commons,
+    wikipedia: fakeWikipedia(),
+  };
   await collectImages(db, sources, curation(), {
     imagesDir: dir,
     now: () => "2026-12-02T10:00:00Z",
@@ -510,6 +528,7 @@ test("a new upload replaces the file; an image gone from Wikidata goes", async (
   const sources = {
     wikidata: fakeWikidata(world),
     commons: fakeCommons(files),
+    wikipedia: fakeWikipedia(),
   };
   await collectImages(db, sources, curation(), { imagesDir: dir });
   const [portrait, logo] = images(db);
@@ -534,7 +553,11 @@ test("a missing file is fetched again, a failed download keeps the image", async
   const db = withEntities();
   const dir = await imagesDir();
   const commons = fakeCommons(commonsFiles());
-  const sources = { wikidata: fakeWikidata(illustrated()), commons };
+  const sources = {
+    wikidata: fakeWikidata(illustrated()),
+    commons,
+    wikipedia: fakeWikipedia(),
+  };
   await collectImages(db, sources, curation(), { imagesDir: dir });
   const [portrait] = images(db);
 
@@ -560,7 +583,11 @@ test("an image the curation excludes is never fetched, and the import removes it
   const db = withEntities();
   const dir = await imagesDir();
   const commons = fakeCommons(commonsFiles());
-  const sources = { wikidata: fakeWikidata(illustrated()), commons };
+  const sources = {
+    wikidata: fakeWikidata(illustrated()),
+    commons,
+    wikipedia: fakeWikipedia(),
+  };
   await collectImages(db, sources, curation(), { imagesDir: dir });
   assert.equal(images(db).length, 3);
 
@@ -593,7 +620,11 @@ test("an interrupted images step resumes from its checkpoint", async () => {
   );
   for (let id = 4; id <= 60; id++) insert.run(id, `Q${id}`);
   const wikidata = fakeWikidata(illustrated());
-  const sources = { wikidata, commons: fakeCommons(commonsFiles()) };
+  const sources = {
+    wikidata,
+    commons: fakeCommons(commonsFiles()),
+    wikipedia: fakeWikipedia(),
+  };
   wikidata.failAfter = 50;
   await assert.rejects(
     collectImages(db, sources, curation(), { imagesDir: dir }),
@@ -619,7 +650,11 @@ test("only the files the images step names are ever deleted", async () => {
   await writeFile(path.join(dir, "Q9-logo-0123456789ab.png"), "stale");
   await collectImages(
     db,
-    { wikidata: fakeWikidata([]), commons: fakeCommons({}) },
+    {
+      wikidata: fakeWikidata([]),
+      commons: fakeCommons({}),
+      wikipedia: fakeWikipedia(),
+    },
     curation(),
     { imagesDir: dir },
   );
@@ -639,4 +674,68 @@ test("a thumbnail of a type the server does not serve gets no name", () => {
   assert.equal(thumbName("Q1", "logo", info), null);
   const jpeg = { ...info, thumb_url: "https://upload.wikimedia.org/a/A.JPEG" };
   assert.match(thumbName("Q1", "logo", jpeg), /^Q1-logo-[0-9a-f]{12}\.jpg$/);
+});
+
+test("an entity without a Wikidata image falls back on its article's", async () => {
+  const db = withEntities();
+  db.exec(
+    "INSERT INTO entity (id, qid, kind, label) VALUES (4, 'Q4', 'media', 'La Revue'), (5, 'Q5', 'media', 'Le Mensuel')",
+  );
+  const dir = await imagesDir();
+  const world = [
+    ...illustrated(),
+    entity("Q4", "La Revue", {}, { article: "La Revue (magazine)" }),
+    entity("Q5", "Le Mensuel", {}, { article: "Le Mensuel" }),
+  ];
+  world[0].sitelinks = { frwiki: { site: "frwiki", title: "Fortune" } };
+  const wikipedia = fakeWikipedia({
+    "La Revue (magazine)": "Revue logo.svg",
+    "Le Mensuel": "Mensuel couverture.jpg",
+    Fortune: "Autre portrait.jpg",
+  });
+  const files = {
+    ...commonsFiles(),
+    "Revue logo.svg": { license: "CC BY-SA 4.0", author: "Marie Curie" },
+  };
+  const sources = {
+    wikidata: fakeWikidata(world),
+    commons: fakeCommons(files),
+    wikipedia,
+  };
+  await collectImages(db, sources, curation(), { imagesDir: dir });
+
+  assert.deepEqual(
+    wikipedia.asked,
+    ["La Revue (magazine)", "Le Mensuel"],
+    "an entity Wikidata gives an image of is not looked up",
+  );
+  const article = images(db).find((row) => row.image === "Q4 article");
+  assert.ok(article, "the article's image, Commons knowing its licence");
+  assert.match(article.file, /^Q4-article-[0-9a-f]{12}\.png$/);
+  assert.equal(article.license, "CC BY-SA 4.0");
+  assert.equal(article.author, "Marie Curie");
+  assert.equal(
+    images(db).some((row) => row.image === "Q5 article"),
+    false,
+    "a file Commons lacks gives no image",
+  );
+
+  const excluding = curation({
+    entities: [{ ref: "Q4", exclude_images: ["article"] }],
+  });
+  importCuration(db, excluding);
+  assert.equal(
+    images(db).some((row) => row.image === "Q4 article"),
+    false,
+    "the curation can exclude it like any other",
+  );
+  wikipedia.asked.length = 0;
+  await collectImages(db, sources, excluding, { imagesDir: dir });
+  assert.deepEqual(wikipedia.asked, ["Le Mensuel"]);
+  assert.equal(
+    (await readdir(dir)).some((file) => file.startsWith("Q4-")),
+    false,
+    "and its file is deleted",
+  );
+  db.close();
 });

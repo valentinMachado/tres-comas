@@ -137,7 +137,7 @@ src/server/page.js     the page at / and /e/<ref>: index.html with its title and
 src/server/graph.js    the rows the quiz and the map read: entities, fortunes, current edges, servable images
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
-src/crawl/             the crawl: http.js (the only network code), Wikidata and Commons clients, statements to edges and images, the pass
+src/crawl/             the crawl: http.js (the only network code), Wikidata, Wikipedia and Commons clients, statements to edges and images, the pass
 src/deploy/            pack.js: the archive the VM installs (deploy.sh and deploy/nginx.conf at the root)
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
 src/shared/            pure code shared by server and page: categories, edge kinds, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, finding and sharing (search, previews, filters), the map (strokes, swatches, sizes, levels, layout, curves, labels) and the force layout
@@ -161,14 +161,19 @@ bien », some labels still overlap (`docs/UNVERIFIED.md`). Finding and
 sharing (P13c): the search, `/e/<ref>` with its title and preview tags
 served from the database (one fixed preview image, `public/og.png`), the
 browser's history, the filters by category, kind of line and source;
-seen only in a headless Chrome on the demo. Still to come: images in the
-discs (P13d). The four-choice quiz is set aside, its code kept, no link to it.
+seen only in a headless Chrome on the demo. The images in the discs
+(P13d): a disc large enough on screen shows its logo, picture or, failing
+both, its Wikipedia article's image from Commons (a fallback of the crawl,
+not yet run for real), else its initials; seen only in a headless Chrome
+on a copy of the real database. The four-choice quiz is set aside, its
+code kept, no link to it.
 Behind it, the API of the map and the quiz
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI (interactive, or `--json` for the `populate` skill). The
 real crawl has run once, whole: about 1,260 entities, 1,500 candidate edges
-and 430 thumbnails in `data/`. `curation/` holds 29 French fortunes with
+and 788 thumbnails in `data/`, at schema 3 (the code reads 4: `npm run
+import` or the crawl migrates it). `curation/` holds 29 French fortunes with
 their 2026 estimates (Challenges in euros, Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,
