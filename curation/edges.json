@@ -16757,5 +16757,175 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q27543291",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2017-11-29",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-$firma?ico=47672781&jenPlatne=VSECHNY",
+        "title": "Obchodní rejstřík, ArcelorMittal Tubular Products Karviná a.s.",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q27543872",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q58606766",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q18477912",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q11822675",
+    "to": "Q951658",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q951658",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q29324544",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": false,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q29324544",
+    "to": "Q54971599",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2014-12-30",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-$firma?ico=28615425&jenPlatne=VSECHNY",
+        "title": "Obchodní rejstřík, TAMEH Czech s.r.o.",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q62396227",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://europeanprocurementorg-avileshub.arcelormittal.com/Asturias%20Documentation/Seguridad%20y%20Salud/Emergencias/02_EMERGENCIAS%20AVIL%C3%89S/TRANSPORTES%20AVILES/0_TRANSPORTES%20FACTOR%C3%8DA%20AVIL%C3%89S%20PEI%20rev5.pdf",
+        "title": "ArcelorMittal Avilés, plan de emergencia interior, transportes internos (rev. 5)",
+        "published_on": "2021-05-01",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q626955",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q626955",
+    "to": "Q13102175",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q626955",
+    "to": "Q107222401",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q27893",
+    "to": "Q3121017",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q491289",
+    "to": "Q12134105",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q29123965",
+    "to": "Q5702627",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000020/mt-20251231.htm",
+        "title": "Form 20-F 2025 d’ArcelorMittal",
+        "published_on": "2026-03-06",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
