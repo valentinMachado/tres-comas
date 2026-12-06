@@ -20250,5 +20250,105 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q504998",
+    "to": "Q15950447",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2011",
+    "sources": [
+      {
+        "url": "https://fashionunited.fr/actualite/retail/lvmh-grignote-la-place-vendo-me-une-bonne-ou-une-mauvaise-chose/2015121410297",
+        "title": "FashionUnited",
+        "published_on": "2015-12-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q610350",
+    "to": "Q3373076",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1846",
+    "sources": [
+      {
+        "url": "https://museedupatrimoine.fr/pavillon-de-muire-a-reims-marne/29968.html",
+        "title": "Musée du Patrimoine",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q504998",
+    "to": "Q3373076",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q579773",
+    "to": "Q100717610",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/mort-de-monique-bouygues-les-adieux-de-sa-famille-et-line-renaud_a256498/1",
+        "title": "Purepeople",
+        "published_on": "2017-10-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q100717610",
+    "to": "Q79054068",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.purepeople.com/article/mort-de-monique-bouygues-les-adieux-de-sa-famille-et-line-renaud_a256498/1",
+        "title": "Purepeople",
+        "published_on": "2017-10-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q191311",
+    "to": "Q19561601",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.easterneye.biz/mohan-lal-mittal-father-of-lakshmi-mittal-dies-aged-99/",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q19561601",
+    "to": "Q104541091",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.easterneye.biz/mohan-lal-mittal-father-of-lakshmi-mittal-dies-aged-99/",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
