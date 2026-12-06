@@ -15495,5 +15495,40 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q2670967",
+    "to": "Q41487145",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q638098",
+    "to": "Q116695217",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q2412906",
+    "to": "Q3156892",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q214683",
+    "to": "Q15868078",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q3777384",
+    "to": "Q15868078",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
