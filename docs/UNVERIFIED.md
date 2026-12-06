@@ -6,8 +6,9 @@ gets its entry here; one a person has checked leaves it.
 
 ## Page
 
-The whole page (`public/`) has never been opened in a browser: the tests
-check that it is served and that every module it imports is, nothing it
+Of the page (`public/`), only « Les coulisses » has been looked at in a
+browser, on a desktop, over the real database (2026-12-06). The tests check
+that the rest is served and that every module it imports is, nothing it
 draws. In particular:
 
 - The rules screen: the chips, the legends changing with the way the question
@@ -23,35 +24,27 @@ draws. In particular:
   « Quitter » mid-question.
 - The sounds (Web Audio), and the switch that turns them off.
 - `prefers-reduced-motion`: fades instead of motion.
-- « Les coulisses » (`js/backstage.js`), never drawn: the constellation's
-  first frame and whether `fit` frames it; the force layout's feel (its
-  constants in `FORCES` were tuned by numbers, not by eye) and whether ~30
-  fortunes, then several unfolded, stay readable; the labels' overlap; the
-  arrows touching the rims; the colours by category (the holdings' and groups' greys among them) and
-  the line styles against the legend; the dimming of the source filter; the panel and its
-  links; pan, wheel zoom, pinch on a real phone (`touch-action: none`),
-  and a pan not taken for a click; keyboard focus on SVG nodes and edges;
-  the « voir dans les coulisses » link of the end screen and the way back
-  to it; `prefers-reduced-motion` (the layout jumps to rest); a fortune's
-  card with an amount in dollars (« Estimée à 9,8 Md$ (Forbes 2026, 353e) »).
-- Several sources per fact (`sourcesView`, `citeView` in `js/dom.js`):
-  the « [1][2] » after a value on the answer screen and in the panel of
-  « Les coulisses » (the `.cite` style), the list « Sources : [1] … ; [2] … »
-  wrapping on a phone, a lone source left unnumbered, a source's title and
-  publication date, the estimate's amount cited, and one « Allumer » button
-  per site of an edge's sources. The real database has a single source per
-  fact until the review adds more, and the demo data only one fact with two
-  (Holdingco's share), so the numbered form has not been drawn even once.
+- « Les coulisses » (`js/backstage.js`), seen on a desktop: the first
+  frame, unfolding, the layout, labels, arrows, colours and legend, the
+  panel and its sources, the source filter, pan and zoom. Not seen: pinch
+  on a real phone (`touch-action: none`), keyboard focus on SVG nodes and
+  edges, the « voir dans les coulisses » link of the end screen and the way
+  back to it, `prefers-reduced-motion` (the layout jumps to rest).
+- Several sources per fact on the answer screen (`sourcesView`,
+  `citeView` in `js/dom.js`): the « [1][2] » after a value and the list
+  « Sources : [1] … ; [2] … » wrapping on a phone; only the panel of
+  « Les coulisses » has been seen.
 - `npm run demo` was only queried with curl: its data has no image files, so
   no image is ever drawn, and its few possessions make short games.
 
 ## Quiz API
 
-- Called by the page, but no browser has yet run a game against it, nor
-  opened « Les coulisses ».
-- The constellation's linked walk runs once per entity on every request,
-  as the quiz's does: fast on test data, unmeasured on a real crawl.
-- Never run on a database a real crawl filled: drawn from test data only.
+- Called by the page, but no browser has yet run a game against it.
+- The quiz's linked walk runs once per entity on every request: fast on
+  test data, unmeasured on a real crawl. (The constellation's, on the real
+  database of 2026-12-06: 0.13 s for the fortunes, 85–145 ms per fortune.)
+- The quiz has never run on a database a real crawl filled: drawn from test
+  data only.
   How many possessions are askable once `OWNS_DEPTH` reaches deep groups, how
   many are left out as ambiguous, and whether the wrong answers feel fair,
   are unknown.
@@ -79,8 +72,9 @@ scripted curator have exercised.
   request and its `extmetadata` (licence, author), title normalisation and
   redirects, the thumbnail URLs and their extensions (an SVG rendered to
   PNG), Commons' rate limits on thumbnails, are checked against fakes only.
-- No thumbnail has been looked at in a browser, `/images/…` included, and
-  no licence or author text read by a person.
+- Thumbnails and their credits have been seen in the panel of « Les
+  coulisses » only; no licence or author text has been compared with its
+  Commons page.
 
 ## Deployment
 

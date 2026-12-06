@@ -155,7 +155,8 @@ questions against the clock with the host's lines, each answer with its
 sourced chain and its image's credit, and the end screen; « Les coulisses »,
 the mindmap (constellation, unfolding, sourced edges, source filter, pan
 and zoom), reached from the rules and from each answer of the end screen;
-none of it yet opened in a browser (`docs/UNVERIFIED.md`). Behind it, the quiz's API
+the mindmap seen in a desktop browser on the real database, the quiz never
+opened (`docs/UNVERIFIED.md`). Behind it, the quiz's API
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI (interactive, or `--json` for the `populate` skill). The
