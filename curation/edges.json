@@ -20083,5 +20083,172 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q673231",
+    "to": "Q1662176",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.ineos.com/globalassets/investor-quattro-ir/public/annual-reports/ineos-quattro-holdings-limited---annual-report-2025.pdf",
+        "title": "Rapport annuel 2025 d’INEOS Quattro Holdings",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2959882",
+    "to": "Q2830125",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.universalis.fr/encyclopedie/charles-merieux/",
+        "title": "Encyclopædia Universalis",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2006/07/16/christophe-merieux_795793_3382.html",
+        "title": "Le Monde",
+        "published_on": "2006-07-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2830125",
+    "to": "Q100136407",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2006/07/16/christophe-merieux_795793_3382.html",
+        "title": "Le Monde",
+        "published_on": "2006-07-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q18640017",
+    "to": "Q16216719",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.forbes.com/profile/carrie-perrodo/",
+        "title": "Forbes",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3065422",
+    "to": "Q18640017",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "end_on": "2006",
+    "sources": [
+      {
+        "url": "https://www.forbes.com/profile/carrie-perrodo/",
+        "title": "Forbes",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "end_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q20635325",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.banijay.com/wp-content/uploads/2026/07/BANIJAYGROUPURD2025EN10042026.pdf",
+        "title": "DEU 2025 de Banijay Group",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://tietopalvelu.ytj.fi/yritys/1622710-3",
+        "title": "Registre finlandais des entreprises (YTJ)",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q324846",
+    "to": "Q136785155",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://clinicaldiagnostics.nl/nl/over-ons/",
+        "title": "Clinical Diagnostics Nederland",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q806575",
+    "to": "Q4900034",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q119627404",
+    "to": "Q95953232",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://cdnmediaassets.eurofins.com/eurofins-corporate/media/4lwbicig/the-story-of-eurofins_compressed.pdf",
+        "title": "The Story of Eurofins",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q119627407",
+    "to": "Q95953232",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://cdnmediaassets.eurofins.com/eurofins-corporate/media/4lwbicig/the-story-of-eurofins_compressed.pdf",
+        "title": "The Story of Eurofins",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q2966409",
+    "to": "Q100136407",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/disparitions/article/2006/07/16/christophe-merieux_795793_3382.html",
+        "title": "Le Monde",
+        "published_on": "2006-07-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
