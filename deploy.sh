@@ -135,7 +135,7 @@ setup_swap() {
   fi
   if [ -n "$SUDO" ] || [ "$(id -u)" -eq 0 ]; then
     $SUDO sysctl -q -w vm.swappiness=$SWAPPINESS
-    printf 'vm.swappiness=%s\n' "$SWAPPINESS" | $SUDO tee /etc/sysctl.d/99-les-sources.conf >/dev/null
+    printf 'vm.swappiness=%s\n' "$SWAPPINESS" | $SUDO tee /etc/sysctl.d/99-tres-comas.conf >/dev/null
     ok "vm.swappiness=$SWAPPINESS (persisted)."
   fi
 }
