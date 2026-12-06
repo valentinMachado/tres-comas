@@ -17814,5 +17814,122 @@
         "establishes": ["fact", "controls", "start_on"]
       }
     ]
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q3644563",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.adeo.com/",
+        "title": "ADEO, les marques ADEO",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q2925142",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.adeo.com/",
+        "title": "ADEO, les marques ADEO",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q122811093",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.adeo.com/",
+        "title": "ADEO, les marques ADEO",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2941497",
+    "to": "Q130148633",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.adeo.com/",
+        "title": "ADEO, les marques ADEO",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q758603",
+    "to": "Q2832081",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.auchan-retail.com/en/who-we-are/",
+        "title": "Auchan Retail, Who we are",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q758603",
+    "to": "Q4073419",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.auchan-retail.com/en/location/",
+        "title": "Auchan Retail, Location",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.auchan-retail.com/en/who-we-are/",
+        "title": "Auchan Retail, Who we are",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q758603",
+    "to": "Q84668943",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q15534494",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q3678405",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
