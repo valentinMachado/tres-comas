@@ -19980,5 +19980,108 @@
         "establishes": ["fact", "share_pct"]
       }
     ]
+  },
+  {
+    "from": "Q106481567",
+    "to": "Q191311",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.easterneye.biz/mohan-lal-mittal-father-of-lakshmi-mittal-dies-aged-99/",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.tribuneindia.com/news/business/lakshmi-mittals-father-mohan-lal-mittal-passes-away/",
+        "title": "The Tribune",
+        "published_on": "2026-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q106481567",
+    "to": "Q19561601",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.easterneye.biz/mohan-lal-mittal-father-of-lakshmi-mittal-dies-aged-99/",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.easterneye.biz/mohanlal-mittal-obituary-lakshmi-mittal",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-17",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q106481567",
+    "to": "Q104541091",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.easterneye.biz/mohan-lal-mittal-father-of-lakshmi-mittal-dies-aged-99/",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.easterneye.biz/mohanlal-mittal-obituary-lakshmi-mittal",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-17",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q106481572",
+    "to": "Q357616",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.easterneye.biz/mohanlal-mittal-memorial-service/",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-22",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q191311",
+    "to": "Q104541091",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.easterneye.biz/mohanlal-mittal-obituary-lakshmi-mittal",
+        "title": "Eastern Eye",
+        "published_on": "2026-01-17",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q27893",
+    "to": "Q18654938",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
