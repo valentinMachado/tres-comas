@@ -1,68 +1,83 @@
 # Design
 
-The look and the voice of the site. The four-choice game follows it
-(`public/`, docs/ARCHITECTURE.md § Page), and so does « Les coulisses », the
-mindmap.
+The look and the voice of the site: a map of what France's billionaires own,
+readable and plain. This is the direction the page is moving to (phases P13a
+to P13d); until they land, `public/` still shows the earlier TV quiz set,
+and the quiz keeps it while it is set aside.
 
-## A TV quiz show
+## Readable and plain
 
-The site looks like a game show set: the player is the contestant, the page is
-the studio.
+- **Light and dark**: light by default, dark when the system asks for it
+  (`prefers-color-scheme`). Every colour exists in both.
+- **Type**: the system's own fonts, nothing to download. The name « Tres
+  Comas » is set in type, without a logo.
+- **Colour**: ink and paper, one accent for what is chosen or searched.
+  Fortunes are ink discs; each category of possession has one muted colour
+  (`--category-*`), checked for contrast in both themes; holdings and groups
+  are small grey waypoints.
+- **The voice**: the satire is in the words (the tagline, empty states, the
+  panel's lines, the host's lines of the quiz), never in the drawing and
+  never in a fact (CONVENTIONS §2).
 
-- **The set**: a dark stage, spotlights, a glowing frame around the question.
-- **The question** sits in a lit panel above the answers, the possession shown
-  large (its logo, photo or name).
-- **The answers** are four wide tiles in two rows, lettered A to D. A tile
-  picked lights up, holds a beat of suspense, then turns to the right or wrong
-  colour; the right one always lights in the end.
-- **The clock**: a countdown per question, visible and audible.
-- **The score**: a running total in a studio counter, with a streak.
-- **The host**: one line of satirical commentary after each answer, in the
-  voice of a game show host (CONVENTIONS §2: the joke is in the tone, the fact
-  under it is exact, with its source a tap away). The lines are
-  `src/shared/host.js`, by category and outcome (right, wrong, time out),
-  with a line for a streak and a verdict at the end. A line names no fact but
-  the answer's own (the possession, the fortune, the date a fortune got it
-  directly); a joke never claims anything of the person named.
-- **The reveal**: after each answer, the chain of ownership from the fortune
-  down, every link with its sources as links (named by their title, else
-  their site), when each was published and checked, and each value (the
-  link, its share, since when) followed by the numbers of the sources that
-  establish it, as Wikipedia's « [1][2] », when there are several; and the
-  image with its author, licence and Commons page.
-  The player moves on when done reading; the next question waits.
-- **Sound**: a tick in the last seconds, a pick, a right-answer chime, a
-  wrong-answer sting, a time-out buzzer, all short tones made in the
-  browser, all switchable off.
+## The map
 
-## « Les coulisses »
+The home page is the map, full screen: every fortune and everything the
+database shows of them, laid out once by the server, so a node is always in
+the same place, for every visitor.
 
-Behind the set, where the player sees who holds what. Same studio: the map
-is a lit panel on the stage.
+- **Semantic zoom**: the whole graph is loaded; the zoom decides what shows.
+  From afar, the fortunes and the lines between fortunes that share a
+  possession or a family tie, with how many. Closer, each level of
+  possession fades in; a holding or a group is not a level of its own. The
+  node chosen or searched, its path up to its fortunes and its neighbours
+  always show. Labels show by importance and never overlap.
+- **Sizes**: a disc's area follows a measure: a fortune's estimate, a
+  company's revenue once every company compared has one, otherwise how many
+  things it holds. A scale only some nodes have is not used.
+- **Lines**: light Bézier curves, two lines between the same pair kept
+  apart; solid for control, dashed with its % for a minority share, dotted
+  for family, dash-dot for a board seat; every ownership line with a known
+  share shows it; an arrow points at what is held. The legend says so and
+  folds away.
+- **Images**: a node's Commons logo or picture fills its disc once the zoom
+  is close enough; without one, its initials on its category's colour. Only
+  images with a known licence are shown, credited in the panel.
 
-- **The constellation**: the fortunes are gold discs, sized by what they
-  are worth when every fortune has an estimate, otherwise by how many
-  possessions the database shows of them. A click unfolds one: its holdings
-  (grey, `--holding`, as is an entity with no category yet), its groups
-  (a lighter grey, `--category-group`), its possessions (a colour per category, `--category-*`), its
-  relatives.
-- **The lines**: solid for control, dashed with its % for a minority share,
-  dotted for family, dash-dot for a board seat; an arrow points at what is
-  held. The legend says so.
-- **The panel**: under the map, the node or the line clicked, every fact
-  with its sources as links, numbered beside the values when there are
-  several, and the dates they were checked. A site chosen lights what one
-  of its pages established; the rest dims.
-- **On a phone**: one finger pans, two zoom; the buttons zoom too.
+## Finding and sharing
 
-It takes the _genre_ of the TV quiz, not any one show: no name, logo, set
-design, music or catchphrase of an existing programme.
+- **Search**, over the loaded graph, ignoring accents and case: a result
+  says its category and its fortune; choosing it centres and zooms on it,
+  lights its path and opens its panel.
+- **Every node has a URL**, `/e/<ref>`, whose title and preview name it (« Qui
+  possède Le Monde ? »), read from the database by the server.
+- **Filters**: by category, by kind of line, by source site. A filter dims
+  the rest rather than hiding it, so the map keeps its shape.
+
+## The panel
+
+The node or the line clicked: every fact with its sources as links, named by
+their title or else their site, numbered beside the values as Wikipedia's
+« [1][2] » when there are several, when each was published and checked,
+since when the link holds when that is known, and the image's author,
+licence and Commons page. A drawer on the right on a computer, a sheet from
+the bottom on a phone.
+
+## The quiz, set aside
+
+Until its redesign, the four-choice game keeps the look of a TV quiz show:
+a dark stage, four lettered tiles, a clock per question, a beat of suspense
+before the verdict, a host's satirical line after each answer
+(`src/shared/host.js`: it names no fact but the answer's own and claims
+nothing of the person named), the sourced chain of ownership, and short
+tones made in the browser, nobody's jingle, all switchable off. It takes
+the genre, not any one show. No link leads to it while the map is built.
 
 ## Rules for the screens
 
 - Colours, spacing, radii, type sizes and durations come from CSS custom
-  properties in one place; no literal colour in a component's CSS.
-- Motion is part of the show, but under `prefers-reduced-motion` a fade
-  replaces it, never a missing state.
-- Phone first: a contestant plays on a phone; the four tiles stack in one
-  column on a narrow screen.
+  properties in one place, defined for both themes; no literal colour in a
+  component's CSS.
+- Under `prefers-reduced-motion` a fade replaces motion, never a missing
+  state.
+- Phone first: one finger pans, two zoom, the buttons zoom too; the panel is
+  a sheet.
