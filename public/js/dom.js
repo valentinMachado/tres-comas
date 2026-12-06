@@ -135,13 +135,17 @@ export function creditView(image) {
 }
 
 /**
- * Replaces what a container shows.
+ * Replaces what a container shows. Arrays are flattened and empty values
+ * skipped, as `h` does with children: `replaceChildren` would write an
+ * array as text.
  *
- * @param {HTMLElement} container
- * @param {...Node} nodes
+ * @param {Element} container
+ * @param {...(Node | string | null | undefined | false | Array<unknown>)} nodes
  */
 export function show(container, ...nodes) {
-  container.replaceChildren(...nodes);
+  container.replaceChildren(
+    ...nodes.flat(Infinity).filter((node) => node != null && node !== false),
+  );
 }
 
 /**

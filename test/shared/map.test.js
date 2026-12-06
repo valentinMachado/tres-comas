@@ -7,11 +7,18 @@ import {
   RADII,
   STROKES,
   SWATCHES,
+  REVEAL,
   bendsOf,
+  byImportance,
   curveOf,
   edgeKey,
+  fortuneLinksOf,
+  holdingsOf,
+  isWaypoint,
   layoutMap,
+  placeLabels,
   radiiOf,
+  revealOf,
   sitesOf,
   sourcesOf,
   strokeOf,
@@ -19,7 +26,11 @@ import {
 } from "../../src/shared/map.js";
 
 /** A node as `radiiOf` reads it. */
-const sized = (category, fortune = null) => ({ category, fortune });
+const sized = (category, fortune = null, holds = 0) => ({
+  category,
+  fortune,
+  holds,
+});
 
 /** A fortune's measures. */
 const fortune = (possessions, amount_eur = null) => ({
@@ -70,6 +81,117 @@ test("a fortune grows with its possessions, unless every fortune has an amount",
     sized(null, fortune(4)),
   ]);
   assert.ok(counted > amounted, "counts, as one amount is missing");
+});
+
+test("a company grows with what it holds at any depth, a holding stays a waypoint", () => {
+  const [big, half, none, holding] = radiiOf([
+    sized("industry", null, 8),
+    sized("media", null, 2),
+    sized("media", null, 0),
+    sized("holding", null, 40),
+  ]);
+  assert.equal(big, RADII.nodeMax, "the holding's count is not the scale");
+  assert.equal(half, RADII.node + (RADII.nodeMax - RADII.node) / 2);
+  assert.equal(none, RADII.node);
+  assert.equal(holding, RADII.waypoint);
+  assert.ok(big < RADII.fortuneMin, "a company stays smaller than a fortune");
+});
+
+test("what a node holds counts every possession below it once, through holdings", () => {
+  const counts = holdingsOf(
+    [
+      { from: "A", to: "H", kind: "owns" },
+      { from: "H", to: "B", kind: "owns" },
+      { from: "H", to: "C", kind: "owns" },
+      { from: "A", to: "C", kind: "owns" },
+      { from: "C", to: "A", kind: "owns" },
+      { from: "A", to: "K", kind: "board_of" },
+    ],
+    (id) => id !== "H",
+  );
+  assert.equal(counts.get("A"), 2, "B and C, not the holding, C once");
+  assert.equal(counts.get("H"), 3, "B, C, and A through C's cross-holding");
+  assert.equal(counts.has("B"), false);
+});
+
+test("a holding or a group is a waypoint, a possession is not", () => {
+  assert.ok(isWaypoint("holding"));
+  assert.ok(isWaypoint("group"));
+  assert.ok(!isWaypoint("media"));
+  assert.ok(!isWaypoint(null));
+});
+
+test("a level fades in past its threshold, the fortunes always shown", () => {
+  assert.equal(revealOf(0, 0.001), 1);
+  const at = REVEAL.at[2];
+  assert.equal(revealOf(2, at * 0.9), 0);
+  assert.equal(revealOf(2, at), 0);
+  const halfway = revealOf(2, at * Math.sqrt(REVEAL.fade));
+  assert.ok(Math.abs(halfway - 0.5) < 1e-9);
+  assert.equal(revealOf(2, at * REVEAL.fade), 1);
+  assert.ok(revealOf(1, at) > revealOf(2, at), "a deeper level comes later");
+  const last = REVEAL.at.length - 1;
+  assert.equal(revealOf(last + 3, 1), revealOf(last, 1), "past the table");
+  for (let i = 1; i < REVEAL.at.length; i++) {
+    assert.ok(REVEAL.at[i] > REVEAL.at[i - 1], "thresholds rise");
+  }
+});
+
+test("two fortunes sharing nodes are linked, with the nodes and their lowest level", () => {
+  const links = fortuneLinksOf([
+    { ref: "G", fortune: true, fortunes: ["G"], level: 0 },
+    { ref: "F", fortune: true, fortunes: ["F"], level: 0 },
+    { ref: "P", fortune: false, fortunes: ["G", "F"], level: 2 },
+    { ref: "Q", fortune: false, fortunes: ["F", "G", "L"], level: 1 },
+    { ref: "R", fortune: false, fortunes: ["F"], level: 1 },
+  ]);
+  assert.deepEqual(links, [
+    { key: "F|G", from: "F", to: "G", carriers: ["P", "Q"], level: 1 },
+    { key: "F|L", from: "F", to: "L", carriers: ["Q"], level: 1 },
+    { key: "G|L", from: "G", to: "L", carriers: ["Q"], level: 1 },
+  ]);
+});
+
+test("labels claim room by importance: fortunes, then size, then depth", () => {
+  const node = (label, fortune, r, level) => ({ label, fortune, r, level });
+  const sorted = [
+    node("Petit profond", false, 7, 3),
+    node("Grand", false, 12, 2),
+    node("Fortune", true, 16, 0),
+    node("Petit proche", false, 7, 1),
+  ].sort(byImportance);
+  assert.deepEqual(
+    sorted.map((n) => n.label),
+    ["Fortune", "Grand", "Petit proche", "Petit profond"],
+  );
+});
+
+test("a label is kept unless it overlaps one kept before it", () => {
+  const one = (key, x, y, w, h = 14) => ({ key, options: [{ x, y, w, h }] });
+  const kept = placeLabels([
+    one("a", 0, 0, 100),
+    one("b", 90, 10, 50),
+    one("c", 101, 0, 50),
+    one("d", 0, 13, 300),
+    one("e", -500, 400, 30),
+  ]);
+  assert.deepEqual([...kept.keys()].sort(), ["a", "c", "e"]);
+});
+
+test("a label takes its first free place, around obstacles, or none", () => {
+  const box = (x, y) => ({ x, y, w: 40, h: 10 });
+  const kept = placeLabels(
+    [
+      { key: "a", options: [box(0, 0)] },
+      { key: "b", options: [box(10, 5), box(10, 20), box(10, 40)] },
+      { key: "c", options: [box(100, 0), box(200, 0)] },
+      { key: "d", options: [box(0, 0), box(10, 22)] },
+    ],
+    { obstacles: [{ x: 95, y: -5, w: 20, h: 20 }] },
+  );
+  assert.deepEqual(kept.get("b"), box(10, 20), "below a, the second place");
+  assert.deepEqual(kept.get("c"), box(200, 0), "away from the disc");
+  assert.equal(kept.has("d"), false, "both places taken");
 });
 
 test("a fortune with nothing to show still has a size", () => {

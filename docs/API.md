@@ -228,6 +228,7 @@ each node with its place, and every edge between them.
       "category": null,
       "fortune": true,
       "fortunes": ["Q4"],
+      "level": 0,
       "x": -52.6,
       "y": 118.3,
       "r": 31.2
@@ -238,6 +239,7 @@ each node with its place, and every edge between them.
       "category": "sport",
       "fortune": false,
       "fortunes": ["Q4", "Q5"],
+      "level": 1,
       "x": -10.4,
       "y": 160.9,
       "r": 7
@@ -268,10 +270,17 @@ each node with its place, and every edge between them.
   edge is never sent. A value no source establishes is null (`controls`
   false); `sites` are the sites of its sources (`sitesOf`), for the filter
   by source. The sources themselves come with the edge's detail.
+- **`level`** is how deep the node sits below the fortunes, for the
+  semantic zoom: the fewest hops down from a fortune (`levelsOf`, the
+  linked walk read downward), a hop out of a holding or a group costing
+  none. A fortune is 0, what it owns directly or through holdings and its
+  members and relatives 1, and so on.
 - **`x`, `y`, `r`** are the layout's units: the server lays the map out with
   `layoutMap` (a fixed seed), so every visitor gets the same places. `r` is
   a fortune's by its estimate in euros when every fortune has one, else by
-  its count of possessions; a holding or a group is a small waypoint.
+  its count of possessions; any other node's by how many possessions it
+  owns at any depth (`holdingsOf`), until companies have figures of their
+  own; a holding or a group is a small waypoint.
 - The map and its layout are worked out once and kept until the database
   changes (SQLite's `data_version`): the first call after a change takes a
   few seconds on the real database, the next ones none.

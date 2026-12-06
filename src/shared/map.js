@@ -21,6 +21,8 @@ import { sourceSite } from "./format.js";
  * @property {boolean} fortune Whether it is a fortune.
  * @property {string[]} fortunes The fortunes whose constellation holds it:
  *   itself for a fortune.
+ * @property {number} level How deep it sits below the fortunes
+ *   (`levelsOf`): 0 for a fortune; a holding or a group adds none.
  * @property {number} x
  * @property {number} y
  * @property {number} r
@@ -80,17 +82,67 @@ export function edgeKey(edge) {
 
 /**
  * The radii of nodes, in the layout's units: a holding or a group is a small
- * waypoint, any other node a disc, a fortune a larger one by its measure.
+ * waypoint, any other node a disc from `node` to `nodeMax` by how much it
+ * holds, a fortune a larger one by its measure.
  */
 export const RADII = Object.freeze({
   waypoint: 4,
   node: 7,
+  nodeMax: 15,
   fortuneMin: 16,
   fortuneMax: 40,
 });
 
 /** The categories drawn as waypoints: links of a chain, not possessions. */
 const WAYPOINTS = new Set(["holding", "group"]);
+
+/**
+ * Whether a category makes a node a waypoint: a holding or a group, a link
+ * of a chain rather than a possession, which adds no level (`levelsOf`).
+ *
+ * @param {string | null} category
+ * @returns {boolean}
+ */
+export function isWaypoint(category) {
+  return WAYPOINTS.has(category);
+}
+
+/**
+ * How many possessions each node owns at any depth, any share: the distinct
+ * things below it along `owns` edges, through holdings and through other
+ * possessions, that `isPossession` counts.
+ *
+ * @template {string | number} T
+ * @param {ReadonlyArray<{ from: T, to: T, kind: string }>} edges
+ * @param {(id: T) => boolean} isPossession
+ * @returns {Map<T, number>} Only the nodes that own something.
+ */
+export function holdingsOf(edges, isPossession) {
+  /** @type {Map<T, T[]>} */
+  const owned = new Map();
+  for (const edge of edges) {
+    if (edge.kind !== "owns") continue;
+    if (!owned.has(edge.from)) owned.set(edge.from, []);
+    owned.get(edge.from).push(edge.to);
+  }
+  /** @type {Map<T, number>} */
+  const counts = new Map();
+  for (const top of owned.keys()) {
+    const seen = new Set([top]);
+    const pending = [top];
+    let count = 0;
+    while (pending.length > 0) {
+      for (const below of owned.get(pending.pop()) ?? []) {
+        if (seen.has(below)) continue;
+        seen.add(below);
+        pending.push(below);
+        if (isPossession(below)) count++;
+      }
+    }
+    counts.set(top, count);
+  }
+  return counts;
+}
 
 /**
  * The swatches a node is painted with, in the legend's order, with its
@@ -136,9 +188,12 @@ export function swatchOf(node) {
  * How big each node is drawn. A fortune grows with what it is worth when
  * every fortune has an estimate in euros, and otherwise with how many
  * possessions it has: a scale only some fortunes have would compare amounts
- * with counts. Area, not radius, follows the measure.
+ * with counts. Any other node but a waypoint grows with how many
+ * possessions it holds at any depth (`holdingsOf`), which every node has,
+ * until the companies have figures of their own (P14). Area, not radius,
+ * follows the measure.
  *
- * @param {ReadonlyArray<{ category: string | null,
+ * @param {ReadonlyArray<{ category: string | null, holds?: number,
  *   fortune: { amount_eur: number | null, possessions: number } | null }>} nodes
  * @returns {number[]} Each node's radius, in the order given.
  */
@@ -150,14 +205,167 @@ export function radiiOf(nodes) {
   const measure = (fortune) =>
     byAmount ? fortune.amount_eur : fortune.possessions;
   const largest = Math.max(0, ...fortunes.map(measure));
-  const span = RADII.fortuneMax - RADII.fortuneMin;
+  const most = Math.max(
+    0,
+    ...nodes.map((node) =>
+      node.fortune || WAYPOINTS.has(node.category) ? 0 : (node.holds ?? 0),
+    ),
+  );
+  const grow = (min, max, part) =>
+    part > 0 ? min + (max - min) * Math.sqrt(part) : min;
   return nodes.map((node) => {
-    if (!node.fortune) {
-      return WAYPOINTS.has(node.category) ? RADII.waypoint : RADII.node;
+    if (node.fortune) {
+      return grow(
+        RADII.fortuneMin,
+        RADII.fortuneMax,
+        largest && measure(node.fortune) / largest,
+      );
     }
-    if (largest === 0) return RADII.fortuneMin;
-    return RADII.fortuneMin + span * Math.sqrt(measure(node.fortune) / largest);
+    if (WAYPOINTS.has(node.category)) return RADII.waypoint;
+    return grow(RADII.node, RADII.nodeMax, most && (node.holds ?? 0) / most);
   });
+}
+
+/**
+ * When each level of the map shows (docs/DESIGN.md § The map), by the zoom
+ * in screen pixels per unit of the layout: level `i` starts to fade in at
+ * `at[i]` and is whole `fade` times closer; a level past the table takes
+ * the last threshold. Level 0, the fortunes, always shows. Set by eye on
+ * the real map.
+ */
+export const REVEAL = Object.freeze({
+  at: Object.freeze([0, 0.7, 1.2, 2, 3, 4.5]),
+  fade: 1.6,
+});
+
+/**
+ * How visible a level is at a zoom (`REVEAL`): 0 hidden, 1 whole, between
+ * the two while it fades in.
+ *
+ * @param {number} level
+ * @param {number} k The zoom, in screen pixels per unit of the layout.
+ * @returns {number}
+ */
+export function revealOf(level, k) {
+  const at = REVEAL.at[Math.min(level, REVEAL.at.length - 1)];
+  if (at <= 0) return 1;
+  const part = Math.log(k / at) / Math.log(REVEAL.fade);
+  return Math.min(1, Math.max(0, part));
+}
+
+/**
+ * The links between fortunes seen from afar: two fortunes whose
+ * constellations share a node (a possession, a relative), with the nodes
+ * that carry the link, in the order given, and the lowest level among them,
+ * from which the zoom shows them and the link fades out.
+ *
+ * @param {ReadonlyArray<{ ref: string, fortune: boolean,
+ *   fortunes: ReadonlyArray<string>, level?: number }>} nodes
+ * @returns {Array<{ key: string, from: string, to: string, carriers: string[],
+ *   level: number }>} Keyed `from|to`, `from` before `to`.
+ */
+export function fortuneLinksOf(nodes) {
+  /** @type {Map<string, { key: string, from: string, to: string,
+   *   carriers: string[], level: number }>} */
+  const links = new Map();
+  for (const node of nodes) {
+    if (node.fortune) continue;
+    const homes = [...new Set(node.fortunes)].sort();
+    for (let i = 0; i < homes.length; i++) {
+      for (let j = i + 1; j < homes.length; j++) {
+        const key = `${homes[i]}|${homes[j]}`;
+        if (!links.has(key)) {
+          links.set(key, {
+            key,
+            from: homes[i],
+            to: homes[j],
+            carriers: [],
+            level: Infinity,
+          });
+        }
+        const link = links.get(key);
+        link.carriers.push(node.ref);
+        link.level = Math.min(link.level, node.level ?? 1);
+      }
+    }
+  }
+  return [...links.values()];
+}
+
+/**
+ * The order in which labels claim their room: fortunes first, then the
+ * larger node, then the shallower, then by name.
+ *
+ * @param {{ fortune: boolean, r: number, level: number, label: string }} a
+ * @param {{ fortune: boolean, r: number, level: number, label: string }} b
+ * @returns {number}
+ */
+export function byImportance(a, b) {
+  return (
+    Number(b.fortune) - Number(a.fortune) ||
+    b.r - a.r ||
+    a.level - b.level ||
+    a.label.localeCompare(b.label, "fr")
+  );
+}
+
+/**
+ * A box on screen, in pixels, `x` and `y` its top left corner.
+ *
+ * @typedef {{ x: number, y: number, w: number, h: number }} Box
+ */
+
+/**
+ * Where to put the labels so that none overlaps another or an obstacle (the
+ * discs shown): each label, in the order given (the most important first),
+ * takes the first of its places that overlaps nothing taken before it, and
+ * is left out when none is free. A label thus moves with what is shown
+ * around it.
+ *
+ * @param {Iterable<{ key: string, options: ReadonlyArray<Box> }>} labels
+ *   Each with its places, the preferred first.
+ * @param {{ obstacles?: Iterable<Box>, cell?: number }} [settings]
+ *   `cell` is the side of the grid the boxes are filed in.
+ * @returns {Map<string, Box>} The place each label kept, by key.
+ */
+export function placeLabels(labels, { obstacles = [], cell = 64 } = {}) {
+  /** @type {Map<string, Box[]>} */
+  const grid = new Map();
+  const cellsOf = (box) => {
+    const cells = [];
+    for (let i = Math.floor(box.x / cell); i * cell < box.x + box.w; i++) {
+      for (let j = Math.floor(box.y / cell); j * cell < box.y + box.h; j++) {
+        cells.push(`${i},${j}`);
+      }
+    }
+    return cells;
+  };
+  const free = (box) =>
+    !cellsOf(box).some((name) =>
+      (grid.get(name) ?? []).some(
+        (other) =>
+          box.x < other.x + other.w &&
+          other.x < box.x + box.w &&
+          box.y < other.y + other.h &&
+          other.y < box.y + box.h,
+      ),
+    );
+  const take = (box) => {
+    for (const name of cellsOf(box)) {
+      if (!grid.has(name)) grid.set(name, []);
+      grid.get(name).push(box);
+    }
+  };
+  for (const box of obstacles) take(box);
+  /** @type {Map<string, Box>} */
+  const kept = new Map();
+  for (const { key, options } of labels) {
+    const place = options.find(free);
+    if (!place) continue;
+    kept.set(key, place);
+    take(place);
+  }
+  return kept;
 }
 
 /**
@@ -210,12 +418,11 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     for (const f of node.fortunes) {
       if (size.has(f)) size.set(f, size.get(f) + 1);
     }
-    for (let i = 0; i < node.fortunes.length; i++) {
-      for (let j = i + 1; j < node.fortunes.length; j++) {
-        pair(node.fortunes[i], node.fortunes[j]);
-      }
-    }
   }
+  const linked = fortuneLinksOf(
+    nodes.map((node) => ({ ...node, ref: node.id })),
+  );
+  for (const link of linked) pair(link.from, link.to);
   for (const edge of edges) {
     for (const a of known.get(edge.from)?.fortunes ?? []) {
       for (const b of known.get(edge.to)?.fortunes ?? []) pair(a, b);

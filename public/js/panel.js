@@ -23,7 +23,7 @@ import { citeView, creditView, h, outLink, sourcesView } from "./dom.js";
  * @property {(ref: string) => import("/shared/map.js").MapNode | undefined} node
  * @property {(ref: string) => import("/shared/map.js").MapEdge[]} edgesOf
  *   The edges touching a node.
- * @property {(item: { node?: string, edge?: string }) => void} select
+ * @property {(item: { node?: string, edge?: string, link?: string }) => void} select
  * @property {string} site The site lit, or "".
  * @property {(site: string) => void} light
  */
@@ -219,6 +219,62 @@ export function edgePanel(edge, context) {
       "p",
       { class: "note" },
       "Les participations changent de main : chaque fait porte la date de sa dernière vérification.",
+    ),
+  ];
+}
+
+/**
+ * The panel of a link between two fortunes (`fortuneLinksOf`): the two
+ * fortunes, and each node their constellations share, a click away. Every
+ * fact is in the panels of those nodes and their edges, with its sources.
+ *
+ * @param {{ from: string, to: string, carriers: string[] }} link
+ * @param {PanelContext} context
+ */
+export function linkPanel(link, context) {
+  const button = (ref) =>
+    h(
+      "button",
+      {
+        type: "button",
+        class: "link-button",
+        onclick: () => context.select({ node: ref }),
+      },
+      context.node(ref)?.label ?? ref,
+    );
+  const count = link.carriers.length;
+  return [
+    h("span", { class: "category" }, "Lien entre fortunes"),
+    h("h2", {}, button(link.from), " et ", button(link.to)),
+    h(
+      "p",
+      {},
+      count > 1
+        ? `${count} choses en commun dans la base. Le monde est petit, surtout en haut.`
+        : "Une chose en commun dans la base. Le monde est petit, surtout en haut.",
+    ),
+    h(
+      "ul",
+      { class: "links" },
+      link.carriers.map((ref) => {
+        const node = context.node(ref);
+        return h(
+          "li",
+          {},
+          button(ref),
+          node &&
+            h(
+              "span",
+              { class: "note" },
+              ` (${CATEGORIES[node.category]?.label ?? "pas classé"})`,
+            ),
+        );
+      }),
+    ),
+    h(
+      "p",
+      { class: "note" },
+      "Chaque lien est sourcé dans la fiche de ce qui le porte.",
     ),
   ];
 }

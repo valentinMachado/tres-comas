@@ -1,6 +1,12 @@
 import { isPossessionCategory } from "../shared/categories.js";
-import { layoutMap, radiiOf, sitesOf } from "../shared/map.js";
-import { fortunesOf } from "../shared/ownership.js";
+import {
+  holdingsOf,
+  isWaypoint,
+  layoutMap,
+  radiiOf,
+  sitesOf,
+} from "../shared/map.js";
+import { fortunesOf, levelsOf } from "../shared/ownership.js";
 import { sourcedValue } from "../shared/sources.js";
 import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
 
@@ -20,7 +26,7 @@ import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
  *
  * The graph and its layout are worked out again only when the database
  * changed (SQLite's `data_version`, which moves when another connection
- * commits): the layout costs about a second on the real graph, and every
+ * commits): the layout costs a few seconds on the real graph, and every
  * visitor gets the same places.
  */
 
@@ -132,10 +138,20 @@ export function createMap(db) {
       });
     }
 
+    const categoryOf = (id) => graph.entities.get(id).category;
+    const holds = holdingsOf(shown, (id) =>
+      isPossessionCategory(categoryOf(id)),
+    );
+    const levels = levelsOf(shown, graph.isFortune, (id) =>
+      isWaypoint(categoryOf(id)),
+    );
+    // A node the downward walk misses still shows, below the others.
+    const deepest = Math.max(0, ...levels.values()) + 1;
     const ids = [...homes.keys()];
     const radii = radiiOf(
       ids.map((id) => ({
-        category: graph.entities.get(id).category,
+        category: categoryOf(id),
+        holds: holds.get(id) ?? 0,
         fortune: graph.isFortune(id)
           ? {
               amount_eur: estimates.get(id)?.amount_eur ?? null,
@@ -172,6 +188,7 @@ export function createMap(db) {
         category: entity.category,
         fortune: graph.isFortune(id),
         fortunes: homes.get(id).map(refOf),
+        level: graph.isFortune(id) ? 0 : (levels.get(id) ?? deepest),
         ...places.get(entity.ref),
         r: Math.round(radii[i] * 10) / 10,
       };

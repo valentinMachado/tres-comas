@@ -63,7 +63,11 @@ ownership chain, richer-than, the date of a purchase) are in
   fortunes out first, each as wide as its constellation, then every other
   node around them, the fortunes fixed, with the force simulation of
   `src/shared/forces.js` (repulsion, links, no overlap) and a fixed seed
-  (`seededRandom`), so every visitor sees the same map. The graph and its
+  (`seededRandom`), so every visitor sees the same map. Each node also
+  gets its level, how deep it sits below the fortunes (`levelsOf` in
+  `src/shared/ownership.js`, the linked walk read downward, a holding or a
+  group adding none), and a company its size by what it holds at any depth
+  (`holdingsOf`). The graph and its
   layout (about 3.5 s on the real database, the repulsion being O(n²)) are
   kept until the database changes (`PRAGMA data_version`). The quiz and
   the map read the rows through one module, `src/server/graph.js` (the
@@ -223,19 +227,31 @@ server runs, and calls the API (`js/api.js`).
   (`curveOf`, `bendsOf`: two lines between the same pair bend apart), styled
   by what it means (`STROKES`: control, minority share, family, board
   seat), with an arrow towards what is held and its share when one is
-  sourced. Labels and shares keep their size on screen whatever the zoom
-  (`--k`); below a zoom (`CLOSE`) only the fortunes are named, a stopgap
-  until the semantic zoom. The view pans and zooms with the mouse, the
-  wheel, one finger or two, and three buttons; the legend folds away. A
-  site chosen in the bar on top lights the edges one of whose sources is on
-  it, and dims the rest.
+  sourced. The zoom decides what shows (the semantic zoom): each level
+  fades in past its threshold (`REVEAL`, `revealOf`, a table of
+  `src/shared/map.js`), through custom properties of the canvas that every
+  element of a level reads (`--shown`, `--seen`); an edge shows with the
+  deeper of its ends. From afar, a thin line joins two fortunes whose
+  constellations share nodes, with how many (`fortuneLinksOf`), and fades
+  as the zoom reaches those nodes; a click lists them in the panel. What
+  is chosen pins its path up to its fortunes (`fortunesOf`, the same walk)
+  and its neighbours, shown at any zoom. Labels, shares and counts keep
+  their size on screen whatever the zoom (`--k`), and at each frame claim
+  their room by importance (`byImportance`: fortunes, then size, then
+  depth): a node's label goes under its disc, else above, right or left,
+  wherever it overlaps no label placed before it and no disc shown, and
+  waits when none is free (`placeLabels`). The
+  view pans and zooms with the mouse, the wheel, one finger or two, and
+  three buttons; the legend folds away. A site chosen in the bar on top
+  lights the edges one of whose sources is on it, and dims the rest.
 - **The panel** (`js/panel.js`): a click on a node or an edge asks for its
   detail (`/api/map/node`, `/api/map/edge`, once each) and shows it in a
   drawer on the right, a sheet from the bottom on a phone: name, category,
   description, image and credit, a fortune's facts, its fortunes, its
   links; an edge's fact, since when, each value with the numbers of its
   sources (`citeView`, `js/dom.js`), the sources and their dates
-  (`sourcesView`). Escape closes it.
+  (`sourcesView`); a link between fortunes, the nodes that carry it, worked
+  out from the graph already loaded. Escape closes it.
 - **Look**: `css/site.css`, every colour, size and duration a custom
   property of `:root`, defined for the light theme and again for the dark
   one (docs/DESIGN.md).

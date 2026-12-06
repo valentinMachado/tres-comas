@@ -213,9 +213,11 @@ button {
 }
 
 .node-label {
+  display: none;
   fill: var(--ink);
   font-size: calc(var(--size-label) / var(--k, 1));
   text-anchor: middle;
+  dominant-baseline: central;
   paint-order: stroke;
   stroke: var(--paper);
   stroke-width: calc(3px / var(--k, 1));
@@ -223,14 +225,35 @@ button {
   pointer-events: none;
 }
 
-.is-fortune .node-label {
+.node-label.is-fortune {
   font-size: calc(var(--size-label-fortune) / var(--k, 1));
   font-weight: 600;
 }
 
-/* Until the semantic zoom (P13b), the minor labels wait for a close view. */
-.map.far .minor {
-  display: none;
+/* A label shows once placed where it overlaps no other (js/map.js). */
+.node-label.placed,
+.edge-share.placed,
+.link-count.placed {
+  display: inline;
+}
+
+/*
+ * How much of each element the zoom shows (js/map.js sets --shown and
+ * --seen by level); what the item chosen pins shows whatever the zoom.
+ */
+.node,
+.node-label,
+.edge,
+.edge-share,
+.fortune-link,
+.link-count {
+  opacity: var(--shown, 1);
+  visibility: var(--seen, visible);
+}
+
+.map .pinned {
+  --shown: 1 !important;
+  --seen: visible !important;
 }
 
 .node.selected circle,
@@ -280,6 +303,7 @@ button {
 }
 
 .edge-share {
+  display: none;
   fill: var(--ink-soft);
   font-size: calc(var(--size-label) / var(--k, 1));
   text-anchor: middle;
@@ -300,8 +324,46 @@ button {
 
 .filtering .edge:not(.lit),
 .filtering .node:not(.lit),
-.filtering .edge-share:not(.lit) {
-  opacity: var(--dim);
+.filtering .node-label:not(.lit),
+.filtering .edge-share:not(.lit),
+.filtering .fortune-link,
+.filtering .link-count {
+  opacity: calc(var(--shown, 1) * var(--dim));
+}
+
+.fortune-link {
+  cursor: pointer;
+}
+
+.fortune-link-line {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.fortune-link.selected .fortune-link-line,
+.fortune-link:hover .fortune-link-line,
+.fortune-link:focus-visible .fortune-link-line {
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.fortune-link:focus-visible {
+  outline: none;
+}
+
+.link-count {
+  display: none;
+  fill: var(--ink-soft);
+  font-size: calc(var(--size-label) / var(--k, 1));
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: calc(3px / var(--k, 1));
+  pointer-events: none;
 }
 
 .zoom {

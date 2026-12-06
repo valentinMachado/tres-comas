@@ -9,8 +9,12 @@ gets its entry here; one a person has checked leaves it.
 The map of P13a (`js/map.js`, `js/panel.js`, `css/site.css`) was opened
 once by the user in a desktop browser on the real database (2026-12-06):
 it draws, « not too bad, still illegible », which the semantic zoom (P13b)
-is for; the legend was empty (an array handed to `show` whole), fixed but
-not seen since. The tests check that the page, its style and every module
+is for; the legend, then the source filter, were empty (an array handed
+whole to `replaceChildren`, which writes it as text): `show` now flattens
+what it is given, and the user saw the filter filled since (2026-12-06).
+The semantic zoom of P13b was seen once by the user on a desktop
+(2026-12-06): « ça va bien », labels still overlapping in places, to be
+taken up later; the points below were not looked at one by one. The tests check that the page, its style and every module
 it imports are served, and the server's map and layout, nothing it draws.
 Its layout was measured on a copy of the real database (906 nodes, 952
 edges, no two discs overlapping, the median edge 77 units long for a rest
@@ -23,9 +27,29 @@ length of 45 to 90, about 3.5 s to lay out). Not looked at closely:
 - The light and dark themes (`prefers-color-scheme`): the swatches against
   the paper, the ring around light discs, the labels' halo, the accent of
   what is selected.
-- Labels and shares at a constant size on screen (`--k` in a `calc()` of an
-  SVG `font-size`), the minor ones hidden below `CLOSE`; the arrows, whose
-  size follows the zoom (a marker ignores `non-scaling-stroke`).
+- The semantic zoom (P13b): each level fading in past its threshold
+  (`REVEAL`, set without seeing it: level 1 from 0.7 pixel per unit, the
+  whole map framing at about 0.38 on a 1920 × 1080 screen), an edge with
+  the deeper of its ends; whether 346 nodes at level 1 and 433 at level 2
+  read; how fast ~2,000 elements follow a zoom through custom properties
+  (`--shown`, `--seen`); the source filter still dimming them.
+- What a choice pins: a node, its path to its fortunes and its neighbours
+  shown at any zoom, an edge with its ends, a link between fortunes with
+  the nodes that carry it.
+- The labels placed without overlap at each frame (`placeLabels`), their
+  widths measured on a canvas with the page's font, the fortunes' first,
+  each under its disc or else above, right or left, clear of the discs
+  shown: the first version, under the disc only and blind to discs, was
+  seen overlapping (2026-12-06); this one is not seen. Whether they jump
+  about or flicker while panning; the shares and the counts competing with
+  them.
+- The links between fortunes (8 on the real map, three of them carried by
+  the same 58 nodes): their thin line and count from afar, fading as level
+  1 shows, the panel listing what carries them.
+- Companies sized by what they hold (LVMH the largest, 15 units, below the
+  smallest fortune); labels and shares at a constant size on screen (`--k`
+  in a `calc()` of an SVG `font-size`); the arrows, now 7 pixels whatever
+  the zoom (`markerWidth` set at each zoom).
 - The Bézier curves, two edges between the same pair bending apart, the
   dash patterns of each stroke, the share on every `owns` edge that has one.
 - The panel: a drawer on the right on a computer, a sheet from the bottom on

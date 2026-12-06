@@ -1,9 +1,9 @@
 # Design
 
 The look and the voice of the site: a map of what France's billionaires own,
-readable and plain. The page has its look, its full-screen map, its curves
-and its panel (P13a); the semantic zoom, the search, the node's URL, the
-filters and the images in the discs are still to come (P13b to P13d). The
+readable and plain. The page has its look, its full-screen map, its curves,
+its panel (P13a) and its semantic zoom (P13b); the search, the node's URL,
+the filters and the images in the discs are still to come (P13c, P13d). The
 quiz, set aside, keeps the earlier TV quiz set.
 
 ## Readable and plain
@@ -36,14 +36,17 @@ the same place, for every visitor.
   possession or a family tie, with how many. Closer, each level of
   possession fades in; a holding or a group is not a level of its own. The
   node chosen or searched, its path up to its fortunes and its neighbours
-  always show. Labels show by importance and never overlap.
+  always show. Labels show by importance (fortunes, then the larger, then
+  the shallower) and never overlap. A line between fortunes fades as the
+  nodes that carry it show; a click lists them.
 - **Sizes**: a disc's area follows a measure: a fortune's estimate, a
   company's revenue once every company compared has one, otherwise how many
   things it holds. A scale only some nodes have is not used.
 - **Lines**: light Bézier curves, two lines between the same pair kept
   apart; solid for control, dashed with its % for a minority share, dotted
   for family, dash-dot for a board seat; every ownership line with a known
-  share shows it; an arrow points at what is held. The legend says so and
+  share shows it, room allowing; an arrow, the same size at any zoom,
+  points at what is held. The legend says so and
   folds away.
 - **Images**: a node's Commons logo or picture fills its disc once the zoom
   is close enough; without one, its initials on its category's colour. Only

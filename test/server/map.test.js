@@ -102,6 +102,17 @@ test("every node has a place and a radius, and no two overlap", () => {
   assert.ok(byRef.get("Q11").r < byRef.get("Q1").r, "a fortune is larger");
 });
 
+test("each node says its level: fortunes 0, a holding adding none", () => {
+  const byRef = nodes();
+  for (const ref of ["Q1", "Q2", "Q3", "Q4", "Q5"]) {
+    assert.equal(byRef.get(ref).level, 0, ref);
+  }
+  assert.equal(byRef.get("Q10").level, 1, "the holding");
+  assert.equal(byRef.get("Q11").level, 1, "through the holding");
+  assert.equal(byRef.get("Q18").level, 1, "a relative");
+  assert.equal(byRef.get("Q14").level, 1);
+});
+
 test("the map is the same from one call to the next, and from one server to the next", () => {
   assert.equal(map.graph(), map.graph(), "not worked out again");
   assert.deepEqual(createMap(db).graph(), map.graph());
