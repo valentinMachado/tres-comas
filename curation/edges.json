@@ -19863,5 +19863,78 @@
         "establishes": ["fact", "share_pct", "start_on"]
       }
     ]
+  },
+  {
+    "from": "Q503176",
+    "to": "Q106884063",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q96071935",
+    "to": "Q106884063",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q116966733",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q503176",
+    "to": "Q136480024",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q758603",
+    "to": "Q119609729",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 99.74,
+    "sources": [
+      {
+        "url": "https://lessentieldeleco.fr/8514-auchan-le-pouvoir-mulliez-derriere-une-cascade-de-holdings/",
+        "title": "L'Essentiel de l'Éco, « Auchan : le pouvoir Mulliez derrière une cascade de holdings »",
+        "published_on": "2026-09-29",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "figaro-classifieds",
+    "to": "Q3222765",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://etudiant.lefigaro.fr/mentions-legales/",
+        "title": "Figaro Étudiant, Mentions légales",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://classifieds.lefigaro.fr/",
+        "title": "Figaro Classifieds, Nos marques",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q216047",
+    "to": "Q3222765",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
   }
 ]
