@@ -3067,6 +3067,28 @@
     "checked_on": "2026-12-03"
   },
   {
+    "from": "Q349566",
+    "to": "Q3119355",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.hachette-vins.com/mentions-legales/",
+        "title": "Mentions légales du Guide Hachette des Vins",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1490400",
+    "to": "Q3119355",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
     "from": "Q1490400",
     "to": "Q35982",
     "kind": "owns",
