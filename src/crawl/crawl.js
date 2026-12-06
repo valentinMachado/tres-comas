@@ -51,16 +51,22 @@ export const KIN_DEPTH = 1;
  */
 
 /**
- * Where the walk starts: each fortune with a QID, and each confirmed member
- * of a fortune, with the full depth; each holding a confirmed `owns` leads
- * to from those, one level less; every other QID the curation names, with
- * none, so its identity is fetched and its edges found.
+ * Where the walk starts: each fortune with a QID, each confirmed member of a
+ * fortune, and each holding a confirmed `owns` leads to from those, with the
+ * full depth; every other QID the curation names, with none, so its identity
+ * is fetched and its edges found.
  *
  * A family's holdings are its members' on Wikidata, which has no statement
  * from a family to its members the walk could follow (and often no family
  * at all): a member confirmed by hand is where the family's walk starts.
  * Likewise an ownership Wikidata lacks (Bernard Arnault over Agache, the top
  * of LVMH) is walked from once confirmed by hand, even from a family slug.
+ *
+ * A confirmed holding starts the walk afresh, since what a person read and
+ * confirmed is where the walk is sure to be: a group's titles several levels
+ * below the fortune (Bolloré over Louis Hachette Group over Prisma Media)
+ * are reached, while a guess from Wikidata is never followed further than
+ * `OWNS_DEPTH`.
  *
  * @param {import("../curation/files.js").Curation} curation
  * @returns {Seed[]}
@@ -89,7 +95,7 @@ export function seedsOf(curation) {
     depths.set(seed.qid, seed);
     if (seed.owns === 0) continue;
     for (const to of owned.get(seed.qid) ?? []) {
-      queue.push({ qid: to, owns: seed.owns - 1, kin: 0 });
+      queue.push({ qid: to, owns: OWNS_DEPTH, kin: 0 });
     }
   }
   const seeds = new Map(
@@ -182,7 +188,8 @@ export async function runCrawl(db, sources, curation, options) {
  *
  * An entity is walked from with the largest depth it was reached with: one
  * met first as a relative and later as a holding is walked again. The walk
- * down ownership follows Wikidata and the ownerships confirmed by hand, and
+ * down ownership follows Wikidata and the ownerships confirmed by hand (each
+ * walked from with the full depth again, as in `seedsOf`), and
  * never an ownership `curation/edges.json` rejects: rejecting the edge to an
  * out-of-scope subsidiary prunes everything it holds.
  *
@@ -240,7 +247,7 @@ export async function discover(db, wikidata, curation, options = {}) {
       }
       if (seed.owns === 0) continue;
       for (const to of owned.get(seed.qid) ?? []) {
-        if (isQid(to)) next.push({ qid: to, owns: seed.owns - 1, kin: 0 });
+        if (isQid(to)) next.push({ qid: to, owns: OWNS_DEPTH, kin: 0 });
       }
     }
     const owners = batch.filter((seed) => seed.owns > 0);

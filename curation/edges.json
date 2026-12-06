@@ -20357,5 +20357,723 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q142392896",
+    "to": "Q67147164",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2024-04",
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1450891",
+    "to": "Q67147164",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q67147164",
+    "to": "Q12461",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q67147164",
+    "to": "Q377629",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q67147164",
+    "to": "Q1137712",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q67147164",
+    "to": "Q3213561",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q67147164",
+    "to": "Q1044328",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q67147164",
+    "to": "Q3223501",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 85,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q67147164",
+    "to": "Q858121",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 51,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-avec-cession-ses-parts-xavier-niel-sanctuarise-capital-du-groupe-monde-84093",
+        "title": "CB News (AFP)",
+        "published_on": "2024-04-23",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "fonds-dotation-presse-independante",
+    "to": "Q13717",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-altice-se-desengage-liberation-via-fonds-dotation-presse-independante-52048",
+        "title": "CB News",
+        "published_on": "2020-05-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q21007923",
+    "to": "Q13717",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q15714038",
+    "to": "Q13612085",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/99201",
+        "title": "CB News (AFP)",
+        "published_on": "2026-03-03",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q1135428",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2022-10",
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/81557",
+        "title": "CB News (AFP)",
+        "published_on": "2024-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q1799197",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/81557",
+        "title": "CB News (AFP)",
+        "published_on": "2024-01-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1023867",
+    "to": "Q126947364",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q70442343",
+    "to": "Q3094449",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2023-11",
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/gala-passe-giron-du-groupe-figaro",
+        "title": "CB News",
+        "published_on": "2023-11-16",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://dassault.fr/index.php/en/subsidiary/groupe-figaro",
+        "title": "Groupe Dassault",
+        "checked_on": "2026-12-06",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q3222760",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q3225267",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1434948",
+    "to": "Q3209997",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2866000",
+    "to": "Q3393434",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2024-01",
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/medias/image-hebdo-point-vue-passe-controle-artemis-81621",
+        "title": "CB News (AFP)",
+        "published_on": "2024-01-18",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q2866000",
+    "to": "Q16303413",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 40,
+    "start_on": "2024-03",
+    "sources": [
+      {
+        "url": "https://fr.themedialeader.com/?p=80156",
+        "title": "The Media Leader (AFP)",
+        "published_on": "2024-03-14",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q3216152",
+    "to": "Q501461",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/en/businesses/lagardere-live/lagardere-news-and-lagardere-radio/",
+        "title": "Lagardère",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3216152",
+    "to": "Q136126133",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/en/businesses/lagardere-live/lagardere-news-and-lagardere-radio/",
+        "title": "Lagardère",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1490400",
+    "to": "Q134606321",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/en/businesses/lagardere-live/lagardere-news-and-lagardere-radio/",
+        "title": "Lagardère",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q134606321",
+    "to": "Q314407",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/en/businesses/lagardere-live/lagardere-news-and-lagardere-radio/",
+        "title": "Lagardère",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q134606321",
+    "to": "Q3560647",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/en/businesses/lagardere-live/lagardere-news-and-lagardere-radio/",
+        "title": "Lagardère",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q134606321",
+    "to": "Q3415172",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lagardere.com/en/businesses/lagardere-live/lagardere-news-and-lagardere-radio/",
+        "title": "Lagardère",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3403917",
+    "to": "Q2937369",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3403917",
+    "to": "Q3562152",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3403917",
+    "to": "Q3068228",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3403917",
+    "to": "Q3546543",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3403917",
+    "to": "Q22248965",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q113991861",
+    "to": "Q546262",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+        "title": "LVMH",
+        "published_on": "2025-12-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q113991861",
+    "to": "Q3212169",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+        "title": "LVMH",
+        "published_on": "2025-12-30",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117475",
+    "to": "Q3138323",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117475",
+    "to": "Q81942284",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2965400",
+    "to": "Q3071473",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/personne-organisation.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3071473",
+    "to": "Q372375",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/3892",
+        "title": "CB News",
+        "published_on": "2013-09-04",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3071473",
+    "to": "Q11014",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q1351173",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q650913",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q1613740",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117481",
+    "to": "Q2818183",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://github.com/mdiplo/Medias_francais/blob/master/organisation-media.tsv",
+        "title": "Carte « Médias français » (Le Monde diplomatique, Acrimed)",
+        "published_on": "2024-12",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
   }
 ]

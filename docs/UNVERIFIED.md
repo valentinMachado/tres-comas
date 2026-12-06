@@ -127,7 +127,9 @@ scripted curator have exercised.
 - The crawl ran once against the real Wikidata (2026-12-02), before the walk
   followed the `owns` confirmed by hand and stopped at rejected ones, and
   before patents were ignored: those three are checked against fakes only,
-  until the next crawl.
+  until the next crawl. So is the walk starting again with the full depth
+  below every confirmed holding (P13e): how many more entities and
+  candidates it brings, and how much longer discover takes, are unknown.
 - The review (`npm run review`) has never been used by a person in a
   terminal, Ctrl-C included, nor `--fortune` or `--json` run on a real
   database: how many candidates a large group's batch holds, and how long
@@ -142,8 +144,9 @@ scripted curator have exercised.
   without an image it gives one to, are checked against fakes only. The
   `frwiki` sitelink now asked of Wikidata with every entity is too.
 - The migration to schema 4 (the `image` table rebuilt for the `article`
-  kind) has run on a copy of the real database only (2026-12-06: its 788
-  images kept, `integrity_check` ok), never on `data/` itself.
+  kind) has run on a copy of the real database (2026-12-06: its 788
+  images kept, `integrity_check` ok), and since on `data/` itself (at
+  schema 4 on 2026-12-06), whose images no one has looked at since.
 - Thumbnails and their credits have been seen in the panel of the earlier
   mindmap only (« Les coulisses », replaced in P13a); no licence or author
   text has been compared with its Commons page.

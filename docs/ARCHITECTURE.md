@@ -143,8 +143,11 @@ discover, refreshing everything.
    from a family to its members to follow),
    down what they own (`OWNS_DEPTH` levels: P1830 and P355 on the holder,
    P127 and P749 pointing at it, found by SPARQL; current holdings only; and
-   the `owns` confirmed in `edges.json`, for a link Wikidata lacks, such as a
-   person over the holding at the top of their group; never an `owns` it
+   the `owns` confirmed in `edges.json`, a link Wikidata lacks included, such
+   as a person over the holding at the top of their group; below every
+   confirmed holding the walk starts again with the full depth, so a
+   confirmed chain reaches a group's titles however deep they sit; never an
+   `owns` it
    rejects, so rejecting an out-of-scope subsidiary prunes what it holds) and
    to their relatives (`KIN_DEPTH`: P22, P25, P40, P26, P3373). Every other
    QID the curation names is fetched too, without walking from it. Writes

@@ -172,21 +172,25 @@ Behind it, the API of the map and the quiz
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI (interactive, or `--json` for the `populate` skill). The
 real crawl has run once, whole: about 1,260 entities, 1,500 candidate edges
-and 788 thumbnails in `data/`, at schema 3 (the code reads 4: `npm run
-import` or the crawl migrates it). `curation/` holds 29 French fortunes with
+and 788 thumbnails in `data/`, now at schema 4. `curation/` holds 29 French fortunes with
 their 2026 estimates (Challenges in euros, Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
 Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
-Hermès and a first batch of the small fortunes done: 969 confirmed, 526
+Hermès and a first batch of the small fortunes done: 1,011 confirmed, 527
 rejected). Since 2026-12-04 nothing is out of scope for its country or its
 size (`docs/SOURCES.md` rule 8): the earlier « out of scope » rejections are
 undone, the crawl has walked below them, and a second pass over what they
 brought back is under way (Courbit, Kretinsky, Bolloré, Saadé, Mittal,
 Ladreit de Lacharrière, Dassault, Drahi, Mulliez, Pinault, Bettencourt,
 Wertheimer, Niel, Bouygues, Arnault, Ratcliffe and Besnier done as far as a
-readable page allows).
+readable page allows). The media of the Acrimed / Monde diplomatique map
+have been compared with the database (P13e): the gaps justified by a page
+are entered, 43 entities named that the next crawl fetches; the press held
+by endowment funds (Le Monde, Libération) hangs from the fund
+(`docs/SOURCES.md` rule 10), and the walk now starts again with the full
+depth below every confirmed holding.
 Intermediates carry the category `holding` or `group`, which the quiz does
 not ask (`src/shared/categories.js`).
 Every fact carries a list of sources, each saying what it establishes

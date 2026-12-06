@@ -3270,5 +3270,263 @@
   {
     "ref": "Q3373076",
     "category": "prestige"
+  },
+  {
+    "ref": "Q142392896",
+    "kind": "company",
+    "label": "Fonds pour l'indépendance de la presse",
+    "category": "holding"
+  },
+  {
+    "ref": "Q67147164",
+    "kind": "company",
+    "label": "NJJ Presse",
+    "category": "holding"
+  },
+  {
+    "ref": "Q12461",
+    "kind": "media",
+    "label": "Le Monde",
+    "category": "media"
+  },
+  {
+    "ref": "Q377629",
+    "kind": "media",
+    "label": "Télérama",
+    "category": "media"
+  },
+  {
+    "ref": "Q1137712",
+    "kind": "media",
+    "label": "Courrier international",
+    "category": "media"
+  },
+  {
+    "ref": "Q3213561",
+    "kind": "media",
+    "label": "La Vie",
+    "category": "media"
+  },
+  {
+    "ref": "Q3223501",
+    "kind": "media",
+    "label": "Le HuffPost",
+    "category": "media"
+  },
+  {
+    "ref": "Q858121",
+    "kind": "media",
+    "label": "Le Monde diplomatique",
+    "category": "media"
+  },
+  {
+    "ref": "Q1044328",
+    "kind": "media",
+    "label": "L'Obs",
+    "category": "media"
+  },
+  {
+    "ref": "fonds-dotation-presse-independante",
+    "kind": "company",
+    "label": "Fonds de dotation pour une presse indépendante",
+    "category": "holding"
+  },
+  {
+    "ref": "Q13717",
+    "kind": "media",
+    "label": "Libération",
+    "category": "media"
+  },
+  {
+    "ref": "Q13612085",
+    "kind": "media",
+    "label": "i24NEWS",
+    "category": "media"
+  },
+  {
+    "ref": "Q1135428",
+    "kind": "media",
+    "label": "Corse-Matin",
+    "category": "media"
+  },
+  {
+    "ref": "Q1799197",
+    "kind": "media",
+    "label": "La Tribune",
+    "category": "media"
+  },
+  {
+    "ref": "Q126947364",
+    "kind": "media",
+    "label": "La Tribune Dimanche",
+    "category": "media"
+  },
+  {
+    "ref": "Q3094449",
+    "kind": "media",
+    "label": "Gala",
+    "category": "media"
+  },
+  {
+    "ref": "Q3222760",
+    "kind": "media",
+    "label": "Le Figaro Magazine",
+    "category": null
+  },
+  {
+    "ref": "Q3225267",
+    "kind": "media",
+    "label": "Le Particulier",
+    "category": "media"
+  },
+  {
+    "ref": "Q3209997",
+    "kind": "media",
+    "label": "La Lettre de l'Expansion",
+    "category": "media"
+  },
+  {
+    "ref": "Q3393434",
+    "kind": "media",
+    "label": "Point de vue",
+    "category": "media"
+  },
+  {
+    "ref": "Q16303413",
+    "kind": "media",
+    "label": "Le 1",
+    "category": "media"
+  },
+  {
+    "ref": "Q134606321",
+    "kind": "company",
+    "label": "Lagardère Radio",
+    "category": "holding"
+  },
+  {
+    "ref": "Q314407",
+    "kind": "media",
+    "label": "Europe 1",
+    "category": "media"
+  },
+  {
+    "ref": "Q3560647",
+    "kind": "media",
+    "label": "Europe 2",
+    "category": "media"
+  },
+  {
+    "ref": "Q3415172",
+    "kind": "media",
+    "label": "RFM",
+    "category": "media"
+  },
+  {
+    "ref": "Q501461",
+    "kind": "media",
+    "label": "Le Journal du dimanche",
+    "category": "media"
+  },
+  {
+    "ref": "Q136126133",
+    "kind": "media",
+    "label": "JDNews",
+    "category": "media"
+  },
+  {
+    "ref": "Q2937369",
+    "kind": "media",
+    "label": "Capital",
+    "category": "media"
+  },
+  {
+    "ref": "Q3562152",
+    "kind": "media",
+    "label": "Voici",
+    "category": "media"
+  },
+  {
+    "ref": "Q3068228",
+    "kind": "media",
+    "label": "Femme actuelle",
+    "category": "media"
+  },
+  {
+    "ref": "Q3546543",
+    "kind": "media",
+    "label": "Télé-Loisirs",
+    "category": "media"
+  },
+  {
+    "ref": "Q22248965",
+    "kind": "media",
+    "label": "Neon",
+    "category": "media"
+  },
+  {
+    "ref": "Q546262",
+    "kind": "media",
+    "label": "Sciences et Avenir",
+    "category": "media"
+  },
+  {
+    "ref": "Q3212169",
+    "kind": "media",
+    "label": "La Recherche",
+    "category": "media"
+  },
+  {
+    "ref": "Q3071473",
+    "kind": "company",
+    "label": "Fiducial",
+    "category": "industry"
+  },
+  {
+    "ref": "Q372375",
+    "kind": "media",
+    "label": "Sud Radio",
+    "category": "media"
+  },
+  {
+    "ref": "Q11014",
+    "kind": "media",
+    "label": "Lyon Capitale",
+    "category": "media"
+  },
+  {
+    "ref": "Q3138323",
+    "kind": "media",
+    "label": "Historia",
+    "category": "media"
+  },
+  {
+    "ref": "Q81942284",
+    "kind": "media",
+    "label": "Aujourd'hui en France",
+    "category": null
+  },
+  {
+    "ref": "Q1351173",
+    "kind": "media",
+    "label": "RTL",
+    "category": "media"
+  },
+  {
+    "ref": "Q650913",
+    "kind": "media",
+    "label": "Fun Radio",
+    "category": "media"
+  },
+  {
+    "ref": "Q1613740",
+    "kind": "media",
+    "label": "RTL2",
+    "category": "media"
+  },
+  {
+    "ref": "Q2818183",
+    "kind": "media",
+    "label": "6ter",
+    "category": "media"
   }
 ]

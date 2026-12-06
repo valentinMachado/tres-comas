@@ -173,7 +173,7 @@ test("a confirmed member of a fortune seeds the full depth, as the fortune does"
   ]);
 });
 
-test("a confirmed ownership seeds its holding one level less, from a slug too", () => {
+test("a confirmed ownership seeds its holding with the full depth, from a slug too", () => {
   const owns = (from, to, status = "confirmed") => ({
     from,
     to,
@@ -202,7 +202,7 @@ test("a confirmed ownership seeds its holding one level less, from a slug too", 
     }),
   );
   assert.deepEqual(seeds, [
-    { qid: "Q40", owns: OWNS_DEPTH - 2, kin: 0 },
+    { qid: "Q40", owns: OWNS_DEPTH, kin: 0 },
     { qid: "Q41", owns: 0, kin: 0 },
   ]);
 });
@@ -237,6 +237,28 @@ test("discover follows an ownership confirmed by hand, never a rejected one", as
     }),
   );
   assert.deepEqual(qids(db), ["Q1", "Q2", "Q3", "Q50", "Q51", "Q6"]);
+  db.close();
+});
+
+test("discover walks below a confirmed ownership with the full depth again", async () => {
+  const db = openDatabase(":memory:");
+  const wikidata = fakeWikidata(world());
+  await discover(
+    db,
+    wikidata,
+    curation({
+      edges: [
+        {
+          from: "Q2",
+          to: "Q3",
+          kind: "owns",
+          status: "confirmed",
+          ...decided("confirmed"),
+        },
+      ],
+    }),
+  );
+  assert.ok(qids(db).includes("Q5"), "Q5, four levels down, is reached");
   db.close();
 });
 

@@ -61,6 +61,14 @@ from memory and are **to be checked** before relying on them.
    papers is one source: cite the freest title. A fact read on the
    Acrimed / Monde diplomatique map cites the map; a fact read in an
    article cites the article.
+
+   **The map alone confirms a title's link to its group** (Voici to Prisma
+   Media, Corse-Matin to La Provence) when no other free page states it,
+   as the user decided on 2026-12-06; a more recent page replaces it once
+   found, since the map is dated. It never alone confirms a fact about
+   Xavier Niel: Le Monde diplomatique, which makes it with Acrimed, is
+   51 % Groupe Le Monde's (rule 6).
+
 6. **A medium owned by a fortune does not alone confirm a fact about that
    fortune.** Prefer a primary or independent source. (Les Échos and Le
    Parisien belong to LVMH, Le Figaro to the Dassault family, from memory;
@@ -79,7 +87,11 @@ from memory and are **to be checked** before relying on them.
    that only carry shares (INEOS Europe, bioMérieux Inc.), each sourced like
    any edge. What the mindmap shows of them is decided there, not here. The
    only exception is a club's reserve teams (OM B, OGC Nice C), part of the
-   club rather than something it holds, rejected (2026-12-04).
+   club rather than something it holds, rejected (2026-12-04). A title's
+   supplement or edition (Le Figaro Magazine, Le Parisien Week-End,
+   M le magazine du Monde, Aujourd'hui en France), by contrast, is kept,
+   held by the title's publisher, with no category: the map shows it, the
+   quiz never asks it (decided by the user on 2026-12-06).
 9. **A direct holding that repeats a confirmed chain is rejected.** When the
    holder already reaches the held through a confirmed holding (the AFM
    through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to
@@ -125,6 +137,17 @@ from memory and are **to be checked** before relying on them.
     48 %), for an equal split (two holders at 50 %), and when the page
     states the holding but neither its size nor who decides: the edge is
     confirmed, and the doubt reported.
+
+    **An endowment fund (fonds de dotation) has no owner.** What it holds
+    is drawn from the fund down, each link sourced; the fortune that
+    founded or funds it is linked only by what it still holds itself:
+    Xavier Niel's one share of NJJ Presse, under the Fonds pour
+    l'indépendance de la presse, is a holding without `controls`;
+    Libération, under the Fonds de dotation pour une presse indépendante
+    that Altice endowed, is linked to no fortune. A page or a critic saying
+    the founder steers the fund does not make it his: a link « founded » or
+    « funds » waits for the design of notable links (P15a). Decided by the
+    user on 2026-12-06.
 
 ## The sources
 
