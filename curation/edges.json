@@ -16927,5 +16927,320 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q110313255",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548762",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548398",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548379",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138795266",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548721",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138793990",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138795370",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548589",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548769",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548774",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548713",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q138795542",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548702",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136548716",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q60323630",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q16630183",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://es.webedia-group.com/webedia-networks",
+        "title": "Webedia Spain, Our media and distribution networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q136360369",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://mx.webedia-group.com/nuestras-marcas-y-comunidades",
+        "title": "Webedia México, Nuestras marcas y comunidades",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q459734",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://de.webedia-group.com/webedia-networks",
+        "title": "Webedia Deutschland, Webedia Networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q27237680",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://de.webedia-group.com/webedia-networks",
+        "title": "Webedia Deutschland, Webedia Networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q17462014",
+    "to": "Q9583664",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://br.webedia-group.com/webedia-networks",
+        "title": "Webedia Brasil, Webedia Networks",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
