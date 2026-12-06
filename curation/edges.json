@@ -19484,5 +19484,20 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-06"
+  },
+  {
+    "from": "Q721491",
+    "to": "Q76191980",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.politis.fr/articles/2025/04/societe-medias-53-milliards-deuros-linquietant-pactole-de-vincent-bollore",
+        "title": "Politis",
+        "published_on": "2025-04-25",
+        "checked_on": "2026-12-06",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
