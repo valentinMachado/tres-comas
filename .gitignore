@@ -12,3 +12,6 @@ management/
 incoming/
 data.next/
 data.previous/
+
+# Claude Code worktrees: one checkout per parallel session.
+.claude/worktrees/
