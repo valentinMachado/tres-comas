@@ -21121,5 +21121,411 @@
         "establishes": ["fact", "controls", "share_pct"]
       }
     ]
+  },
+  {
+    "from": "danielle-bellon",
+    "to": "bellon-sa",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://sodexo.publispeak.com/document-enregistrement-universel-exercice-2025/article/299/",
+        "title": "DEU 2025 de Sodexo",
+        "published_on": "2025-10-31",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.sodexo.com/investors/shareholders/bellon-sa",
+        "title": "Sodexo, Bellon SA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ],
+    "controls": true
+  },
+  {
+    "from": "bellon-sa",
+    "to": "Q1475554",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 43.8,
+    "sources": [
+      {
+        "url": "https://www.sodexo.com/investors/shareholders/bellon-sa",
+        "title": "Sodexo, Bellon SA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "famille-dick",
+    "to": "Q3560575",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 50.09,
+    "sources": [
+      {
+        "url": "https://corporate.virbac.com/home/news-media/financial-public-releases/pagecontent/tous-les-communiques-financiers/capital-reduction.html",
+        "title": "Virbac, Capital reduction",
+        "published_on": "2024-09-13",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "jean-guillaume-despature",
+    "to": "Q2299746",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2023/01/FCECO069814_20230113.pdf",
+        "title": "Communiqué du groupe familial Despature (AMF)",
+        "published_on": "2023-01-13",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "famille-heriard-dubreuil",
+    "to": "andromede",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.remy-cointreau.com/app/uploads/2025/06/Document-dEnregistrement-Universel-2024-25.pdf",
+        "title": "DEU 2024/2025 de Rémy Cointreau",
+        "published_on": "2025-06-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "andromede",
+    "to": "orpar",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.remy-cointreau.com/app/uploads/2025/06/Document-dEnregistrement-Universel-2024-25.pdf",
+        "title": "DEU 2024/2025 de Rémy Cointreau",
+        "published_on": "2025-06-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "orpar",
+    "to": "Q1345059",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 42.47,
+    "sources": [
+      {
+        "url": "https://www.remy-cointreau.com/app/uploads/2025/06/Document-dEnregistrement-Universel-2024-25.pdf",
+        "title": "DEU 2024/2025 de Rémy Cointreau",
+        "published_on": "2025-06-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "famille-lambert-ldc",
+    "to": "Q3205967",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 39.31,
+    "sources": [
+      {
+        "url": "https://www.ldc.fr/app/uploads/2024/07/RAPPORT-ANNUEL-23-24-WEB-2.pdf",
+        "title": "Rapport annuel 2023/2024 de LDC",
+        "published_on": "2024-07",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "famille-lesaffre",
+    "to": "Q21467304",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lesaffre.com/wp-content/uploads/2020/09/CP_LESAFFRE_President-CA_FR-def-1.pdf",
+        "title": "Communiqué de Lesaffre",
+        "published_on": "2020-09-25",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "edouard-roquette",
+    "to": "Q824833",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.roquette.com/about/history",
+        "title": "Roquette, History",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "famille-courtin-clarins",
+    "to": "famille-c",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Clarins-passage-de-relais-a-la-direction,1378834.html",
+        "title": "FashionNetwork",
+        "published_on": "2022-02-16",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "famille-c",
+    "to": "Q2975619",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Clarins-passage-de-relais-a-la-direction,1378834.html",
+        "title": "FashionNetwork",
+        "published_on": "2022-02-16",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "famille-moulin",
+    "to": "motier",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://uk.fashionnetwork.com/news/Galeries-lafayette-motier-holding-refines-management-structure,1659189.html",
+        "title": "FashionNetwork",
+        "published_on": "2024-08-28",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "motier",
+    "to": "Q2733418",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://uk.fashionnetwork.com/news/Galeries-lafayette-motier-holding-refines-management-structure,1659189.html",
+        "title": "FashionNetwork",
+        "published_on": "2024-08-28",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "marc-prikazsky",
+    "to": "Q56316871",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://ceva.com/wp-content/uploads/2025/03/20250331-Communique-de-presse-Ceva-Sante-Animale-renouvelle-son-actionnariat-avec-lensemble-de-ses-investisseurs.pdf",
+        "title": "Communiqué de Ceva Santé Animale",
+        "published_on": "2025-03-31",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "famille-le-lous",
+    "to": "Q3214394",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.lagazettefrance.fr/article/urgo-les-recettes-d-une-success-story-familiale-made-in-dijon",
+        "title": "La Gazette France",
+        "published_on": "2026-09-09",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "yves-journel",
+    "to": "sagesse-retraite-sante",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://srs.eu.com/en/home/",
+        "title": "SRS",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "sagesse-retraite-sante",
+    "to": "Q111208441",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://sagesse.eu.com/",
+        "title": "Sagesse",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "famille-duval",
+    "to": "groupe-duval",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.tendancehotellerie.fr/articles-breves/communique-de-presse/22715-article/le-groupe-duval-fete-ses-30-ans-d-innovation-et-de-succes",
+        "title": "Communiqué du Groupe Duval (Tendance Hôtellerie)",
+        "published_on": "2024-09-17",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "groupe-duval",
+    "to": "Q3349082",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2000",
+    "sources": [
+      {
+        "url": "https://www.tendancehotellerie.fr/articles-breves/communique-de-presse/22715-article/le-groupe-duval-fete-ses-30-ans-d-innovation-et-de-succes",
+        "title": "Communiqué du Groupe Duval (Tendance Hôtellerie)",
+        "published_on": "2024-09-17",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "christopher-descours",
+    "to": "epi",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine-news/piper-heidsieck-and-charles-heidsieck-sold-to-epi-1-40961",
+        "title": "Decanter",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "epi",
+    "to": "Q2399832",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine-news/piper-heidsieck-and-charles-heidsieck-sold-to-epi-1-40961",
+        "title": "Decanter",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "epi",
+    "to": "Q1780019",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine-news/piper-heidsieck-and-charles-heidsieck-sale-to-epi-completed-38486/",
+        "title": "Decanter",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "famille-faiveley",
+    "to": "Q1228529",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://domaine-faiveley.com/en/family",
+        "title": "Domaine Faiveley, Family",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "famille-meyer-caille",
+    "to": "florac",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/marie-jeanne-et-leopold-meyer-et-leur-famille_26633",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]

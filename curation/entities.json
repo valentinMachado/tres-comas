@@ -3695,5 +3695,61 @@
     "ref": "familles-de-grandry-et-de-baguenault-de-puchesse",
     "kind": "family",
     "label": "Familles de Grandry et de Baguenault de Puchesse"
+  },
+  {
+    "ref": "bellon-sa",
+    "kind": "company",
+    "label": "Bellon SA",
+    "category": "holding"
+  },
+  {
+    "ref": "andromede",
+    "kind": "company",
+    "label": "Andromède",
+    "category": "holding"
+  },
+  {
+    "ref": "orpar",
+    "kind": "company",
+    "label": "Orpar",
+    "category": "holding"
+  },
+  {
+    "ref": "famille-c",
+    "kind": "company",
+    "label": "Famille C",
+    "category": "holding"
+  },
+  {
+    "ref": "motier",
+    "kind": "company",
+    "label": "Motier",
+    "category": "holding"
+  },
+  {
+    "ref": "sagesse-retraite-sante",
+    "kind": "company",
+    "label": "Sagesse Retraite Santé",
+    "category": "holding"
+  },
+  {
+    "ref": "groupe-duval",
+    "kind": "company",
+    "label": "Groupe Duval",
+    "category": "group"
+  },
+  {
+    "ref": "epi",
+    "kind": "company",
+    "label": "EPI",
+    "description": "Société européenne de participations industrielles",
+    "category": "holding"
+  },
+  {
+    "ref": "florac",
+    "kind": "company",
+    "label": "Florac",
+    "description": "fonds d’investissement",
+    "category": "holding"
   }
 ]
