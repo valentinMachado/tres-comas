@@ -189,12 +189,12 @@ left, mostly small subsidiaries), and the price paid for five acquisitions
 Challenges 2026 (P17, under way: rank from each Challenges page, an amount
 only where an article of Challenges states it; Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`;
-about 44 of the new fortunes still lack a sourced link to the company they
+about 37 of the new fortunes still lack a sourced link to the company they
 hold, the walk's only start where Wikidata has none: step 1.6);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
 Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
-Hermès and a first batch of the small fortunes done: 1,051 confirmed, 527
+Hermès and a first batch of the small fortunes done: 1,060 confirmed, 527
 rejected). Since 2026-12-04 nothing is out of scope for its country or its
 size (`docs/SOURCES.md` rule 8): the earlier « out of scope » rejections are
 undone, the crawl has walked below them, and a second pass over what they

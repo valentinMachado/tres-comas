@@ -3841,5 +3841,60 @@
     "kind": "company",
     "label": "Dentressangle",
     "category": "holding"
+  },
+  {
+    "ref": "Q3485326",
+    "kind": "company",
+    "label": "Sisley",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q16675465",
+    "kind": "company",
+    "label": "Samsic",
+    "category": "industry"
+  },
+  {
+    "ref": "Q119718658",
+    "kind": "company",
+    "label": "Mistral AI",
+    "category": "industry"
+  },
+  {
+    "ref": "prosol",
+    "kind": "company",
+    "label": "Prosol",
+    "description": "holding de tête de Grand Frais",
+    "category": "group"
+  },
+  {
+    "ref": "Q3114675",
+    "kind": "company",
+    "label": "Grand Frais",
+    "category": "retail"
+  },
+  {
+    "ref": "Q3549928",
+    "kind": "company",
+    "label": "Unibel",
+    "category": "group"
+  },
+  {
+    "ref": "Q113838568",
+    "kind": "company",
+    "label": "ID Logistics",
+    "category": "industry"
+  },
+  {
+    "ref": "Q2301315",
+    "kind": "company",
+    "label": "Sonepar",
+    "category": "industry"
+  },
+  {
+    "ref": "Q28496595",
+    "kind": "company",
+    "label": "Groupe Rocher",
+    "category": "group"
   }
 ]

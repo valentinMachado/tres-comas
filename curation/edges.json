@@ -21763,5 +21763,153 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q103722974",
+    "to": "Q3485326",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sisley-paris.com/fr-FR/entreprise.html",
+        "title": "Sisley, « Notre histoire »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q33103715",
+    "to": "Q16675465",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.samsic.fr/groupe/",
+        "title": "Samsic, « Samsic Groupe »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q125192446",
+    "to": "Q119718658",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://lessentieldeleco.fr/8344-mistral-ai-de-15-000-euros-a-21-milliards-en-trois-ans/",
+        "title": "L’Essentiel de l’Éco",
+        "published_on": "2026-09-16",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q113495045",
+    "to": "prosol",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://lessentieldeleco.fr/7958-le-patron-de-grand-frais-milliardaire-sans-visage/",
+        "title": "L’Essentiel de l’Éco",
+        "published_on": "2026-08-10",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "prosol",
+    "to": "Q3114675",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://lessentieldeleco.fr/7958-le-patron-de-grand-frais-milliardaire-sans-visage/",
+        "title": "L’Essentiel de l’Éco",
+        "published_on": "2026-08-10",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q20090702",
+    "to": "Q3549928",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 99.22,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/225C0845",
+        "title": "Décision AMF 225C0845 (Unibel)",
+        "published_on": "2025-05-26",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://bdif.amf-france.org/fr/details/225C0996",
+        "title": "Avis AMF 225C0996 (Unibel)",
+        "published_on": "2025-06-13",
+        "checked_on": "2026-12-07",
+        "establishes": ["share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q33233323",
+    "to": "Q113838568",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 50.41,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0311",
+        "title": "DEU 2025 d’ID Logistics Group",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q29642685",
+    "to": "Q2301315",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/about/governance",
+        "title": "Sonepar, « Governance »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q33104406",
+    "to": "Q28496595",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://groupe-rocher.com/sites/default/files/2025-09/-GR-ESSENTIEL2024-FR-CALAMEO.pdf",
+        "title": "L’Essentiel 2024 du Groupe Rocher",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
