@@ -22244,6 +22244,301 @@
         "published_on": "2021-07-29",
         "checked_on": "2026-12-07",
         "establishes": ["fact"]
+      },
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "share_pct"]
+      }
+    ],
+    "share_pct": 6.57
+  },
+  {
+    "from": "Q1974503",
+    "to": "Q3205952",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2001-03-05",
+    "sources": [
+      {
+        "url": "https://www.lcie.fr/nous-connaitre/organisation/",
+        "title": "LCIE Bureau Veritas, « Organisation »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1974503",
+    "to": "Q2928331",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.bureauveritas.fr/",
+        "title": "Bureau Veritas France",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q12260521",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q1207680",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q5276228",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q3421389",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q1602881",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q17089890",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q7168277",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q136410267",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q23808060",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q189589",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q1881809",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q1537378",
+    "to": "Q3346486",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3288697",
+    "to": "Q274309",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q274309",
+    "to": "Q117965238",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q274309",
+    "to": "Q117965027",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://documents.publicisgroupe.com/urd2025/PBS2025_URD_FR_MEL_26_04_30.pdf",
+        "title": "DEU 2025 de Publicis Groupe",
+        "published_on": "2026-04-30",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q274309",
+    "to": "Q336046",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "start_on": "1966",
+    "end_on": "2024-02",
+    "sources": [
+      {
+        "url": "https://www2.assemblee-nationale.fr/static/evenements/badinter/biographie_robert_badinter.pdf",
+        "title": "Assemblée nationale, biographie de Robert Badinter",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "start_on", "end_on"]
       }
     ]
   }
