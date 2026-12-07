@@ -3896,5 +3896,47 @@
     "kind": "company",
     "label": "Groupe Rocher",
     "category": "group"
+  },
+  {
+    "ref": "Q2827330",
+    "kind": "company",
+    "label": "Laboratoire Aguettant",
+    "category": "industry"
+  },
+  {
+    "ref": "trusts-famille-castel",
+    "kind": "company",
+    "label": "Trusts de la famille Castel",
+    "category": "holding"
+  },
+  {
+    "ref": "ibbf",
+    "kind": "company",
+    "label": "Investment Beverage Business Fund",
+    "category": "holding"
+  },
+  {
+    "ref": "cassiopee-castel",
+    "kind": "company",
+    "label": "Cassiopée",
+    "category": "holding"
+  },
+  {
+    "ref": "Q3117357",
+    "kind": "company",
+    "label": "Groupe Castel",
+    "category": "group"
+  },
+  {
+    "ref": "Q762953",
+    "kind": "company",
+    "label": "Perenco",
+    "category": "industry"
+  },
+  {
+    "ref": "Q56277889",
+    "kind": "company",
+    "label": "Groupe Roullier",
+    "category": "group"
   }
 ]

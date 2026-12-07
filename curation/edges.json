@@ -21911,5 +21911,116 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q48329507",
+    "to": "Q2827330",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.aguettant.fr/aguettant-laboratoire-pharmaceutique/",
+        "title": "Aguettant, « Qui sommes-nous ? »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q18719331",
+    "to": "trusts-famille-castel",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://en.paperjam.lu/article/castel-gregory-clerc-is-still-barred-from-taking-his-seat",
+        "title": "Paperjam",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "trusts-famille-castel",
+    "to": "ibbf",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://en.paperjam.lu/article/castel-gregory-clerc-is-still-barred-from-taking-his-seat",
+        "title": "Paperjam",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "ibbf",
+    "to": "cassiopee-castel",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://en.paperjam.lu/article/castel-gregory-clerc-is-still-barred-from-taking-his-seat",
+        "title": "Paperjam",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "cassiopee-castel",
+    "to": "Q3117357",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://en.paperjam.lu/article/castel-gregory-clerc-is-still-barred-from-taking-his-seat",
+        "title": "Paperjam",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q16216719",
+    "to": "Q762953",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://disclose.ngo/en/article/inside-the-dirty-secrets-of-the-oil-company-perenco",
+        "title": "Disclose",
+        "published_on": "2022-11-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q56222353",
+    "to": "Q56277889",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://roullier.com/fr/qui-sommes-nous",
+        "title": "Groupe Roullier, « Qui sommes-nous »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.roullier.com/en/governance/the-management-board/",
+        "title": "Groupe Roullier, « The Executive Board »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
