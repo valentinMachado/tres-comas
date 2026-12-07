@@ -278,8 +278,16 @@
         "title": "Challenges",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "rank"]
+      },
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["amount_eur", "rank"]
       }
-    ]
+    ],
+    "amount_eur": 1800000000
   },
   {
     "fortune": "Q721491",
@@ -518,6 +526,685 @@
         "title": "Forbes",
         "checked_on": "2026-12-02",
         "establishes": ["fact", "amount_usd", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q18719331",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 13500000000,
+    "rank": 11,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "famille-courtin-clarins",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 8700000000,
+    "rank": 17,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "famille-lesaffre",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 5100000000,
+    "rank": 25,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-lesaffre_26558",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "edouard-roquette",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 3200000000,
+    "rank": 35,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/edouard-roquette-et-sa-famille_26572",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q103722974",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 3200000000,
+    "rank": 35,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q20090702",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 2750000000,
+    "rank": 43,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "samantha-mane",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 2400000000,
+    "rank": 49,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q19291561",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 2350000000,
+    "rank": 52,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q28510811",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 2200000000,
+    "rank": 55,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "frederic-gervoson",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1700000000,
+    "rank": 77,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "famille-lambert-ldc",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1700000000,
+    "rank": 77,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "famille-le-lous",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1600000000,
+    "rank": 85,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "famille-heriard-dubreuil",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1550000000,
+    "rank": 91,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q131312247",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1300000000,
+    "rank": 107,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q33183020",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1300000000,
+    "rank": 107,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/didier-tabary_26629",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q125338406",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1250000000,
+    "rank": 113,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "famille-papillaud",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1100000000,
+    "rank": 132,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "aurelien-chaufour",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1000000000,
+    "rank": 147,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "valerie-taupin",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1000000000,
+    "rank": 147,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q2898268",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1000000000,
+    "rank": 147,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q3262464",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 4400000000,
+    "rank": 28,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/louis-le-duff_26577",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q33104406",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1900000000,
+    "rank": 69,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/bris-rocher-et-sa-famille_26595",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q19903780",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1600000000,
+    "rank": 85,
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q139376342",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 14,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/olivier-pomel-et-alexis-le-quoc_26556",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "jean-guillaume-despature",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 26,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jean-guillaume-despature-et-sa-famille_26557",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q56222353",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 38,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/daniel-roullier-et-sa-famille_26569",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q3065425",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 53,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-peugeot_26554",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "marc-prikazsky",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 58,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/marc-prikazsky-et-les-dirigeants_26833",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q14511674",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 61,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/octave-klaba-et-sa-famille_26615",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "isabelle-eimer",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 69,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/isabelle-eimer-et-sa-famille_26812",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q56305953",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 74,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/pierre-edouard-sterin_26641",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q2958994",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 85,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/charles-edelstenne_26571",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q25391827",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 94,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/laurent-burelle-et-sa-famille_26623",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q90959587",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 102,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/stephane-bancel_26570",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "famille-meyer-caille",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 113,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/marie-jeanne-et-leopold-meyer-et-leur-famille_26633",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "didier-ferre",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 132,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/didier-ferre-et-sa-famille_26664",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "georges-gaspard",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 140,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/georges-gaspard-et-sa-famille_26657",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q2861214",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 5400000000,
+    "rank": 24,
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q2409049",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 3000000000,
+    "rank": 38,
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "christian-burrus",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 2000000000,
+    "rank": 55,
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q3380465",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1300000000,
+    "rank": 107,
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "danielle-bellon",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 41,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-bellon_26561",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q23682658",
+    "ranking": "challenges",
+    "year": 2026,
+    "rank": 38,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/michel-leclercq-et-sa-famille_26578",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "rank"]
+      }
+    ]
+  },
+  {
+    "fortune": "Q2830303",
+    "ranking": "challenges",
+    "year": 2026,
+    "amount_eur": 1100000000,
+    "rank": 132,
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "amount_eur", "rank"]
       }
     ]
   }

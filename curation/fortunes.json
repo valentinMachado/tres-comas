@@ -398,5 +398,483 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "entity": "Q18719331",
+    "label": "Pierre Castel et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-courtin-clarins",
+    "label": "Famille Courtin-Clarins",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-lesaffre",
+    "label": "Famille Lesaffre",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-lesaffre_26558",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "edouard-roquette",
+    "label": "Édouard Roquette et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/edouard-roquette-et-sa-famille_26572",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q103722974",
+    "label": "Philippe et Christine d’Ornano et leur famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q20090702",
+    "label": "Antoine Fiévet et familles Fiévet, Sauvin et Dufort",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "samantha-mane",
+    "label": "Samantha Mane et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q19291561",
+    "label": "Alexandre Ricard et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q28510811",
+    "label": "Bernard Fraisse et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "frederic-gervoson",
+    "label": "Frédéric Gervoson et familles Chapoulart et Gervoson",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-lambert-ldc",
+    "label": "Famille Lambert",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-le-lous",
+    "label": "Famille Le Lous",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-heriard-dubreuil",
+    "label": "Marie-Amélie de Leusse et famille Hériard Dubreuil",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q131312247",
+    "label": "Jean Madar et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33183020",
+    "label": "Didier Tabary",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/didier-tabary_26629",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q125338406",
+    "label": "Famille Lescure",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-papillaud",
+    "label": "Famille Papillaud",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "aurelien-chaufour",
+    "label": "Aurélien Chaufour et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "valerie-taupin",
+    "label": "Valérie Taupin",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2898268",
+    "label": "Bernard Magrez",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q139376342",
+    "label": "Olivier Pomel et Alexis Lê-Quôc",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/olivier-pomel-et-alexis-le-quoc_26556",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "jean-guillaume-despature",
+    "label": "Jean-Guillaume Despature et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jean-guillaume-despature-et-sa-famille_26557",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q56222353",
+    "label": "Daniel Roullier et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/daniel-roullier-et-sa-famille_26569",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3065425",
+    "label": "Famille Peugeot",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-peugeot_26554",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "marc-prikazsky",
+    "label": "Marc Prikazsky et les dirigeants",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/marc-prikazsky-et-les-dirigeants_26833",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q14511674",
+    "label": "Octave Klaba et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/octave-klaba-et-sa-famille_26615",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "isabelle-eimer",
+    "label": "Isabelle Eimer et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/isabelle-eimer-et-sa-famille_26812",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q56305953",
+    "label": "Pierre-Edouard Stérin",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/pierre-edouard-sterin_26641",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2958994",
+    "label": "Charles Edelstenne",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/charles-edelstenne_26571",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q25391827",
+    "label": "Laurent Burelle et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/laurent-burelle-et-sa-famille_26623",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q90959587",
+    "label": "Stéphane Bancel",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/stephane-bancel_26570",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-meyer-caille",
+    "label": "Marie-Jeanne et Léopold Meyer et leur famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/marie-jeanne-et-leopold-meyer-et-leur-famille_26633",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "didier-ferre",
+    "label": "Didier Ferré et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/didier-ferre-et-sa-famille_26664",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "georges-gaspard",
+    "label": "Georges Gaspard et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/georges-gaspard-et-sa-famille_26657",
+        "title": "Challenges",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2861214",
+    "label": "Ariane de Rothschild et sa famille",
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q2409049",
+    "label": "Jacques Veyrat",
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "christian-burrus",
+    "label": "Christian Burrus et sa famille",
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3380465",
+    "label": "Philippe Oddo et sa famille",
+    "sources": [
+      {
+        "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
+        "title": "H24 Finance",
+        "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]

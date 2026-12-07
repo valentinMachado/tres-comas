@@ -3528,5 +3528,97 @@
     "kind": "media",
     "label": "6ter",
     "category": "media"
+  },
+  {
+    "ref": "famille-courtin-clarins",
+    "kind": "family",
+    "label": "Famille Courtin-Clarins"
+  },
+  {
+    "ref": "famille-lesaffre",
+    "kind": "family",
+    "label": "Famille Lesaffre"
+  },
+  {
+    "ref": "edouard-roquette",
+    "kind": "person",
+    "label": "Édouard Roquette"
+  },
+  {
+    "ref": "samantha-mane",
+    "kind": "person",
+    "label": "Samantha Mane"
+  },
+  {
+    "ref": "frederic-gervoson",
+    "kind": "person",
+    "label": "Frédéric Gervoson"
+  },
+  {
+    "ref": "famille-lambert-ldc",
+    "kind": "family",
+    "label": "Famille Lambert",
+    "description": "famille actionnaire de LDC"
+  },
+  {
+    "ref": "famille-le-lous",
+    "kind": "family",
+    "label": "Famille Le Lous"
+  },
+  {
+    "ref": "famille-heriard-dubreuil",
+    "kind": "family",
+    "label": "Famille Hériard Dubreuil"
+  },
+  {
+    "ref": "famille-papillaud",
+    "kind": "family",
+    "label": "Famille Papillaud"
+  },
+  {
+    "ref": "aurelien-chaufour",
+    "kind": "person",
+    "label": "Aurélien Chaufour"
+  },
+  {
+    "ref": "valerie-taupin",
+    "kind": "person",
+    "label": "Valérie Taupin"
+  },
+  {
+    "ref": "jean-guillaume-despature",
+    "kind": "person",
+    "label": "Jean-Guillaume Despature"
+  },
+  {
+    "ref": "marc-prikazsky",
+    "kind": "person",
+    "label": "Marc Prikazsky"
+  },
+  {
+    "ref": "isabelle-eimer",
+    "kind": "person",
+    "label": "Isabelle Eimer"
+  },
+  {
+    "ref": "famille-meyer-caille",
+    "kind": "family",
+    "label": "Famille Meyer",
+    "description": "famille actionnaire de Caille"
+  },
+  {
+    "ref": "didier-ferre",
+    "kind": "person",
+    "label": "Didier Ferré"
+  },
+  {
+    "ref": "georges-gaspard",
+    "kind": "person",
+    "label": "Georges Gaspard"
+  },
+  {
+    "ref": "christian-burrus",
+    "kind": "person",
+    "label": "Christian Burrus"
   }
 ]
