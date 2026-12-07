@@ -3751,5 +3751,95 @@
     "label": "Florac",
     "description": "fonds d’investissement",
     "category": "holding"
+  },
+  {
+    "ref": "Q2840309",
+    "kind": "company",
+    "label": "Altarea",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3459895",
+    "kind": "company",
+    "label": "Soprema",
+    "category": "industry"
+  },
+  {
+    "ref": "inter-parfums-inc",
+    "kind": "company",
+    "label": "Interparfums, Inc.",
+    "category": "group"
+  },
+  {
+    "ref": "Q3153545",
+    "kind": "company",
+    "label": "Interparfums",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q795936",
+    "kind": "company",
+    "label": "ODDO BHF",
+    "category": "finance"
+  },
+  {
+    "ref": "Q28873000",
+    "kind": "company",
+    "label": "Carmignac",
+    "category": "finance"
+  },
+  {
+    "ref": "Q23681835",
+    "kind": "company",
+    "label": "Christian Louboutin",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q15623641",
+    "kind": "company",
+    "label": "Impala",
+    "category": "holding"
+  },
+  {
+    "ref": "Q118396792",
+    "kind": "company",
+    "label": "Pennylane",
+    "category": "industry"
+  },
+  {
+    "ref": "wendel-participations",
+    "kind": "company",
+    "label": "Wendel-Participations",
+    "category": "holding"
+  },
+  {
+    "ref": "Q2558951",
+    "kind": "company",
+    "label": "Wendel",
+    "category": "finance"
+  },
+  {
+    "ref": "Q1276709",
+    "kind": "company",
+    "label": "Vicat",
+    "category": "industry"
+  },
+  {
+    "ref": "Q16248637",
+    "kind": "company",
+    "label": "Datadog",
+    "category": "industry"
+  },
+  {
+    "ref": "Q3382454",
+    "kind": "company",
+    "label": "Picard Surgelés",
+    "category": "retail"
+  },
+  {
+    "ref": "Q122827212",
+    "kind": "company",
+    "label": "Dentressangle",
+    "category": "holding"
   }
 ]

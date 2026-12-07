@@ -179,8 +179,8 @@ Behind it, the API of the map and the quiz
 (`docs/API.md`), the Commons thumbnails under `/images/`, the SQLite schema
 (`src/db/`), the crawl from Wikidata and Commons, the import of `curation/`
 and the review CLI (interactive, or `--json` for the `populate` skill). The
-last crawl (schema 5) left about 4,000 entities, 3,060 candidate edges,
-1,395 thumbnails and 350 candidate figures in `data/`; the review of the
+last crawl (schema 5) left about 4,900 entities, 3,870 candidate edges,
+1,575 thumbnails and 280 candidate figures in `data/`; the review of the
 figures (P14b) is under way: the largest groups' revenue, net income,
 equity and staff from their own accounts, the TV channels' 2025 audience
 shares, four dailies' circulation, share capitals and Czech registry filings entered (124 confirmed, about 220
@@ -188,11 +188,13 @@ left, mostly small subsidiaries), and the price paid for five acquisitions
 (Tiffany, Christian Dior Couture, Aesop, Bolloré Logistics, Editis). `curation/` holds 121 of the 153 French billionaires of
 Challenges 2026 (P17, under way: rank from each Challenges page, an amount
 only where an article of Challenges states it; Forbes in dollars) and four
-foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
+foreign owners, entered by the `populate` skill (`.claude/skills/populate/`;
+about 44 of the new fortunes still lack a sourced link to the company they
+hold, the walk's only start where Wikidata has none: step 1.6);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
 Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
-Hermès and a first batch of the small fortunes done: 1,011 confirmed, 527
+Hermès and a first batch of the small fortunes done: 1,051 confirmed, 527
 rejected). Since 2026-12-04 nothing is out of scope for its country or its
 size (`docs/SOURCES.md` rule 8): the earlier « out of scope » rejections are
 undone, the crawl has walked below them, and a second pass over what they

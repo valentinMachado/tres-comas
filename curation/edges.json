@@ -21527,5 +21527,241 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q2830303",
+    "to": "Q2840309",
+    "controls": true,
+    "share_pct": 45.73,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307573155_20250311.pdf",
+        "title": "Avis AMF 225C0433 (Altarea)",
+        "published_on": "2025-03-06",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q33223576",
+    "to": "Q3459895",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2025-01/24-268-Publqiue%20d%C3%A9cision%2024DCC265%20vf.pdf",
+        "title": "Autorité de la concurrence, décision 24-DCC-265",
+        "published_on": "2024-12-09",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q131312247",
+    "to": "inter-parfums-inc",
+    "share_pct": 22.1,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0000822663/000175392626000464/ipar-20251231.htm",
+        "title": "Form 10-K 2025 d’Interparfums, Inc.",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "inter-parfums-inc",
+    "to": "Q3153545",
+    "controls": true,
+    "share_pct": 72,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0000822663/000175392626000464/ipar-20251231.htm",
+        "title": "Form 10-K 2025 d’Interparfums, Inc.",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q3380465",
+    "to": "Q795936",
+    "controls": true,
+    "share_pct": 65,
+    "sources": [
+      {
+        "url": "https://www.oddo-bhf.com/about-us/",
+        "title": "ODDO BHF, About us",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q8078105",
+    "to": "Q28873000",
+    "sources": [
+      {
+        "url": "https://www.carmignac.com/en/about-us/what-makes-us-different",
+        "title": "Carmignac, What makes us different",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q452136",
+    "to": "Q23681835",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.irishtimes.com/business/retail-and-services/agnelli-family-buys-24-per-cent-stake-in-christian-louboutin-1.4504226",
+        "title": "The Irish Times (Financial Times)",
+        "published_on": "2021-03-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q2409049",
+    "to": "Q15623641",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://fr.fashionnetwork.com/news/Pull-In-dans-le-giron-de-la-holding-Impala,364555.html",
+        "title": "FashionNetwork",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q118398969",
+    "to": "Q118396792",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.pennylane.com/fr/investisseurs",
+        "title": "Pennylane, Investisseurs",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q1395201",
+    "to": "wendel-participations",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1027/173B9B5F2A143E53C536D7B3DFD7CE10AFBE1DEA69163DFE7F53E897EC381D9B.pdf",
+        "title": "Avis AMF 226C1027 (Wendel)",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "wendel-participations",
+    "to": "Q2558951",
+    "controls": true,
+    "share_pct": 40.39,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/back/api/v1/documents/2026/226C1027/173B9B5F2A143E53C536D7B3DFD7CE10AFBE1DEA69163DFE7F53E897EC381D9B.pdf",
+        "title": "Avis AMF 226C1027 (Wendel)",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q33233701",
+    "to": "Q1276709",
+    "controls": true,
+    "share_pct": 63.38,
+    "sources": [
+      {
+        "url": "https://www.vicat.fr/sites/default/files/2026-04/Vicat_Rapport_Activit%C3%A9_2025_FR.pdf",
+        "title": "Rapport d’activité 2025 de Vicat",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "kind": "owns",
+    "status": "confirmed",
+    "from": "Q139376342",
+    "to": "Q16248637",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026028118/ddog-20260429.htm",
+        "title": "Proxy statement 2026 de Datadog",
+        "published_on": "2026-04-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q97446555",
+    "to": "Q3382454",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lsa-conso.fr/mouvements-a-la-tete-de-picard,442341/",
+        "title": "LSA",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q125938434",
+    "to": "Q122827212",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cfnews.net/L-actualite/Nominations/Fonds/Un-duo-a-la-tete-de-Dentressangle-486185",
+        "title": "CFNews",
+        "published_on": "2024-05-27",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
