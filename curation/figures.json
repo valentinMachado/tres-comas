@@ -437,7 +437,7 @@
     "measure": "share_capital",
     "period": "2024-12-31",
     "status": "confirmed",
-    "amount": 42200000,
+    "amount": 42204307,
     "currency": "EUR",
     "sources": [
       {
@@ -1619,5 +1619,422 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "entity": "Q27893",
+    "measure": "employees",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 125416,
+    "sources": [
+      {
+        "url": "https://corporate.arcelormittal.com/media/if0baqyg/annual-report-2024.pdf",
+        "title": "Rapport annuel 2024 d'ArcelorMittal",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q157064",
+    "measure": "employees",
+    "period": "2024",
+    "status": "confirmed",
+    "amount": 18668,
+    "sources": [
+      {
+        "url": "https://about.puma.com/sites/default/files/financial-report/2024/puma-annual-report-2024-en-final.pdf",
+        "title": "Rapport annuel 2024 de Puma",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q157064",
+    "measure": "market_cap",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 6602000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://about.puma.com/sites/default/files/financial-report/2024/puma-annual-report-2024-en-final.pdf",
+        "title": "Rapport annuel 2024 de Puma",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q157064",
+    "measure": "share_capital",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 149698196,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://about.puma.com/sites/default/files/financial-report/2024/puma-annual-report-2024-en-final.pdf",
+        "title": "Rapport annuel 2024 de Puma",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "employees",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 83020,
+    "sources": [
+      {
+        "url": "https://www.thalesgroup.com/sites/default/files/investor/documents/Document_d%27Enregistrement_Universel_2024_-_Thales_0_1.pdf",
+        "title": "Document d’enregistrement universel 2024 de Thales",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "equity",
+    "period": "2023-12-31",
+    "status": "confirmed",
+    "amount": 6969000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.thalesgroup.com/sites/default/files/investor/documents/Document_d%27Enregistrement_Universel_2024_-_Thales_0_1.pdf",
+        "title": "Document d’enregistrement universel 2024 de Thales",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "equity",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 7558100000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.thalesgroup.com/sites/default/files/investor/documents/Document_d%27Enregistrement_Universel_2024_-_Thales_0_1.pdf",
+        "title": "Document d’enregistrement universel 2024 de Thales",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1161666",
+    "measure": "share_capital",
+    "period": "2024-12-31",
+    "status": "confirmed",
+    "amount": 617825739,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.thalesgroup.com/sites/default/files/investor/documents/Document_d%27Enregistrement_Universel_2024_-_Thales_0_1.pdf",
+        "title": "Document d’enregistrement universel 2024 de Thales",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q154037",
+    "measure": "employees",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 101513,
+    "sources": [
+      {
+        "url": "https://totalenergies.com/system/files/documents/totalenergies_universal-registration-document-2025_2026_en.pdf",
+        "title": "Universal Registration Document 2025 de TotalEnergies",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q154037",
+    "measure": "share_capital",
+    "period": "2026-02-13",
+    "status": "confirmed",
+    "amount": 5471001187.5,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://totalenergies.com/system/files/documents/totalenergies_universal-registration-document-2025_2026_en.pdf",
+        "title": "Universal Registration Document 2025 de TotalEnergies",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q160229",
+    "measure": "employees",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 104124,
+    "sources": [
+      {
+        "url": "https://www.telefonica.com/en/wp-content/uploads/sites/5/2024/02/Consolidated-Annual-Accounts-2023.pdf",
+        "title": "Comptes consolidés 2023 de Telefónica",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q160229",
+    "measure": "equity",
+    "period": "2023",
+    "status": "confirmed",
+    "amount": 27096000000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.telefonica.com/en/wp-content/uploads/sites/5/2024/02/Consolidated-Annual-Accounts-2023.pdf",
+        "title": "Comptes consolidés 2023 de Telefónica",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q160229",
+    "measure": "share_capital",
+    "period": "2023-12-31",
+    "status": "confirmed",
+    "amount": 5750458145,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.telefonica.com/en/wp-content/uploads/sites/5/2024/02/Consolidated-Annual-Accounts-2023.pdf",
+        "title": "Comptes consolidés 2023 de Telefónica",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q931207",
+    "measure": "share_capital",
+    "period": "2023-12-31",
+    "status": "confirmed",
+    "amount": 493683112,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.kering.com/api/download-file/?path=Kering_Document_financier_2023_e44ac4f47b.pdf",
+        "title": "Document financier 2023 de Kering",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3117481",
+    "measure": "share_capital",
+    "period": "2023-12-31",
+    "status": "confirmed",
+    "amount": 50565699.2,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://www.groupem6.fr/content/uploads/2024/03/M6_Document_d_enregistrement_universel_2023_vdef.pdf",
+        "title": "DEU 2023 du Groupe M6",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q324846",
+    "measure": "share_capital",
+    "period": "2023-12-31",
+    "status": "confirmed",
+    "amount": 1929811.83,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://cdnmedia.eurofins.com/corporate-eurofins/media/44308941/eurofins-scientific-2023-annual-report.pdf",
+        "title": "Rapport annuel 2023 d'Eurofins Scientific",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q10359961",
+    "measure": "revenue",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 1359890000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=92214482&subjektId=510713&spis=89677",
+        "title": "Rapport annuel 2025 d'AURES Holdings, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q10359961",
+    "measure": "net_income",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 12020000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=92214482&subjektId=510713&spis=89677",
+        "title": "Rapport annuel 2025 d'AURES Holdings, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q10359961",
+    "measure": "equity",
+    "period": "2025-12-31",
+    "status": "confirmed",
+    "amount": 294576000,
+    "currency": "EUR",
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=92214482&subjektId=510713&spis=89677",
+        "title": "Rapport annuel 2025 d'AURES Holdings, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q10359961",
+    "measure": "employees",
+    "period": "2025",
+    "status": "confirmed",
+    "amount": 2749,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=92214482&subjektId=510713&spis=89677",
+        "title": "Rapport annuel 2025 d'AURES Holdings, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q19602804",
+    "measure": "employees",
+    "period": "2020",
+    "status": "confirmed",
+    "amount": 1532,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=67608498&subjektId=701370&spis=816513",
+        "title": "Rapport annuel 2020 de Veolia Energie ČR, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q23072012",
+    "measure": "employees",
+    "period": "2022",
+    "status": "confirmed",
+    "amount": 7143,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=79507606&subjektId=712380&spis=1035137",
+        "title": "Rapport annuel 2022 d'EP Industries, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q36878383",
+    "measure": "employees",
+    "period": "2020",
+    "status": "confirmed",
+    "amount": 6,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=68189308&subjektId=446045&spis=74793",
+        "title": "Rapport annuel 2020 de Veolia Česká republika, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q54971599",
+    "measure": "employees",
+    "period": "2021",
+    "status": "confirmed",
+    "amount": 330,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=73025610&subjektId=341556&spis=849878",
+        "title": "Rapport annuel 2021 de TAMEH Czech, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q58206548",
+    "measure": "employees",
+    "period": "2019",
+    "status": "confirmed",
+    "amount": 528,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=62352523&subjektId=690287&spis=472991",
+        "title": "Rapport annuel 2019 de Plzeňská teplárenská, registre du commerce tchèque",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q673231",
+    "measure": "revenue",
+    "period": "2022",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "entity": "Q673231",
+    "measure": "net_income",
+    "period": "2022",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "entity": "Q673231",
+    "measure": "employees",
+    "period": "2022",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "entity": "Q673231",
+    "measure": "equity",
+    "period": "2021-12-31",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
   }
 ]
