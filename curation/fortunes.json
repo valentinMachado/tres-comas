@@ -160,6 +160,13 @@
     "label": "Vincent Bolloré et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/vincent-bollore-et-sa-famille_26544",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
         "checked_on": "2026-12-02",
@@ -172,6 +179,13 @@
     "label": "Patrick Drahi",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/patrick-drahi_26545",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
         "checked_on": "2026-12-02",
@@ -181,8 +195,15 @@
   },
   {
     "entity": "Q680669",
-    "label": "Martin Bouygues",
+    "label": "Martin et Olivier Bouygues et leur famille",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/martin-et-olivier-bouygues-et-leur-famille_26568",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
@@ -196,6 +217,13 @@
     "label": "Marc Ladreit de Lacharrière",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/marc-ladreit-de-lacharriere_26562",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
         "checked_on": "2026-12-02",
@@ -207,6 +235,13 @@
     "entity": "Q3501685",
     "label": "Stéphane Courbit",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/stephane-courbit_26589",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
@@ -220,6 +255,13 @@
     "label": "Mohed Altrad",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/mohed-altrad_26555",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
         "checked_on": "2026-12-02",
@@ -232,6 +274,13 @@
     "label": "Michel Leclercq et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/michel-leclercq-et-sa-famille_26578",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
         "checked_on": "2026-12-02",
@@ -241,8 +290,15 @@
   },
   {
     "entity": "danielle-bellon",
-    "label": "Danielle Bellon et sa famille",
+    "label": "Famille Bellon",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-bellon_26561",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
@@ -256,6 +312,13 @@
     "label": "Louis Le Duff",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/louis-le-duff_26577",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
         "checked_on": "2026-12-02",
@@ -265,8 +328,15 @@
   },
   {
     "entity": "Q125938434",
-    "label": "Norbert Dentressangle et sa famille",
+    "label": "Famille Dentressangle",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-dentressangle_26574",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
@@ -277,8 +347,15 @@
   },
   {
     "entity": "Q95953232",
-    "label": "Gilles Martin",
+    "label": "Gilles et Yves-Loïc Martin et leur famille",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/gilles-et-yves-loic-martin-et-leur-famille_26567",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
@@ -301,8 +378,15 @@
   },
   {
     "entity": "Q2830303",
-    "label": "Alain Taravella",
+    "label": "Alain Taravella et sa famille",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/alain-taravella-et-sa-famille_26654",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
@@ -313,8 +397,15 @@
   },
   {
     "entity": "Q33104406",
-    "label": "Bris Rocher",
+    "label": "Bris Rocher et sa famille",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/bris-rocher-et-sa-famille_26595",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.forbes.com/billionaires/",
         "title": "Forbes",
@@ -404,6 +495,13 @@
     "label": "Pierre Castel et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/pierre-castel-et-sa-famille_26541",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
         "checked_on": "2026-12-07",
@@ -415,6 +513,13 @@
     "entity": "famille-courtin-clarins",
     "label": "Famille Courtin-Clarins",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-courtin-clarins_26549",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
@@ -488,6 +593,13 @@
     "label": "Samantha Mane et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/samantha-mane-et-sa-famille_26583",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
         "checked_on": "2026-12-07",
@@ -500,6 +612,13 @@
     "label": "Alexandre Ricard et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/alexandre-ricard-et-sa-famille_26551",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
         "checked_on": "2026-12-07",
@@ -511,6 +630,13 @@
     "entity": "Q28510811",
     "label": "Bernard Fraisse et sa famille",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/bernard-fraisse-et-sa-famille_26594",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
@@ -548,6 +674,13 @@
     "label": "Famille Le Lous",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/famille-le-lous_26619",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
         "checked_on": "2026-12-07",
@@ -557,8 +690,15 @@
   },
   {
     "entity": "famille-heriard-dubreuil",
-    "label": "Marie-Amélie de Leusse et famille Hériard Dubreuil",
+    "label": "Marie-Amélie de Leusse et la famille Hériard Dubreuil",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/marie-amelie-de-leusse-et-la-famille-heriarddubreuil_26564",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
@@ -601,6 +741,13 @@
     "entity": "Q125338406",
     "label": "Famille Lescure",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-lescure_26591",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
@@ -649,6 +796,13 @@
     "entity": "Q2898268",
     "label": "Bernard Magrez",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/bernard-magrez_26647",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.lsa-conso.fr/bettencourt-meyers-l-oreal-besnier-lactalis-castel-courtin-clarins-lesaffre-les-50-fortunes-francaises-des-industriels-des-pgc-en-2026,466590/",
         "title": "LSA",
@@ -830,6 +984,13 @@
     "label": "Ariane de Rothschild et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/ariane-de-rothschild-et-sa-famille_26559",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
         "title": "H24 Finance",
         "published_on": "2026-07-20",
@@ -842,6 +1003,13 @@
     "entity": "Q2409049",
     "label": "Jacques Veyrat",
     "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jacques-veyrat_26580",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
       {
         "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
         "title": "H24 Finance",
@@ -856,6 +1024,13 @@
     "label": "Christian Burrus et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/christian-burrus-et-sa-famille_26660",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
         "title": "H24 Finance",
         "published_on": "2026-07-20",
@@ -869,9 +1044,712 @@
     "label": "Philippe Oddo et sa famille",
     "sources": [
       {
+        "url": "https://www.challenges.fr/classements/fortune/philippe-oddo-et-sa-famille_26663",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      },
+      {
         "url": "https://www.h24finance.com/news/acteurs/17016/quelques-financiers-parmi-les-500-plus-grandes-fortunes-du-classement-challenges-2026",
         "title": "H24 Finance",
         "published_on": "2026-07-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q149067",
+    "label": "Pavel Dourov",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/pavel-dourov_28915",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q29642685",
+    "label": "M.-C. Coisne-Roquette et familles Coisne et Lambert",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/m-c-coisne-roquette-et-familles-coisne-et-lambert_26548",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q125192446",
+    "label": "Timothée Lacroix, Guillaume Lample et Arthur Mensch",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/timothee-lacroix-guillaume-lample-et-arthur-mensch_28684",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q348483",
+    "label": "Pierre Omidyar",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/pierre-omidyar_26553",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-moulin",
+    "label": "Famille Moulin",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-moulin-houze-lemoine_26563",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33223576",
+    "label": "Pierre-Etienne Bindschedler",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/pierre-etienne-bindschedler_26573",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q97485550",
+    "label": "Martine Primat et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/martine-primat-et-sa-famille_26576",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-pich",
+    "label": "Famille Pich",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-pich_26579",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q110479889",
+    "label": "Michel Reybier",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/michel-reybier_26587",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q141542043",
+    "label": "Alex Bouaziz",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/alex-bouaziz_26584",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "yves-journel",
+    "label": "Yves Journel",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/yves-journel_26588",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-duval",
+    "label": "Famille Duval",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-duval_26596",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3168149",
+    "label": "Jean-Michel Signoles et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jean-michel-signoles-et-sa-famille_26668",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-radat",
+    "label": "Famille Radat",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-radat_26581",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-lamoure",
+    "label": "Famille Lamoure",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-lamoure_29515",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q97446555",
+    "label": "Moez-Alexandre et Soraya Zouari et leur famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/moez-alexandre-et-soraya-zouari-et-leur-famille_26634",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q15439301",
+    "label": "Evan Spiegel",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/evan-spiegel_26582",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q43549380",
+    "label": "Max-Hervé George",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/max-herve-george_26672",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33233701",
+    "label": "Jacques Merceron-Vicat et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jacques-merceronvicat-et-sa-famille_26709",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q125268534",
+    "label": "Pâris Mouratoglou",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/paris-mouratoglou_26737",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q125994322",
+    "label": "Olivier Pelat",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/olivier-pelat_26606",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q113495045",
+    "label": "Denis Dumont et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/denis-dumont-et-sa-famille_26715",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-savare",
+    "label": "Famille Savare",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-savare_26603",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3065351",
+    "label": "Famille Michelin",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-michelin_26622",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33112372",
+    "label": "Charles Ruggieri et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/charles-ruggieri-et-sa-famille_26611",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q274309",
+    "label": "Elisabeth Badinter et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/elisabeth-badinter-et-sa-famille_26646",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-dick",
+    "label": "Marie-Helène et Jean-Pierre Dick et leur famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/marie-helene-et-jean-pierre-dick-et-leur-famille_26631",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q1395201",
+    "label": "Famille de Wendel",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/famille-de-wendel_26598",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q60835208",
+    "label": "Akram Safa et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/akram-safa_26618",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "stephane-baudry",
+    "label": "Stéphane Baudry et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/stephane-baudry-et-sa-famille_26772",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3157872",
+    "label": "Jacques-Antoine Granjon",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jacques-antoine-granjon_26626",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3565707",
+    "label": "Walter Butler",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/walter-butler_26665",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q118398969",
+    "label": "A. Waller, F. Blossier, T. Besnard et Q. de Metz",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/a-waller-f-blossier-t-besnard-et-q-de-metz_27098",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q106517870",
+    "label": "Philippe Journo",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/philippe-journo_26627",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q117466224",
+    "label": "Hassanein Hiridjee",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/hassanein-hiridjee_29509",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-bahadourian",
+    "label": "Léo et Patrick Bahadourian et leur famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/leo-et-patrick-bahadourian-et-leur-famille_26636",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "maurice-bansay",
+    "label": "Maurice Bansay",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/maurice-bansay_26666",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33233323",
+    "label": "Eric Hémar et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/eric-hemar-et-sa-famille_26701",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q130235920",
+    "label": "Jean-Pierre et Raphaël Gorgé et leur famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jean-pierre-et-raphael-gorge-et-leur-famille_26858",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3191061",
+    "label": "Jérôme Seydoux et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jerome-seydoux-et-sa-famille_26620",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33105001",
+    "label": "Bruno Rousset et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/bruno-rousset_26658",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3089928",
+    "label": "Frédéric Jousset",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/frederic-jousset_26667",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q106691929",
+    "label": "Gonzalve Bich et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/gonzalve-bich-et-sa-famille_26649",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "michael-benabou",
+    "label": "Michaël Benabou",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/michael-benabou_26651",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33103715",
+    "label": "Christian Roulleau et sa famille",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/christian-roulleau-et-sa-famille_26684",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q3571662",
+    "label": "Yann LeCun et Alexandre Lebrun",
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/fortunes/un-specialiste-de-lenergie-un-ancien-dirigeant-de-lagroalimentaire-et-des-experts-de-lia-qui-sont-les-nouveaux-milliardaires-des-500-fortunes-de-france_644821",
+        "title": "Challenges",
+        "published_on": "2026-07-10",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q100490754",
+    "label": "Famille Hennessy",
+    "sources": [
+      {
+        "url": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
+        "title": "iDealwine",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "christopher-descours",
+    "label": "Christopher Descours",
+    "sources": [
+      {
+        "url": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
+        "title": "iDealwine",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q288480",
+    "label": "Eric et Robert de Rothschild et leur famille",
+    "sources": [
+      {
+        "url": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
+        "title": "iDealwine",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "famille-faiveley",
+    "label": "François Faiveley et sa famille",
+    "sources": [
+      {
+        "url": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
+        "title": "iDealwine",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q40424063",
+    "label": "Jean-Claude Fayat",
+    "sources": [
+      {
+        "url": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
+        "title": "iDealwine",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q33200174",
+    "label": "Patrice Pichet et sa famille",
+    "sources": [
+      {
+        "url": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
+        "title": "iDealwine",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "Q48329507",
+    "label": "Sébastien Aguettant et sa famille",
+    "sources": [
+      {
+        "url": "https://www.lyoncapitale.fr/actualite/les-dix-plus-grosses-fortunes-professionnelles-lyonnaises-2026",
+        "title": "Lyon Capitale",
+        "published_on": "2026-07-09",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "entity": "familles-de-grandry-et-de-baguenault-de-puchesse",
+    "label": "Familles de Grandry et de Baguenault de Puchesse",
+    "sources": [
+      {
+        "url": "https://www.lyoncapitale.fr/actualite/les-dix-plus-grosses-fortunes-professionnelles-lyonnaises-2026",
+        "title": "Lyon Capitale",
+        "published_on": "2026-07-09",
         "checked_on": "2026-12-07",
         "establishes": ["fact"]
       }

@@ -3620,5 +3620,80 @@
     "ref": "christian-burrus",
     "kind": "person",
     "label": "Christian Burrus"
+  },
+  {
+    "ref": "famille-moulin",
+    "kind": "family",
+    "label": "Famille Moulin"
+  },
+  {
+    "ref": "famille-pich",
+    "kind": "family",
+    "label": "Famille Pich"
+  },
+  {
+    "ref": "yves-journel",
+    "kind": "person",
+    "label": "Yves Journel"
+  },
+  {
+    "ref": "famille-duval",
+    "kind": "family",
+    "label": "Famille Duval"
+  },
+  {
+    "ref": "famille-radat",
+    "kind": "family",
+    "label": "Famille Radat"
+  },
+  {
+    "ref": "famille-lamoure",
+    "kind": "family",
+    "label": "Famille Lamoure"
+  },
+  {
+    "ref": "famille-savare",
+    "kind": "family",
+    "label": "Famille Savare"
+  },
+  {
+    "ref": "famille-dick",
+    "kind": "family",
+    "label": "Famille Dick"
+  },
+  {
+    "ref": "stephane-baudry",
+    "kind": "person",
+    "label": "Stéphane Baudry"
+  },
+  {
+    "ref": "famille-bahadourian",
+    "kind": "family",
+    "label": "Famille Bahadourian"
+  },
+  {
+    "ref": "maurice-bansay",
+    "kind": "person",
+    "label": "Maurice Bansay"
+  },
+  {
+    "ref": "michael-benabou",
+    "kind": "person",
+    "label": "Michaël Benabou"
+  },
+  {
+    "ref": "christopher-descours",
+    "kind": "person",
+    "label": "Christopher Descours"
+  },
+  {
+    "ref": "famille-faiveley",
+    "kind": "family",
+    "label": "Famille Faiveley"
+  },
+  {
+    "ref": "familles-de-grandry-et-de-baguenault-de-puchesse",
+    "kind": "family",
+    "label": "Familles de Grandry et de Baguenault de Puchesse"
   }
 ]

@@ -185,8 +185,9 @@ figures (P14b) is under way: the largest groups' revenue, net income,
 equity and staff from their own accounts, the TV channels' 2025 audience
 shares, four dailies' circulation, share capitals and Czech registry filings entered (124 confirmed, about 220
 left, mostly small subsidiaries), and the price paid for five acquisitions
-(Tiffany, Christian Dior Couture, Aesop, Bolloré Logistics, Editis). `curation/` holds 29 French fortunes with
-their 2026 estimates (Challenges in euros, Forbes in dollars) and four
+(Tiffany, Christian Dior Couture, Aesop, Bolloré Logistics, Editis). `curation/` holds 121 of the 153 French billionaires of
+Challenges 2026 (P17, under way: rank from each Challenges page, an amount
+only where an article of Challenges states it; Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
