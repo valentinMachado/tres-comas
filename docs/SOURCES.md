@@ -188,7 +188,14 @@ rules above, with these. Settled on 2026-12-06 with the design of P14
 14. **A price is what the page says was paid**, for what it says was
     bought: the amount, its currency, and the date in `start_on` when the
     same page or another states it. An estimate (« environ », « selon nos
-    informations ») is reported, never entered as the price.
+    informations ») is reported, never entered as the price. A price paid
+    for another share than the one the edge holds now (a first block,
+    later topped up) is not entered: the panel would show it as the price
+    of the whole. Unlike a figure (rule 11), a price is entered as the
+    page writes it, rounded included (« 16,1 milliards de dollars »): a
+    deal's total is rarely stated more exactly, even in the accounts; the
+    buyer's or the seller's own document comes first. Decided by the user
+    on 2026-12-07.
 
 ## The sources
 

@@ -1399,8 +1399,17 @@
         "title": "CMA CGM",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct", "start_on"]
+      },
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/2024/02/FCMKW116527_20240229.pdf",
+        "title": "Communiqué conjoint des groupes Bolloré et CMA CGM (AMF)",
+        "published_on": "2024-02-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "share_pct", "start_on", "price_amount"]
       }
-    ]
+    ],
+    "price_amount": 4850000000,
+    "price_currency": "EUR"
   },
   {
     "from": "Q1023867",
@@ -4257,8 +4266,17 @@
         "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://lvmh-com.cdn.prismic.io/lvmh-com/ZmGJbJm069VX1gfs_document-de-reference-2018-va.pdf",
+        "title": "Document de référence 2018 de LVMH",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "start_on", "price_amount"]
       }
-    ]
+    ],
+    "start_on": "2017-07-03",
+    "price_amount": 6000000000,
+    "price_currency": "EUR"
   },
   {
     "from": "Q504998",
@@ -4633,8 +4651,18 @@
         "published_on": "2026-03-31",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/8888/01/FCMKW114901_20220215.pdf",
+        "title": "Comptes consolidés 2021 de LVMH (AMF)",
+        "published_on": "2022-02-15",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "start_on", "price_amount"]
       }
-    ]
+    ],
+    "start_on": "2021-01-07",
+    "price_amount": 16100000000,
+    "price_currency": "USD"
   },
   {
     "from": "Q504998",
@@ -6715,8 +6743,17 @@
         "published_on": "2026-03-19",
         "checked_on": "2026-12-03",
         "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.loreal-finance.com/system/files/migrate-files/15-Chap%205%20LOREAL_DEU_2023%20ENG.pdf",
+        "title": "Comptes consolidés 2023 de L’Oréal (DEU 2023, chapitre 5)",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "start_on", "price_amount"]
       }
-    ]
+    ],
+    "start_on": "2023-08-30",
+    "price_amount": 2351100000,
+    "price_currency": "EUR"
   },
   {
     "from": "Q156077",
@@ -12735,8 +12772,17 @@
         "published_on": "2024-12-20",
         "checked_on": "2026-12-04",
         "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2023/11/FCBWR153597_20231114.pdf",
+        "title": "Vivendi finalise la cession d’Editis à IMI (communiqué, AMF)",
+        "published_on": "2023-11-14",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "start_on", "price_amount"]
       }
-    ]
+    ],
+    "price_amount": 653000000,
+    "price_currency": "EUR"
   },
   {
     "from": "Q3047660",
