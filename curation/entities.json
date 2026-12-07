@@ -3956,5 +3956,9 @@
     "kind": "company",
     "label": "Apsys",
     "category": "prestige"
+  },
+  {
+    "ref": "Q1974503",
+    "category": "industry"
   }
 ]

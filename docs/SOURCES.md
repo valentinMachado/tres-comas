@@ -94,6 +94,14 @@ are **to be checked** before relying on them.
    M le magazine du Monde, Aujourd'hui en France), by contrast, is kept,
    held by the title's publisher, with no category: the map shows it, the
    quiz never asks it (decided by the user on 2026-12-06).
+
+   **A residue the holder itself calls a sale of the whole is a holding
+   over.** When the holder's own release announces « la cession de la
+   totalité » and only a footnote keeps a token residue (Wendel's 30,000
+   Saint-Gobain shares, about 1 M€, in its release of 7 November 2019),
+   the holding is rejected: it was sold. The user left the decision to
+   Claude on 2026-12-07.
+
 9. **A direct holding that repeats a confirmed chain is rejected.** When the
    holder already reaches the held through a confirmed holding (the AFM
    through Adeo to Leroy Merlin, the Wertheimer brothers through Chanel to

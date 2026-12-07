@@ -189,7 +189,7 @@ left, mostly small subsidiaries), and the price paid for five acquisitions
 Challenges 2026 (P17, under way: rank from each Challenges page, an amount
 only where an article of Challenges states it; Forbes in dollars) and four
 foreign owners, entered by the `populate` skill (`.claude/skills/populate/`;
-about 37 of the new fortunes still lack a sourced link to the company they
+about 29 of the new fortunes still lack a sourced link to the company they
 hold, the walk's only start where Wikidata has none: step 1.6);
 the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de

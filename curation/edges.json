@@ -22074,5 +22074,50 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q2558951",
+    "to": "Q1974503",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 21.37,
+    "sources": [
+      {
+        "url": "https://lessentieldeleco.fr/9318-bureau-veritas-un-fleuron-du-cac-40-au-capital-incertain/",
+        "title": "L’Essentiel de l’éco",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307597609_20250925.pdf",
+        "title": "Avis AMF 225C1625 (Bureau Veritas)",
+        "published_on": "2025-09-23",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2558951",
+    "to": "Q19277588",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "from": "Q2558951",
+    "to": "Q20670505",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "from": "Q2558951",
+    "to": "Q678565",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
   }
 ]
