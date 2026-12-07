@@ -3944,5 +3944,17 @@
     "kind": "company",
     "label": "SWI Capital Holding",
     "category": "group"
+  },
+  {
+    "ref": "Q5611280",
+    "kind": "company",
+    "label": "Groupe Atlantic",
+    "category": "industry"
+  },
+  {
+    "ref": "Q134302329",
+    "kind": "company",
+    "label": "Apsys",
+    "category": "prestige"
   }
 ]

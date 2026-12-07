@@ -22038,5 +22038,41 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "famille-radat",
+    "to": "Q5611280",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemondedudroit.fr/deals/104497-de-pardieu-conseil-de-la-famille-radat-dans-le-cadre-de-la-cession-du-groupe-atlantic-a-paloma-rheem.html",
+        "title": "Le Monde du droit",
+        "published_on": "2026-06-02",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "maurice-bansay",
+    "to": "Q134302329",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.apsysgroup.com/apsys-en-bref/",
+        "title": "Apsys, « Apsys en bref »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.apsysgroup.com/nos-dirigeants/",
+        "title": "Apsys, « Gouvernance »",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
