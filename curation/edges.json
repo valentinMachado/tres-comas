@@ -22022,5 +22022,21 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q43549380",
+    "to": "swi-capital-holding",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=188524",
+        "title": "AFM, registre des participations substantielles",
+        "published_on": "2026-02-20",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
