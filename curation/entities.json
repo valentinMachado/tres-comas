@@ -3984,5 +3984,9 @@
     "kind": "company",
     "label": "Stellantis",
     "category": "industry"
+  },
+  {
+    "ref": "Q1537378",
+    "category": "media"
   }
 ]

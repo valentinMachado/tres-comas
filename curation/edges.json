@@ -22231,5 +22231,20 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-07"
+  },
+  {
+    "from": "Q274309",
+    "to": "Q1537378",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/307/8888/01/FC307398407_20210730.pdf",
+        "title": "Avis AMF 221C1925 (Publicis Groupe)",
+        "published_on": "2021-07-29",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
