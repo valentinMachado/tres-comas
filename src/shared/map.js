@@ -1,14 +1,13 @@
 import { isCategory } from "./categories.js";
 import { EDGE_KINDS } from "./edge-kinds.js";
-import { createLayout, seededRandom } from "./forces.js";
 import { sourceSite } from "./format.js";
 
 /**
  * The map (docs/DESIGN.md § The map), as both sides need it: how a line is
  * drawn, how big a node is, where every node sits, the curve of an edge,
  * and which sites the edges cite. The server lays the map out once per
- * graph (`layoutMap`) and sends the positions; the page draws them. Pure, so
- * it is tested without a browser.
+ * graph (`layoutMap`, src/shared/layout.js) and sends the positions; the
+ * page draws them. Pure, so it is tested without a browser.
  */
 
 /**
@@ -257,6 +256,25 @@ export function revealOf(level, k) {
 }
 
 /**
+ * How visible a line between fortunes stays once the nodes that carry it
+ * show: they may sit far from it, in the fortunes' sectors, so it never
+ * quite goes and the view is never left empty.
+ */
+export const LINK_FLOOR = 0.3;
+
+/**
+ * How visible a line between fortunes is at a zoom: whole from afar,
+ * fading as its carriers' level shows (`revealOf`), down to `LINK_FLOOR`.
+ *
+ * @param {number} level The carriers' lowest level.
+ * @param {number} k The zoom, in screen pixels per unit of the layout.
+ * @returns {number}
+ */
+export function linkFadeOf(level, k) {
+  return Math.max(LINK_FLOOR, 1 - revealOf(level, k));
+}
+
+/**
  * The zoom from which a level shows whole (`REVEAL`), so a node searched
  * for is seen among its own.
  *
@@ -458,124 +476,6 @@ export function placeLabels(labels, { obstacles = [], cell = 64 } = {}) {
     take(place);
   }
   return kept;
-}
-
-/**
- * The layout's settings.
- *
- * - `seed`: the seed of its randomness, so a graph always lands the same.
- * - `spread`: how far a constellation reaches, per square root of its
- *   nodes, which spaces the fortunes in the first step.
- * - `charge`: how hard nodes repel in the second step, weaker than
- *   `FORCES.charge` so that ~900 nodes keep their edges near their length.
- * - `ticks`: the most ticks either step runs.
- */
-export const LAYOUT = Object.freeze({
-  seed: 1,
-  spread: 22,
-  charge: 30,
-  ticks: 600,
-});
-
-/**
- * Where every node of the map sits, in two steps (management/
- * design-visualisation.md § La disposition). First the fortunes alone, each
- * as wide as its constellation, two fortunes that share a node or an edge
- * held together; then every node, the fortunes fixed where the first step
- * left them, each other node starting among its fortunes and pulled by its
- * edges. The same graph and seed give the same places.
- *
- * @param {ReadonlyArray<{ id: string, r: number, fortune: boolean,
- *   fortunes: ReadonlyArray<string> }>} nodes
- * @param {ReadonlyArray<{ from: string, to: string, kind: string,
- *   controls?: boolean }>} edges Edges to an unknown node are ignored.
- * @param {{ seed?: number }} [options]
- * @returns {Map<string, { x: number, y: number }>} Rounded to a tenth.
- */
-export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
-  const random = seededRandom(seed);
-  const known = new Map(nodes.map((node) => [node.id, node]));
-  const fortunes = nodes.filter((node) => node.fortune);
-
-  /** @type {Map<string, number>} */
-  const size = new Map(fortunes.map((f) => [f.id, 0]));
-  /** @type {Map<string, [string, string]>} */
-  const pairs = new Map();
-  const pair = (a, b) => {
-    if (a === b || !size.has(a) || !size.has(b)) return;
-    const ends = /** @type {[string, string]} */ ([a, b].sort());
-    pairs.set(ends.join("|"), ends);
-  };
-  for (const node of nodes) {
-    for (const f of node.fortunes) {
-      if (size.has(f)) size.set(f, size.get(f) + 1);
-    }
-  }
-  const linked = fortuneLinksOf(
-    nodes.map((node) => ({ ...node, ref: node.id })),
-  );
-  for (const link of linked) pair(link.from, link.to);
-  for (const edge of edges) {
-    for (const a of known.get(edge.from)?.fortunes ?? []) {
-      for (const b of known.get(edge.to)?.fortunes ?? []) pair(a, b);
-    }
-  }
-
-  const reach = (id) => LAYOUT.spread * Math.sqrt(size.get(id) + 1);
-  const sky = createLayout({ random });
-  sky.set(
-    fortunes.map((f) => ({ id: f.id, r: reach(f.id) })),
-    [...pairs.values()].map(([a, b]) => ({
-      source: a,
-      target: b,
-      length: reach(a) + reach(b),
-    })),
-  );
-  sky.settle(LAYOUT.ticks);
-
-  const ground = createLayout({ random, gravity: 0, charge: LAYOUT.charge });
-  ground.set(
-    nodes.map((node) => {
-      if (node.fortune) {
-        const { x, y } = sky.get(node.id);
-        return { id: node.id, r: node.r, x, y, fixed: true };
-      }
-      const homes = node.fortunes.map((f) => sky.get(f)).filter(Boolean);
-      if (homes.length === 0) return { id: node.id, r: node.r };
-      const angle = random() * 2 * Math.PI;
-      const distance = random() * reach(node.fortunes[0]);
-      return {
-        id: node.id,
-        r: node.r,
-        x: average(homes, "x") + Math.cos(angle) * distance,
-        y: average(homes, "y") + Math.sin(angle) * distance,
-      };
-    }),
-    edges.map((edge) => ({
-      source: edge.from,
-      target: edge.to,
-      length: STROKES[strokeOf(edge)].length,
-    })),
-  );
-  ground.settle(LAYOUT.ticks);
-
-  const round = (value) => Math.round(value * 10) / 10;
-  return new Map(
-    [...ground.nodes()].map((body) => [
-      body.id,
-      { x: round(body.x), y: round(body.y) },
-    ]),
-  );
-}
-
-/**
- * The mean of a field over points.
- *
- * @param {ReadonlyArray<Record<string, number>>} points
- * @param {string} field
- */
-function average(points, field) {
-  return points.reduce((sum, point) => sum + point[field], 0) / points.length;
 }
 
 /**

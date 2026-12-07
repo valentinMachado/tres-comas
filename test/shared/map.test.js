@@ -5,6 +5,7 @@ import { EDGE_KINDS } from "../../src/shared/edge-kinds.js";
 import {
   BEND,
   PICTURES,
+  LINK_FLOOR,
   RADII,
   STROKES,
   SWATCHES,
@@ -17,7 +18,7 @@ import {
   holdingsOf,
   initialsOf,
   isWaypoint,
-  layoutMap,
+  linkFadeOf,
   pictureOf,
   placeLabels,
   radiiOf,
@@ -210,68 +211,6 @@ test("a fortune with nothing to show still has a size", () => {
   assert.deepEqual(radiiOf([sized(null, fortune(0))]), [RADII.fortuneMin]);
 });
 
-/**
- * Two fortunes F and G sharing P, each with a chain of its own, and a loose
- * fortune L.
- */
-const NODES = [
-  { id: "F", r: 30, fortune: true, fortunes: ["F"] },
-  { id: "G", r: 20, fortune: true, fortunes: ["G"] },
-  { id: "L", r: 16, fortune: true, fortunes: ["L"] },
-  { id: "P", r: 7, fortune: false, fortunes: ["F", "G"] },
-  ...["F1", "F2", "F3"].map((id) => ({
-    id,
-    r: 7,
-    fortune: false,
-    fortunes: ["F"],
-  })),
-  { id: "G1", r: 4, fortune: false, fortunes: ["G"] },
-  { id: "L1", r: 7, fortune: false, fortunes: ["L"] },
-];
-const EDGES = [
-  { from: "F", to: "F1", kind: "owns", controls: true },
-  { from: "F1", to: "F2", kind: "owns", controls: true },
-  { from: "F1", to: "F3", kind: "owns", controls: false },
-  { from: "F2", to: "P", kind: "owns", controls: true },
-  { from: "G", to: "G1", kind: "owns", controls: true },
-  { from: "G1", to: "P", kind: "owns", controls: false },
-  { from: "L", to: "L1", kind: "member_of" },
-  { from: "L1", to: "nowhere", kind: "owns" },
-];
-
-const gap = (places, a, b) =>
-  Math.hypot(
-    places.get(a).x - places.get(b).x,
-    places.get(a).y - places.get(b).y,
-  );
-
-test("the layout places every node, none over another", () => {
-  const places = layoutMap(NODES, EDGES);
-  assert.deepEqual([...places.keys()].sort(), NODES.map((n) => n.id).sort());
-  for (let i = 0; i < NODES.length; i++) {
-    for (let j = i + 1; j < NODES.length; j++) {
-      const [a, b] = [NODES[i], NODES[j]];
-      assert.ok(gap(places, a.id, b.id) >= a.r + b.r, `${a.id}, ${b.id}`);
-    }
-  }
-});
-
-test("the same graph and seed land the same, another seed elsewhere", () => {
-  assert.deepEqual(layoutMap(NODES, EDGES), layoutMap(NODES, EDGES));
-  assert.notDeepEqual(
-    layoutMap(NODES, EDGES),
-    layoutMap(NODES, EDGES, { seed: 2 }),
-  );
-});
-
-test("a node stays near its fortune, a shared one between its fortunes", () => {
-  const places = layoutMap(NODES, EDGES);
-  assert.ok(gap(places, "L1", "L") < gap(places, "L1", "F"));
-  assert.ok(gap(places, "F1", "F") < gap(places, "F1", "G"));
-  assert.ok(gap(places, "P", "F") < gap(places, "P", "L"));
-  assert.ok(gap(places, "P", "G") < gap(places, "P", "L"));
-});
-
 test("an edge between two nodes bends, a second between the same pair further, either way round", () => {
   const bends = bendsOf([
     { from: "A", to: "B", kind: "owns" },
@@ -360,4 +299,12 @@ test("the initials skip articles and the kind, keep an acronym, leave brackets o
   assert.equal(initialsOf("Les Échos"), "É");
   assert.equal(initialsOf("Le Groupe"), "LG", "a name of only skipped words");
   assert.equal(initialsOf("—"), "");
+});
+
+test("a line between fortunes fades as its carriers show, never quite out", () => {
+  assert.equal(linkFadeOf(1, 0.1), 1);
+  const halfway = REVEAL.at[1] * Math.sqrt(REVEAL.fade);
+  assert.ok(linkFadeOf(1, halfway) > LINK_FLOOR);
+  assert.ok(linkFadeOf(1, halfway) < 1);
+  assert.equal(linkFadeOf(1, 100), LINK_FLOOR);
 });

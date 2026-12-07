@@ -12,6 +12,7 @@ import {
 import { frenchShare } from "/shared/format.js";
 import { IMAGE_KINDS } from "/shared/image-kinds.js";
 import {
+  BEND,
   STROKES,
   SWATCHES,
   bendsOf,
@@ -19,6 +20,7 @@ import {
   curveOf,
   edgeKey,
   fortuneLinksOf,
+  linkFadeOf,
   initialsOf,
   pictureOf,
   placeLabels,
@@ -481,13 +483,14 @@ export async function showMap({
   }
 
   /**
-   * A line between two fortunes that share nodes, with how many, shown from
-   * afar and faded out as the zoom reaches the nodes that carry it.
+   * A line between two fortunes that share nodes, with how many, a curve
+   * like an edge's, shown from afar and faded as the zoom reaches the nodes
+   * that carry it, never quite out (`linkFadeOf`).
    *
    * @param {ReturnType<typeof fortuneLinksOf>[number]} link
    */
   function linkView(link) {
-    const curve = curveOf(nodes.get(link.from), nodes.get(link.to), 0);
+    const curve = curveOf(nodes.get(link.from), nodes.get(link.to), BEND.first);
     const style = levelStyle("fade", link.level);
     const g = svg(
       "g",
@@ -659,7 +662,7 @@ export async function showMap({
       const shown = revealOf(level, view.k);
       for (const [way, value] of [
         ["reveal", shown],
-        ["fade", 1 - shown],
+        ["fade", linkFadeOf(level, view.k)],
       ]) {
         canvas.style.setProperty(`--${way}-${level}`, String(value));
         canvas.style.setProperty(

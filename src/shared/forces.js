@@ -1,9 +1,10 @@
 /**
  * A force-directed layout, the map's own (no dependency, CLAUDE.md rule
  * 17): nodes push each other away, links pull their ends to a length, a weak
- * gravity keeps the whole near the origin, and nodes never overlap. Pure and
+ * gravity keeps the whole near the origin, a node given a home is held near
+ * it, and nodes never overlap. Pure and
  * driven tick by tick; the server runs it to rest once per graph
- * (`layoutMap`, src/shared/map.js), with a seeded `random`, so every visitor
+ * (`layoutMap`, src/shared/layout.js), with a seeded `random`, so every visitor
  * sees the same map.
  *
  * The scheme is the usual one (velocity Verlet with friction, a heat
@@ -16,6 +17,8 @@
  *
  * - `charge`: how hard two nodes repel (divided by their squared distance).
  * - `gravity`: the pull towards the origin, by distance.
+ * - `home`: the pull of a node towards its home, when it has one, by
+ *   distance.
  * - `link`: the stiffness of a link.
  * - `collide`: how much of an overlap is undone at each tick.
  * - `padding`: the gap kept between two nodes' edges.
@@ -29,6 +32,7 @@
 export const FORCES = Object.freeze({
   charge: 500,
   gravity: 0.05,
+  home: 0.1,
   link: 0.5,
   collide: 0.7,
   padding: 6,
@@ -41,8 +45,9 @@ export const FORCES = Object.freeze({
 
 /**
  * A node as the layout is given it: its id and radius, where to put it if it
- * is new (otherwise next to a linked node already placed), and whether it
- * stays there: a fixed node pushes and pulls the others, and never moves.
+ * is new (otherwise next to a linked node already placed), whether it
+ * stays there (a fixed node pushes and pulls the others, and never moves),
+ * and the home it is held near, if any.
  *
  * @typedef {object} LayoutNode
  * @property {string} id
@@ -50,6 +55,7 @@ export const FORCES = Object.freeze({
  * @property {number} [x]
  * @property {number} [y]
  * @property {boolean} [fixed]
+ * @property {{ x: number, y: number }} [home]
  */
 
 /**
@@ -72,6 +78,7 @@ export const FORCES = Object.freeze({
  * @property {number} vx
  * @property {number} vy
  * @property {boolean} fixed
+ * @property {{ x: number, y: number } | null} home
  */
 
 /**
@@ -124,6 +131,7 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
         if (body) {
           body.r = node.r;
           body.fixed = node.fixed === true;
+          body.home = node.home ?? null;
         } else waiting.push(node);
       }
       const added = waiting.length;
@@ -138,6 +146,7 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
           vx: 0,
           vy: 0,
           fixed: node.fixed === true,
+          home: node.home ?? null,
         });
       const anchorOf = (node) =>
         edgeList
@@ -259,6 +268,10 @@ export function createLayout({ random = Math.random, ...overrides } = {}) {
         }
         body.vx -= body.x * forces.gravity * heat;
         body.vy -= body.y * forces.gravity * heat;
+        if (body.home) {
+          body.vx += (body.home.x - body.x) * forces.home * heat;
+          body.vy += (body.home.y - body.y) * forces.home * heat;
+        }
         body.vx *= 1 - forces.friction;
         body.vy *= 1 - forces.friction;
         body.x += body.vx;

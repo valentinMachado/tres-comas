@@ -16,13 +16,24 @@ The semantic zoom of P13b was seen once by the user on a desktop
 (2026-12-06): « ça va bien », labels still overlapping in places, to be
 taken up later; the points below were not looked at one by one. The tests check that the page, its style and every module
 it imports are served, and the server's map and layout, nothing it draws.
-Its layout was measured on a copy of the real database (906 nodes, 952
-edges, no two discs overlapping, the median edge 77 units long for a rest
-length of 45 to 90, about 3.5 s to lay out). Not looked at closely:
+Its layout, the disc of sectors and bubbles (`src/shared/layout.js`), was
+measured on a copy of the real database of 2026-12-07 (946 nodes, 992
+edges): no two discs overlapping, the median gap between a node and its
+nearest neighbour 34 units (6 with the forces alone), 153 pairs of
+straight edges crossing (160 to 295 with the forces alone over five
+seeds), 112 edges brushing past a disc other than their ends (about
+400), within a radius of about 1,500 units instead of 1,950, about 1.4 s
+to lay out. The user saw the first disc version in the page (2026-12-07):
+« bonne direction », some parts too dense, which the bubbles answer; the
+bubbles themselves were looked at only as a static drawing of straight
+lines. Not looked at closely:
 
 - The first frame: the whole map framed under the bar on top, how the 33
   constellations sit, whether the layout reads (`LAYOUT`, `STROKES`'
-  lengths), and how long the 225 KB of `/api/map` and ~5,000 SVG elements
+  lengths), whether the disc calls for other zoom thresholds (`REVEAL`)
+  or crowds the labels of the fortunes on their ring, the lines between
+  fortunes now curved and never quite fading out (`linkFadeOf`), and how
+  long the 225 KB of `/api/map` and ~5,000 SVG elements
   take to draw, on a computer and on a phone.
 - The light and dark themes (`prefers-color-scheme`): the swatches against
   the paper, the ring around light discs, the labels' halo, the accent of
@@ -116,7 +127,7 @@ length of 45 to 90, about 3.5 s to lay out). Not looked at closely:
 - Called by the page, but no browser has yet run a game against it.
 - The quiz's linked walk runs once per entity on every request: fast on
   test data, unmeasured on a real crawl. (The map's, on the real database
-  of 2026-12-06: about 0.15 s, the layout taking the rest of its 3.5 s.)
+  of 2026-12-06: about 0.15 s; the layout takes about 1.4 s.)
 - The quiz has never run on a database a real crawl filled: drawn from test
   data only.
   How many possessions are askable once `OWNS_DEPTH` reaches deep groups, how

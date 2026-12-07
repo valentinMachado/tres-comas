@@ -1,12 +1,7 @@
 import { isPossessionCategory } from "../shared/categories.js";
 import { isOwned, previewOf } from "../shared/find.js";
-import {
-  holdingsOf,
-  isWaypoint,
-  layoutMap,
-  radiiOf,
-  sitesOf,
-} from "../shared/map.js";
+import { layoutMap } from "../shared/layout.js";
+import { holdingsOf, isWaypoint, radiiOf, sitesOf } from "../shared/map.js";
 import { fortunesOf, levelsOf } from "../shared/ownership.js";
 import { sourcedValue } from "../shared/sources.js";
 import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";

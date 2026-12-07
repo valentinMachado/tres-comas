@@ -34,7 +34,7 @@ as false): a share Wikidata gave and nobody sourced never reaches a player.
 The draw follows `management/design-donnees.md` § « Tirer une question »; the
 code is `src/server/quiz.js`, the walk up the graph `src/shared/ownership.js`.
 The map follows `docs/DESIGN.md`; its code is `src/server/map.js`, its
-layout `layoutMap` in `src/shared/map.js`. Both read the rows through
+layout `layoutMap` in `src/shared/layout.js`. Both read the rows through
 `src/server/graph.js`.
 
 ## References

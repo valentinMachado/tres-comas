@@ -158,3 +158,22 @@ test("a fixed node never moves, and the others still keep off it", () => {
     assert.ok(distance(layout, "anchor", leaf) >= 28, leaf);
   }
 });
+
+test("a node given a home is held near it, against its links", () => {
+  const layout = createLayout({ random: seededRandom(), gravity: 0 });
+  layout.set(
+    [
+      { id: "anchor", r: 10, x: 0, y: 0, fixed: true },
+      { id: "kept", r: 5, x: 50, y: 0, home: { x: 300, y: 0 } },
+      { id: "free", r: 5, x: 0, y: 50 },
+    ],
+    [
+      { source: "anchor", target: "kept", length: 50 },
+      { source: "anchor", target: "free", length: 50 },
+    ],
+  );
+  layout.settle();
+  const kept = distance(layout, "anchor", "kept");
+  const free = distance(layout, "anchor", "free");
+  assert.ok(kept > free + 25, `${kept} against ${free}`);
+});

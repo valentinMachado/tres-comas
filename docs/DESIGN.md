@@ -29,7 +29,10 @@ keeps the earlier TV quiz set.
 
 The home page is the map, full screen: every fortune and everything the
 database shows of them, laid out once by the server, so a node is always in
-the same place, for every visitor.
+the same place, for every visitor. The layout is a disc evenly filled: the
+fortunes at its heart, each constellation fanning out in its own sector,
+fortunes that share a possession side by side, as few lines crossing as
+the graph allows.
 
 - **Semantic zoom**: the whole graph is loaded; the zoom decides what shows.
   From afar, the fortunes and the lines between fortunes that share a
@@ -37,8 +40,9 @@ the same place, for every visitor.
   possession fades in; a holding or a group is not a level of its own. The
   node chosen or searched, its path up to its fortunes and its neighbours
   always show. Labels show by importance (fortunes, then the larger, then
-  the shallower) and never overlap. A line between fortunes fades as the
-  nodes that carry it show; a click lists them.
+  the shallower) and never overlap. A line between fortunes, a curve like
+  the others, fades as the nodes that carry it show, never quite out (they
+  may sit far from it); a click lists them.
 - **Sizes**: a disc's area follows a measure: a fortune's estimate, a
   company's revenue once every company compared has one, otherwise how many
   things it holds. A scale only some nodes have is not used.

@@ -140,7 +140,7 @@ src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(
 src/crawl/             the crawl: http.js (the only network code), Wikidata, Wikipedia and Commons clients, statements to edges and images, the pass
 src/deploy/            pack.js: the archive the VM installs (deploy.sh and deploy/nginx.conf at the root)
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
-src/shared/            pure code shared by server and page: categories, edge kinds, measures and currencies, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, finding and sharing (search, previews, filters), the map (strokes, swatches, sizes, levels, layout, curves, labels) and the force layout
+src/shared/            pure code shared by server and page: categories, edge kinds, measures and currencies, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, finding and sharing (search, previews, filters), the map (strokes, swatches, sizes, levels, curves, labels), its layout (layout.js) and the force simulation
 curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
 public/                the page, served as it is: the map, its panel and its search (js/map.js, js/panel.js, js/search.js, css/site.css); the quiz set aside (js/filters.js, js/game.js, css/studio.css)
 test/                  mirrors src/
@@ -151,7 +151,10 @@ management/            backlog and plans, French, gitignored
 ## Current state
 
 **Where it stands.** The home page is the map (P13a, `docs/DESIGN.md`): the
-whole graph from `/api/map`, laid out once by the server, light and dark
+whole graph from `/api/map`, laid out once by the server as a disc (the
+fortunes at its heart, each constellation in its sector, sharers side by
+side, every company in a bubble of what it holds; `src/shared/layout.js`,
+the bubbles not yet seen in the page), light and dark
 themes, Bézier edges with every sourced share, the panel as a drawer or a
 sheet, the folding legend, the source filter, pan and zoom; seen once on
 a desktop. The semantic zoom (P13b): levels from the server fading in by

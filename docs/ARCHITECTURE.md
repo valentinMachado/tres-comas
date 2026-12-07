@@ -62,16 +62,24 @@ ownership chain, richer-than, the date of a purchase) are in
   `fortunesOf` with `linked`, leads up to it from over the showable,
   current edges, minority shares and board seats included), each node with
   its place, and the detail of a node or an edge. The places are worked out
-  by the server, never the page: `layoutMap` (`src/shared/map.js`) lays the
-  fortunes out first, each as wide as its constellation, then every other
-  node around them, the fortunes fixed, with the force simulation of
-  `src/shared/forces.js` (repulsion, links, no overlap) and a fixed seed
-  (`seededRandom`), so every visitor sees the same map. Each node also
+  by the server, never the page: `layoutMap` (`src/shared/layout.js`) lays
+  the map out as a disc, the fortunes at its heart (those with nothing
+  below them in the core, the others on a ring), each constellation in a
+  sector as wide as the room it takes, the fortunes that share nodes or
+  edges side by side, every company in the middle of a bubble of the
+  leaves it holds. In each sector a radial tree of bubbles whose edges
+  never cross, every bubble then pushed outward by equal area so the disc
+  fills evenly, the siblings ordered by where their other edges lead (the
+  pass crossing least is kept); a light run of the force simulation of
+  `src/shared/forces.js` over the bubbles, each held near its place
+  (`home`), undoes their overlaps, and the leaves are set in a sunflower
+  round their parent, off its other edges. A fixed seed (`seededRandom`): every visitor sees the same
+  map. Each node also
   gets its level, how deep it sits below the fortunes (`levelsOf` in
   `src/shared/ownership.js`, the linked walk read downward, a holding or a
   group adding none), and a company its size by what it holds at any depth
   (`holdingsOf`). The graph and its
-  layout (about 3.5 s on the real database, the repulsion being O(n²)) are
+  layout (about 1.5 s on the real database, the collisions being O(n²)) are
   kept until the database changes (`PRAGMA data_version`). The quiz and
   the map read the rows through one module, `src/server/graph.js` (the
   entities, fortunes, current edges with their price, showable figures,
