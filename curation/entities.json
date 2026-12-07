@@ -3960,5 +3960,29 @@
   {
     "ref": "Q1974503",
     "category": "industry"
+  },
+  {
+    "ref": "Q105658872",
+    "kind": "company",
+    "label": "Établissements Peugeot Frères",
+    "category": "group"
+  },
+  {
+    "ref": "Q3488278",
+    "kind": "company",
+    "label": "Peugeot Invest",
+    "category": "holding"
+  },
+  {
+    "ref": "Q105946997",
+    "kind": "company",
+    "label": "Peugeot 1810",
+    "category": "holding"
+  },
+  {
+    "ref": "Q97439162",
+    "kind": "company",
+    "label": "Stellantis",
+    "category": "industry"
   }
 ]

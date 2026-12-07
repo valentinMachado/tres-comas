@@ -22119,5 +22119,117 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-07"
+  },
+  {
+    "from": "Q3065425",
+    "to": "Q105658872",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2021/06/FCECO059367_20210621.pdf",
+        "title": "Communiqué des Établissements Peugeot Frères",
+        "published_on": "2021-06-21",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q105658872",
+    "to": "Q3488278",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2021/06/FCECO059367_20210621.pdf",
+        "title": "Communiqué des Établissements Peugeot Frères",
+        "published_on": "2021-06-21",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2025/09/FCECO079700_20250917.pdf",
+        "title": "Rapport financier semestriel 2025 de Peugeot Invest",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3488278",
+    "to": "Q105946997",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 76.5,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2025/09/FCECO079700_20250917.pdf",
+        "title": "Rapport financier semestriel 2025 de Peugeot Invest",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q105658872",
+    "to": "Q105946997",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 23.5,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2025/09/FCECO079700_20250917.pdf",
+        "title": "Rapport financier semestriel 2025 de Peugeot Invest",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q105946997",
+    "to": "Q97439162",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 7.74,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2025/09/FCECO079700_20250917.pdf",
+        "title": "Rapport financier semestriel 2025 de Peugeot Invest",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "share_pct"]
+      },
+      {
+        "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=153472",
+        "title": "AFM, registre des participations substantielles",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q105946997",
+    "to": "Q142205",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 3.1,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2025/09/FCECO079700_20250917.pdf",
+        "title": "Rapport financier semestriel 2025 de Peugeot Invest",
+        "checked_on": "2026-12-07",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3065425",
+    "to": "Q275623",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-07"
   }
 ]
