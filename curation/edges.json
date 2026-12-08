@@ -23351,5 +23351,146 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q15623641",
+    "to": "eiffel-investment-group",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2024/12/FCECO076988_20241227.pdf",
+        "title": "Communiqué de Brookfield et d'Impala (avis AMF)",
+        "published_on": "2024-12-27",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q15623641",
+    "to": "Q132097289",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2024/12/FCECO076988_20241227.pdf",
+        "title": "Communiqué de Brookfield et d'Impala (avis AMF)",
+        "published_on": "2024-12-27",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q15623641",
+    "to": "pb-group",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2024/12/FCECO076988_20241227.pdf",
+        "title": "Communiqué de Brookfield et d'Impala (avis AMF)",
+        "published_on": "2024-12-27",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q15623641",
+    "to": "Q131578000",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2024/12/FCECO076988_20241227.pdf",
+        "title": "Communiqué de Brookfield et d'Impala (avis AMF)",
+        "published_on": "2024-12-27",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q15623641",
+    "to": "Q112112288",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2024/12/FCECO076988_20241227.pdf",
+        "title": "Communiqué de Brookfield et d'Impala (avis AMF)",
+        "published_on": "2024-12-27",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q15623641",
+    "to": "inexto",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2024/12/FCECO076988_20241227.pdf",
+        "title": "Communiqué de Brookfield et d'Impala (avis AMF)",
+        "published_on": "2024-12-27",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q15623641",
+    "to": "tagholding",
+    "kind": "owns",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://exor.com/press-releases/2023-07-19/impala-and-exor-join-forces-develop-tagenergy-fast-growing-company",
+        "title": "Communiqué d'Exor",
+        "published_on": "2023-07-19",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.banquedesterritoires.fr/sites/default/files/2026-10/01-10-2026%20CP%20Inauguration%20TagEnergy%20x%20Banque%20des%20Territoires.pdf",
+        "title": "Communiqué de TagEnergy et de la Banque des Territoires",
+        "published_on": "2026-10-01",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "tagholding",
+    "to": "Q116884351",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.banquedesterritoires.fr/sites/default/files/2026-10/01-10-2026%20CP%20Inauguration%20TagEnergy%20x%20Banque%20des%20Territoires.pdf",
+        "title": "Communiqué de TagEnergy et de la Banque des Territoires",
+        "published_on": "2026-10-01",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://exor.com/press-releases/2023-07-19/impala-and-exor-join-forces-develop-tagenergy-fast-growing-company",
+        "title": "Communiqué d'Exor",
+        "published_on": "2023-07-19",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]

@@ -4100,5 +4100,53 @@
   {
     "ref": "Q3066256",
     "category": "prestige"
+  },
+  {
+    "ref": "eiffel-investment-group",
+    "kind": "company",
+    "label": "Eiffel Investment Group",
+    "category": "finance"
+  },
+  {
+    "ref": "Q132097289",
+    "kind": "company",
+    "label": "Laboratoire Native",
+    "category": "luxury"
+  },
+  {
+    "ref": "pb-group",
+    "kind": "company",
+    "label": "P&B Group",
+    "category": "industry"
+  },
+  {
+    "ref": "Q131578000",
+    "kind": "company",
+    "label": "Augustinus Bader",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q112112288",
+    "kind": "company",
+    "label": "Edgyn",
+    "category": "industry"
+  },
+  {
+    "ref": "inexto",
+    "kind": "company",
+    "label": "Inexto",
+    "category": "industry"
+  },
+  {
+    "ref": "tagholding",
+    "kind": "company",
+    "label": "TagHolding",
+    "category": "holding"
+  },
+  {
+    "ref": "Q116884351",
+    "kind": "company",
+    "label": "TagEnergy",
+    "category": "industry"
   }
 ]
