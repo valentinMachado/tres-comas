@@ -4190,5 +4190,23 @@
   {
     "ref": "Q140605825",
     "category": "industry"
+  },
+  {
+    "ref": "Q22996548",
+    "category": "wine"
+  },
+  {
+    "ref": "Q465045",
+    "category": "wine"
+  },
+  {
+    "ref": "Q1090411",
+    "category": "wine"
+  },
+  {
+    "ref": "Q1090616",
+    "kind": "estate",
+    "label": "château Pape Clément",
+    "category": "wine"
   }
 ]

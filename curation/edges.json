@@ -23708,5 +23708,76 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q2898268",
+    "to": "Q22996548",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine/wine-regions/bordeaux-wines/magrez-sartre-bordeaux-381546",
+        "title": "Decanter",
+        "published_on": "2017-12-15",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2898268",
+    "to": "Q465045",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine/wine-regions/bordeaux-wines/magrez-sartre-bordeaux-381546",
+        "title": "Decanter",
+        "published_on": "2017-12-15",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2898268",
+    "to": "Q1090411",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine/wine-regions/bordeaux-wines/magrez-sartre-bordeaux-381546",
+        "title": "Decanter",
+        "published_on": "2017-12-15",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2898268",
+    "to": "Q1090616",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine/bordeaux/bernard-magrez-launches-range-of-non-traditional-limited-edition-bordeaux-blends/",
+        "title": "Decanter",
+        "published_on": "2026-11-05",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.decanter.com/wine/wine-regions/bordeaux-wines/magrez-sartre-bordeaux-381546",
+        "title": "Decanter",
+        "published_on": "2017-12-15",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
