@@ -4176,5 +4176,19 @@
   {
     "ref": "Q126875966",
     "category": "luxury"
+  },
+  {
+    "ref": "dassault-systemes-international",
+    "kind": "company",
+    "label": "Dassault Systèmes International",
+    "category": "holding"
+  },
+  {
+    "ref": "Q7272455",
+    "category": "industry"
+  },
+  {
+    "ref": "Q140605825",
+    "category": "industry"
   }
 ]

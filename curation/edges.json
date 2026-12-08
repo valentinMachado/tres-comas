@@ -23628,5 +23628,85 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q2958994",
+    "to": "Q1172038",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 6.01,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q316333",
+    "to": "Q7272455",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2014",
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q7272455",
+    "to": "Q408",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q1172038",
+    "to": "dassault-systemes-international",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://bdif.amf-france.org/fr/details/D_26-0193",
+        "title": "Document d’enregistrement universel 2025 de Dassault Systèmes",
+        "published_on": "2026-03-31",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "dassault-systemes-international",
+    "to": "Q140605825",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=387239&typ=UPLNY",
+        "title": "Registre du commerce tchèque",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1172038",
+    "to": "Q140605825",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
   }
 ]
