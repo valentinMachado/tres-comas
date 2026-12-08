@@ -23109,5 +23109,26 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q15623641",
+    "to": "Q994773",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q15623641",
+    "to": "Q3229238",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q15623641",
+    "to": "Q39938677",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
   }
 ]
