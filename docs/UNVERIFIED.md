@@ -184,9 +184,11 @@ scripted curator have exercised.
 
 Nothing of it has run on the VM or been seen from the internet:
 
-- `deploy.sh` has only been syntax-checked (`bash -n`) on Windows; no step
-  of it has run on Linux: the swap, `npm ci`, pm2 (`pm2 startup systemd`),
-  the archive's check and the swap of `data/` folders, the final `curl`.
+- `deploy.sh` has run on the VM once, as far as the swap: it took the
+  existing 2G swap for too small (SwapTotal is one page short of the file),
+  swapoff'd it and froze the VM; that check is fixed but not rerun. No later
+  step has run on Linux: `npm ci`, pm2 (`pm2 startup systemd`), the
+  archive's check and the swap of `data/` folders, the final `curl`.
 - `npm run pack` was tested here (archive, hash, a database still in WAL
   mode), with the `tar` of this machine; the VM's `tar` reads the result
   but that has not been tried.

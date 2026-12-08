@@ -101,8 +101,14 @@ setup_swap() {
   have=$(( $(awk '/^SwapTotal:/ {print $2}' /proc/meminfo) * 1024 ))
 
   log "Swap"
-  if [ "$have" -ge "$want" ]; then
+  # mkswap keeps a header page out of SwapTotal: a 2G file shows 4 KiB short.
+  # Without the slack the right swap looks too small and gets swapoff'd.
+  if [ "$have" -ge $(( want - 1024 * 1024 )) ]; then
     ok "already $(( have / 1024 / 1024 )) Mo active (>= $SWAP_SIZE), nothing to do."
+  elif awk -v f="$SWAP_FILE" '$1 == f { found = 1 } END { exit !found }' /proc/swaps; then
+    # Resizing means swapoff, which pulls every swapped page back into a full
+    # RAM: on this VM it froze the machine for half an hour. Left to a person.
+    warn "$SWAP_FILE is active but smaller than $SWAP_SIZE: left as it is (resize it by hand, server stopped)."
   else
     [ -n "$SUDO" ] || [ "$(id -u)" -eq 0 ] \
       || die "not enough swap and neither root nor sudo to create it. Use sudo, or --skip-swap."
@@ -201,10 +207,12 @@ fi
 # ---------- 4. server ----------
 
 # node is started directly, not through `npm start`: pm2 then supervises the
-# real process (memory measured right, --node-args honoured).
-log "pm2: $APP_NAME (src/server/index.js on port $PORT)"
+# real process (memory measured right, --node-args honoured). The interpreter
+# is the node checked above: pm2's daemon may run on an older one.
+log "pm2: $APP_NAME (src/server/index.js on port $PORT, node $(node --version))"
 if pm2 describe "$APP_NAME" >/dev/null 2>&1; then pm2 delete "$APP_NAME" >/dev/null; fi
 PORT="$PORT" pm2 start src/server/index.js --name "$APP_NAME" --cwd "$ROOT" --time \
+  --interpreter "$(command -v node)" \
   --node-args="--max-old-space-size=$HEAP_MB" >/dev/null
 ok "started (V8 heap bounded to $HEAP_MB Mo)."
 
