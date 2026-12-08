@@ -23130,5 +23130,226 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q762953",
+    "to": "Q112178344",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.tresor.economie.gouv.fr/Institutionnel/Niveau3/Pages/3c98c1c4-0d82-4fd2-9f7e-94b924152f2c/files/abb8db3e-2ff1-4986-b84c-ed4afeb2666c",
+        "title": "Point de contact national OCDE, déclaration finale « Perenco en Tunisie »",
+        "published_on": "2021-07",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117357",
+    "to": "Q16533961",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/sfbt_rapport_annuel_de_gestion_31.12.2025.pdf",
+        "title": "Rapport annuel 2025 de la SFBT",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.financialafrik.com/2026/09/24/cameroun-la-sabc-premiere-filiale-africaine-de-castel-avec-environ-8373-millions-de-dollars-de-revenus-en-2025/",
+        "title": "Financial Afrik",
+        "published_on": "2026-09-24",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q16533961",
+    "to": "Q2205893",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 50.68,
+    "sources": [
+      {
+        "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/sfbt_rapport_annuel_de_gestion_31.12.2025.pdf",
+        "title": "Rapport annuel 2025 de la SFBT",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q16533961",
+    "to": "Q2924071",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 84.12,
+    "sources": [
+      {
+        "url": "https://www.newsducamer.com/agro-industries-la-sabc-genere-179-des-benefices-africains-de-brasseries-et-glacieres-internationales/",
+        "title": "News du Cameroun",
+        "published_on": "2026-09-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q16533961",
+    "to": "Q2361847",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.newsducamer.com/agro-industries-la-sabc-genere-179-des-benefices-africains-de-brasseries-et-glacieres-internationales/",
+        "title": "News du Cameroun",
+        "published_on": "2026-09-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q16533961",
+    "to": "Q25378116",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.newsducamer.com/agro-industries-la-sabc-genere-179-des-benefices-africains-de-brasseries-et-glacieres-internationales/",
+        "title": "News du Cameroun",
+        "published_on": "2026-09-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q16533961",
+    "to": "Q107972860",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.newsducamer.com/agro-industries-la-sabc-genere-179-des-benefices-africains-de-brasseries-et-glacieres-internationales/",
+        "title": "News du Cameroun",
+        "published_on": "2026-09-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q16533961",
+    "to": "Q508089",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.newsducamer.com/agro-industries-la-sabc-genere-179-des-benefices-africains-de-brasseries-et-glacieres-internationales/",
+        "title": "News du Cameroun",
+        "published_on": "2026-09-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3117357",
+    "to": "Q2205893",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q3117357",
+    "to": "Q2924071",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q3117357",
+    "to": "Q25378116",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q2840309",
+    "to": "Q16671925",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/07/FCECO082785_20260729.pdf",
+        "title": "Rapport financier semestriel 2026 d'Altarea",
+        "published_on": "2026-07-29",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2840309",
+    "to": "Q2896969",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 51,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/07/FCECO082785_20260729.pdf",
+        "title": "Rapport financier semestriel 2026 d'Altarea",
+        "published_on": "2026-07-29",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2840309",
+    "to": "Q3066256",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 51,
+    "sources": [
+      {
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/07/FCECO082785_20260729.pdf",
+        "title": "Rapport financier semestriel 2026 d'Altarea",
+        "published_on": "2026-07-29",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q2840309",
+    "to": "Q111390925",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q134302329",
+    "to": "Q26658",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
   }
 ]

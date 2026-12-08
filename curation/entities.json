@@ -4056,5 +4056,49 @@
     "kind": "company",
     "label": "Merit France",
     "category": "holding"
+  },
+  {
+    "ref": "Q112178344",
+    "category": null
+  },
+  {
+    "ref": "Q16533961",
+    "category": "holding"
+  },
+  {
+    "ref": "Q2205893",
+    "category": "food"
+  },
+  {
+    "ref": "Q2924071",
+    "category": "food"
+  },
+  {
+    "ref": "Q2361847",
+    "category": "food"
+  },
+  {
+    "ref": "Q25378116",
+    "category": "food"
+  },
+  {
+    "ref": "Q107972860",
+    "category": "food"
+  },
+  {
+    "ref": "Q508089",
+    "category": "food"
+  },
+  {
+    "ref": "Q16671925",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q2896969",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q3066256",
+    "category": "prestige"
   }
 ]
