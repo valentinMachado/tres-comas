@@ -23612,5 +23612,21 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q33183020",
+    "to": "Q126875966",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.bateaux.com/article/37110/un-nouveau-sponsor-pour-francois-gabart",
+        "title": "Bateaux.com",
+        "published_on": "2021-05-27",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
