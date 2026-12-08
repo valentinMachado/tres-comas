@@ -23878,5 +23878,119 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q931207",
+    "to": "Q1540740",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q3422836",
+    "to": "Q1540740",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q2733418",
+    "to": "Q3094686",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://groupegalerieslafayette.com/s/ESSENTIEL-groupe-Galeries-Lafayette-Septembre-2026-digital-ENG.pdf",
+        "title": "L’Essentiel du groupe Galeries Lafayette",
+        "published_on": "2026-09",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://groupegalerieslafayette.com/s/Essentiel-Reseau-ENG-Digital-MAI26.pdf",
+        "title": "L’Essentiel du réseau Galeries Lafayette",
+        "published_on": "2026-05",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2733418",
+    "to": "Q218613",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://groupegalerieslafayette.com/s/ESSENTIEL-groupe-Galeries-Lafayette-Septembre-2026-digital-ENG.pdf",
+        "title": "L’Essentiel du groupe Galeries Lafayette",
+        "published_on": "2026-09",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://groupegalerieslafayette.com/s/Essentiel-Reseau-ENG-Digital-MAI26.pdf",
+        "title": "L’Essentiel du réseau Galeries Lafayette",
+        "published_on": "2026-05",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2733418",
+    "to": "Q1540740",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2018-04",
+    "sources": [
+      {
+        "url": "https://groupegalerieslafayette.com/s/ESSENTIEL-groupe-Galeries-Lafayette-Septembre-2026-digital-ENG.pdf",
+        "title": "L’Essentiel du groupe Galeries Lafayette",
+        "published_on": "2026-09",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://groupegalerieslafayette.com/s/La-Redoute-plaquette-institutionnelle-EN.pdf",
+        "title": "Plaquette institutionnelle de La Redoute",
+        "checked_on": "2026-12-08",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q2733418",
+    "to": "Q17353174",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2013",
+    "sources": [
+      {
+        "url": "https://groupegalerieslafayette.com/s/ESSENTIEL-groupe-Galeries-Lafayette-Septembre-2026-digital-ENG.pdf",
+        "title": "L’Essentiel du groupe Galeries Lafayette",
+        "published_on": "2026-09",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q2733418",
+    "to": "Q18745198",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q2733418",
+    "to": "Q21113156",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
   }
 ]

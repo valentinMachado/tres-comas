@@ -197,7 +197,7 @@ Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
 Hermès, a first batch of the small fortunes, and since the crawl of
 2026-12-07 Wendel, Peugeot, Badinter, Seydoux, Oddo, Veyrat, Perrodo,
 Castel, Taravella, Bansay, Merceron-Vicat, Madar, Tabary, Edelstenne,
-Magrez, Reybier and Rocher done: 1,170 confirmed, 548 rejected). Since 2026-12-04 nothing is out of scope for its country or its
+Magrez, Reybier, Rocher and Moulin done: 1,174 confirmed, 552 rejected). Since 2026-12-04 nothing is out of scope for its country or its
 size (`docs/SOURCES.md` rule 8): the earlier « out of scope » rejections are
 undone, the crawl has walked below them, and a second pass over what they
 brought back is under way (Courbit, Kretinsky, Bolloré, Saadé, Mittal,
