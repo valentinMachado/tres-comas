@@ -4044,5 +4044,17 @@
   {
     "ref": "Q1881809",
     "category": null
+  },
+  {
+    "ref": "Q1544011",
+    "kind": "company",
+    "label": "Pathé",
+    "category": "media"
+  },
+  {
+    "ref": "merit-france",
+    "kind": "company",
+    "label": "Merit France",
+    "category": "holding"
   }
 ]

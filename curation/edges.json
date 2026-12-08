@@ -22541,5 +22541,559 @@
         "establishes": ["fact", "start_on", "end_on"]
       }
     ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q1544011",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 80,
+    "sources": [
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jerome-seydoux-et-sa-famille_26620",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "merit-france",
+    "to": "Q1544011",
+    "kind": "owns",
+    "status": "confirmed",
+    "share_pct": 20,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/92698",
+        "title": "CB News (AFP)",
+        "published_on": "2025-05-12",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "share_pct"]
+      },
+      {
+        "url": "https://deadline.com/2025/05/rodolphe-saade-20-percent-stake-in-french-studio-pathe-1236393414/",
+        "title": "Deadline",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3438372",
+    "to": "merit-france",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.cbnews.fr/node/92698",
+        "title": "CB News (AFP)",
+        "published_on": "2025-05-12",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://deadline.com/2025/05/rodolphe-saade-20-percent-stake-in-french-studio-pathe-1236393414/",
+        "title": "Deadline",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q3310868",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q3340784",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q134601972",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3310868",
+    "to": "Q3340784",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3310868",
+    "to": "Q134601972",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3340784",
+    "to": "Q134601972",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q135985152",
+    "to": "Q135985301",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q135985152",
+    "to": "Q135985154",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q135985132",
+    "to": "Q135985152",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q135985132",
+    "to": "Q135985301",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q135985132",
+    "to": "Q135985154",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q15148650",
+    "to": "Q135985152",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q15148650",
+    "to": "Q135985132",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q15148650",
+    "to": "Q135985301",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q15148650",
+    "to": "Q135985154",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q135985154",
+    "to": "Q135985301",
+    "kind": "sibling_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q18195258",
+    "to": "Q3191061",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q18195258",
+    "to": "Q3310868",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q18195258",
+    "to": "Q3340784",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q18195259",
+    "to": "Q18195258",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://museeprotestant.org/notice/la-famille-seydoux/",
+        "title": "Musée protestant, « Les Seydoux »",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q134604612",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q18195263",
+    "kind": "spouse_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q135985132",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q135985152",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q135985154",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q135985301",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q3191061",
+    "to": "Q15148650",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      },
+      {
+        "url": "https://www.challenges.fr/classements/fortune/jerome-seydoux-et-sa-famille_26620",
+        "title": "Challenges",
+        "published_on": "2026-07-08",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q134604612",
+    "to": "Q135985152",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q134604612",
+    "to": "Q135985132",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q134604612",
+    "to": "Q15148650",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q134604612",
+    "to": "Q135985154",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q18195263",
+    "to": "Q135985301",
+    "kind": "parent_of",
+    "status": "confirmed",
+    "sources": [
+      {
+        "url": "https://www.lemonde.fr/culture/article/2013/10/25/les-freres-seydoux-histoire-d-un-clan_3502711_3246.html",
+        "title": "Le Monde",
+        "published_on": "2013-10-25",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]
