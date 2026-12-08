@@ -182,16 +182,15 @@ scripted curator have exercised.
 
 ## Deployment
 
-Nothing of it has run on the VM or been seen from the internet:
+`deploy.sh` has run on the VM to the end (2026-12-08): swap, `npm ci`, the
+archive's check and the swap of `data/` folders, pm2, the final `curl`; `/`,
+`/api/map` and `/images/` answer on 127.0.0.1:3001. Not yet seen:
 
-- `deploy.sh` has run on the VM once, as far as the swap: it took the
-  existing 2G swap for too small (SwapTotal is one page short of the file),
-  swapoff'd it and froze the VM; that check is fixed but not rerun. No later
-  step has run on Linux: `npm ci`, pm2 (`pm2 startup systemd`), the
-  archive's check and the swap of `data/` folders, the final `curl`.
+- `pm2 startup systemd`: whether the server comes back after a reboot.
+- The swap check's other branch (an active swap file really too small).
 - `npm run pack` was tested here (archive, hash, a database still in WAL
   mode), with the `tar` of this machine; the VM's `tar` reads the result
   but that has not been tried.
-- `deploy/nginx.conf`, the DNS record, and certbot's certificate for
-  `tres-comas.mache.lol` are not set up; whether port 3001
-  is free on the VM is the user's word, not checked.
+- `https://tres-comas.mache.lol` answers (nginx, certbot's certificate and
+  redirect, 2026-12-08) and was seen working once in a browser; no screen
+  of it has been looked at in detail there.

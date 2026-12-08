@@ -219,5 +219,6 @@ test data. The plan is in
 
 **Deployment.** `deploy.sh` (idempotent, pm2 `tres_comas` on port 3001) and
 `deploy/nginx.conf` are written for `tres-comas.mache.lol`:
-the database travels as the archive of `npm run pack`, sent with scp. Nothing
-is deployed yet; none of it has run on the VM (`docs/UNVERIFIED.md`).
+the database travels as the archive of `npm run pack`, sent with scp. The site is
+live at `https://tres-comas.mache.lol` since 2026-12-08 (the archive of that
+day), seen working once in a browser (`docs/UNVERIFIED.md`).
