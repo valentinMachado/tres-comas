@@ -4208,5 +4208,17 @@
     "kind": "estate",
     "label": "château Pape Clément",
     "category": "wine"
+  },
+  {
+    "ref": "Q388478",
+    "category": "wine"
+  },
+  {
+    "ref": "Q109042380",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q3145538",
+    "category": "prestige"
   }
 ]

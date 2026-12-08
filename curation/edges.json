@@ -23779,5 +23779,53 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q110479889",
+    "to": "Q388478",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine-news/michel-reybier-la-mascaronne-provence-441147/",
+        "title": "Decanter",
+        "published_on": "2020-07-16",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110479889",
+    "to": "Q109042380",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.decanter.com/wine-news/michel-reybier-la-mascaronne-provence-441147/",
+        "title": "Decanter",
+        "published_on": "2020-07-16",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q110479889",
+    "to": "Q3145538",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.lhotellerie-restauration.fr/actualite/eric-canino-nouveau-2-etoiles-michelin",
+        "title": "L’Hôtellerie Restauration",
+        "published_on": "2020-06-15",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
