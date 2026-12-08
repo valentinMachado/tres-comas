@@ -23827,5 +23827,56 @@
         "establishes": ["fact", "controls"]
       }
     ]
+  },
+  {
+    "from": "Q28496595",
+    "to": "Q1477321",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://groupe-rocher.com/marques",
+        "title": "Groupe Rocher, « Nos marques »",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q28496595",
+    "to": "Q105064185",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://groupe-rocher.com/marques",
+        "title": "Groupe Rocher, « Nos marques »",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q28496595",
+    "to": "Q85970564",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q1477321",
+    "to": "Q85970564",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q1477321",
+    "to": "Q105064185",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
   }
 ]
