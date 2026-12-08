@@ -4148,5 +4148,29 @@
     "kind": "company",
     "label": "TagEnergy",
     "category": "industry"
+  },
+  {
+    "ref": "Q3488736",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1578717",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q139815845",
+    "category": "luxury"
+  },
+  {
+    "ref": "Q57402590",
+    "category": "prestige"
+  },
+  {
+    "ref": "Q132084983",
+    "category": null
+  },
+  {
+    "ref": "Q126872335",
+    "category": null
   }
 ]

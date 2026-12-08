@@ -23492,5 +23492,125 @@
         "establishes": ["fact"]
       }
     ]
+  },
+  {
+    "from": "Q1276709",
+    "to": "Q3488736",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 99.9,
+    "sources": [
+      {
+        "url": "https://www.vicat.fr/sites/default/files/2026-02/Comptes%20consolid%C3%A9s%202025%20VICAT.pdf",
+        "title": "Comptes consolidés 2025 de Vicat",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q3153545",
+    "to": "Q1578717",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://media.interparfums-finance.fr/pdf/rapports-annuels/Interparfums-RA2025.pdf",
+        "title": "Rapport annuel et DEU 2025 d’Interparfums",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3153545",
+    "to": "Q139815845",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://media.interparfums-finance.fr/pdf/rapports-annuels/Interparfums-RA2025.pdf",
+        "title": "Rapport annuel et DEU 2025 d’Interparfums",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q3153545",
+    "to": "Q57402590",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2021",
+    "sources": [
+      {
+        "url": "https://media.interparfums-finance.fr/pdf/rapports-annuels/Interparfums-RA2025.pdf",
+        "title": "Rapport annuel et DEU 2025 d’Interparfums",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q3153545",
+    "to": "Q132084983",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q3153545",
+    "to": "Q126872335",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "from": "inter-parfums-inc",
+    "to": "Q132084983",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0000822663/000175392626000464/ipar-20251231.htm",
+        "title": "Form 10-K 2025 d’Interparfums, Inc.",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/822663/000175392626000464/ex21_10.htm",
+        "title": "Liste des filiales d’Interparfums, Inc. (pièce 21 du Form 10-K 2025)",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "inter-parfums-inc",
+    "to": "Q126872335",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0000822663/000175392626000464/ipar-20251231.htm",
+        "title": "Form 10-K 2025 d’Interparfums, Inc.",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact", "controls", "share_pct"]
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/822663/000175392626000464/ex21_10.htm",
+        "title": "Liste des filiales d’Interparfums, Inc. (pièce 21 du Form 10-K 2025)",
+        "checked_on": "2026-12-08",
+        "establishes": ["fact"]
+      }
+    ]
   }
 ]

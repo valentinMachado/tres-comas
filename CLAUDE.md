@@ -195,8 +195,9 @@ the review of the edges is under way, fortune by fortune (Dassault,
 Wertheimer, Mulliez, Saadé, Bolloré, Kretinsky, Arnault, Ladreit de
 Lacharrière, Pinault, Bettencourt, Niel, Mittal, Drahi, Bouygues, Besnier,
 Hermès, a first batch of the small fortunes, and since the crawl of
-2026-12-07 Wendel, Peugeot, Badinter, Seydoux, Oddo and Veyrat done:
-1,131 confirmed, 536 rejected). Since 2026-12-04 nothing is out of scope for its country or its
+2026-12-07 Wendel, Peugeot, Badinter, Seydoux, Oddo, Veyrat, Perrodo,
+Castel, Taravella, Bansay, Merceron-Vicat and Madar done: 1,156
+confirmed, 543 rejected). Since 2026-12-04 nothing is out of scope for its country or its
 size (`docs/SOURCES.md` rule 8): the earlier « out of scope » rejections are
 undone, the crawl has walked below them, and a second pass over what they
 brought back is under way (Courbit, Kretinsky, Bolloré, Saadé, Mittal,
