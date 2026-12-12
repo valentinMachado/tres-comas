@@ -23992,5 +23992,187 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-08"
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109826234",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109826274",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109826296",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1999",
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.sonepar.com/en/about/history",
+        "title": "Sonepar, « History »",
+        "published_on": "2026-05",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109832749",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2005",
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.sonepar.com/en/about/history",
+        "title": "Sonepar, « History »",
+        "published_on": "2026-05",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109832848",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109832965",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1998",
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.sonepar.com/en/about/history",
+        "title": "Sonepar, « History »",
+        "published_on": "2026-05",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109833084",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109859381",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109860451",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      }
+    ]
+  },
+  {
+    "from": "Q2301315",
+    "to": "Q109860496",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1999",
+    "sources": [
+      {
+        "url": "https://www.sonepar.com/en/explore-sonepar/sonepar-in-the-usa",
+        "title": "Sonepar, « Sonepar in the USA »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.sonepar.com/en/about/history",
+        "title": "Sonepar, « History »",
+        "published_on": "2026-05",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
   }
 ]
