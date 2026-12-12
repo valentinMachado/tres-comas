@@ -4284,5 +4284,53 @@
   {
     "ref": "Q109860496",
     "category": "industry"
+  },
+  {
+    "ref": "Q1168517",
+    "category": "group"
+  },
+  {
+    "ref": "Q125081467",
+    "category": null
+  },
+  {
+    "ref": "Q125081472",
+    "category": null
+  },
+  {
+    "ref": "Q125081458",
+    "category": null
+  },
+  {
+    "ref": "Q125081404",
+    "category": null
+  },
+  {
+    "ref": "Q17006657",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1790254",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1455027",
+    "category": "industry"
+  },
+  {
+    "ref": "Q1486109",
+    "category": "industry"
+  },
+  {
+    "ref": "Q657394",
+    "category": "industry"
+  },
+  {
+    "ref": "Q764155",
+    "category": "industry"
+  },
+  {
+    "ref": "Q16674595",
+    "category": "industry"
   }
 ]

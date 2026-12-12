@@ -24174,5 +24174,227 @@
         "establishes": ["start_on"]
       }
     ]
+  },
+  {
+    "from": "Q125338406",
+    "to": "Q1168517",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 42.05,
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q125081467",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q125081472",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q125081458",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q125081404",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls", "share_pct"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q17006657",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 83.16,
+    "start_on": "2007",
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q1790254",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2001",
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/fr/nos-marques",
+        "title": "Groupe SEB, « Nos marques »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q1455027",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2005",
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/fr/nos-marques",
+        "title": "Groupe SEB, « Nos marques »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q1486109",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "2001",
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/fr/nos-marques",
+        "title": "Groupe SEB, « Nos marques »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q657394",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1988",
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/fr/nos-marques",
+        "title": "Groupe SEB, « Nos marques »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q764155",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "start_on": "1968",
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/fr/nos-marques",
+        "title": "Groupe SEB, « Nos marques »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.groupeseb.com/sites/default/files/2026-06/Groupe-SEB-Document_d_enregistrement_Universel_et_Rapport_Financier_annuel-2025.pdf",
+        "title": "DEU 2025 du Groupe SEB",
+        "checked_on": "2026-12-12",
+        "establishes": ["start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q1168517",
+    "to": "Q16674595",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.groupeseb.com/fr/nos-marques",
+        "title": "Groupe SEB, « Nos marques »",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      }
+    ]
   }
 ]
