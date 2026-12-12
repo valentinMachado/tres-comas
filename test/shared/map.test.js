@@ -12,6 +12,7 @@ import {
   byImportance,
   curveOf,
   edgeKey,
+  foldSiblings,
   fortuneLinksOf,
   holdingsOf,
   initialsOf,
@@ -43,6 +44,20 @@ test("every kind of edge has a stroke the legend names", () => {
     assert.ok(STROKES[strokeOf({ kind, controls: true })], kind);
     assert.ok(STROKES[strokeOf({ kind, controls: false })], kind);
   }
+});
+
+test("a sibling tie folds into the fan of a parent both share on the map", () => {
+  const edges = [
+    { from: "P", to: "A", kind: "parent_of" },
+    { from: "P", to: "B", kind: "parent_of" },
+    { from: "A", to: "B", kind: "sibling_of" },
+    { from: "B", to: "C", kind: "sibling_of" },
+    { from: "A", to: "X", kind: "owns" },
+  ];
+  assert.deepEqual(
+    foldSiblings(edges).map((e) => `${e.from}${e.to}`),
+    ["PA", "PB", "BC", "AX"],
+  );
 });
 
 test("a line says control, minority share, family or board seat", () => {

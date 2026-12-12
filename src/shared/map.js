@@ -83,6 +83,31 @@ export function edgeKey(edge) {
 }
 
 /**
+ * The edges the map draws as lines: a sibling tie is left out when the two
+ * share a parent on the map, since that parent's fan already shows it (a
+ * web of siblings is what crossed most on the map). The fact stays stored
+ * and in the edges sent; only the drawing folds it.
+ *
+ * @template {{ from: string, to: string, kind: string }} E
+ * @param {ReadonlyArray<E>} edges
+ * @returns {E[]}
+ */
+export function foldSiblings(edges) {
+  /** @type {Map<string, Set<string>>} */
+  const parents = new Map();
+  for (const edge of edges) {
+    if (edge.kind !== "parent_of") continue;
+    if (!parents.has(edge.to)) parents.set(edge.to, new Set());
+    parents.get(edge.to).add(edge.from);
+  }
+  const shareParent = (a, b) =>
+    [...(parents.get(a) ?? [])].some((p) => parents.get(b)?.has(p));
+  return edges.filter(
+    (edge) => edge.kind !== "sibling_of" || !shareParent(edge.from, edge.to),
+  );
+}
+
+/**
  * The radii of nodes, in the layout's units: a holding or a group is a small
  * waypoint, any other node a disc from `node` to `nodeMax` by how much it
  * holds, a fortune a larger one by its measure.
