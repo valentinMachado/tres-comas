@@ -24471,5 +24471,79 @@
     "kind": "owns",
     "status": "rejected",
     "checked_on": "2026-12-12"
+  },
+  {
+    "from": "Q58024",
+    "to": "Q24900594",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "share_pct": 100,
+    "start_on": "2026-07-30",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0001065088/000106508826000212/ebay-20260930.htm",
+        "title": "10-Q d'eBay, troisième trimestre 2026",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls", "share_pct", "start_on"]
+      }
+    ]
+  },
+  {
+    "from": "Q58024",
+    "to": "Q108148210",
+    "kind": "owns",
+    "status": "confirmed",
+    "controls": true,
+    "sources": [
+      {
+        "url": "https://www.retaildetail.eu/news/fashion/ebay-acquires-norwegian-secondhand-fashion-platform/",
+        "title": "RetailDetail",
+        "published_on": "2025-09-24",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact", "controls"]
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0001065088/000106508826000212/ebay-20260930.htm",
+        "title": "10-Q d'eBay, troisième trimestre 2026",
+        "checked_on": "2026-12-12",
+        "establishes": ["fact"]
+      }
+    ]
+  },
+  {
+    "from": "Q58024",
+    "to": "Q7627285",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "from": "Q58024",
+    "to": "Q1771581",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "from": "Q58024",
+    "to": "Q5618258",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "from": "Q58024",
+    "to": "Q12308022",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "from": "Q58024",
+    "to": "Q29000329",
+    "kind": "owns",
+    "status": "rejected",
+    "checked_on": "2026-12-12"
   }
 ]
