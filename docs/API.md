@@ -282,8 +282,8 @@ each node with its place, and every edge between them.
   with the node's detail and is shown in the panel; null without one, the
   page then drawing its initials. The page asks for the file only once the
   disc is large enough on screen (`PICTURES`).
-- **`level`** is how deep the node sits below the fortunes, for the
-  semantic zoom: the fewest hops down from a fortune (`levelsOf`, the
+- **`level`** is how deep the node sits below the fortunes, which breaks
+  ties in the order labels claim their room: the fewest hops down from a fortune (`levelsOf`, the
   linked walk read downward), a hop out of a holding or a group costing
   none. A fortune is 0, what it owns directly or through holdings and its
   members and relatives 1, and so on.

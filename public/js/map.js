@@ -20,15 +20,12 @@ import {
   curveOf,
   edgeKey,
   fortuneLinksOf,
-  linkFadeOf,
   initialsOf,
   pictureOf,
   placeLabels,
-  revealOf,
   sourcesOf,
   strokeOf,
   swatchOf,
-  wholeAt,
 } from "/shared/map.js";
 import { fortunesOf } from "/shared/ownership.js";
 import { getJson } from "./api.js";
@@ -39,12 +36,11 @@ import { searchBox } from "./search.js";
 /**
  * The map, full screen (docs/DESIGN.md § The map): the whole graph from
  * `/api/map` (docs/API.md), drawn where the server laid it out, so a node is
- * always in the same place. The zoom decides what shows: each level fades in
- * past its threshold (`REVEAL`, `revealOf`), an edge with the deeper of its
- * ends, and the lines between fortunes that share a node show from afar
- * until the zoom reaches the nodes that carry them. What is chosen, its
- * path up to its fortunes and its neighbours always show (`pinned`). Labels
- * claim their room by importance and never overlap (`placeLabels`). Close
+ * always in the same place. Every node and every line shows whatever the
+ * zoom, with the lines between fortunes that share a node. What is chosen,
+ * its path up to its fortunes and its neighbours are marked (`pinned`) and
+ * their labels placed first. Labels claim their room by importance and
+ * never overlap (`placeLabels`). Close
  * up, a disc shows its image, or its initials when it has none (`PICTURES`,
  * `pictureOf`); an image is asked for only once its disc is shown, on
  * screen and large enough, so a far view downloads none. A click
@@ -88,11 +84,10 @@ const DRAG = 6;
 const MARGIN = 40;
 
 /**
- * How close the view comes to a node it centres on: past the zoom its
- * level shows whole (`wholeAt`), and at least this many times the frame
- * of the whole map.
+ * How close the view comes to a node it centres on: at least this many
+ * times the frame of the whole map.
  */
-const FOCUS = Object.freeze({ beyond: 1.25, framed: 3 });
+const FOCUS = Object.freeze({ framed: 3 });
 
 /**
  * What the panel shows: a node, an edge (by `edgeKey`), or a link between
@@ -150,10 +145,6 @@ export async function showMap({
   const links = new Map(
     fortuneLinksOf(body.nodes).map((link) => [link.key, link]),
   );
-  const deepest = Math.max(0, ...body.nodes.map((node) => node.level));
-  /** The level an edge shows from: its deeper end's. */
-  const levelOf = (edge) =>
-    Math.max(nodes.get(edge.from).level, nodes.get(edge.to).level);
   /** Details already asked for, by `node:<ref>` or `edge:<key>`. */
   const details = new Map();
   /** The view: a translation in pixels, then a zoom. */
@@ -162,8 +153,8 @@ export async function showMap({
   let framed = 1;
   /** What the panel shows. */
   let selected = /** @type {Item} */ ({});
-  /** What shows whatever the zoom: the item chosen and what leads to it. */
-  let pinned = { nodes: new Set(), edges: new Set() };
+  /** The item chosen and what leads to it, whose labels are placed first. */
+  let pinned = new Set();
   /** Whether the labels are waiting for the next frame to be placed. */
   let placing = false;
   /** What the filters ask (`litOf`). */
@@ -407,8 +398,7 @@ export async function showMap({
   }
 
   /**
-   * A node as drawn: a disc painted with its swatch, shown with its level,
-   * its initials, shown close up until its image has loaded (or for good
+   * A node as drawn: a disc painted with its swatch, its initials, shown close up until its image has loaded (or for good
    * without one), and its name, kept apart to be drawn over everything and
    * placed beside the disc where it fits (`placeAll`).
    *
@@ -421,7 +411,7 @@ export async function showMap({
       {
         class: `node swatch-${swatchOf(node)}${node.fortune ? " is-fortune" : ""}`,
         transform: `translate(${node.x} ${node.y})`,
-        style: `${levelStyle("reveal", node.level)}; --picture: 0`,
+        style: "--picture: 0",
         tabindex: 0,
         role: "button",
         "aria-label": node.label,
@@ -440,10 +430,7 @@ export async function showMap({
     );
     const label = svg(
       "text",
-      {
-        class: `node-label${node.fortune ? " is-fortune" : ""}`,
-        style: levelStyle("reveal", node.level),
-      },
+      { class: `node-label${node.fortune ? " is-fortune" : ""}` },
       node.label,
     );
     activate(g, { node: node.ref });
@@ -484,19 +471,16 @@ export async function showMap({
 
   /**
    * A line between two fortunes that share nodes, with how many, a curve
-   * like an edge's, shown from afar and faded as the zoom reaches the nodes
-   * that carry it, never quite out (`linkFadeOf`).
+   * like an edge's.
    *
    * @param {ReturnType<typeof fortuneLinksOf>[number]} link
    */
   function linkView(link) {
     const curve = curveOf(nodes.get(link.from), nodes.get(link.to), BEND.first);
-    const style = levelStyle("fade", link.level);
     const g = svg(
       "g",
       {
         class: "fortune-link",
-        style,
         tabindex: 0,
         role: "button",
         "aria-label": linkSentence(link),
@@ -506,7 +490,7 @@ export async function showMap({
     );
     const count = svg(
       "text",
-      { class: "link-count", x: curve.mid.x, y: curve.mid.y, style },
+      { class: "link-count", x: curve.mid.x, y: curve.mid.y },
       String(link.carriers.length),
     );
     activate(g, { link: link.key });
@@ -523,20 +507,6 @@ export async function showMap({
   }
 
   /**
-   * The style that shows an element with a level: its opacity and
-   * visibility (`--shown`, `--seen` in `css/site.css`), read from custom
-   * properties of the canvas set at each zoom (`paintView`), `reveal`
-   * fading in with the level, `fade` out.
-   *
-   * @param {"reveal" | "fade"} way
-   * @param {number} level
-   */
-  function levelStyle(way, level) {
-    const name = `--${way}-${level}`;
-    return `--shown: var(${name}); --seen: var(${name}-v)`;
-  }
-
-  /**
    * An edge as drawn: its curve, styled by what it means, an arrow when it
    * has a direction, its share when it has one, and a wider invisible curve
    * to catch the finger.
@@ -547,12 +517,11 @@ export async function showMap({
   function edgeView(edge, bend) {
     const curve = curveOf(nodes.get(edge.from), nodes.get(edge.to), bend);
     const directed = !EDGE_KINDS[edge.kind]?.symmetric;
-    const style = levelStyle("reveal", levelOf(edge));
     const share =
       edge.share_pct != null
         ? svg(
             "text",
-            { class: "edge-share", x: curve.mid.x, y: curve.mid.y, style },
+            { class: "edge-share", x: curve.mid.x, y: curve.mid.y },
             frenchShare(edge.share_pct),
           )
         : null;
@@ -561,7 +530,6 @@ export async function showMap({
       "g",
       {
         class: "edge",
-        style,
         tabindex: 0,
         role: "button",
         "aria-label": sentenceOf(edge, context),
@@ -649,8 +617,7 @@ export async function showMap({
   }
 
   /**
-   * Moves the world to the view, shows each level as much as the zoom
-   * allows, and places the labels at the next frame.
+   * Moves the world to the view and places the labels at the next frame.
    */
   function paintView() {
     world.setAttribute(
@@ -658,19 +625,6 @@ export async function showMap({
       `translate(${view.x} ${view.y}) scale(${view.k})`,
     );
     canvas.style.setProperty("--k", String(view.k));
-    for (let level = 0; level <= deepest; level++) {
-      const shown = revealOf(level, view.k);
-      for (const [way, value] of [
-        ["reveal", shown],
-        ["fade", linkFadeOf(level, view.k)],
-      ]) {
-        canvas.style.setProperty(`--${way}-${level}`, String(value));
-        canvas.style.setProperty(
-          `--${way}-${level}-v`,
-          value > 0 ? "visible" : "hidden",
-        );
-      }
-    }
     const arrow = canvas.querySelector("#arrow");
     arrow.setAttribute("markerWidth", String(ARROW / view.k));
     arrow.setAttribute("markerHeight", String(ARROW / view.k));
@@ -685,10 +639,10 @@ export async function showMap({
 
   /**
    * Shows the labels that fit: the pinned nodes' first, then every node
-   * shown at least half by importance, each under its disc, else above, to
+   * by importance, each under its disc, else above, to
    * its right or its left; then the counts of the links between fortunes,
-   * then the shares. A label off screen, or over another label or a disc
-   * shown, waits; a node's label moves to where it fits.
+   * then the shares. A label off screen, or over another label or a disc,
+   * waits; a node's label moves to where it fits.
    */
   function placeAll() {
     const box = canvas.getBoundingClientRect();
@@ -706,19 +660,15 @@ export async function showMap({
       const p = at(point.x, point.y);
       return { key, options: [{ x: p.x - w / 2, y: p.y - h / 2, w, h }] };
     };
-    const shows = (level, pin) => pin || revealOf(level, view.k) >= 0.5;
-    const shown = ranked.filter((node) =>
-      shows(node.level, pinned.nodes.has(node.ref)),
-    );
-    const obstacles = shown.map((node) => {
+    const obstacles = ranked.map((node) => {
       const p = at(node.x, node.y);
       const r = node.r * view.k;
       return { x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r };
     });
     const labelsWanted = [];
     for (const node of [
-      ...shown.filter((n) => pinned.nodes.has(n.ref)),
-      ...shown.filter((n) => !pinned.nodes.has(n.ref)),
+      ...ranked.filter((n) => pinned.has(n.ref)),
+      ...ranked.filter((n) => !pinned.has(n.ref)),
     ]) {
       const { w, h } = sizeOf(node.label, node.fortune ? "fortune" : "node");
       const p = at(node.x, node.y);
@@ -732,14 +682,12 @@ export async function showMap({
       labelsWanted.push({ key: `n:${node.ref}`, options });
     }
     for (const link of links.values()) {
-      if (revealOf(link.level, view.k) >= 0.5) continue;
       const { mid } = linkViews.get(link.key);
       const text = String(link.carriers.length);
       labelsWanted.push(centred(`l:${link.key}`, mid, text, "share"));
     }
     for (const [key, edge] of edges) {
       if (edge.share_pct == null) continue;
-      if (!shows(levelOf(edge), pinned.edges.has(key))) continue;
       const { mid } = edgeViews.get(key);
       const text = frenchShare(edge.share_pct);
       const wanted = centred(`e:${key}`, mid, text, "share");
@@ -770,7 +718,7 @@ export async function showMap({
   /**
    * Shows each disc's image or initials as much as its size on screen
    * allows (`pictureOf`), and asks for an image the first time its disc is
-   * shown, on screen and large enough: the images of a far view, or of a
+   * on screen and large enough: the images of a far view, or of a
    * part of the map never visited, are never downloaded.
    *
    * @param {(box: { x: number, y: number, w: number, h: number }) => boolean} onScreen
@@ -785,8 +733,6 @@ export async function showMap({
         drawn.painted = shown;
       }
       if (shown === 0 || !node.image || drawn.picture) continue;
-      if (!pinned.nodes.has(ref) && revealOf(node.level, view.k) === 0)
-        continue;
       const p = at(node.x, node.y);
       const r = node.r * view.k;
       if (!onScreen({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r })) continue;
@@ -916,11 +862,7 @@ export async function showMap({
       else if (room.top > box.height / 2) bottom = room.top;
     }
     const k = Math.min(
-      Math.max(
-        view.k,
-        wholeAt(node.level) * FOCUS.beyond,
-        framed * FOCUS.framed,
-      ),
+      Math.max(view.k, framed * FOCUS.framed),
       ZOOM.max * framed,
     );
     view.k = k;
@@ -975,7 +917,7 @@ export async function showMap({
   }
 
   /**
-   * What an item pins, so it shows whatever the zoom: a node, its path up to
+   * What an item pins, its labels placed first: a node, its path up to
    * each of its fortunes and its neighbours; an edge and its ends, with
    * their paths; a link between fortunes, the nodes that carry it, with
    * their paths.
@@ -983,28 +925,23 @@ export async function showMap({
    * @param {Item} item
    */
   function pinsOf(item) {
-    const pins = { nodes: new Set(), edges: new Set() };
+    const pins = new Set();
     const isFortune = (ref) => nodes.get(ref)?.fortune ?? false;
     const pathOf = (ref) => {
-      pins.nodes.add(ref);
+      pins.add(ref);
       for (const chain of fortunesOf(ref, edges.values(), isFortune, {
         linked: true,
       }).values()) {
-        for (const edge of chain) {
-          pins.edges.add(edgeKey(edge));
-          pins.nodes.add(edge.from).add(edge.to);
-        }
+        for (const edge of chain) pins.add(edge.from).add(edge.to);
       }
     };
     if (item.node) {
       pathOf(item.node);
       for (const edge of touching.get(item.node) ?? []) {
-        pins.edges.add(edgeKey(edge));
-        pins.nodes.add(edge.from).add(edge.to);
+        pins.add(edge.from).add(edge.to);
       }
     } else if (item.edge) {
       const edge = edges.get(item.edge);
-      pins.edges.add(item.edge);
       pathOf(edge.from);
       pathOf(edge.to);
     } else if (item.link) {
@@ -1027,17 +964,13 @@ export async function showMap({
     if (keep) remember(item);
     else document.title = titleOf(item);
     pinned = pinsOf(item);
-    for (const [ref, { g, label }] of nodeViews) {
+    for (const [ref, { g }] of nodeViews) {
       g.classList.toggle("selected", ref === item.node);
-      g.classList.toggle("pinned", pinned.nodes.has(ref));
-      label.classList.toggle("pinned", pinned.nodes.has(ref));
     }
     const near = new Set((touching.get(item.node) ?? []).map(edgeKey));
-    for (const [key, { g, share }] of edgeViews) {
+    for (const [key, { g }] of edgeViews) {
       g.classList.toggle("selected", key === item.edge);
       g.classList.toggle("touching", near.has(key));
-      g.classList.toggle("pinned", pinned.edges.has(key));
-      share?.classList.toggle("pinned", pinned.edges.has(key));
     }
     for (const [key, { g }] of linkViews) {
       g.classList.toggle("selected", key === item.link);

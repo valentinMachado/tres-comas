@@ -389,25 +389,6 @@ button {
   display: inline;
 }
 
-/*
- * How much of each element the zoom shows (js/map.js sets --shown and
- * --seen by level); what the item chosen pins shows whatever the zoom.
- */
-.node,
-.node-label,
-.edge,
-.edge-share,
-.fortune-link,
-.link-count {
-  opacity: var(--shown, 1);
-  visibility: var(--seen, visible);
-}
-
-.map .pinned {
-  --shown: 1 !important;
-  --seen: visible !important;
-}
-
 .node.selected .ring,
 .node:focus-visible .ring {
   stroke: var(--accent);
@@ -480,7 +461,7 @@ button {
 .filtering .edge-share:not(.lit),
 .filtering .fortune-link,
 .filtering .link-count {
-  opacity: calc(var(--shown, 1) * var(--dim));
+  opacity: var(--dim);
 }
 
 .fortune-link {

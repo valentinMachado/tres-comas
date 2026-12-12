@@ -229,63 +229,6 @@ export function radiiOf(nodes) {
 }
 
 /**
- * When each level of the map shows (docs/DESIGN.md § The map), by the zoom
- * in screen pixels per unit of the layout: level `i` starts to fade in at
- * `at[i]` and is whole `fade` times closer; a level past the table takes
- * the last threshold. Level 0, the fortunes, always shows. Set by eye on
- * the real map.
- */
-export const REVEAL = Object.freeze({
-  at: Object.freeze([0, 0.7, 1.2, 2, 3, 4.5]),
-  fade: 1.6,
-});
-
-/**
- * How visible a level is at a zoom (`REVEAL`): 0 hidden, 1 whole, between
- * the two while it fades in.
- *
- * @param {number} level
- * @param {number} k The zoom, in screen pixels per unit of the layout.
- * @returns {number}
- */
-export function revealOf(level, k) {
-  const at = REVEAL.at[Math.min(level, REVEAL.at.length - 1)];
-  if (at <= 0) return 1;
-  const part = Math.log(k / at) / Math.log(REVEAL.fade);
-  return Math.min(1, Math.max(0, part));
-}
-
-/**
- * How visible a line between fortunes stays once the nodes that carry it
- * show: they may sit far from it, in the fortunes' sectors, so it never
- * quite goes and the view is never left empty.
- */
-export const LINK_FLOOR = 0.3;
-
-/**
- * How visible a line between fortunes is at a zoom: whole from afar,
- * fading as its carriers' level shows (`revealOf`), down to `LINK_FLOOR`.
- *
- * @param {number} level The carriers' lowest level.
- * @param {number} k The zoom, in screen pixels per unit of the layout.
- * @returns {number}
- */
-export function linkFadeOf(level, k) {
-  return Math.max(LINK_FLOOR, 1 - revealOf(level, k));
-}
-
-/**
- * The zoom from which a level shows whole (`REVEAL`), so a node searched
- * for is seen among its own.
- *
- * @param {number} level
- * @returns {number} In screen pixels per unit of the layout.
- */
-export function wholeAt(level) {
-  return REVEAL.at[Math.min(level, REVEAL.at.length - 1)] * REVEAL.fade;
-}
-
-/**
  * When a disc shows its image (docs/DESIGN.md § The map), or its initials
  * when it has none, by its radius on screen in pixels: from `from`, fading
  * in until whole at `whole`. Smaller, a picture is a smudge and two letters
@@ -366,17 +309,16 @@ export function initialsOf(label) {
 /**
  * The links between fortunes seen from afar: two fortunes whose
  * constellations share a node (a possession, a relative), with the nodes
- * that carry the link, in the order given, and the lowest level among them,
- * from which the zoom shows them and the link fades out.
+ * that carry the link, in the order given.
  *
  * @param {ReadonlyArray<{ ref: string, fortune: boolean,
- *   fortunes: ReadonlyArray<string>, level?: number }>} nodes
- * @returns {Array<{ key: string, from: string, to: string, carriers: string[],
- *   level: number }>} Keyed `from|to`, `from` before `to`.
+ *   fortunes: ReadonlyArray<string> }>} nodes
+ * @returns {Array<{ key: string, from: string, to: string,
+ *   carriers: string[] }>} Keyed `from|to`, `from` before `to`.
  */
 export function fortuneLinksOf(nodes) {
   /** @type {Map<string, { key: string, from: string, to: string,
-   *   carriers: string[], level: number }>} */
+   *   carriers: string[] }>} */
   const links = new Map();
   for (const node of nodes) {
     if (node.fortune) continue;
@@ -385,17 +327,9 @@ export function fortuneLinksOf(nodes) {
       for (let j = i + 1; j < homes.length; j++) {
         const key = `${homes[i]}|${homes[j]}`;
         if (!links.has(key)) {
-          links.set(key, {
-            key,
-            from: homes[i],
-            to: homes[j],
-            carriers: [],
-            level: Infinity,
-          });
+          links.set(key, { key, from: homes[i], to: homes[j], carriers: [] });
         }
-        const link = links.get(key);
-        link.carriers.push(node.ref);
-        link.level = Math.min(link.level, node.level ?? 1);
+        links.get(key).carriers.push(node.ref);
       }
     }
   }

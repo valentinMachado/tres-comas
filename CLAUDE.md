@@ -157,10 +157,11 @@ side, every company in a bubble of what it holds; `src/shared/layout.js`,
 the bubbles not yet seen in the page), light and dark
 themes, Bézier edges with every sourced share, the panel as a drawer or a
 sheet, the folding legend, the source filter, pan and zoom; seen once on
-a desktop. The semantic zoom (P13b): levels from the server fading in by
-zoom (`REVEAL`), pinned paths, labels placed around their disc, the lines
-between fortunes, companies sized by what they hold; seen once, « ça va
-bien », some labels still overlap (`docs/UNVERIFIED.md`). Finding and
+a desktop. P13b: every node and line shows whatever the zoom (no masking
+by level), pinned paths whose labels come first, labels placed around
+their disc, the lines between fortunes, companies sized by what they
+hold; seen once with the masking, « ça va bien », some labels still
+overlap, not seen without it (`docs/UNVERIFIED.md`). Finding and
 sharing (P13c): the search, `/e/<ref>` with its title and preview tags
 served from the database (one fixed preview image, `public/og.png`), the
 browser's history, the filters by category, kind of line and source;

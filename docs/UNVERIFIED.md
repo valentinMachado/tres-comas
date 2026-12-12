@@ -30,33 +30,28 @@ lines. Not looked at closely:
 
 - The first frame: the whole map framed under the bar on top, how the 33
   constellations sit, whether the layout reads (`LAYOUT`, `STROKES`'
-  lengths), whether the disc calls for other zoom thresholds (`REVEAL`)
-  or crowds the labels of the fortunes on their ring, the lines between
-  fortunes now curved and never quite fading out (`linkFadeOf`), and how
+  lengths), whether it crowds the labels of the fortunes on their ring,
+  the lines between fortunes now curved, and how
   long the 225 KB of `/api/map` and ~5,000 SVG elements
   take to draw, on a computer and on a phone.
 - The light and dark themes (`prefers-color-scheme`): the swatches against
   the paper, the ring around light discs, the labels' halo, the accent of
   what is selected.
-- The semantic zoom (P13b): each level fading in past its threshold
-  (`REVEAL`, set without seeing it: level 1 from 0.7 pixel per unit, the
-  whole map framing at about 0.38 on a 1920 × 1080 screen), an edge with
-  the deeper of its ends; whether 346 nodes at level 1 and 433 at level 2
-  read; how fast ~2,000 elements follow a zoom through custom properties
-  (`--shown`, `--seen`); the source filter still dimming them.
-- What a choice pins: a node, its path to its fortunes and its neighbours
-  shown at any zoom, an edge with its ends, a link between fortunes with
-  the nodes that carry it.
+- The masking by zoom level removed (2026-12-12): every node and line
+  shown whatever the zoom; whether the far view, every disc and line at
+  once, still reads, and how fast it pans and zooms.
+- What a choice pins: a node, its path to its fortunes and its neighbours,
+  an edge with its ends, a link between fortunes with the nodes that carry
+  it, their labels placed first.
 - The labels placed without overlap at each frame (`placeLabels`), their
   widths measured on a canvas with the page's font, the fortunes' first,
-  each under its disc or else above, right or left, clear of the discs
-  shown: the first version, under the disc only and blind to discs, was
+  each under its disc or else above, right or left, clear of the discs: the first version, under the disc only and blind to discs, was
   seen overlapping (2026-12-06); this one is not seen. Whether they jump
   about or flicker while panning; the shares and the counts competing with
   them.
 - The links between fortunes (8 on the real map, three of them carried by
-  the same 58 nodes): their thin line and count from afar, fading as level
-  1 shows, the panel listing what carries them.
+  the same 58 nodes): their thin line and count, the panel listing what
+  carries them.
 - Companies sized by what they hold (LVMH the largest, 15 units, below the
   smallest fortune); labels and shares at a constant size on screen (`--k`
   in a `calc()` of an SVG `font-size`); the arrows, now 7 pixels whatever
@@ -89,7 +84,7 @@ lines. Not looked at closely:
   nobody has typed in the search or used the filters:
   - the search box: results as one types, ignoring accents, each with its
     category and fortunes, arrows, Enter and Escape, a click choosing; the
-    view centring and zooming on the node chosen (`FOCUS`, `wholeAt`),
+    view centring and zooming on the node chosen (`FOCUS`),
     with the panel open beside it; on the real map, whether the zoom
     reached is the right one;
   - the URL: `/e/<ref>` opened directly, the back and forward buttons

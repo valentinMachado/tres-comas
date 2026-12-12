@@ -268,19 +268,15 @@ server runs, and calls the API (`js/api.js`).
   (`curveOf`, `bendsOf`: two lines between the same pair bend apart), styled
   by what it means (`STROKES`: control, minority share, family, board
   seat), with an arrow towards what is held and its share when one is
-  sourced. The zoom decides what shows (the semantic zoom): each level
-  fades in past its threshold (`REVEAL`, `revealOf`, a table of
-  `src/shared/map.js`), through custom properties of the canvas that every
-  element of a level reads (`--shown`, `--seen`); an edge shows with the
-  deeper of its ends. From afar, a thin line joins two fortunes whose
-  constellations share nodes, with how many (`fortuneLinksOf`), and fades
-  as the zoom reaches those nodes; a click lists them in the panel. What
-  is chosen pins its path up to its fortunes (`fortunesOf`, the same walk)
-  and its neighbours, shown at any zoom. Labels, shares and counts keep
+  sourced. Every node and every line shows whatever the zoom. A thin line
+  joins two fortunes whose constellations share nodes, with how many
+  (`fortuneLinksOf`); a click lists them in the panel. What is chosen pins
+  its path up to its fortunes (`fortunesOf`, the same walk) and its
+  neighbours, whose labels claim their room first. Labels, shares and counts keep
   their size on screen whatever the zoom (`--k`), and at each frame claim
   their room by importance (`byImportance`: fortunes, then size, then
   depth): a node's label goes under its disc, else above, right or left,
-  wherever it overlaps no label placed before it and no disc shown, and
+  wherever it overlaps no label placed before it and no disc, and
   waits when none is free (`placeLabels`). Close up, a disc shows the
   image the map sends with its node, filling it as its kind asks
   (`IMAGE_KINDS`' `fit`: a photo cropped to the disc, a logo whole on a
@@ -294,8 +290,9 @@ server runs, and calls the API (`js/api.js`).
 - **Finding and sharing** (`src/shared/find.js`, pure): the search box
   (`js/search.js`) matches the names of the graph loaded, ignoring accents
   and case (`searchNodes`), each result with its category and fortunes; a
-  choice opens the node and centres the view on it (`focusOn`, past the
-  zoom its level shows whole, `wholeAt`), beside the panel. A node open
+  choice opens the node and centres the view on it (`focusOn`, at least
+  `FOCUS.framed` times the zoom that frames the whole map), beside the
+  panel. A node open
   is at `/e/<ref>` (`pathOf`, `refOfPath`): each item opened is pushed to
   the browser's history with the tab's title (`previewOf`), and the back
   button opens again what was open. The filters, folded under their

@@ -5,11 +5,9 @@ import { EDGE_KINDS } from "../../src/shared/edge-kinds.js";
 import {
   BEND,
   PICTURES,
-  LINK_FLOOR,
   RADII,
   STROKES,
   SWATCHES,
-  REVEAL,
   bendsOf,
   byImportance,
   curveOf,
@@ -18,12 +16,9 @@ import {
   holdingsOf,
   initialsOf,
   isWaypoint,
-  linkFadeOf,
   pictureOf,
   placeLabels,
   radiiOf,
-  revealOf,
-  wholeAt,
   sitesOf,
   sourcesOf,
   strokeOf,
@@ -126,31 +121,7 @@ test("a holding or a group is a waypoint, a possession is not", () => {
   assert.ok(!isWaypoint(null));
 });
 
-test("a level shows whole from the zoom wholeAt gives", () => {
-  for (let level = 0; level < REVEAL.at.length + 2; level++) {
-    const k = Math.max(wholeAt(level), 1e-6);
-    assert.ok(revealOf(level, k) > 1 - 1e-9, String(level));
-    if (level > 0) assert.ok(revealOf(level, k * 0.9) < 1, String(level));
-  }
-});
-
-test("a level fades in past its threshold, the fortunes always shown", () => {
-  assert.equal(revealOf(0, 0.001), 1);
-  const at = REVEAL.at[2];
-  assert.equal(revealOf(2, at * 0.9), 0);
-  assert.equal(revealOf(2, at), 0);
-  const halfway = revealOf(2, at * Math.sqrt(REVEAL.fade));
-  assert.ok(Math.abs(halfway - 0.5) < 1e-9);
-  assert.equal(revealOf(2, at * REVEAL.fade), 1);
-  assert.ok(revealOf(1, at) > revealOf(2, at), "a deeper level comes later");
-  const last = REVEAL.at.length - 1;
-  assert.equal(revealOf(last + 3, 1), revealOf(last, 1), "past the table");
-  for (let i = 1; i < REVEAL.at.length; i++) {
-    assert.ok(REVEAL.at[i] > REVEAL.at[i - 1], "thresholds rise");
-  }
-});
-
-test("two fortunes sharing nodes are linked, with the nodes and their lowest level", () => {
+test("two fortunes sharing nodes are linked, with the nodes that carry the link", () => {
   const links = fortuneLinksOf([
     { ref: "G", fortune: true, fortunes: ["G"], level: 0 },
     { ref: "F", fortune: true, fortunes: ["F"], level: 0 },
@@ -159,9 +130,9 @@ test("two fortunes sharing nodes are linked, with the nodes and their lowest lev
     { ref: "R", fortune: false, fortunes: ["F"], level: 1 },
   ]);
   assert.deepEqual(links, [
-    { key: "F|G", from: "F", to: "G", carriers: ["P", "Q"], level: 1 },
-    { key: "F|L", from: "F", to: "L", carriers: ["Q"], level: 1 },
-    { key: "G|L", from: "G", to: "L", carriers: ["Q"], level: 1 },
+    { key: "F|G", from: "F", to: "G", carriers: ["P", "Q"] },
+    { key: "F|L", from: "F", to: "L", carriers: ["Q"] },
+    { key: "G|L", from: "G", to: "L", carriers: ["Q"] },
   ]);
 });
 
@@ -299,12 +270,4 @@ test("the initials skip articles and the kind, keep an acronym, leave brackets o
   assert.equal(initialsOf("Les Échos"), "É");
   assert.equal(initialsOf("Le Groupe"), "LG", "a name of only skipped words");
   assert.equal(initialsOf("—"), "");
-});
-
-test("a line between fortunes fades as its carriers show, never quite out", () => {
-  assert.equal(linkFadeOf(1, 0.1), 1);
-  const halfway = REVEAL.at[1] * Math.sqrt(REVEAL.fade);
-  assert.ok(linkFadeOf(1, halfway) > LINK_FLOOR);
-  assert.ok(linkFadeOf(1, halfway) < 1);
-  assert.equal(linkFadeOf(1, 100), LINK_FLOOR);
 });
