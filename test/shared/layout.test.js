@@ -202,6 +202,46 @@ test("leaves sit in a bubble round their parent, nearer it than any other", () =
   }
 });
 
+test("a relative kin to the next fortune sits between the two, inside the frame", () => {
+  // D, B's daughter, married to N: the poster draws her between them.
+  const parts = ["B", "N", "X", "Y"].map((f) => constellation(f, 2, 2));
+  const nodes = [
+    ...parts.flatMap((part) => part.nodes),
+    { id: "D", r: 7, fortune: false, fortunes: ["B", "N"] },
+    { id: "K", r: 7, fortune: false, fortunes: ["B", "N"] },
+  ];
+  const edges = [
+    ...parts.flatMap((part) => part.edges),
+    { from: "B", to: "D", kind: "parent_of" },
+    { from: "D", to: "N", kind: "spouse_of" },
+    { from: "D", to: "K", kind: "parent_of" },
+    { from: "N", to: "K", kind: "parent_of" },
+  ];
+  const places = layoutMap(nodes, edges);
+  const [toB, toN] = [gap(places, "D", "B"), gap(places, "D", "N")];
+  assert.ok(
+    Math.abs(toB - toN) < 0.1 * gap(places, "B", "N"),
+    `${toB}, ${toN}`,
+  );
+  for (const other of ["X", "Y"]) {
+    assert.ok(Math.max(toB, toN) < gap(places, "D", other), other);
+  }
+  assert.ok(level(places, "D") < level(places, "B"), "inside the frame");
+});
+
+test("a large fan is looser than a small one", () => {
+  const spacing = (leaves) => {
+    const { nodes, edges } = constellation("T", 1, leaves);
+    const places = layoutMap(nodes, edges);
+    const out = Array.from({ length: leaves }, (_, j) =>
+      gap(places, `T0.${j}`, "T0"),
+    );
+    // The area each leaf takes, from the fan's outer radius.
+    return Math.max(...out) ** 2 / leaves;
+  };
+  assert.ok(spacing(LAYOUT.crowd * 3) > 1.5 * spacing(LAYOUT.crowd));
+});
+
 test("the hints' order is the fortunes' order round the frame", () => {
   const names = ["A", "B", "C", "D", "E"];
   const parts = names.map((f) => constellation(f, 2, 2));

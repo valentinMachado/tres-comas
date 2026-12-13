@@ -35,7 +35,8 @@ same place, for every visitor. The layout follows the poster « Médias
 français, qui possède quoi ? » of the Monde diplomatique and Acrimed: the
 fortunes on a frame round an empty centre, wider than tall, each tree
 going outward from its fortune's place on the frame, the relatives in
-rows just inside it, fortunes that share a possession or a family tie
+rows just inside it (one kin to the fortune next on the frame too, a
+daughter married to the neighbour, between the two), fortunes that share a possession or a family tie
 side by side, as few lines crossing as the graph allows. A fortune with
 no line is not drawn: the search finds it and opens its panel.
 
@@ -48,9 +49,13 @@ no line is not drawn: the search finds it and opens its panel.
 - **Sizes**: a disc's area follows a measure: a fortune's estimate, a
   company's revenue once every company compared has one, otherwise how many
   things it holds. A scale only some nodes have is not used.
-- **Lines**: light Bézier curves, two lines between the same pair kept
-  apart; solid for control, dashed with its % for a minority share, dotted
-  for family, dash-dot for a board seat; every ownership line with a known
+- **Lines**: straight, as the layout measured them (curves bent the same
+  way cut across each other in a large fan), a second line between the
+  same pair bent apart, a line between two fortunes lightly curved; solid for control, dashed with its % for a minority share, dotted
+  for family, dash-dot for a board seat; the family read as a family
+  tree, a sibling or a membership already shown through a parent not
+  drawn again, a couple's child drawn once from the middle of their line
+  (the panel still lists every tie); every ownership line with a known
   share shows it, room allowing; an arrow, the same size at any zoom,
   points at what is held. The legend says so and
   folds away.

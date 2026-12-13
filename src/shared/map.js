@@ -84,28 +84,122 @@ export function edgeKey(edge) {
 }
 
 /**
- * The edges the map draws as lines: a sibling tie is left out when the two
- * share a parent on the map, since that parent's fan already shows it (a
- * web of siblings is what crossed most on the map). The fact stays stored
- * and in the edges sent; only the drawing folds it.
+ * The edges the map draws as lines, read as a family tree: a family line
+ * the others already show is left out (a web of siblings is what crossed
+ * most on the map). The fact stays stored and in the edges sent; only the
+ * drawing folds it.
+ *
+ * - Siblings: those tied by `sibling_of` or a shared parent form a
+ *   group; two who share a parent on the map are joined by that parent's
+ *   fan, and of the sibling lines only those that join what is not yet
+ *   joined are drawn, those touching a sibling with a parent first.
+ * - Memberships: a person whose parent is a member of the same family is
+ *   shown in it through that parent.
  *
  * @template {{ from: string, to: string, kind: string }} E
  * @param {ReadonlyArray<E>} edges
  * @returns {E[]}
  */
-export function foldSiblings(edges) {
+export function foldFamily(edges) {
   /** @type {Map<string, Set<string>>} */
   const parents = new Map();
+  /** @type {Map<string, Set<string>>} */
+  const families = new Map();
   for (const edge of edges) {
-    if (edge.kind !== "parent_of") continue;
-    if (!parents.has(edge.to)) parents.set(edge.to, new Set());
-    parents.get(edge.to).add(edge.from);
+    const [of, at] =
+      edge.kind === "parent_of"
+        ? [parents, edge.to]
+        : edge.kind === "member_of"
+          ? [families, edge.from]
+          : [null, null];
+    if (!of) continue;
+    if (!of.has(at)) of.set(at, new Set());
+    of.get(at).add(edge.kind === "parent_of" ? edge.from : edge.to);
   }
-  const shareParent = (a, b) =>
-    [...(parents.get(a) ?? [])].some((p) => parents.get(b)?.has(p));
-  return edges.filter(
-    (edge) => edge.kind !== "sibling_of" || !shareParent(edge.from, edge.to),
-  );
+  /** @type {Map<string, string>} */
+  const group = new Map();
+  const find = (id) => {
+    let at = id;
+    while (group.has(at) && group.get(at) !== at) at = group.get(at);
+    return at;
+  };
+  const join = (a, b) => {
+    const [x, y] = [find(a), find(b)];
+    if (x === y) return false;
+    group.set(x, y);
+    group.set(y, y);
+    return true;
+  };
+  // A parent's first child: the parent's fan joins the others to it.
+  /** @type {Map<string, string>} */
+  const firstChild = new Map();
+  for (const [child, above] of parents) {
+    for (const p of above) {
+      if (firstChild.has(p)) join(child, firstChild.get(p));
+      else firstChild.set(p, child);
+    }
+  }
+  const hasParent = (id) => parents.has(id);
+  const siblings = edges
+    .filter((edge) => edge.kind === "sibling_of")
+    .sort(
+      (a, b) =>
+        Number(hasParent(b.from) || hasParent(b.to)) -
+        Number(hasParent(a.from) || hasParent(a.to)),
+    );
+  const kept = new Set(siblings.filter((edge) => join(edge.from, edge.to)));
+  return edges.filter((edge) => {
+    if (edge.kind === "sibling_of") return kept.has(edge);
+    if (edge.kind !== "member_of") return true;
+    return ![...(parents.get(edge.from) ?? [])].some((p) =>
+      families.get(p)?.has(edge.to),
+    );
+  });
+}
+
+/**
+ * The children the page draws from the middle of their parents' line, as a
+ * family tree does: a child of two parents tied by a `spouse_of` line
+ * gets one line from that line's middle, standing for both `parent_of`
+ * edges; the other parent's line is folded into it (`folded`), the fact
+ * still stored and sent.
+ *
+ * @param {Iterable<{ from: string, to: string, kind: string }>} edges The
+ *   lines drawn.
+ * @returns {Map<string, { spouse: string, folded: string }>} Keyed by the
+ *   `edgeKey` of the `parent_of` edge drawn from the middle; `spouse` and
+ *   `folded` are edge keys too.
+ */
+export function couplesOf(edges) {
+  /** @type {Map<string, string>} */
+  const spouses = new Map();
+  /** @type {Map<string, Array<{ from: string, to: string, kind: string }>>} */
+  const parents = new Map();
+  for (const edge of edges) {
+    if (edge.kind === "spouse_of") {
+      spouses.set(`${edge.from}|${edge.to}`, edgeKey(edge));
+      spouses.set(`${edge.to}|${edge.from}`, edgeKey(edge));
+    } else if (edge.kind === "parent_of") {
+      if (!parents.has(edge.to)) parents.set(edge.to, []);
+      parents.get(edge.to).push(edge);
+    }
+  }
+  /** @type {Map<string, { spouse: string, folded: string }>} */
+  const couples = new Map();
+  for (const lines of parents.values()) {
+    const sorted = [...lines].sort((a, b) => (a.from < b.from ? -1 : 1));
+    const used = new Set();
+    for (let i = 0; i < sorted.length; i++) {
+      for (let j = i + 1; j < sorted.length; j++) {
+        const [a, b] = [sorted[i], sorted[j]];
+        const spouse = spouses.get(`${a.from}|${b.from}`);
+        if (!spouse || used.has(a) || used.has(b)) continue;
+        used.add(a).add(b);
+        couples.set(edgeKey(a), { spouse, folded: edgeKey(b) });
+      }
+    }
+  }
+  return couples;
 }
 
 /**
@@ -335,22 +429,32 @@ export function initialsOf(label) {
 /**
  * The links between fortunes seen from afar: two fortunes whose
  * constellations share a node (a possession, a relative), with the nodes
- * that carry the link, in the order given.
+ * that carry the link, in the order given. A node with a line of its own
+ * to each of the two (a daughter married to the other, a company both
+ * hold) already shows the tie: it carries no link.
  *
  * @param {ReadonlyArray<{ ref: string, fortune: boolean,
  *   fortunes: ReadonlyArray<string> }>} nodes
+ * @param {Iterable<{ from: string, to: string }>} [edges] The lines drawn.
  * @returns {Array<{ key: string, from: string, to: string,
  *   carriers: string[] }>} Keyed `from|to`, `from` before `to`.
  */
-export function fortuneLinksOf(nodes) {
+export function fortuneLinksOf(nodes, edges = []) {
+  const direct = new Set();
+  for (const edge of edges) {
+    direct.add(`${edge.from}|${edge.to}`);
+    direct.add(`${edge.to}|${edge.from}`);
+  }
   /** @type {Map<string, { key: string, from: string, to: string,
    *   carriers: string[] }>} */
   const links = new Map();
   for (const node of nodes) {
     if (node.fortune) continue;
     const homes = [...new Set(node.fortunes)].sort();
+    const touches = (f) => direct.has(`${node.ref}|${f}`);
     for (let i = 0; i < homes.length; i++) {
       for (let j = i + 1; j < homes.length; j++) {
+        if (touches(homes[i]) && touches(homes[j])) continue;
         const key = `${homes[i]}|${homes[j]}`;
         if (!links.has(key)) {
           links.set(key, { key, from: homes[i], to: homes[j], carriers: [] });
@@ -439,11 +543,14 @@ export function placeLabels(labels, { obstacles = [], cell = 64 } = {}) {
 }
 
 /**
- * How much the curves bend: the first edge between two nodes by `first`
- * (its control point's distance from the chord, in chord lengths), each
- * other edge between the same pair `step` further, so none overlaps another.
+ * How much the curves bend (a control point's distance from the chord, in
+ * chord lengths). The first edge between two nodes is straight, as the
+ * layout measured it: in a fan of many leaves, lines bent the same way cut
+ * across each other. Each other edge between the same pair bends `step`
+ * further, so none overlaps another; a line between two fortunes bends by
+ * `link`, so it is not taken for an edge.
  */
-export const BEND = Object.freeze({ first: 0.12, step: 0.16 });
+export const BEND = Object.freeze({ first: 0, step: 0.16, link: 0.12 });
 
 /**
  * How much each edge bends (`BEND`), keyed by `edgeKey`: the edges between

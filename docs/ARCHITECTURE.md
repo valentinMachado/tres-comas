@@ -90,12 +90,15 @@ ownership chain, richer-than, the date of a purchase) are in
   its sector (rays of the frame never cross, so its edges do not), every
   bubble at the level that gives it its area within the sector; the
   relatives (subtrees of family lines only) in rows just inside the frame,
-  a row per generation; a light run of the force simulation of
+  a row per generation, one kin to the next fortune as well between the
+  two; a light run of the force simulation of
   `src/shared/forces.js` over the bubbles, the fortunes held on the frame,
   undoes their overlaps; each leaf takes the seat round its parent that
-  touches, crosses and hides least (`seatLeaves`). Sibling lines are folded
-  into their parent's fan first (`foldSiblings`), as the page will draw
-  them (P18b). The curator's hints, `curation/layout.json`
+  touches, crosses and hides least (`seatLeaves`), a fan of many leaves
+  looser (`crowd`). The family is read as a family tree first, as the page
+  draws it (`foldFamily`): a sibling line another line already shows, a
+  membership shown through a parent, are left out of the drawing, the
+  facts still sent. The curator's hints, `curation/layout.json`
   (`src/layout/hints.js`: the fortunes' order round the frame, nudges of a
   node with what hangs from it), are applied; the `map-layout` skill
   (`.claude/skills/map-layout/`) measures the result on a copy of the
@@ -281,13 +284,17 @@ server runs, and calls the API (`js/api.js`).
   hand from `/api/map`, every node where the server put it. A disc's
   colour is its swatch (`SWATCHES`, `swatchOf`: a fortune in ink, eight
   categories with a hue of their own, the others sharing one, holdings and
-  groups small grey waypoints); a line is a quadratic Bézier curve
-  (`curveOf`, `bendsOf`: two lines between the same pair bend apart), styled
+  groups small grey waypoints); a line is straight, a second one between
+  the same pair a quadratic Bézier curve bent apart (`curveOf`,
+  `bendsOf`); the family is read as a family tree (`foldFamily`), a
+  couple's child drawn once from the middle of their line (`couplesOf`);
+  each line styled
   by what it means (`STROKES`: control, minority share, family, board
   seat), with an arrow towards what is held and its share when one is
   sourced. Every node and every line shows whatever the zoom. A thin line
-  joins two fortunes whose constellations share nodes, with how many
-  (`fortuneLinksOf`); a click lists them in the panel. What is chosen pins
+  joins two fortunes whose constellations share nodes, with how many, a
+  node already tied by a line to both not counted (`fortuneLinksOf`); a
+  click lists them in the panel. What is chosen pins
   its path up to its fortunes (`fortunesOf`, the same walk) and its
   neighbours, whose labels claim their room first. Labels, shares and counts keep
   their size on screen whatever the zoom (`--k`), and at each frame claim

@@ -17,8 +17,10 @@ import {
   SWATCHES,
   bendsOf,
   byImportance,
+  couplesOf,
   curveOf,
   edgeKey,
+  foldFamily,
   fortuneLinksOf,
   initialsOf,
   pictureOf,
@@ -144,15 +146,23 @@ export async function showMap({
   }
   /** Whether a node is drawn: a fortune with no line has no place. */
   const isPlaced = (ref) => nodes.get(ref)?.x != null;
-  /** The lines drawn: both ends placed. */
+  /** The lines drawn: both ends placed, the family read as a tree. */
   const drawnEdges = new Map(
-    [...edges].filter(([, edge]) => isPlaced(edge.from) && isPlaced(edge.to)),
+    foldFamily([...edges.values()])
+      .filter((edge) => isPlaced(edge.from) && isPlaced(edge.to))
+      .map((edge) => [edgeKey(edge), edge]),
   );
   const links = new Map(
-    fortuneLinksOf(body.nodes)
+    fortuneLinksOf(body.nodes, drawnEdges.values())
       .filter((link) => isPlaced(link.from) && isPlaced(link.to))
       .map((link) => [link.key, link]),
   );
+  /** A child of a couple, drawn from the middle of their line. */
+  const couples = couplesOf(drawnEdges.values());
+  for (const { folded } of couples.values()) drawnEdges.delete(folded);
+  /** The edges a drawn line stands for: its own, and one folded into it. */
+  const standsFor = (key) =>
+    [key, couples.get(key)?.folded].filter((k) => k !== undefined);
   /** Details already asked for, by `node:<ref>` or `edge:<key>`. */
   const details = new Map();
   /** The view: a translation in pixels, then a zoom. */
@@ -489,7 +499,7 @@ export async function showMap({
    * @param {ReturnType<typeof fortuneLinksOf>[number]} link
    */
   function linkView(link) {
-    const curve = curveOf(nodes.get(link.from), nodes.get(link.to), BEND.first);
+    const curve = curveOf(nodes.get(link.from), nodes.get(link.to), BEND.link);
     const g = svg(
       "g",
       {
@@ -528,7 +538,9 @@ export async function showMap({
    * @param {number} bend
    */
   function edgeView(edge, bend) {
-    const curve = curveOf(nodes.get(edge.from), nodes.get(edge.to), bend);
+    const couple = couples.get(edgeKey(edge));
+    const from = couple ? coupleMiddle(couple.spouse) : nodes.get(edge.from);
+    const curve = curveOf(from, nodes.get(edge.to), bend);
     const directed = !EDGE_KINDS[edge.kind]?.symmetric;
     const share =
       edge.share_pct != null
@@ -556,6 +568,21 @@ export async function showMap({
     );
     activate(g, { edge: edgeKey(edge) });
     return { g, share, mid: curve.mid };
+  }
+
+  /**
+   * The middle of a couple's line, where their children's lines start.
+   *
+   * @param {string} key The `spouse_of` edge's key.
+   */
+  function coupleMiddle(key) {
+    const edge = drawnEdges.get(key);
+    const { mid } = curveOf(
+      nodes.get(edge.from),
+      nodes.get(edge.to),
+      bends.get(key),
+    );
+    return { ...mid, r: 0 };
   }
 
   /**
@@ -831,7 +858,7 @@ export async function showMap({
     const lit = litOf(nodes.values(), edges.values(), asked);
     canvas.classList.toggle("filtering", lit != null);
     for (const [key, { g, share }] of edgeViews) {
-      const on = lit?.edges.has(key) ?? false;
+      const on = standsFor(key).some((k) => lit?.edges.has(k));
       g.classList.toggle("lit", on);
       share?.classList.toggle("lit", on);
     }
@@ -982,8 +1009,11 @@ export async function showMap({
     }
     const near = new Set((touching.get(item.node) ?? []).map(edgeKey));
     for (const [key, { g }] of edgeViews) {
-      g.classList.toggle("selected", key === item.edge);
-      g.classList.toggle("touching", near.has(key));
+      g.classList.toggle("selected", standsFor(key).includes(item.edge));
+      g.classList.toggle(
+        "touching",
+        standsFor(key).some((k) => near.has(k)),
+      );
     }
     for (const [key, { g }] of linkViews) {
       g.classList.toggle("selected", key === item.link);

@@ -21,10 +21,11 @@ stored by `npm run layout`; nobody has seen it in the page. It was
 measured and drawn as a static picture of straight lines, on a copy of
 the real database of 2026-12-12 (1,153 nodes drawn, 49 fortunes with no
 line left off): 64 pairs of lines crossing instead of 132 for the disc
-with the sibling lines folded the same way (8 between two tree edges,
-about 20 within the families, mostly the Seydoux and the families next to
-them on the frame), 33 to 38 lines over a disc they do not touch instead
-of 105, about 4 s to lay out, 0.2 s for the server to read. The disc
+with the sibling lines folded the same way; with the family read as a
+family tree and the hints of `curation/layout.json` (2026-12-13), 6
+between two tree edges, 14 within the families (mostly the Seydoux and
+the Bouygues), 43 lines over a disc they do not touch instead of 105,
+about 4 s to lay out, 0.2 s for the server to read. The disc
 before it was seen by the user in the page (2026-12-07): « bonne
 direction », some parts too dense; its bubbles were looked at only as a
 static drawing of straight lines. Not looked at closely:
@@ -57,8 +58,13 @@ static drawing of straight lines. Not looked at closely:
   smallest fortune); labels and shares at a constant size on screen (`--k`
   in a `calc()` of an SVG `font-size`); the arrows, now 7 pixels whatever
   the zoom (`markerWidth` set at each zoom).
-- The Bézier curves, two edges between the same pair bending apart, the
-  dash patterns of each stroke, the share on every `owns` edge that has one.
+- The lines now straight (seen once, in a headless Chrome on the real
+  database, 2026-12-13: LVMH's fan no longer cuts across itself), two
+  edges between the same pair bending apart; a couple's child drawn from
+  the middle of their line (`couplesOf`), never seen up close, nor how a
+  click or a highlight on that line reads; the line between Bernard
+  Arnault and Xavier Niel gone, Delphine Arnault between them (seen in the
+  same headless Chrome); the of each stroke, the share on every `owns` edge that has one.
 - The panel: a drawer on the right on a computer, a sheet from the bottom on
   a phone, its slide (a fade under `prefers-reduced-motion`), its content
   for a fortune, a possession and an edge, Escape and the close button, the
@@ -120,7 +126,10 @@ static drawing of straight lines. Not looked at closely:
 
 - The frame (P18a) in the page: whether it reads as the poster does, the
   empty centre (room for a title the page does not draw), the relatives
-  in rows inside the frame, the fortunes crowded where many small ones
+  in rows inside the frame, a relative kin to two neighbours between them
+  (Delphine Arnault between Bernard Arnault and Xavier Niel), the family
+  lines folded as a family tree (`foldFamily`, now drawn by the page too:
+  fewer sibling lines, a parent's fan in their place), LVMH's looser fan, the fortunes crowded where many small ones
   sit side by side (their labels), and the fit of the first frame to a
   landscape map on a phone held upright.
 - A fortune with no line (`x`, `y` null in `/api/map`): not drawn, found by
@@ -129,8 +138,9 @@ static drawing of straight lines. Not looked at closely:
   it has run in no browser.
 - The `map-layout` skill (`.claude/skills/map-layout/`): written, its
   measuring script run on a copy of the real database; the loop of
-  touching up `curation/layout.json` has not been run yet, nor
-  `npm run layout` on `data/`.
+  touching up `curation/layout.json` was run once (2026-12-13), and
+  `npm run layout` on `data/`; the result has been seen only as the
+  skill's static drawing.
 
 ## Quiz API
 

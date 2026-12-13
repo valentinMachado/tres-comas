@@ -10,9 +10,10 @@ import {
   SWATCHES,
   bendsOf,
   byImportance,
+  couplesOf,
   curveOf,
   edgeKey,
-  foldSiblings,
+  foldFamily,
   fortuneLinksOf,
   holdingsOf,
   initialsOf,
@@ -55,8 +56,45 @@ test("a sibling tie folds into the fan of a parent both share on the map", () =>
     { from: "A", to: "X", kind: "owns" },
   ];
   assert.deepEqual(
-    foldSiblings(edges).map((e) => `${e.from}${e.to}`),
+    foldFamily(edges).map((e) => `${e.from}${e.to}`),
     ["PA", "PB", "BC", "AX"],
+  );
+});
+
+test("a web of siblings keeps only the lines that join someone new", () => {
+  // J, M and N share G; V, with no parent on the map, is tied to all three.
+  const edges = [
+    { from: "G", to: "J", kind: "parent_of" },
+    { from: "G", to: "M", kind: "parent_of" },
+    { from: "G", to: "N", kind: "parent_of" },
+    { from: "J", to: "M", kind: "sibling_of" },
+    { from: "J", to: "V", kind: "sibling_of" },
+    { from: "M", to: "V", kind: "sibling_of" },
+    { from: "N", to: "V", kind: "sibling_of" },
+    { from: "X", to: "Y", kind: "sibling_of" },
+    { from: "Y", to: "Z", kind: "sibling_of" },
+    { from: "X", to: "Z", kind: "sibling_of" },
+  ];
+  assert.deepEqual(
+    foldFamily(edges)
+      .filter((e) => e.kind === "sibling_of")
+      .map((e) => `${e.from}${e.to}`),
+    ["JV", "XY", "YZ"],
+  );
+});
+
+test("a member whose parent is in the same family is shown through the parent", () => {
+  const edges = [
+    { from: "A", to: "F", kind: "member_of" },
+    { from: "A", to: "B", kind: "parent_of" },
+    { from: "B", to: "F", kind: "member_of" },
+    { from: "B", to: "G", kind: "member_of" },
+    { from: "S", to: "F", kind: "member_of" },
+    { from: "A", to: "S", kind: "spouse_of" },
+  ];
+  assert.deepEqual(
+    foldFamily(edges).map((e) => `${e.from}${e.to}`),
+    ["AF", "AB", "BG", "SF", "AS"],
   );
 });
 
@@ -136,6 +174,24 @@ test("a holding or a group is a waypoint, a possession is not", () => {
   assert.ok(!isWaypoint(null));
 });
 
+test("a node tied by a line to both fortunes carries no link between them", () => {
+  const nodes = [
+    { ref: "A", fortune: true, fortunes: ["A"] },
+    { ref: "N", fortune: true, fortunes: ["N"] },
+    { ref: "D", fortune: false, fortunes: ["A", "N"] },
+    { ref: "P", fortune: false, fortunes: ["A", "N"] },
+  ];
+  const edges = [
+    { from: "A", to: "D" },
+    { from: "N", to: "D" },
+    { from: "A", to: "P" },
+  ];
+  assert.deepEqual(fortuneLinksOf(nodes, edges), [
+    { key: "A|N", from: "A", to: "N", carriers: ["P"] },
+  ]);
+  assert.deepEqual(fortuneLinksOf(nodes.slice(0, 3), edges), []);
+});
+
 test("two fortunes sharing nodes are linked, with the nodes that carry the link", () => {
   const links = fortuneLinksOf([
     { ref: "G", fortune: true, fortunes: ["G"], level: 0 },
@@ -206,6 +262,26 @@ test("an edge between two nodes bends, a second between the same pair further, e
   assert.equal(bends.get("A|B|owns"), BEND.first);
   assert.equal(bends.get("B|A|board_of"), -(BEND.first + BEND.step));
   assert.equal(bends.get("A|C|owns"), BEND.first);
+});
+
+test("a first edge is straight, as the layout measured it", () => {
+  assert.equal(BEND.first, 0);
+  assert.ok(BEND.step > 0 && BEND.link > 0);
+});
+
+test("a child of a couple is drawn once, from the middle of their line", () => {
+  const edges = [
+    { from: "M", to: "W", kind: "spouse_of" },
+    { from: "M", to: "C", kind: "parent_of" },
+    { from: "W", to: "C", kind: "parent_of" },
+    { from: "M", to: "D", kind: "parent_of" },
+    { from: "X", to: "E", kind: "parent_of" },
+    { from: "W", to: "E", kind: "parent_of" },
+  ];
+  assert.deepEqual(
+    [...couplesOf(edges)],
+    [["M|C|parent_of", { spouse: "M|W|spouse_of", folded: "W|C|parent_of" }]],
+  );
 });
 
 test("a curve runs from rim to rim, its middle off the chord by its bend", () => {

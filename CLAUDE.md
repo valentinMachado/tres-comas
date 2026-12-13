@@ -159,9 +159,13 @@ centre, each tree outward from it, the relatives in rows inside, the
 fortunes with no line not drawn; `src/shared/layout.js`), the places
 worked out offline by `npm run layout` with the hints of
 `curation/layout.json` and stored in the `place` table (schema 6), which
-the `map-layout` skill measures and touches up; never seen in the page,
-the skill's loop never run, `data/` not yet migrated), light and dark
-themes, Bézier edges with every sourced share, the panel as a drawer or a
+the `map-layout` skill measures and touches up; never seen in the page;
+the skill's loop run once and its places stored in `data/`, schema 6),
+the family drawn as a family tree (`foldFamily`: a sibling or a
+membership another line shows is not drawn), a relative kin to two
+neighbouring fortunes between them, light and dark
+themes, straight edges with every sourced share (a couple's child drawn
+from the middle of their line), the panel as a drawer or a
 sheet, the folding legend, the source filter, pan and zoom; seen once on
 a desktop. P13b: every node and line shows whatever the zoom (no masking
 by level), pinned paths whose labels come first, labels placed around

@@ -15,7 +15,7 @@ import { openDatabase } from "../../../src/db/database.js";
 import { readHints } from "../../../src/layout/hints.js";
 import { createMapReader } from "../../../src/server/map.js";
 import { layoutMap, treeOf } from "../../../src/shared/layout.js";
-import { foldSiblings, strokeOf } from "../../../src/shared/map.js";
+import { foldFamily, strokeOf } from "../../../src/shared/map.js";
 
 const [dbFile, outDir, ...rest] = process.argv.slice(2);
 if (!dbFile || !outDir) {
@@ -59,7 +59,7 @@ const typeOf = (e) =>
     : parent.get(e.to) === e.from || parent.get(e.from) === e.to
       ? "tree"
       : "cross";
-const edges = foldSiblings(sent)
+const edges = foldFamily(sent)
   .filter((e) => byRef.has(e.from) && byRef.has(e.to))
   .map((e) => ({ ...e, type: typeOf(e) }));
 

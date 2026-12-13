@@ -1,5 +1,5 @@
 import { createLayout, seededRandom } from "./forces.js";
-import { RADII, STROKES, foldSiblings, strokeOf } from "./map.js";
+import { RADII, STROKES, foldFamily, strokeOf } from "./map.js";
 
 /**
  * Where every node of the map sits (docs/DESIGN.md § The map), as the
@@ -18,7 +18,7 @@ import { RADII, STROKES, foldSiblings, strokeOf } from "./map.js";
  *
  * In steps:
  *
- * 1. A spanning forest of the lines the page draws (`foldSiblings`): each
+ * 1. A spanning forest of the lines the page draws (`foldFamily`): each
  *    node hangs from one parent, every tree rooted at a fortune. A node is
  *    reached first from its own fortune's side, then the deepest of its
  *    owners becomes its parent, so a shortcut from an ancestor stays
@@ -55,6 +55,8 @@ import { RADII, STROKES, foldSiblings, strokeOf } from "./map.js";
  * - `power`: how square its corners are (2 an ellipse, higher squarer).
  * - `leaf`: the spacing of the leaves round their parent.
  * - `cloud`: how loosely the leaves fill their bubble, 1 the tightest.
+ * - `crowd`: past how many leaves a bubble grows looser, in proportion,
+ *   so a large fan (LVMH's) keeps room between its lines and its labels.
  * - `spare`: how many more seats a bubble has than leaves, so a leaf can
  *   keep off the lines that pass.
  * - `seats`: how many seats a leaf tries, for each leaf of its parent.
@@ -81,6 +83,7 @@ export const LAYOUT = Object.freeze({
   power: 4,
   leaf: 26,
   cloud: 1.2,
+  crowd: 50,
   spare: 1.4,
   seats: 3,
   gap: 16,
@@ -153,7 +156,10 @@ export function layoutMap(
   /** How far the k-th seat of a node's sunflower is from it. */
   const seat = (id, k) => {
     const inner = byId.get(id).r + LAYOUT.leaf;
-    return Math.sqrt(inner ** 2 + LAYOUT.leaf ** 2 * LAYOUT.cloud * (k + 0.5));
+    const loose = Math.max(1, leavesOf(id).length / LAYOUT.crowd);
+    return Math.sqrt(
+      inner ** 2 + LAYOUT.leaf ** 2 * LAYOUT.cloud * loose * (k + 0.5),
+    );
   };
   /** The radius of a node with its leaves round it. */
   const bubbleOf = (id) => {
@@ -453,7 +459,7 @@ function hashOf(text) {
 }
 
 /**
- * What the map draws: the lines the page draws (`foldSiblings`) between
+ * What the map draws: the lines the page draws (`foldFamily`) between
  * known nodes, and every node but a fortune with none of them.
  *
  * @template {{ id: string, fortune: boolean }} N
@@ -464,7 +470,7 @@ function hashOf(text) {
  */
 function drawnOf(nodes, edges) {
   const known = new Set(nodes.map((node) => node.id));
-  const links = foldSiblings(edges).filter(
+  const links = foldFamily(edges).filter(
     (e) => known.has(e.from) && known.has(e.to) && e.from !== e.to,
   );
   const linked = new Set(links.flatMap((e) => [e.from, e.to]));
@@ -840,7 +846,11 @@ function placeFortunes(order, sectors, byId, places, frame) {
  * row; the fortune's own parents first, its children after), each row as
  * wide as the fortune's slot of the frame, wrapped when it holds more.
  * Within a row, each relative sits under the mean of its relatives in the
- * other rows, over a few sweeps, so their lines cross as little as they can.
+ * other rows and the other fortunes it is kin to, over a few sweeps, so
+ * their lines cross as little as they can. A relative kin to the fortune
+ * next on the frame as well (a daughter married to the neighbour) sits
+ * between the two, so the family line runs from one to the other through
+ * them.
  *
  * @param {string[]} order
  * @param {Map<string, number>} slots
@@ -892,17 +902,46 @@ function placeKin(order, slots, forest, inward, links, byId, places, frame) {
     const at = places.get(f);
     const out = frame.normal(Math.atan2(at.y, at.x));
     const across = { x: -out.y, y: out.x };
+    const index = order.indexOf(f);
+    const neighbours = new Set([
+      order[(index + 1) % order.length],
+      order[(index - 1 + order.length) % order.length],
+    ]);
+    neighbours.delete(f);
     const step = 2 * Math.max(...kin.map((id) => byId.get(id).r)) + LAYOUT.kin;
     const perRow = Math.max(LAYOUT.kinRow, Math.floor(slots.get(f) / step));
+    /** How far across the slot a point is, the fortune at 0. */
+    const across0 = (p) => (p.x - at.x) * across.x + (p.y - at.y) * across.y;
+    /** Where each relative sits across the slot, the fortune at 0. */
+    const side = new Map([[f, 0]]);
+    for (const g of order) if (g !== f) side.set(g, across0(places.get(g)));
+    // A relative kin to the next fortune too sits between the two, a row
+    // further in than the first, so its lines to that row slant; first.
+    const bridges = new Set();
+    for (const id of kin) {
+      const bridge = (ties.get(id) ?? []).find(({ to }) => neighbours.has(to));
+      if (!bridge) continue;
+      const there = places.get(bridge.to);
+      const mid = { x: (at.x + there.x) / 2, y: (at.y + there.y) / 2 };
+      const inner = frame.normal(Math.atan2(mid.y, mid.x));
+      // Never past halfway to the centre, however small the frame.
+      const reach = Math.min(
+        Math.max(byId.get(f).r, byId.get(bridge.to).r) + 2 * step,
+        Math.hypot(mid.x, mid.y) / 2,
+      );
+      const place = { x: mid.x - inner.x * reach, y: mid.y - inner.y * reach };
+      places.set(id, place);
+      side.set(id, across0(place));
+      bridges.add(id);
+    }
     const rank = (g) => (g >= 1 ? g : 100 - g);
-    const gens = [...new Set(kin.map((id) => generation.get(id)))].sort(
+    const rowed = kin.filter((id) => !bridges.has(id));
+    const gens = [...new Set(rowed.map((id) => generation.get(id)))].sort(
       (a, b) => rank(a) - rank(b),
     );
     let rows = gens.map((g) =>
-      kin.filter((id) => generation.get(id) === g).sort(),
+      rowed.filter((id) => generation.get(id) === g).sort(),
     );
-    /** Where each relative sits across the slot, the fortune at 0. */
-    const side = new Map([[f, 0]]);
     const spread = () => {
       for (const row of rows) {
         row.forEach((id, k) => {
