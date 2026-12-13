@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { layoutMap } from "../../src/shared/layout.js";
+import {
+  LAYOUT,
+  frameOf,
+  layoutMap,
+  placesOf,
+  treeOf,
+} from "../../src/shared/layout.js";
 
 /**
  * Two fortunes F and G sharing P, each with a chain of its own, and a
@@ -36,8 +42,14 @@ const gap = (places, a, b) =>
     places.get(a).x - places.get(b).x,
     places.get(a).y - places.get(b).y,
   );
-const radius = (places, id) => Math.hypot(places.get(id).x, places.get(id).y);
 const angle = (places, id) => Math.atan2(places.get(id).y, places.get(id).x);
+const frame = frameOf(LAYOUT.aspect, LAYOUT.power);
+/** How far out a node is, in frames: 1 on the frame through the unit's. */
+const level = (places, id) => {
+  const { x, y } = places.get(id);
+  const unit = frame.at(Math.atan2(y, x), 1);
+  return Math.hypot(x, y) / Math.hypot(unit.x, unit.y);
+};
 
 /** A fortune and a tree under it: `width` holdings, each owning `leaves`. */
 function constellation(name, width, leaves) {
@@ -96,27 +108,44 @@ test("a node stays near its fortune", () => {
   assert.ok(gap(places, "P", "G") < gap(places, "P", "L"));
 });
 
-test("the fortunes sit at the heart, what they hold around them", () => {
+test("the fortunes sit on a frame, what they hold outside it, their kin inside", () => {
   const places = layoutMap(NODES, EDGES);
-  const fortunes = NODES.filter((n) => n.fortune).map((n) => n.id);
-  const outermost = Math.max(...fortunes.map((f) => radius(places, f)));
-  for (const node of NODES.filter((n) => !n.fortune)) {
-    assert.ok(radius(places, node.id) > outermost, node.id);
+  const fortunes = ["F", "G", "L"].map((f) => level(places, f));
+  const ring = Math.max(...fortunes);
+  assert.ok(Math.min(...fortunes) > 0.9 * ring, `${fortunes}`);
+  for (const id of ["P", "F1", "F2", "F3", "G1"]) {
+    assert.ok(level(places, id) > ring, id);
   }
+  assert.ok(level(places, "L1") < level(places, "L"));
 });
 
-test("a fortune with nothing below it sits in the core, inside the others", () => {
+test("a fortune with no line is left off the map", () => {
   const nodes = [
     ...NODES,
     { id: "lone", r: 16, fortune: true, fortunes: ["lone"] },
   ];
   const places = layoutMap(nodes, EDGES);
-  for (const f of ["F", "G", "L"]) {
-    assert.ok(radius(places, "lone") < radius(places, f), f);
-  }
+  assert.equal(places.has("lone"), false);
+  assert.equal(places.size, NODES.length);
 });
 
-test("two fortunes sharing a node sit side by side on the circle", () => {
+test("the frame is wider than tall", () => {
+  const parts = ["A", "B", "C", "D", "E", "H", "I", "J"].map((f) =>
+    constellation(f, 3, 3),
+  );
+  const nodes = parts.flatMap((part) => part.nodes);
+  const places = layoutMap(
+    nodes,
+    parts.flatMap((part) => part.edges),
+  );
+  const xs = [...places.values()].map((p) => p.x);
+  const ys = [...places.values()].map((p) => p.y);
+  const wide = Math.max(...xs) - Math.min(...xs);
+  const tall = Math.max(...ys) - Math.min(...ys);
+  assert.ok(wide > tall, `${wide} by ${tall}`);
+});
+
+test("two fortunes sharing a node sit side by side on the frame", () => {
   const parts = ["A", "B", "C", "D", "E", "H"].map((f) =>
     constellation(f, 2, 2),
   );
@@ -140,19 +169,23 @@ test("a tree is drawn without a crossing", () => {
   assert.equal(crossings(layoutMap(nodes, edges), edges), 0);
 });
 
-test("a small constellation and a large one end at about the same radius", () => {
+test("a large tree takes more of the frame than a small one", () => {
   const small = constellation("S", 2, 3);
   const large = constellation("B", 6, 12);
   const nodes = [...small.nodes, ...large.nodes];
   const places = layoutMap(nodes, [...small.edges, ...large.edges]);
-  const reach = (name) =>
-    Math.max(
-      ...nodes
-        .filter((n) => n.fortunes[0] === name)
-        .map((n) => radius(places, n.id)),
+  const spread = (name) => {
+    const angles = nodes
+      .filter((n) => n.fortunes[0] === name && !n.fortune)
+      .map((n) => angle(places, n.id));
+    // Measured round the tree's own fortune, so no tree straddles ±π.
+    const at = angle(places, name);
+    const turned = angles.map(
+      (t) => ((t - at + 3 * Math.PI) % (2 * Math.PI)) - Math.PI,
     );
-  const [s, b] = [reach("S"), reach("B")];
-  assert.ok(Math.abs(s - b) < 0.25 * Math.max(s, b), `${s} and ${b}`);
+    return Math.max(...turned) - Math.min(...turned);
+  };
+  assert.ok(spread("B") > spread("S"), `${spread("B")} and ${spread("S")}`);
 });
 
 test("leaves sit in a bubble round their parent, nearer it than any other", () => {
@@ -167,4 +200,85 @@ test("leaves sit in a bubble round their parent, nearer it than any other", () =
       }
     }
   }
+});
+
+test("the hints' order is the fortunes' order round the frame", () => {
+  const names = ["A", "B", "C", "D", "E"];
+  const parts = names.map((f) => constellation(f, 2, 2));
+  const nodes = parts.flatMap((part) => part.nodes);
+  const edges = parts.flatMap((part) => part.edges);
+  const order = ["A", "D", "B", "E", "C"];
+  const places = layoutMap(nodes, edges, { hints: { order } });
+  const around = [...names].sort((a, b) => angle(places, a) - angle(places, b));
+  const from = around.indexOf("A");
+  const turned = [...around.slice(from), ...around.slice(0, from)];
+  // Either way round, the order is the hints'.
+  const backward = [order[0], ...order.slice(1).reverse()];
+  assert.ok(
+    JSON.stringify(turned) === JSON.stringify(order) ||
+      JSON.stringify(turned) === JSON.stringify(backward),
+    `${turned}`,
+  );
+});
+
+test("a fortune the hints do not name still gets its place", () => {
+  const { nodes, edges } = constellation("T", 2, 2);
+  const other = constellation("U", 2, 2);
+  const places = layoutMap(
+    [...nodes, ...other.nodes],
+    [...edges, ...other.edges],
+    { hints: { order: ["T", "gone"] } },
+  );
+  assert.ok(places.has("U"));
+});
+
+test("a nudge moves a node and what hangs from it, nothing else", () => {
+  const { nodes, edges } = constellation("T", 3, 4);
+  const before = layoutMap(nodes, edges);
+  const after = layoutMap(nodes, edges, {
+    hints: { nudges: [{ ref: "T1", dx: 40, dy: -25 }] },
+  });
+  for (const node of nodes) {
+    const moved = node.id === "T1" || node.id.startsWith("T1.");
+    const [a, b] = [before.get(node.id), after.get(node.id)];
+    assert.deepEqual(
+      { x: Math.round(b.x - a.x), y: Math.round(b.y - a.y) },
+      moved ? { x: 40, y: -25 } : { x: 0, y: 0 },
+      node.id,
+    );
+  }
+});
+
+test("the tree a layout draws hangs every node but a fortune from a parent", () => {
+  const parent = treeOf(NODES, EDGES);
+  assert.equal(parent.get("F1"), "F");
+  assert.equal(parent.get("L1"), "L");
+  assert.ok(["F2", "G1"].includes(parent.get("P")));
+  assert.equal(parent.has("F"), false);
+});
+
+/** The demo graph as the server sends it: refs, not ids. */
+const REFS = NODES.map(({ id, ...node }) => ({ ref: id, ...node }));
+
+test("places stored are kept, a node gained since sits by a neighbour", () => {
+  const stored = new Map(
+    [...layoutMap(NODES, EDGES)].filter(([id]) => id !== "F3"),
+  );
+  const places = placesOf(REFS, EDGES, stored);
+  for (const [id, at] of stored) assert.deepEqual(places.get(id), at, id);
+  const beside = gap(places, "F3", "F1");
+  assert.ok(beside < 7 + 7 + LAYOUT.leaf + 1, `${beside}`);
+});
+
+test("with no place stored, the map is laid out whole", () => {
+  assert.deepEqual(placesOf(REFS, EDGES, new Map()), layoutMap(NODES, EDGES));
+});
+
+test("a fortune with no line gets no place, even one stored", () => {
+  const nodes = [...REFS, { ref: "lone", r: 16, fortune: true, fortunes: [] }];
+  const stored = new Map([
+    ...layoutMap(NODES, EDGES),
+    ["lone", { x: 0, y: 0 }],
+  ]);
+  assert.equal(placesOf(nodes, EDGES, stored).has("lone"), false);
 });

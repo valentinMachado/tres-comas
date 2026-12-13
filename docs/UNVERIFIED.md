@@ -16,17 +16,18 @@ The semantic zoom of P13b was seen once by the user on a desktop
 (2026-12-06): « ça va bien », labels still overlapping in places, to be
 taken up later; the points below were not looked at one by one. The tests check that the page, its style and every module
 it imports are served, and the server's map and layout, nothing it draws.
-Its layout, the disc of sectors and bubbles (`src/shared/layout.js`), was
-measured on a copy of the real database of 2026-12-07 (946 nodes, 992
-edges): no two discs overlapping, the median gap between a node and its
-nearest neighbour 34 units (6 with the forces alone), 153 pairs of
-straight edges crossing (160 to 295 with the forces alone over five
-seeds), 112 edges brushing past a disc other than their ends (about
-400), within a radius of about 1,500 units instead of 1,950, about 1.4 s
-to lay out. The user saw the first disc version in the page (2026-12-07):
-« bonne direction », some parts too dense, which the bubbles answer; the
-bubbles themselves were looked at only as a static drawing of straight
-lines. Not looked at closely:
+Its layout is now the poster's frame (P18a, `src/shared/layout.js`),
+stored by `npm run layout`; nobody has seen it in the page. It was
+measured and drawn as a static picture of straight lines, on a copy of
+the real database of 2026-12-12 (1,153 nodes drawn, 49 fortunes with no
+line left off): 64 pairs of lines crossing instead of 132 for the disc
+with the sibling lines folded the same way (8 between two tree edges,
+about 20 within the families, mostly the Seydoux and the families next to
+them on the frame), 33 to 38 lines over a disc they do not touch instead
+of 105, about 4 s to lay out, 0.2 s for the server to read. The disc
+before it was seen by the user in the page (2026-12-07): « bonne
+direction », some parts too dense; its bubbles were looked at only as a
+static drawing of straight lines. Not looked at closely:
 
 - The first frame: the whole map framed under the bar on top, how the 33
   constellations sit, whether the layout reads (`LAYOUT`, `STROKES`'
@@ -117,12 +118,26 @@ lines. Not looked at closely:
   with eight measures and long source titles, in both themes and on a
   phone, is unknown.
 
+- The frame (P18a) in the page: whether it reads as the poster does, the
+  empty centre (room for a title the page does not draw), the relatives
+  in rows inside the frame, the fortunes crowded where many small ones
+  sit side by side (their labels), and the fit of the first frame to a
+  landscape map on a phone held upright.
+- A fortune with no line (`x`, `y` null in `/api/map`): not drawn, found by
+  the search, its page `/e/<ref>` opening its panel without moving the
+  view. Checked by the tests of the server only; the page's code skipping
+  it has run in no browser.
+- The `map-layout` skill (`.claude/skills/map-layout/`): written, its
+  measuring script run on a copy of the real database; the loop of
+  touching up `curation/layout.json` has not been run yet, nor
+  `npm run layout` on `data/`.
+
 ## Quiz API
 
 - Called by the page, but no browser has yet run a game against it.
 - The quiz's linked walk runs once per entity on every request: fast on
   test data, unmeasured on a real crawl. (The map's, on the real database
-  of 2026-12-06: about 0.15 s; the layout takes about 1.4 s.)
+  of 2026-12-06: about 0.15 s.)
 - The quiz has never run on a database a real crawl filled: drawn from test
   data only.
   How many possessions are askable once `OWNS_DEPTH` reaches deep groups, how
@@ -162,6 +177,11 @@ scripted curator have exercised.
   figures, how many statements are skipped for a missing point in time or
   an unknown currency, are unknown. Their review, interactive or by
   `--json`, has run on scripted input only.
+- The migration to schema 6 (the `place` table) has run on a copy of the
+  real database (2026-12-12, by `npm run layout` on the copy); not yet on
+  `data/`, which `npm run layout` or `npm run import` will migrate. Until
+  then the server refuses the older file: run one of them before
+  `npm start`.
 - The migration to schema 5 (the `figure` table, the price on `edge`, the
   `source` table rebuilt with `figure_id`) has run on a copy of the real
   database (2026-12-06: its 1,265 sources kept, `integrity_check` ok,

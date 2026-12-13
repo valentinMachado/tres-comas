@@ -53,6 +53,7 @@ test("a new file is brought to the current schema", () => {
     "fortune",
     "fortune_estimate",
     "image",
+    "place",
     "source",
   ]);
   db.close();
@@ -325,6 +326,22 @@ test("a database of schema 4 keeps its sources, and its edges gain a price", () 
     "a rejection is dated",
   );
   assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
+  db.close();
+});
+
+test("a database of schema 5 keeps its rows and gains an empty table of places", () => {
+  const db = new DatabaseSync(":memory:");
+  migrate(db, MIGRATIONS.slice(0, 5));
+  db.exec(
+    "INSERT INTO entity (id, qid, kind, label) VALUES (1, 'Q1', 'person', 'Personne')",
+  );
+  migrate(db);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM entity").get().n, 1);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM place").get().n, 0);
+  db.exec("INSERT INTO place (entity_id, x, y) VALUES (1, 10.5, -3)");
+  assert.throws(() =>
+    db.exec("INSERT INTO place (entity_id, x, y) VALUES (2, 0, 0)"),
+  );
   db.close();
 });
 

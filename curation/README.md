@@ -259,3 +259,31 @@ percentage (`audience_share`). A rejection states no amount.
 
 `wikidata.reference_url` is the page Wikidata's statement cites: where to
 read the amount first, never a source by itself (docs/SOURCES.md).
+
+## layout.json
+
+Not a fact, a decision about the drawing: how the map's layout is touched
+up by hand (the `map-layout` skill writes it). `npm run import` does not
+read it; `npm run layout` does, lays the map out with it and stores the
+places in the database. A missing file is no hint.
+
+```json
+{
+  "order": ["Q191311", "famille-wertheimer", "Q16216719"],
+  "nudges": [
+    {
+      "ref": "Q32846",
+      "dx": 60,
+      "dy": -40,
+      "why": "dégage son arbre de celui de Bolloré"
+    }
+  ]
+}
+```
+
+- `order`: the fortunes round the frame, clockwise from the right as the
+  map is seen; a fortune it does not name is put where it ties best, a
+  ref the map no longer has is skipped.
+- `nudges`: a node moved by `dx`, `dy` (the layout's units) from where the
+  layout puts it, with everything that hangs from it; `why`, optional,
+  says what it undoes.

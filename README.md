@@ -26,7 +26,7 @@ npm run pack     # data/ + images into one archive for the VM (docs/ARCHITECTURE
 ## Status
 
 The home page is the map: every fortune and everything the database shows
-of them, laid out once by the server, every node and link a click away from
+of them, laid out as the poster of the Monde diplomatique and Acrimed (`npm run layout`), every node and link a click away from
 its sources. The game with four choices is set aside until its redesign
 (its code stays). Behind them, the server and its API, the database, and
 the crawl that fills it from Wikidata and the hand-kept files of

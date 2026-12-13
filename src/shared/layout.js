@@ -1,51 +1,72 @@
 import { createLayout, seededRandom } from "./forces.js";
-import { RADII, STROKES, strokeOf } from "./map.js";
+import { RADII, STROKES, foldSiblings, strokeOf } from "./map.js";
 
 /**
- * Where every node of the map sits (docs/DESIGN.md § The map): a disc, the
- * fortunes at its heart, each fortune's constellation in a sector of its
- * own around it, two fortunes that share a node or an edge side by side,
- * every company in the middle of a bubble of what it holds (the Acrimed /
- * Monde diplomatique map), and every bubble taking its room wherever it
- * is, so the disc is evenly filled. Pure; the server runs it once per graph (src/server/map.js)
- * with a fixed seed, so every visitor sees the same map.
+ * Where every node of the map sits (docs/DESIGN.md § The map), as the
+ * poster « Médias français, qui possède quoi ? » of the Monde diplomatique
+ * and Acrimed draws it: the fortunes on a frame round an empty centre, a
+ * rounded rectangle wider than tall, each tree going outward from its place
+ * on the frame, the relatives just inside it; two fortunes that share a node
+ * or an edge side by side, every company in the middle of a bubble of what
+ * it holds, and the whole evenly filled. Pure; `npm run layout` runs it
+ * (src/layout/), with the curator's hints, and the database keeps the
+ * places it gives.
+ *
+ * The plane is read in the frame's own polar coordinates: a direction and
+ * a level, the level curves being the frame scaled (`frameOf`). Rays never
+ * cross, so a radial tree drawn in them keeps its edges apart, as on a disc.
  *
  * In steps:
  *
- * 1. A spanning forest: each node hangs from one parent, every tree rooted at
- *    a fortune. A node is reached first from its own fortune's side, then
- *    the deepest of its owners becomes its parent, so a shortcut from an
- *    ancestor stays inside that ancestor's sector instead of crossing it.
- * 2. The fortunes around the circle, in the order that keeps those which
- *    share nodes or edges closest, each sector as wide as the room its tree
- *    takes; a fortune with nothing below it sits in the core.
- * 3. A leaf (a node with no child and no edge but to its parent) joins its
+ * 1. A spanning forest of the lines the page draws (`foldSiblings`): each
+ *    node hangs from one parent, every tree rooted at a fortune. A node is
+ *    reached first from its own fortune's side, then the deepest of its
+ *    owners becomes its parent, so a shortcut from an ancestor stays
+ *    inside that ancestor's sector instead of crossing it. A fortune with no
+ *    line at all is not drawn.
+ * 2. The fortunes round the frame, in the order that keeps those which
+ *    share nodes or edges closest (or the order the hints give), each
+ *    sector's share of the frame half the room its tree takes, half its
+ *    disc's (`sway`), so a small fortune is not squeezed among large ones;
+ *    each fortune at its sector's middle, pushed along the frame until its
+ *    disc fits.
+ * 3. The relatives (a subtree of family lines only) in rows just inside
+ *    the frame, under their fortune.
+ * 4. A leaf (a node with no child and no edge but to its parent) joins its
  *    parent's bubble; the rest, the skeleton, is laid out as bubbles. In
- *    each sector a radial tree, a subtree's angle by the room its bubbles
- *    take, so its edges never cross; then every bubble by equal area,
- *    outward depth by depth, so every sector ends at the same radius and
- *    the disc fills evenly. Siblings are ordered by where the rest of their
- *    edges lead, over a few passes, and the pass crossing least is kept.
- * 4. A light force simulation of the bubbles, each held near its place,
- *    undoes their overlaps; then the leaves in a sunflower round their
- *    parent, off the corridors its other edges run along, and a last tidy
- *    pass for what still touches.
+ *    each sector a radial tree, a subtree's direction by the room its
+ *    bubbles take, so its edges never cross; then every bubble by equal
+ *    area within its tree's sector, outward depth by depth, so a large tree
+ *    reaches further out than a small one, as on the poster. Siblings are ordered by where the rest of
+ *    their edges lead, over a few passes, and the pass crossing least is
+ *    kept.
+ * 5. A light force simulation of the bubbles, each held near its place and
+ *    the fortunes held on the frame, undoes their overlaps; then each leaf
+ *    on the seat of its parent's sunflower that touches, crosses and hides
+ *    least (`seatLeaves`), and a last tidy pass for what still touches. Last, the hints' nudges move a node and
+ *    what hangs from it.
  */
 
 /**
  * The layout's settings.
  *
  * - `seed`: the seed of its randomness, so a graph always lands the same.
+ * - `aspect`: how much wider than tall the frame is.
+ * - `power`: how square its corners are (2 an ellipse, higher squarer).
  * - `leaf`: the spacing of the leaves round their parent.
  * - `cloud`: how loosely the leaves fill their bubble, 1 the tightest.
- * - `spare`: how many more seats a bubble has than leaves, for the
- *   corridors left free.
- * - `corridor`: the half-width, in radians, of the corridor kept free of
- *   leaves along each other edge of a node, near the node.
+ * - `spare`: how many more seats a bubble has than leaves, so a leaf can
+ *   keep off the lines that pass.
+ * - `seats`: how many seats a leaf tries, for each leaf of its parent.
  * - `gap`: the room kept between two bubbles.
- * - `ringFill`: the share of their ring the fortunes' discs take.
+ * - `ringFill`: the share of the frame the fortunes' discs take: the
+ *   larger, the tighter the frame.
+ * - `sway`: how much a fortune's share of the frame follows the room its
+ *   tree takes rather than its disc's.
  * - `apart`: the gap kept between two fortunes' discs.
- * - `ringGap`: between the ring of fortunes and the first possessions.
+ * - `ringGap`: between the fortunes' discs and the first possessions.
+ * - `kin`: the gap between two relatives in a row inside the frame.
+ * - `kinRow`: the fewest relatives a row holds, however narrow the slot.
  * - `tries`: how many reorderings of the fortunes are tried.
  * - `passes`: how many times the siblings are reordered.
  * - `pull`: how strongly a bubble is held near its place (`FORCES.home`).
@@ -56,14 +77,19 @@ import { RADII, STROKES, strokeOf } from "./map.js";
  */
 export const LAYOUT = Object.freeze({
   seed: 1,
+  aspect: 1.6,
+  power: 4,
   leaf: 26,
   cloud: 1.2,
   spare: 1.4,
-  corridor: 0.35,
+  seats: 3,
   gap: 16,
-  ringFill: 0.6,
+  ringFill: 0.8,
+  sway: 0.5,
   apart: 18,
   ringGap: 20,
+  kin: 14,
+  kinRow: 6,
   tries: 20000,
   passes: 8,
   pull: 0.3,
@@ -74,24 +100,44 @@ export const LAYOUT = Object.freeze({
 });
 
 /**
- * Where every node of the map sits. The same graph and seed give the same
- * places.
+ * What the curator decided about the layout (`curation/layout.json`), so
+ * a run lands the way they left it.
+ *
+ * - `order`: fortunes in their order round the frame; a fortune it does not
+ *   name is put where it ties best.
+ * - `nudges`: a node moved by `dx`, `dy` from where the layout puts it,
+ *   with everything that hangs from it; `why` says what for, in French,
+ *   for the next curator, and changes nothing.
+ *
+ * @typedef {object} LayoutHints
+ * @property {ReadonlyArray<string>} [order]
+ * @property {ReadonlyArray<{ ref: string, dx: number, dy: number,
+ *   why?: string }>} [nudges]
+ */
+
+/**
+ * Where every node of the map sits. The same graph, seed and hints give the
+ * same places. A fortune with no line is left out: the map does not draw it.
  *
  * @param {ReadonlyArray<{ id: string, r: number, fortune: boolean,
  *   fortunes: ReadonlyArray<string> }>} nodes
  * @param {ReadonlyArray<{ from: string, to: string, kind: string,
  *   controls?: boolean }>} edges Edges to an unknown node are ignored.
- * @param {{ seed?: number }} [options]
+ * @param {{ seed?: number, hints?: LayoutHints }} [options]
  * @returns {Map<string, { x: number, y: number }>} Rounded to a tenth.
  */
-export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
+export function layoutMap(
+  nodes,
+  edges,
+  { seed = LAYOUT.seed, hints = {} } = {},
+) {
   const random = seededRandom(seed);
-  const byId = new Map(nodes.map((node) => [node.id, node]));
-  const links = edges.filter(
-    (e) => byId.has(e.from) && byId.has(e.to) && e.from !== e.to,
-  );
-  const forest = forestOf(nodes, links);
+  const { drawn, links } = drawnOf(nodes, edges);
+  const byId = new Map(drawn.map((node) => [node.id, node]));
+  const frame = frameOf(LAYOUT.aspect, LAYOUT.power);
+  const forest = forestOf(drawn, links);
   const { parent, children } = forest;
+  const inward = kinOf(drawn, links, forest);
   const shortcuts = links.filter(
     (e) => parent.get(e.from) !== e.to && parent.get(e.to) !== e.from,
   );
@@ -99,7 +145,10 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
 
   /** A leaf: no child and no edge but to its parent; it joins its bubble. */
   const isLeaf = (id) =>
-    parent.has(id) && children.get(id).length === 0 && !ends.has(id);
+    parent.has(id) &&
+    !inward.has(id) &&
+    children.get(id).length === 0 &&
+    !ends.has(id);
   const leavesOf = (id) => children.get(id).filter(isLeaf);
   /** How far the k-th seat of a node's sunflower is from it. */
   const seat = (id, k) => {
@@ -112,8 +161,9 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     if (count === 0) return byId.get(id).r;
     return seat(id, count * LAYOUT.spare) + RADII.nodeMax / 2;
   };
-  /** The room a node takes: its bubble's square, nothing for a leaf. */
-  const own = (id) => (isLeaf(id) ? 0 : (2 * bubbleOf(id) + LAYOUT.gap) ** 2);
+  /** The room a node takes outside the frame: its bubble's square. */
+  const own = (id) =>
+    isLeaf(id) || inward.has(id) ? 0 : (2 * bubbleOf(id) + LAYOUT.gap) ** 2;
   /** @type {Map<string, number>} */
   const room = new Map();
   const roomOf = (id) => {
@@ -123,29 +173,43 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     return sum;
   };
   for (const f of forest.fortunes) roomOf(f);
-  const below = (f) => room.get(f) - own(f);
 
-  const outer = forest.fortunes.filter((f) => children.get(f).length > 0);
-  const core = forest.fortunes.filter((f) => children.get(f).length === 0);
   const order = circularOrder(
-    outer,
-    below,
-    affinityOf(nodes, links, forest),
+    forest.fortunes,
+    (f) => room.get(f),
+    affinityOf(drawn, links, forest),
     random,
+    hints.order ?? [],
   );
-  const total = order.reduce((sum, f) => sum + below(f), 0);
+  const slotOf = (f) => 2 * byId.get(f).r + LAYOUT.apart;
+  const rooms = order.reduce((sum, f) => sum + room.get(f), 0) || 1;
+  const slotted = order.reduce((sum, f) => sum + slotOf(f), 0) || 1;
+  /** A fortune's share of the frame: as much its tree's room as its disc. */
+  const shares = new Map(
+    order.map((f) => [
+      f,
+      LAYOUT.sway * (room.get(f) / rooms) +
+        (1 - LAYOUT.sway) * (slotOf(f) / slotted),
+    ]),
+  );
   /** @type {Map<string, [number, number]>} */
   const sectors = new Map();
   let swept = 0;
   for (const f of order) {
-    const from = (swept / total) * 2 * Math.PI;
-    swept += below(f);
-    sectors.set(f, [from, (swept / total) * 2 * Math.PI]);
+    const from = frame.angleAt(swept);
+    swept += shares.get(f);
+    sectors.set(f, [from, frame.angleAt(swept)]);
   }
+  /** The fortune whose sector a node fills. */
+  const homeOf = (id) =>
+    forest.root.get(id) ??
+    byId.get(id).fortunes.find((f) => sectors.has(f)) ??
+    order[0];
 
   /** @type {Map<string, { x: number, y: number }>} */
   const places = new Map();
-  const start = placeFortunes(order, core, sectors, byId, places);
+  const { start, slots } = placeFortunes(order, sectors, byId, places, frame);
+  placeKin(order, slots, forest, inward, links, byId, places, frame);
 
   /** Where a node's lean is measured from: its place, else its sectors. */
   const angleOf = (id) => {
@@ -162,24 +226,27 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
   const angle = new Map();
   const spread = (id, from, to) => {
     angle.set(id, (from + to) / 2);
-    const kids = [...children.get(id)].sort(
-      (a, b) =>
-        (lean.get(a) ?? 0) - (lean.get(b) ?? 0) ||
-        room.get(b) - room.get(a) ||
-        (a < b ? -1 : 1),
-    );
+    const kids = children
+      .get(id)
+      .filter((kid) => !inward.has(kid))
+      .sort(
+        (a, b) =>
+          (lean.get(a) ?? 0) - (lean.get(b) ?? 0) ||
+          room.get(b) - room.get(a) ||
+          (a < b ? -1 : 1),
+      );
     const sum = kids.reduce((s, kid) => s + room.get(kid), 0);
     let at = from;
     for (const kid of kids) {
-      const next = at + ((to - from) * room.get(kid)) / sum;
+      const next = at + ((to - from) * room.get(kid)) / (sum || 1);
       spread(kid, at, next);
       at = next;
     }
   };
   /** A node outside every tree sits by its fortunes, or at angle 0. */
   const angleFor = (id) => angle.get(id) ?? angleOf(id) ?? 0;
-  const skeleton = nodes
-    .filter((node) => !node.fortune && !isLeaf(node.id))
+  const skeleton = drawn
+    .filter((node) => !node.fortune && !isLeaf(node.id) && !inward.has(node.id))
     .map((node) => node.id);
   // Bubble by bubble, depth by depth, each centred on the area it adds.
   const lay = () => {
@@ -190,12 +257,13 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
         angleFor(a) - angleFor(b) ||
         (a < b ? -1 : 1),
     );
-    let area = Math.PI * start * start;
+    const areas = new Map(order.map((f) => [f, start * start]));
     for (const id of sorted) {
-      const radius = Math.sqrt((area + own(id) / 2) / Math.PI);
-      area += own(id);
-      const t = angleFor(id);
-      places.set(id, { x: Math.cos(t) * radius, y: Math.sin(t) * radius });
+      const home = homeOf(id);
+      const unit = frame.area * shares.get(home);
+      const level = Math.sqrt(areas.get(home) + own(id) / 2 / unit);
+      areas.set(home, areas.get(home) + own(id) / unit);
+      places.set(id, frame.at(angleFor(id), level));
     }
   };
 
@@ -214,6 +282,7 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     }
   }
 
+  const inBubbles = (id) => !isLeaf(id) && !inward.has(id);
   const bubbles = createLayout({
     random,
     gravity: 0,
@@ -223,16 +292,17 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     padding: LAYOUT.padding,
   });
   bubbles.set(
-    nodes
-      .filter((node) => !isLeaf(node.id))
+    drawn
+      .filter((node) => inBubbles(node.id))
       .map((node) => ({
         id: node.id,
         r: bubbleOf(node.id),
+        fixed: node.fortune,
         ...best.get(node.id),
         home: best.get(node.id),
       })),
     links
-      .filter((e) => !isLeaf(e.from) && !isLeaf(e.to))
+      .filter((e) => inBubbles(e.from) && inBubbles(e.to))
       .map((e) => ({
         source: e.from,
         target: e.to,
@@ -244,36 +314,15 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     places.set(body.id, { x: body.x, y: body.y });
   }
 
-  // The leaves in a sunflower round each node, off its other edges.
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (const id of [...order, ...skeleton]) {
-    const at = places.get(id);
-    const outward = Math.atan2(at.y, at.x);
-    const corridors = forest.neighbours
-      .get(id)
-      .filter((other) => !isLeaf(other))
-      .map((other) =>
-        Math.atan2(places.get(other).y - at.y, places.get(other).x - at.x),
-      );
-    let k = 0;
-    for (const leaf of leavesOf(id).sort()) {
-      // Seats in a corridor are skipped; past twice the spares, any will do.
-      for (let skipped = 0; ; k++, skipped++) {
-        const d = seat(id, k);
-        const u = outward + k * golden;
-        const narrow = LAYOUT.corridor * Math.min(1, (2 * seat(id, 0)) / d);
-        const free = corridors.every((v) => Math.abs(turn(u - v)) > narrow);
-        if (free || skipped > 2 * leavesOf(id).length) {
-          places.set(leaf, {
-            x: at.x + Math.cos(u) * d,
-            y: at.y + Math.sin(u) * d,
-          });
-          k++;
-          break;
-        }
-      }
-    }
-  }
+  // Each leaf on the seat round its parent that touches, crosses and hides least.
+  seatLeaves(
+    [...order, ...skeleton],
+    leavesOf,
+    seat,
+    places,
+    byId,
+    links.filter((e) => !isLeaf(e.from) && !isLeaf(e.to)),
+  );
 
   const tidy = createLayout({
     random,
@@ -283,7 +332,7 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     link: 0,
   });
   tidy.set(
-    nodes.map((node) => ({
+    drawn.map((node) => ({
       id: node.id,
       r: node.r,
       ...places.get(node.id),
@@ -291,14 +340,219 @@ export function layoutMap(nodes, edges, { seed = LAYOUT.seed } = {}) {
     })),
   );
   tidy.settle(LAYOUT.tidy);
+  for (const body of tidy.nodes()) {
+    places.set(body.id, { x: body.x, y: body.y });
+  }
+
+  for (const { ref, dx, dy } of hints.nudges ?? []) {
+    if (!places.has(ref)) continue;
+    const move = (id) => {
+      const at = places.get(id);
+      places.set(id, { x: at.x + dx, y: at.y + dy });
+      for (const child of children.get(id)) move(child);
+    };
+    move(ref);
+  }
 
   const round = (value) => Math.round(value * 10) / 10;
   return new Map(
-    [...tidy.nodes()].map((body) => [
-      body.id,
-      { x: round(body.x), y: round(body.y) },
-    ]),
+    [...places].map(([id, at]) => [id, { x: round(at.x), y: round(at.y) }]),
   );
+}
+
+/**
+ * The tree the layout draws the map as: each drawn node's parent
+ * (`forestOf`, over the lines the page draws). An edge between a node and
+ * its parent is a tree edge; any other crosses between trees or branches.
+ * For measuring a layout (the `map-layout` skill).
+ *
+ * @param {ReadonlyArray<{ id: string, fortune: boolean,
+ *   fortunes: ReadonlyArray<string> }>} nodes
+ * @param {ReadonlyArray<{ from: string, to: string, kind: string,
+ *   controls?: boolean }>} edges
+ * @returns {Map<string, string>}
+ */
+export function treeOf(nodes, edges) {
+  const { drawn, links } = drawnOf(nodes, edges);
+  return forestOf(drawn, links).parent;
+}
+
+/**
+ * The places the map shows: those `npm run layout` stored, a node the graph
+ * gained since put beside a neighbour already placed (in a direction its
+ * ref picks, so it does not move from one start to the next), and a
+ * fortune with no line nowhere. With nothing stored (the layout never run
+ * on this database), the whole map is laid out here, without hints.
+ *
+ * @param {ReadonlyArray<{ ref: string, r: number, fortune: boolean,
+ *   fortunes: ReadonlyArray<string> }>} nodes
+ * @param {ReadonlyArray<{ from: string, to: string, kind: string,
+ *   controls?: boolean }>} edges
+ * @param {ReadonlyMap<string, { x: number, y: number }>} stored
+ * @returns {Map<string, { x: number, y: number }>}
+ */
+export function placesOf(nodes, edges, stored) {
+  if (stored.size === 0) {
+    return layoutMap(
+      nodes.map(({ ref, r, fortune, fortunes }) => ({
+        id: ref,
+        r,
+        fortune,
+        fortunes,
+      })),
+      edges,
+    );
+  }
+  /** @type {Map<string, string[]>} */
+  const neighbours = new Map(nodes.map((node) => [node.ref, []]));
+  for (const e of edges) {
+    neighbours.get(e.from)?.push(e.to);
+    neighbours.get(e.to)?.push(e.from);
+  }
+  const drawn = nodes.filter(
+    (node) => !node.fortune || neighbours.get(node.ref).length > 0,
+  );
+  const radius = new Map(nodes.map((node) => [node.ref, node.r]));
+  const places = new Map();
+  for (const node of drawn) {
+    if (stored.has(node.ref)) places.set(node.ref, stored.get(node.ref));
+  }
+  let waiting = drawn.filter((node) => !places.has(node.ref));
+  while (waiting.length > 0) {
+    const left = [];
+    for (const node of waiting) {
+      const beside = neighbours
+        .get(node.ref)
+        .filter((other) => places.has(other))
+        .sort()[0];
+      if (beside === undefined) {
+        left.push(node);
+        continue;
+      }
+      const at = places.get(beside);
+      const turn = (hashOf(node.ref) / 2 ** 32) * 2 * Math.PI;
+      const d = radius.get(beside) + node.r + LAYOUT.leaf;
+      places.set(node.ref, {
+        x: Math.round((at.x + Math.cos(turn) * d) * 10) / 10,
+        y: Math.round((at.y + Math.sin(turn) * d) * 10) / 10,
+      });
+    }
+    if (left.length === waiting.length) break;
+    waiting = left;
+  }
+  return places;
+}
+
+/** A string's FNV-1a hash, an unsigned 32-bit integer. */
+function hashOf(text) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  }
+  return hash;
+}
+
+/**
+ * What the map draws: the lines the page draws (`foldSiblings`) between
+ * known nodes, and every node but a fortune with none of them.
+ *
+ * @template {{ id: string, fortune: boolean }} N
+ * @template {{ from: string, to: string, kind: string }} E
+ * @param {ReadonlyArray<N>} nodes
+ * @param {ReadonlyArray<E>} edges
+ * @returns {{ drawn: N[], links: E[] }}
+ */
+function drawnOf(nodes, edges) {
+  const known = new Set(nodes.map((node) => node.id));
+  const links = foldSiblings(edges).filter(
+    (e) => known.has(e.from) && known.has(e.to) && e.from !== e.to,
+  );
+  const linked = new Set(links.flatMap((e) => [e.from, e.to]));
+  const drawn = nodes.filter((node) => !node.fortune || linked.has(node.id));
+  return { drawn, links };
+}
+
+/**
+ * The frame's shape, and the polar coordinates it gives the plane: a
+ * superellipse `|x / aspect|^power + |y|^power = 1`, scaled by a level. A
+ * point is a direction (an angle from the centre) and a level; the frame
+ * at level 1 holds `area`, so the frame at level `l` holds `area * l²`.
+ * Measured on a fine table of directions.
+ *
+ * @param {number} aspect
+ * @param {number} power
+ */
+export function frameOf(aspect, power) {
+  const steps = 2048;
+  const full = 2 * Math.PI;
+  /** How far the unit frame is from the centre in direction `t`. */
+  const reach = (t) =>
+    (Math.abs(Math.cos(t) / aspect) ** power +
+      Math.abs(Math.sin(t)) ** power) **
+    (-1 / power);
+  const at1 = (t) => ({
+    x: Math.cos(t) * reach(t),
+    y: Math.sin(t) * reach(t),
+  });
+  // Cumulative area swept and length run along the unit frame, by step.
+  const areas = [0];
+  const lengths = [0];
+  for (let i = 0; i < steps; i++) {
+    const [t0, t1] = [(i / steps) * full, ((i + 1) / steps) * full];
+    const mid = reach((t0 + t1) / 2);
+    areas.push(areas[i] + (mid * mid * (t1 - t0)) / 2);
+    const [p, q] = [at1(t0), at1(t1)];
+    lengths.push(lengths[i] + Math.hypot(q.x - p.x, q.y - p.y));
+  }
+  const area = areas[steps];
+  const length = lengths[steps];
+  /** The direction where a cumulative table reaches `value`. */
+  const inverse = (table, value) => {
+    const span = table[steps];
+    const turns = Math.floor(value / span);
+    const rest = value - turns * span;
+    let lo = 0;
+    let hi = steps;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (table[mid] <= rest) lo = mid;
+      else hi = mid;
+    }
+    const part = (rest - table[lo]) / (table[hi] - table[lo] || 1);
+    return (turns + (lo + part) / steps) * full;
+  };
+  /** A cumulative table's value at direction `t`. */
+  const along = (table, t) => {
+    const turns = Math.floor(t / full);
+    const i = ((t - turns * full) / full) * steps;
+    const lo = Math.min(steps - 1, Math.floor(i));
+    return (
+      turns * table[steps] + table[lo] + (i - lo) * (table[lo + 1] - table[lo])
+    );
+  };
+  return {
+    area,
+    length,
+    /** The point in direction `t` at level `level`. */
+    at: (t, level) => ({
+      x: Math.cos(t) * reach(t) * level,
+      y: Math.sin(t) * reach(t) * level,
+    }),
+    /** The direction that sweeps a share `share` of the frame's area. */
+    angleAt: (share) => inverse(areas, share * area),
+    /** How far along the unit frame direction `t` is. */
+    lengthAt: (t) => along(lengths, t),
+    /** The direction at a length `s` along the unit frame. */
+    angleAtLength: (s) => inverse(lengths, s),
+    /** The outward unit normal of the frame in direction `t`. */
+    normal: (t) => {
+      const { x, y } = at1(t);
+      const nx = (Math.sign(x) * Math.abs(x / aspect) ** (power - 1)) / aspect;
+      const ny = Math.sign(y) * Math.abs(y) ** (power - 1);
+      const norm = Math.hypot(nx, ny) || 1;
+      return { x: nx / norm, y: ny / norm };
+    },
+  };
 }
 
 /**
@@ -401,6 +655,41 @@ function forestOf(nodes, links) {
 }
 
 /**
+ * The relatives drawn inside the frame: a fortune's child whose whole
+ * subtree is people tied by family lines only (`strokeOf` « family »), and
+ * that subtree. A relative who holds something stays in the tree outside.
+ *
+ * @param {ReadonlyArray<{ id: string, fortune: boolean }>} nodes
+ * @param {ReadonlyArray<{ from: string, to: string, kind: string }>} links
+ * @param {ReturnType<typeof forestOf>} forest
+ * @returns {Set<string>}
+ */
+function kinOf(nodes, links, forest) {
+  const kin = new Set(
+    nodes.filter((node) => !node.fortune).map((node) => node.id),
+  );
+  for (const e of links) {
+    if (strokeOf(e) === "family") continue;
+    kin.delete(e.from);
+    kin.delete(e.to);
+  }
+  const subtree = (id) => [
+    id,
+    ...forest.children.get(id).flatMap((child) => subtree(child)),
+  ];
+  const inward = new Set();
+  for (const f of forest.fortunes) {
+    for (const child of forest.children.get(f)) {
+      const below = subtree(child);
+      if (below.every((id) => kin.has(id))) {
+        for (const id of below) inward.add(id);
+      }
+    }
+  }
+  return inward;
+}
+
+/**
  * How much each pair of fortunes is tied: a node both reach, an edge between
  * their trees, each counting one.
  *
@@ -428,19 +717,22 @@ function affinityOf(nodes, links, forest) {
 }
 
 /**
- * The fortunes around the circle: starting from the largest first, a
- * stretch of the order reversed whenever that brings tied fortunes closer
- * (each tie weighted by how far apart their sectors' middles are).
+ * The fortunes round the frame. Without hints: starting from the largest
+ * first, a stretch of the order reversed whenever that brings tied
+ * fortunes closer (each tie weighted by how far apart their sectors'
+ * middles are). With hints: their order, each fortune they do not name
+ * put where it ties best.
  *
  * @param {string[]} fortunes
  * @param {(f: string) => number} width A fortune's sector, in any unit.
  * @param {Map<string, Map<string, number>>} ties
  * @param {() => number} random
+ * @param {ReadonlyArray<string>} hinted
  * @returns {string[]}
  */
-function circularOrder(fortunes, width, ties, random) {
-  const total = fortunes.reduce((sum, f) => sum + width(f), 0);
+function circularOrder(fortunes, width, ties, random, hinted) {
   const cost = (order) => {
+    const total = order.reduce((sum, f) => sum + width(f), 0) || 1;
     const at = new Map();
     let swept = 0;
     for (const f of order) {
@@ -457,9 +749,23 @@ function circularOrder(fortunes, width, ties, random) {
     }
     return sum;
   };
-  let order = [...fortunes].sort(
-    (a, b) => width(b) - width(a) || (a < b ? -1 : 1),
-  );
+  const bySize = (a, b) => width(b) - width(a) || (a < b ? -1 : 1);
+  const present = new Set(fortunes);
+  if (hinted.some((f) => present.has(f))) {
+    let order = [...new Set(hinted)].filter((f) => present.has(f));
+    const named = new Set(order);
+    for (const f of fortunes.filter((f) => !named.has(f)).sort(bySize)) {
+      let best = null;
+      for (let i = 0; i <= order.length; i++) {
+        const next = [...order.slice(0, i), f, ...order.slice(i)];
+        const value = cost(next);
+        if (best === null || value < best.value) best = { next, value };
+      }
+      order = best.next;
+    }
+    return order;
+  }
+  let order = [...fortunes].sort(bySize);
   let best = cost(order);
   for (let tried = 0; tried < LAYOUT.tries && order.length > 2; tried++) {
     const i = Math.floor(random() * order.length);
@@ -478,54 +784,164 @@ function circularOrder(fortunes, width, ties, random) {
 }
 
 /**
- * Places the fortunes: those with a constellation on a ring, each at its
- * sector's middle, pushed apart along the ring until their discs fit; the
- * others in a sunflower inside it. Returns where the possessions start.
+ * Places the fortunes on the frame, each at its sector's middle, pushed
+ * apart along the frame until their discs fit. Returns the level where the
+ * possessions start, and each fortune's slot: how much of the frame is its
+ * own, half the way to either neighbour.
  *
  * @param {string[]} order
- * @param {string[]} core
  * @param {Map<string, [number, number]>} sectors
  * @param {Map<string, { r: number }>} byId
  * @param {Map<string, { x: number, y: number }>} places Filled.
- * @returns {number}
+ * @param {ReturnType<typeof frameOf>} frame
+ * @returns {{ start: number, slots: Map<string, number> }}
  */
-function placeFortunes(order, core, sectors, byId, places) {
+function placeFortunes(order, sectors, byId, places, frame) {
   const padding = LAYOUT.apart;
   const radiusOf = (f) => byId.get(f).r;
   const largest = Math.max(0, ...order.map(radiusOf));
-  const ring = Math.max(
+  const level = Math.max(
     order.reduce((sum, f) => sum + 2 * radiusOf(f) + padding, 0) /
-      (2 * Math.PI * LAYOUT.ringFill),
-    core.length > 0 ? largest * 2 + padding : 0,
+      (frame.length * LAYOUT.ringFill),
+    2 * largest + padding,
   );
-  const angles = order.map((f) => middle(sectors.get(f)));
+  const around = frame.length * level;
+  const at = order.map((f) => frame.lengthAt(middle(sectors.get(f))) * level);
   for (let round = 0; round < 500 && order.length > 1; round++) {
     for (let i = 0; i < order.length; i++) {
       const j = (i + 1) % order.length;
-      const gap = (angles[j] - angles[i] + 2 * Math.PI) % (2 * Math.PI);
-      const need = (radiusOf(order[i]) + radiusOf(order[j]) + padding) / ring;
+      const gap = (((at[j] - at[i]) % around) + around) % around;
+      const need = radiusOf(order[i]) + radiusOf(order[j]) + padding;
       if (gap < need) {
-        angles[i] -= (need - gap) / 2;
-        angles[j] += (need - gap) / 2;
+        at[i] -= (need - gap) / 2;
+        at[j] += (need - gap) / 2;
       }
     }
   }
-  order.forEach((f, i) =>
-    places.set(f, {
-      x: Math.cos(angles[i]) * ring,
-      y: Math.sin(angles[i]) * ring,
-    }),
-  );
-  const inside = ring - largest - padding;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  core.forEach((f, i) => {
-    const radius = inside * Math.sqrt((i + 0.5) / core.length);
-    places.set(f, {
-      x: Math.cos(i * golden) * radius,
-      y: Math.sin(i * golden) * radius,
-    });
+  /** @type {Map<string, number>} */
+  const slots = new Map();
+  order.forEach((f, i) => {
+    places.set(f, frame.at(frame.angleAtLength(at[i] / level), level));
+    const next =
+      (((at[(i + 1) % order.length] - at[i]) % around) + around) % around ||
+      around;
+    const back =
+      (((at[i] - at[(i - 1 + order.length) % order.length]) % around) +
+        around) %
+        around || around;
+    slots.set(f, (next + back) / 2);
   });
-  return ring + largest + LAYOUT.ringGap;
+  return { start: level + largest + LAYOUT.ringGap, slots };
+}
+
+/**
+ * Places the relatives inside the frame, under their fortune, a row per
+ * generation (`parent_of` a row further in, a spouse or a sibling the same
+ * row; the fortune's own parents first, its children after), each row as
+ * wide as the fortune's slot of the frame, wrapped when it holds more.
+ * Within a row, each relative sits under the mean of its relatives in the
+ * other rows, over a few sweeps, so their lines cross as little as they can.
+ *
+ * @param {string[]} order
+ * @param {Map<string, number>} slots
+ * @param {ReturnType<typeof forestOf>} forest
+ * @param {Set<string>} inward
+ * @param {ReadonlyArray<{ from: string, to: string, kind: string }>} links
+ * @param {Map<string, { r: number }>} byId
+ * @param {Map<string, { x: number, y: number }>} places Filled.
+ * @param {ReturnType<typeof frameOf>} frame
+ */
+function placeKin(order, slots, forest, inward, links, byId, places, frame) {
+  /** @type {Map<string, { to: string, step: number }[]>} */
+  const ties = new Map();
+  for (const e of links) {
+    if (strokeOf(e) !== "family") continue;
+    const step = e.kind === "parent_of" || e.kind === "member_of" ? 1 : 0;
+    if (!ties.has(e.from)) ties.set(e.from, []);
+    if (!ties.has(e.to)) ties.set(e.to, []);
+    ties
+      .get(e.from)
+      .push({ to: e.to, step: e.kind === "member_of" ? -step : step });
+    ties
+      .get(e.to)
+      .push({ to: e.from, step: e.kind === "member_of" ? step : -step });
+  }
+  for (const f of order) {
+    const kin = [];
+    const walk = (id) => {
+      for (const child of forest.children.get(id)) {
+        if (!inward.has(child)) continue;
+        kin.push(child);
+        walk(child);
+      }
+    };
+    walk(f);
+    if (kin.length === 0) continue;
+    const mine = new Set([f, ...kin]);
+    // Generations from the fortune's, along family lines within its own.
+    const generation = new Map([[f, 0]]);
+    const queue = [f];
+    for (let i = 0; i < queue.length; i++) {
+      for (const { to, step } of ties.get(queue[i]) ?? []) {
+        if (!mine.has(to) || generation.has(to)) continue;
+        generation.set(to, generation.get(queue[i]) + step);
+        queue.push(to);
+      }
+    }
+    for (const id of kin) if (!generation.has(id)) generation.set(id, 1);
+    const at = places.get(f);
+    const out = frame.normal(Math.atan2(at.y, at.x));
+    const across = { x: -out.y, y: out.x };
+    const step = 2 * Math.max(...kin.map((id) => byId.get(id).r)) + LAYOUT.kin;
+    const perRow = Math.max(LAYOUT.kinRow, Math.floor(slots.get(f) / step));
+    const rank = (g) => (g >= 1 ? g : 100 - g);
+    const gens = [...new Set(kin.map((id) => generation.get(id)))].sort(
+      (a, b) => rank(a) - rank(b),
+    );
+    let rows = gens.map((g) =>
+      kin.filter((id) => generation.get(id) === g).sort(),
+    );
+    /** Where each relative sits across the slot, the fortune at 0. */
+    const side = new Map([[f, 0]]);
+    const spread = () => {
+      for (const row of rows) {
+        row.forEach((id, k) => {
+          const width = Math.min(row.length, perRow);
+          side.set(id, ((k % perRow) - (width - 1) / 2) * step);
+        });
+      }
+    };
+    spread();
+    for (let sweep = 0; sweep < 4; sweep++) {
+      rows = rows.map((row) => {
+        const mean = (id) => {
+          const near = (ties.get(id) ?? [])
+            .filter(({ to }) => side.has(to) && to !== id)
+            .map(({ to }) => side.get(to));
+          return near.length > 0
+            ? near.reduce((sum, v) => sum + v, 0) / near.length
+            : side.get(id);
+        };
+        const want = new Map(row.map((id) => [id, mean(id)]));
+        return [...row].sort(
+          (a, b) => want.get(a) - want.get(b) || (a < b ? -1 : 1),
+        );
+      });
+      spread();
+    }
+    let depth = byId.get(f).r;
+    for (const row of rows) {
+      for (let first = 0; first < row.length; first += perRow) {
+        depth += step;
+        for (const id of row.slice(first, first + perRow)) {
+          places.set(id, {
+            x: at.x - out.x * depth + across.x * side.get(id),
+            y: at.y - out.y * depth + across.y * side.get(id),
+          });
+        }
+      }
+    }
+  }
 }
 
 /**
@@ -557,6 +973,92 @@ function leanOf(id, from, forest, angleOf) {
     }
   }
   return count > 0 ? sum / count : 0;
+}
+
+/**
+ * Seats each node's leaves round it, one by one, each on the seat of the
+ * node's sunflower that costs least: a seat costs 1000 for each disc its
+ * own touches, 10 for each line its line crosses, 1 for each disc its line
+ * passes over and each line that passes over it, and a little for how far
+ * out it is. A leaf seated is a disc and a line the next ones avoid.
+ *
+ * @param {string[]} hubs The nodes with leaves, in the order they seat them.
+ * @param {(id: string) => string[]} leavesOf
+ * @param {(id: string, k: number) => number} seat How far the k-th seat is.
+ * @param {Map<string, { x: number, y: number }>} places Filled.
+ * @param {Map<string, { r: number }>} byId
+ * @param {ReadonlyArray<{ from: string, to: string }>} links Between nodes
+ *   already placed.
+ */
+function seatLeaves(hubs, leavesOf, seat, places, byId, links) {
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  /** @type {{ id: string, x: number, y: number, r: number }[]} */
+  const discs = [...places].map(([id, at]) => ({
+    id,
+    ...at,
+    r: byId.get(id).r,
+  }));
+  /** @type {{ a: string, b: string, p: { x: number, y: number },
+    q: { x: number, y: number } }[]} */
+  const lines = links.map((e) => ({
+    a: e.from,
+    b: e.to,
+    p: places.get(e.from),
+    q: places.get(e.to),
+  }));
+  for (const id of hubs) {
+    const leaves = leavesOf(id).sort();
+    if (leaves.length === 0) continue;
+    const at = places.get(id);
+    const out = Math.atan2(at.y, at.x);
+    const taken = new Set();
+    const tries = Math.ceil(leaves.length * LAYOUT.spare * LAYOUT.seats) + 8;
+    for (const leaf of leaves) {
+      const r = byId.get(leaf).r;
+      let best = null;
+      for (let k = 0; k < tries; k++) {
+        if (taken.has(k)) continue;
+        const d = seat(id, k);
+        const u = out + k * golden;
+        const place = { x: at.x + Math.cos(u) * d, y: at.y + Math.sin(u) * d };
+        let cost = k / tries;
+        for (const disc of discs) {
+          if (disc.id === id) continue;
+          const apart = Math.hypot(disc.x - place.x, disc.y - place.y);
+          if (apart < disc.r + r + LAYOUT.padding / 2) cost += 1000;
+          else if (nearest(at, place, disc) < disc.r) cost += 1;
+        }
+        if (best !== null && cost >= best.cost) continue;
+        for (const line of lines) {
+          if (nearest(line.p, line.q, place) < r) cost += 1;
+          if (line.a === id || line.b === id) continue;
+          if (crosses(at, place, line.p, line.q)) cost += 10;
+        }
+        if (best === null || cost < best.cost) best = { cost, k, place };
+      }
+      taken.add(best.k);
+      places.set(leaf, best.place);
+      discs.push({ id: leaf, ...best.place, r });
+      lines.push({ a: id, b: leaf, p: at, q: best.place });
+    }
+  }
+}
+
+/** How far the point r is from the segment from p to q. */
+function nearest(p, q, r) {
+  const dx = q.x - p.x;
+  const dy = q.y - p.y;
+  const length = dx * dx + dy * dy || 1;
+  const t = Math.max(
+    0,
+    Math.min(1, ((r.x - p.x) * dx + (r.y - p.y) * dy) / length),
+  );
+  return Math.hypot(p.x + t * dx - r.x, p.y + t * dy - r.y);
+}
+
+/** Whether the segments from p to q and from r to s cross. */
+function crosses(p, q, r, s) {
+  return side(p, q, r) * side(p, q, s) < 0 && side(r, s, p) * side(r, s, q) < 0;
 }
 
 /**

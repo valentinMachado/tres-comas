@@ -142,8 +142,16 @@ export async function showMap({
     touching.get(edge.from).push(edge);
     touching.get(edge.to).push(edge);
   }
+  /** Whether a node is drawn: a fortune with no line has no place. */
+  const isPlaced = (ref) => nodes.get(ref)?.x != null;
+  /** The lines drawn: both ends placed. */
+  const drawnEdges = new Map(
+    [...edges].filter(([, edge]) => isPlaced(edge.from) && isPlaced(edge.to)),
+  );
   const links = new Map(
-    fortuneLinksOf(body.nodes).map((link) => [link.key, link]),
+    fortuneLinksOf(body.nodes)
+      .filter((link) => isPlaced(link.from) && isPlaced(link.to))
+      .map((link) => [link.key, link]),
   );
   /** Details already asked for, by `node:<ref>` or `edge:<key>`. */
   const details = new Map();
@@ -180,7 +188,9 @@ export async function showMap({
   const measure = document.createElement("canvas").getContext("2d");
   const font = getComputedStyle(document.body).fontFamily;
   /** The nodes in the order their labels claim room. */
-  const ranked = [...nodes.values()].sort(byImportance);
+  const ranked = [...nodes.values()]
+    .filter((node) => isPlaced(node.ref))
+    .sort(byImportance);
 
   const world = svg("g", {});
   const canvas = svg(
@@ -216,7 +226,7 @@ export async function showMap({
     world,
   );
 
-  const bends = bendsOf(edges.values());
+  const bends = bendsOf(drawnEdges.values());
   const shares = svg("g", {});
   const labels = svg("g", {});
   const counts = svg("g", {});
@@ -234,7 +244,7 @@ export async function showMap({
     svg(
       "g",
       {},
-      [...edges].map(([key, edge]) => {
+      [...drawnEdges].map(([key, edge]) => {
         const drawn = edgeView(edge, bends.get(key));
         edgeViews.set(key, drawn);
         if (drawn.share) shares.append(drawn.share);
@@ -245,12 +255,15 @@ export async function showMap({
     svg(
       "g",
       {},
-      [...nodes.values()].reverse().map((node) => {
-        const drawn = nodeView(node);
-        nodeViews.set(node.ref, drawn);
-        labels.append(drawn.label);
-        return drawn.g;
-      }),
+      [...nodes.values()]
+        .filter((node) => isPlaced(node.ref))
+        .reverse()
+        .map((node) => {
+          const drawn = nodeView(node);
+          nodeViews.set(node.ref, drawn);
+          labels.append(drawn.label);
+          return drawn.g;
+        }),
     ),
     // Words over every disc and line, so a label is never hidden.
     shares,
@@ -686,7 +699,7 @@ export async function showMap({
       const text = String(link.carriers.length);
       labelsWanted.push(centred(`l:${link.key}`, mid, text, "share"));
     }
-    for (const [key, edge] of edges) {
+    for (const [key, edge] of drawnEdges) {
       if (edge.share_pct == null) continue;
       const { mid } = edgeViews.get(key);
       const text = frenchShare(edge.share_pct);
@@ -781,7 +794,7 @@ export async function showMap({
 
   /** Frames the whole map in the canvas, under the bar on top. */
   function fit() {
-    const all = [...nodes.values()];
+    const all = ranked;
     if (all.length === 0) return;
     const box = canvas.getBoundingClientRect();
     const top =
@@ -849,7 +862,7 @@ export async function showMap({
    */
   function focusOn(ref) {
     const node = nodes.get(ref);
-    if (!node) return;
+    if (!node || !isPlaced(ref)) return;
     const box = canvas.getBoundingClientRect();
     const top =
       /** @type {HTMLElement | null} */ (document.querySelector(".topbar"))

@@ -22,8 +22,9 @@ import { sourceSite } from "./format.js";
  *   itself for a fortune.
  * @property {number} level How deep it sits below the fortunes
  *   (`levelsOf`): 0 for a fortune; a holding or a group adds none.
- * @property {number} x
- * @property {number} y
+ * @property {number | null} x Its place; null for a fortune with no line,
+ *   which the map does not draw (search and its page still find it).
+ * @property {number | null} y
  * @property {number} r
  * @property {{ url: string, kind: string } | null} image The image its disc
  *   shows close up (`PICTURES`), its credit in the node's detail; null

@@ -34,7 +34,8 @@ as false): a share Wikidata gave and nobody sourced never reaches a player.
 The draw follows `management/design-donnees.md` § « Tirer une question »; the
 code is `src/server/quiz.js`, the walk up the graph `src/shared/ownership.js`.
 The map follows `docs/DESIGN.md`; its code is `src/server/map.js`, its
-layout `layoutMap` in `src/shared/layout.js`. Both read the rows through
+places those `npm run layout` stored (`src/layout/`, `layoutMap` in
+`src/shared/layout.js`). Both read the rows through
 `src/server/graph.js`.
 
 ## References
@@ -287,15 +288,19 @@ each node with its place, and every edge between them.
   linked walk read downward), a hop out of a holding or a group costing
   none. A fortune is 0, what it owns directly or through holdings and its
   members and relatives 1, and so on.
-- **`x`, `y`, `r`** are the layout's units: the server lays the map out with
-  `layoutMap` (a fixed seed), so every visitor gets the same places. `r` is
+- **`x`, `y`, `r`** are the layout's units: the places `npm run layout`
+  stored in the database, so every visitor gets the same map; a node the
+  graph gained since is put beside a neighbour (`placesOf`). `x` and `y`
+  are **null for a fortune with no line**: the map does not draw it, the
+  search and its page `/e/<ref>` still find it. `r` is
   a fortune's by its estimate in euros when every fortune has one, else by
   its count of possessions; any other node's by how many possessions it
   owns at any depth (`holdingsOf`), until companies have figures of their
   own; a holding or a group is a small waypoint.
-- The map and its layout are worked out once and kept until the database
-  changes (SQLite's `data_version`): the first call after a change takes a
-  few seconds on the real database, the next ones none.
+- The map is read once and kept until the database changes (SQLite's
+  `data_version`): the first call after a change takes about 0.2 s on the
+  real database, the next ones none. A database never laid out is laid
+  out on that first call, a few seconds.
 
 ## The page: `/` and `/e/<ref>`
 

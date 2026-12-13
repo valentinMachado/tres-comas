@@ -1,6 +1,6 @@
 import { isPossessionCategory } from "../shared/categories.js";
 import { isOwned, previewOf } from "../shared/find.js";
-import { layoutMap } from "../shared/layout.js";
+import { placesOf } from "../shared/layout.js";
 import { holdingsOf, isWaypoint, radiiOf, sitesOf } from "../shared/map.js";
 import { fortunesOf, levelsOf } from "../shared/ownership.js";
 import { sourcedValue } from "../shared/sources.js";
@@ -20,10 +20,10 @@ import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
  * so the two never disagree on what belongs to whom. The map is every
  * constellation together, a node shared by two fortunes once.
  *
- * The graph and its layout are worked out again only when the database
- * changed (SQLite's `data_version`, which moves when another connection
- * commits): the layout costs a few seconds on the real graph, and every
- * visitor gets the same places.
+ * The places are read from the database, where `npm run layout` stored
+ * them (`placesOf` fills what it has not placed), so every visitor gets the
+ * same map. The graph is read again only when the database changed
+ * (SQLite's `data_version`, which moves when another connection commits).
  */
 
 /**
@@ -76,30 +76,21 @@ import { createGraphReader, imageOf, sourcedEdge } from "./graph.js";
  */
 
 /**
- * The map over a database.
+ * The map's graph as the database shows it, without places: what the
+ * server sends and what `npm run layout` lays out (src/layout/).
  *
- * @param {import("node:sqlite").DatabaseSync} db Opened read-only.
+ * @param {import("node:sqlite").DatabaseSync} db
  */
-export function createMap(db) {
+export function createMapReader(db) {
   const readGraph = createGraphReader(db);
   const estimatesQuery = db.prepare(
     `SELECT id, fortune_id, ranking, year, amount_eur, amount_usd, rank
      FROM fortune_estimate
      ORDER BY year DESC, amount_eur IS NULL, amount_usd IS NULL, ranking`,
   );
-  const versionQuery = db.prepare("PRAGMA data_version");
-  /** @type {(ReturnType<typeof build> & { version: number }) | null} */
-  let cache = null;
 
-  /** The map as the database is now, built again only when it changed. */
-  function current() {
-    const { data_version: version } = versionQuery.get();
-    if (cache?.version !== version) cache = { version, ...build() };
-    return cache;
-  }
-
-  /** The graph, each node's fortunes, the estimates, and the laid-out map. */
-  function build() {
+  /** The graph, each node's fortunes, the estimates, the nodes and edges. */
+  return function read() {
     const graph = readGraph();
     const edges = graph.edges.filter((edge) => edge.showable);
     const refOf = (id) => graph.entities.get(id).ref;
@@ -171,15 +162,6 @@ export function createMap(db) {
         sites: sitesOf(sources),
       };
     });
-    const places = layoutMap(
-      ids.map((id, i) => ({
-        id: refOf(id),
-        r: radii[i],
-        fortune: graph.isFortune(id),
-        fortunes: homes.get(id).map(refOf),
-      })),
-      mapEdges,
-    );
     const nodes = ids.map((id, i) => {
       const entity = graph.entities.get(id);
       return {
@@ -189,20 +171,59 @@ export function createMap(db) {
         fortune: graph.isFortune(id),
         fortunes: homes.get(id).map(refOf),
         level: graph.isFortune(id) ? 0 : (levels.get(id) ?? deepest),
-        ...places.get(entity.ref),
         r: Math.round(radii[i] * 10) / 10,
         image: discImageOf(graph, id),
       };
     });
-    const idOf = new Map(ids.map((id) => [refOf(id), id]));
     return {
       graph,
-      byRef: new Map(nodes.map((node) => [node.ref, node])),
       shown,
       possessions,
       estimates,
-      idOf,
-      payload: { nodes, edges: mapEdges },
+      nodes,
+      edges: mapEdges,
+      idOf: new Map(ids.map((id) => [refOf(id), id])),
+    };
+  };
+}
+
+/**
+ * The map over a database: its graph with the places `npm run layout`
+ * stored (`placesOf`).
+ *
+ * @param {import("node:sqlite").DatabaseSync} db Opened read-only.
+ */
+export function createMap(db) {
+  const read = createMapReader(db);
+  const placesQuery = db.prepare(
+    "SELECT coalesce(qid, slug) AS ref, x, y FROM place JOIN entity ON entity.id = entity_id",
+  );
+  const versionQuery = db.prepare("PRAGMA data_version");
+  /** @type {(ReturnType<typeof build> & { version: number }) | null} */
+  let cache = null;
+
+  /** The map as the database is now, built again only when it changed. */
+  function current() {
+    const { data_version: version } = versionQuery.get();
+    if (cache?.version !== version) cache = { version, ...build() };
+    return cache;
+  }
+
+  /** The graph, each node's fortunes, the estimates, and the placed map. */
+  function build() {
+    const { nodes, edges, ...rest } = read();
+    const stored = new Map(
+      placesQuery.all().map(({ ref, x, y }) => [ref, { x, y }]),
+    );
+    const places = placesOf(nodes, edges, stored);
+    const placed = nodes.map((node) => ({
+      ...node,
+      ...(places.get(node.ref) ?? { x: null, y: null }),
+    }));
+    return {
+      ...rest,
+      byRef: new Map(placed.map((node) => [node.ref, node])),
+      payload: { nodes: placed, edges },
     };
   }
 

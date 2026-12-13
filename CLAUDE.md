@@ -36,6 +36,7 @@ npm run demo           # the page over the tests' made-up database, in memory
 npm run crawl          # Wikidata + curation/ into data/tres-comas.sqlite: the user runs it, never you
 npm run import         # curation/ into the database, no network
 npm run review         # the review CLI: candidates one by one, writes curation/ (--fortune <ref>; --json prints them)
+npm run layout         # lays the map out with curation/layout.json, stores the places in the database (-- <file> for another)
 npm run pack           # data/tres-comas.sqlite + data/images/ into one archive for the VM
 npm test               # node --test over test/**/*.test.js
 npm run lint           # eslint . — must be clean
@@ -132,16 +133,17 @@ Git and workflow
 ```
 src/server/app.js      createApp({ publicDir, db }): the request handler, without listening; src/shared/ under /shared/
 src/server/quiz.js     the quiz: questions under filters, pool size, catalog, answers (docs/API.md)
-src/server/map.js      the map: the whole graph laid out (kept until the database changes), a node's or an edge's detail, a node's preview (docs/API.md)
+src/server/map.js      the map: the whole graph with its stored places (kept until the database changes), a node's or an edge's detail, a node's preview (docs/API.md)
 src/server/page.js     the page at / and /e/<ref>: index.html with its title and Open Graph tags
 src/server/graph.js    the rows the quiz and the map read: entities, fortunes, current edges, servable images
 src/server/index.js    boots: PORT, listens
 src/db/                node:sqlite: the schema's steps, migrate(), openDatabase(), what is showable
 src/crawl/             the crawl: http.js (the only network code), Wikidata, Wikipedia and Commons clients, statements to edges and images, the pass
+src/layout/            npm run layout: the layout with curation/layout.json's hints, written to the place table
 src/deploy/            pack.js: the archive the VM installs (deploy.sh and deploy/nginx.conf at the root)
 src/curation/          curation/: validate, import (the only writer of decisions), the review CLI
 src/shared/            pure code shared by server and page: categories, edge kinds, measures and currencies, guesses and clues, the walk to an answer, masking, score, the host's lines, French formats, finding and sharing (search, previews, filters), the map (strokes, swatches, sizes, levels, curves, labels), its layout (layout.js) and the force simulation
-curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates
+curation/              hand-kept decisions, versioned: fortunes, entities, edges, estimates, figures, the layout's hints
 public/                the page, served as it is: the map, its panel and its search (js/map.js, js/panel.js, js/search.js, css/site.css); the quiz set aside (js/filters.js, js/game.js, css/studio.css)
 test/                  mirrors src/
 docs/                  ARCHITECTURE, CONVENTIONS, DESIGN, UNVERIFIED
@@ -151,10 +153,14 @@ management/            backlog and plans, French, gitignored
 ## Current state
 
 **Where it stands.** The home page is the map (P13a, `docs/DESIGN.md`): the
-whole graph from `/api/map`, laid out once by the server as a disc (the
-fortunes at its heart, each constellation in its sector, sharers side by
-side, every company in a bubble of what it holds; `src/shared/layout.js`,
-the bubbles not yet seen in the page), light and dark
+whole graph from `/api/map`, laid out as the poster of the Monde
+diplomatique and Acrimed (P18a: the fortunes on a frame round an empty
+centre, each tree outward from it, the relatives in rows inside, the
+fortunes with no line not drawn; `src/shared/layout.js`), the places
+worked out offline by `npm run layout` with the hints of
+`curation/layout.json` and stored in the `place` table (schema 6), which
+the `map-layout` skill measures and touches up; never seen in the page,
+the skill's loop never run, `data/` not yet migrated), light and dark
 themes, Bézier edges with every sourced share, the panel as a drawer or a
 sheet, the folding legend, the source filter, pan and zoom; seen once on
 a desktop. P13b: every node and line shows whatever the zoom (no masking

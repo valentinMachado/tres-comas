@@ -62,29 +62,44 @@ ownership chain, richer-than, the date of a purchase) are in
   `fortunesOf` with `linked`, leads up to it from over the showable,
   current edges, minority shares and board seats included), each node with
   its place, and the detail of a node or an edge. The places are worked out
-  by the server, never the page: `layoutMap` (`src/shared/layout.js`) lays
-  the map out as a disc, the fortunes at its heart (those with nothing
-  below them in the core, the others on a ring), each constellation in a
-  sector as wide as the room it takes, the fortunes that share nodes or
-  edges side by side, every company in the middle of a bubble of the
-  leaves it holds. In each sector a radial tree of bubbles whose edges
-  never cross, every bubble then pushed outward by equal area so the disc
-  fills evenly, the siblings ordered by where their other edges lead (the
-  pass crossing least is kept); a light run of the force simulation of
-  `src/shared/forces.js` over the bubbles, each held near its place
-  (`home`), undoes their overlaps, and the leaves are set in a sunflower
-  round their parent, off its other edges. A fixed seed (`seededRandom`): every visitor sees the same
-  map. Each node also
+  offline and stored, never by the page and no longer by the server:
+  **Layout** below. The server reads them from the `place` table; a node
+  the graph gained since the last layout is put beside a neighbour
+  already placed, a fortune with no line gets none (`x`, `y` null: not
+  drawn, still found by the search), and a database never laid out is
+  laid out whole on the spot (`placesOf`, `src/shared/layout.js`: the
+  demo, the tests, a database just migrated). Each node also
   gets its level, how deep it sits below the fortunes (`levelsOf` in
   `src/shared/ownership.js`, the linked walk read downward, a holding or a
   group adding none), and a company its size by what it holds at any depth
-  (`holdingsOf`). The graph and its
-  layout (about 1.5 s on the real database, the collisions being O(n²)) are
+  (`holdingsOf`). The graph and its places (about 0.2 s on the real
+  database) are
   kept until the database changes (`PRAGMA data_version`). The quiz and
   the map read the rows through one module, `src/server/graph.js` (the
   entities, fortunes, current edges with their price, showable figures,
   servable images, and the image a node shows). A node's detail carries
   its figures, an edge's its price.
+- **Layout** (`src/layout/`, `npm run layout`, no network): lays the map
+  out and writes every place to the `place` table in one transaction,
+  replacing the last run's. `layoutMap` (`src/shared/layout.js`) draws it
+  as the Acrimed / Monde diplomatique poster does: the fortunes on a frame
+  round an empty centre (a superellipse wider than tall, `frameOf`),
+  their order round it the one that keeps fortunes sharing nodes or
+  edges closest, each with a sector of the frame half by the room its
+  tree takes, half by its disc; each tree a radial tree going outward in
+  its sector (rays of the frame never cross, so its edges do not), every
+  bubble at the level that gives it its area within the sector; the
+  relatives (subtrees of family lines only) in rows just inside the frame,
+  a row per generation; a light run of the force simulation of
+  `src/shared/forces.js` over the bubbles, the fortunes held on the frame,
+  undoes their overlaps; each leaf takes the seat round its parent that
+  touches, crosses and hides least (`seatLeaves`). Sibling lines are folded
+  into their parent's fan first (`foldSiblings`), as the page will draw
+  them (P18b). The curator's hints, `curation/layout.json`
+  (`src/layout/hints.js`: the fortunes' order round the frame, nudges of a
+  node with what hangs from it), are applied; the `map-layout` skill
+  (`.claude/skills/map-layout/`) measures the result on a copy of the
+  database and writes them. About 4 s on the real database.
 - **Crawl** (`src/crawl/`, `npm run crawl`): the only process calling the
   network. See below.
 - **Curation** (`src/curation/`, `curation/`): what people decided, kept in
@@ -106,8 +121,10 @@ imports `node:sqlite`).
   edge), `fortune` (an entity that can be an answer), `fortune_estimate`
   (hand-entered amounts), `source` (the sources of an edge, a fortune, an
   estimate or a figure, numbered, each with what it establishes:
-  `src/shared/sources.js`), `image` (Commons thumbnails) and
-  `crawl_checkpoint`. The answer to a question is
+  `src/shared/sources.js`), `image` (Commons thumbnails),
+  `crawl_checkpoint`, and `place` (where each node of the map sits, as
+  `npm run layout` last laid it out: derived, replaced whole at each run).
+  The answer to a question is
   worked out by walking the edges, never stored.
 - **The schema** is `MIGRATIONS` in `migrations.js`: an ordered list of steps,
   never edited once shipped. `migrate(db)` runs the steps a file has not had,

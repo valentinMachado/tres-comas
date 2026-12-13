@@ -11,6 +11,7 @@
     "import": "node src/crawl/index.js --import-only",
     "pack": "node src/deploy/pack.js",
     "review": "node src/curation/cli.js",
+    "layout": "node src/layout/index.js",
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "eslint .",
     "format": "prettier --write .",

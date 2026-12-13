@@ -284,4 +284,15 @@ export const MIGRATIONS = Object.freeze([
   DROP TABLE source;
   ALTER TABLE source_new RENAME TO source;
   `,
+  `
+  -- Where a node of the map sits, as \`npm run layout\` last laid it out
+  -- (src/layout/): worked out from the graph and curation/layout.json,
+  -- kept so the server only reads it. Replaced whole at each run; a node
+  -- the graph gained since is placed by the server near a neighbour.
+  CREATE TABLE place (
+    entity_id INTEGER PRIMARY KEY REFERENCES entity (id),
+    x         REAL NOT NULL,
+    y         REAL NOT NULL
+  ) STRICT;
+  `,
 ]);

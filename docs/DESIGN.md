@@ -3,7 +3,8 @@
 The look and the voice of the site: a map of what France's billionaires own,
 readable and plain. The page has its look, its full-screen map, its curves,
 its panel (P13a), its labels placed by importance (P13b), the search, the node's URL and
-the filters (P13c), the images in the discs (P13d). The quiz, set aside,
+the filters (P13c), the images in the discs (P13d), the poster's frame
+(P18a). The quiz, set aside,
 keeps the earlier TV quiz set.
 
 ## Readable and plain
@@ -28,11 +29,15 @@ keeps the earlier TV quiz set.
 ## The map
 
 The home page is the map, full screen: every fortune and everything the
-database shows of them, laid out once by the server, so a node is always in
-the same place, for every visitor. The layout is a disc evenly filled: the
-fortunes at its heart, each constellation fanning out in its own sector,
-fortunes that share a possession side by side, as few lines crossing as
-the graph allows.
+database shows of them, laid out once and stored (`npm run layout`, touched
+up by hand through the `map-layout` skill), so a node is always in the
+same place, for every visitor. The layout follows the poster « Médias
+français, qui possède quoi ? » of the Monde diplomatique and Acrimed: the
+fortunes on a frame round an empty centre, wider than tall, each tree
+going outward from its fortune's place on the frame, the relatives in
+rows just inside it, fortunes that share a possession or a family tie
+side by side, as few lines crossing as the graph allows. A fortune with
+no line is not drawn: the search finds it and opens its panel.
 
 - **Everything at once**: the whole graph is loaded and every node and
   line shows whatever the zoom, with the lines between fortunes that share
