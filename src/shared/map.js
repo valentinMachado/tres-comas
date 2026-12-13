@@ -1,6 +1,7 @@
 import { isCategory } from "./categories.js";
 import { EDGE_KINDS } from "./edge-kinds.js";
 import { sourceSite } from "./format.js";
+import { fortunesOf } from "./ownership.js";
 
 /**
  * The map (docs/DESIGN.md § The map), as both sides need it: how a line is
@@ -427,34 +428,39 @@ export function initialsOf(label) {
 }
 
 /**
- * The links between fortunes seen from afar: two fortunes whose
- * constellations share a node (a possession, a relative), with the nodes
- * that carry the link, in the order given. A node with a line of its own
- * to each of the two (a daughter married to the other, a company both
- * hold) already shows the tie: it carries no link.
+ * The links between fortunes: two fortunes whose constellations share a
+ * node (a possession, a relative) that the lines drawn do not already lead
+ * up to both, with the nodes that carry the link, in the order given. A node
+ * the lines lead up from to each of the two (a daughter married to the
+ * other, a company both hold, even through holdings) already shows the tie:
+ * it carries no link. The walk up is the one that gives a node its fortunes
+ * (`fortunesOf`, every kind of line).
  *
  * @param {ReadonlyArray<{ ref: string, fortune: boolean,
  *   fortunes: ReadonlyArray<string> }>} nodes
- * @param {Iterable<{ from: string, to: string }>} [edges] The lines drawn.
+ * @param {Iterable<{ from: string, to: string, kind: string,
+ *   controls?: boolean }>} [edges] The lines drawn.
  * @returns {Array<{ key: string, from: string, to: string,
  *   carriers: string[] }>} Keyed `from|to`, `from` before `to`.
  */
 export function fortuneLinksOf(nodes, edges = []) {
-  const direct = new Set();
-  for (const edge of edges) {
-    direct.add(`${edge.from}|${edge.to}`);
-    direct.add(`${edge.to}|${edge.from}`);
-  }
+  const lines = [...edges];
+  const isFortune = new Set(
+    nodes.filter((node) => node.fortune).map((node) => node.ref),
+  );
   /** @type {Map<string, { key: string, from: string, to: string,
    *   carriers: string[] }>} */
   const links = new Map();
   for (const node of nodes) {
     if (node.fortune) continue;
     const homes = [...new Set(node.fortunes)].sort();
-    const touches = (f) => direct.has(`${node.ref}|${f}`);
+    if (homes.length < 2) continue;
+    const shown = fortunesOf(node.ref, lines, (ref) => isFortune.has(ref), {
+      linked: true,
+    });
     for (let i = 0; i < homes.length; i++) {
       for (let j = i + 1; j < homes.length; j++) {
-        if (touches(homes[i]) && touches(homes[j])) continue;
+        if (shown.has(homes[i]) && shown.has(homes[j])) continue;
         const key = `${homes[i]}|${homes[j]}`;
         if (!links.has(key)) {
           links.set(key, { key, from: homes[i], to: homes[j], carriers: [] });

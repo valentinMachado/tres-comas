@@ -298,7 +298,8 @@ server runs, and calls the API (`js/api.js`).
   seat), with an arrow towards what is held and its share when one is
   sourced. Every node and every line shows whatever the zoom. A thin line
   joins two fortunes whose constellations share nodes, with how many, a
-  node already tied by a line to both not counted (`fortuneLinksOf`); a
+  node the lines drawn already lead up to both not counted
+  (`fortuneLinksOf`, the walk of `fortunesOf` over the lines drawn); a
   click lists them in the panel. What is chosen pins
   its path up to its fortunes (`fortunesOf`, the same walk) and its
   neighbours, whose labels claim their room first. Labels, shares and counts keep

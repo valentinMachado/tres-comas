@@ -182,14 +182,36 @@ test("a node tied by a line to both fortunes carries no link between them", () =
     { ref: "P", fortune: false, fortunes: ["A", "N"] },
   ];
   const edges = [
-    { from: "A", to: "D" },
-    { from: "N", to: "D" },
-    { from: "A", to: "P" },
+    { from: "A", to: "D", kind: "parent_of" },
+    { from: "N", to: "D", kind: "spouse_of" },
+    { from: "A", to: "P", kind: "owns", controls: true },
   ];
   assert.deepEqual(fortuneLinksOf(nodes, edges), [
     { key: "A|N", from: "A", to: "N", carriers: ["P"] },
   ]);
   assert.deepEqual(fortuneLinksOf(nodes.slice(0, 3), edges), []);
+});
+
+test("a node the lines lead up to both fortunes through holdings carries no link", () => {
+  // Courbit and Bolloré: Banijay held by a holding of each, no direct line.
+  const nodes = [
+    { ref: "C", fortune: true, fortunes: ["C"] },
+    { ref: "B", fortune: true, fortunes: ["B"] },
+    { ref: "lov", fortune: false, fortunes: ["C"] },
+    { ref: "vivendi", fortune: false, fortunes: ["B"] },
+    { ref: "banijay", fortune: false, fortunes: ["B", "C"] },
+  ];
+  const edges = [
+    { from: "C", to: "lov", kind: "owns", controls: true },
+    { from: "lov", to: "banijay", kind: "owns", controls: false },
+    { from: "B", to: "vivendi", kind: "owns", controls: false },
+    { from: "vivendi", to: "banijay", kind: "owns", controls: true },
+  ];
+  assert.deepEqual(fortuneLinksOf(nodes, edges), []);
+  // A line not drawn leaves the tie to the link.
+  assert.deepEqual(fortuneLinksOf(nodes, edges.slice(0, 3)), [
+    { key: "B|C", from: "B", to: "C", carriers: ["banijay"] },
+  ]);
 });
 
 test("two fortunes sharing nodes are linked, with the nodes that carry the link", () => {

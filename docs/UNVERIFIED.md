@@ -61,9 +61,11 @@ static drawing of straight lines. Not looked at closely:
   seen overlapping (2026-12-06); this one is not seen. Whether they jump
   about or flicker while panning; the shares and the counts competing with
   them.
-- The links between fortunes (8 on the real map, three of them carried by
-  the same 58 nodes): their thin line and count, the panel listing what
-  carries them.
+- The links between fortunes: their thin line and count, the panel
+  listing what carries them. Since 2026-12-13 a node the lines drawn lead
+  up to both fortunes carries none, and the real map has none left (9
+  before, Courbit and Bolloré through Banijay among them): the line and its
+  panel are seen only in the tests.
 - Companies sized by what they hold (LVMH the largest, 15 units, below the
   smallest fortune); labels and shares at a constant size on screen (`--k`
   in a `calc()` of an SVG `font-size`); the arrows, now 7 pixels whatever

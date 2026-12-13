@@ -46,8 +46,11 @@ frame is as large as the trees need, and the centre stays empty. A fortune with 
 and opens its panel.
 
 - **Everything at once**: the whole graph is loaded and every node and
-  line shows whatever the zoom, with the lines between fortunes that share
-  a possession or a family tie, with how many; a click on one lists them.
+  line shows whatever the zoom, with a line between two fortunes that
+  share a possession or a family tie the lines drawn do not already lead
+  up to both, with how many; a click on one lists them. A tie the map
+  already shows (a company both hold, even through holdings; a daughter
+  married to the other) gets no such line.
   Labels show by importance (the node chosen or searched, its path up to
   its fortunes and its neighbours first, then fortunes, then the larger,
   then the shallower) and never overlap.
