@@ -169,6 +169,78 @@ test("a tree is drawn without a crossing", () => {
   assert.equal(crossings(layoutMap(nodes, edges), edges), 0);
 });
 
+test("two lines from one node never run alongside each other", () => {
+  // A deep tree among many small ones, whose sector alone would be thin.
+  const parts = Array.from({ length: 24 }, (_, i) =>
+    constellation(`s${i}`, 1, 1),
+  );
+  const nodes = parts.flatMap((part) => part.nodes);
+  const edges = parts.flatMap((part) => part.edges);
+  const add = (id, above) => {
+    nodes.push({ id, r: 8, fortune: false, fortunes: ["K"] });
+    edges.push({ from: above, to: id, kind: "owns", controls: true });
+  };
+  nodes.push({ id: "K", r: 20, fortune: true, fortunes: ["K"] });
+  add("K.hub", "K");
+  for (let i = 0; i < 8; i++) {
+    add(`K${i}`, "K.hub");
+    for (let j = 0; j < 2; j++) {
+      add(`K${i}.${j}`, `K${i}`);
+      add(`K${i}.${j}.leaf`, `K${i}.${j}`);
+    }
+  }
+  const places = layoutMap(nodes, edges);
+  const radius = new Map(nodes.map((n) => [n.id, n.r]));
+  /** How far the point r is from the segment from p to q. */
+  const off = (p, q, r) => {
+    const [dx, dy] = [q.x - p.x, q.y - p.y];
+    const t = Math.max(
+      0,
+      Math.min(1, ((r.x - p.x) * dx + (r.y - p.y) * dy) / (dx * dx + dy * dy)),
+    );
+    return Math.hypot(p.x + t * dx - r.x, p.y + t * dy - r.y);
+  };
+  const tree = treeOf(nodes, edges);
+  for (const [a, above] of tree) {
+    for (const [b, same] of tree) {
+      if (a === b || above !== same) continue;
+      const at = places.get(above);
+      const [near, far] =
+        gap(places, a, above) < gap(places, b, above) ? [a, b] : [b, a];
+      const clear = off(at, places.get(far), places.get(near));
+      assert.ok(clear > radius.get(near), `${above}: ${far} past ${near}`);
+    }
+  }
+});
+
+test("a node's children sit near it, however wide what hangs from them", () => {
+  const nodes = [{ id: "W", r: 20, fortune: true, fortunes: ["W"] }];
+  const edges = [];
+  const add = (id, above) => {
+    nodes.push({ id, r: 8, fortune: false, fortunes: ["W"] });
+    edges.push({ from: above, to: id, kind: "owns", controls: true });
+  };
+  add("hub", "W");
+  for (const side of ["a", "b"]) {
+    add(side, "hub");
+    for (let i = 0; i < 6; i++) {
+      add(`${side}${i}`, side);
+      for (let j = 0; j < 4; j++) add(`${side}${i}.${j}`, `${side}${i}`);
+    }
+  }
+  const places = layoutMap(nodes, edges);
+  assert.equal(crossings(places, edges), 0);
+  const xs = [...places.values()].map((p) => p.x);
+  const ys = [...places.values()].map((p) => p.y);
+  const size = Math.hypot(
+    Math.max(...xs) - Math.min(...xs),
+    Math.max(...ys) - Math.min(...ys),
+  );
+  for (const side of ["a", "b"]) {
+    assert.ok(gap(places, side, "hub") < size / 4, `${side} far from hub`);
+  }
+});
+
 test("a large tree takes more of the frame than a small one", () => {
   const small = constellation("S", 2, 3);
   const large = constellation("B", 6, 12);

@@ -155,12 +155,15 @@ management/            backlog and plans, French, gitignored
 **Where it stands.** The home page is the map (P13a, `docs/DESIGN.md`): the
 whole graph from `/api/map`, laid out as the poster of the Monde
 diplomatique and Acrimed (P18a: the fortunes on a frame round an empty
-centre, each tree outward from it, the relatives in rows inside, the
+centre, each tree outward from it as a tidy tree in layers so its lines
+fan out (P18b),
+the frame as large as the trees need, the relatives in rows inside, the
 fortunes with no line not drawn; `src/shared/layout.js`), the places
 worked out offline by `npm run layout` with the hints of
 `curation/layout.json` and stored in the `place` table (schema 6), which
 the `map-layout` skill measures and touches up; never seen in the page;
-the skill's loop run once and its places stored in `data/`, schema 6),
+the skill's loop run again after P18b, no nudge left, and its places
+stored in `data/`, schema 6),
 the family drawn as a family tree (`foldFamily`: a sibling or a
 membership another line shows is not drawn), a relative kin to two
 neighbouring fortunes between them, light and dark

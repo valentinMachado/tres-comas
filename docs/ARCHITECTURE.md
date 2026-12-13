@@ -85,10 +85,15 @@ ownership chain, richer-than, the date of a purchase) are in
   as the Acrimed / Monde diplomatique poster does: the fortunes on a frame
   round an empty centre (a superellipse wider than tall, `frameOf`),
   their order round it the one that keeps fortunes sharing nodes or
-  edges closest, each with a sector of the frame half by the room its
-  tree takes, half by its disc; each tree a radial tree going outward in
-  its sector (rays of the frame never cross, so its edges do not), every
-  bubble at the level that gives it its area within the sector; the
+  edges closest, each with a stretch of the frame as wide as its tree;
+  each tree a tidy tree (Reingold–Tilford) going outward from its
+  fortune along the frame's rays, in layers: a node's children all on
+  one layer beyond it, each layer as far from the last as its widest
+  bubble needs, each node centred over its children, each subtree pushed
+  against the last only as far as their bubbles on a common layer need;
+  children reaching further to the side than `LAYOUT.spread` on an arc
+  round their parent, with what hangs from them; the frame grows until
+  every tree fits round it; the
   relatives (subtrees of family lines only) in rows just inside the frame,
   a row per generation, one kin to the next fortune as well between the
   two; a light run of the force simulation of

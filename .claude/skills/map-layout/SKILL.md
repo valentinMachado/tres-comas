@@ -23,7 +23,11 @@ decisions. Talk to the user in French.
 From the plan (`management/README.md`, P18): **no crossing between two tree
 edges, none within a family, a line over a disc it does not touch only by
 exception**; the rest (second owners, lines between fortunes) as few as
-possible. `measure.mjs` prints these three counters as `criterion`.
+possible. Since P18b, also **as few pairs of tree lines running alongside
+each other** as the graph allows (`hugs`: nearly parallel, under 6 units
+apart over 30 or more, outside the discs at their ends; they do not
+cross, yet read as one line). `measure.mjs` prints these four counters as
+`criterion`.
 
 ## The loop
 
@@ -41,6 +45,11 @@ possible. `measure.mjs` prints these three counters as `criterion`.
    the others red, each crossing ringed in red. Look at the PNG with Read.
 3. **Look closely** where `report.json` lists crossings:
    `--around <ref> --radius 500` draws the spot round a node.
+   `report.json`'s `hugSpots` lists the lines running alongside, longest
+   first; the drawing squares them in purple. `--no-nudges` lays the map
+   out with the order but without the nudges: after a change of the
+   algorithm, to see which nudges still help (a nudge's `why` names
+   places that may have moved).
 4. **Touch up**, in `curation/layout.json`:
    - `order`: the fortunes round the frame, clockwise from the right (the
      whole list, refs as in `curation/`). Reorder it when two fortunes whose

@@ -37,8 +37,13 @@ fortunes on a frame round an empty centre, wider than tall, each tree
 going outward from its fortune's place on the frame, the relatives in
 rows just inside it (one kin to the fortune next on the frame too, a
 daughter married to the neighbour, between the two), fortunes that share a possession or a family tie
-side by side, as few lines crossing as the graph allows. A fortune with
-no line is not drawn: the search finds it and opens its panel.
+side by side, as few lines crossing as the graph allows. Each tree is
+drawn as a tidy tree in layers: a company's holdings all on one layer
+beyond it, gathered close to it, so its lines go out to one distance and
+fan out instead of running long and side by side; holdings that reach
+far to the side lie on an arc round it, so their lines still part. The
+frame is as large as the trees need, and the centre stays empty. A fortune with no line is not drawn: the search finds it
+and opens its panel.
 
 - **Everything at once**: the whole graph is loaded and every node and
   line shows whatever the zoom, with the lines between fortunes that share

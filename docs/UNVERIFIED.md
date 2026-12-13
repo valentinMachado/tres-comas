@@ -25,7 +25,17 @@ with the sibling lines folded the same way; with the family read as a
 family tree and the hints of `curation/layout.json` (2026-12-13), 6
 between two tree edges, 14 within the families (mostly the Seydoux and
 the Bouygues), 43 lines over a disc they do not touch instead of 105,
-about 4 s to lay out, 0.2 s for the server to read. The disc
+about 4 s to lay out, 0.2 s for the server to read. Since P18b
+(2026-12-13) each tree is a tidy tree in layers: on the same copy, one
+between two tree edges (Maya → iliad Holding and Xavier Niel → NJJ
+Presse), 9 within the families, 22 lines over a disc, 85 pairs of tree
+lines running alongside each other instead of 143 (most in the fans of
+leaves round LVMH, L'Oréal, Banijay and Canal+), the map about 8,600 by
+8,400 instead of 4,100 by 3,250 (Křetínský's tree reaching far out on
+top), its centre empty; seen
+as the skill's static drawing and once in a headless Chrome (the whole
+map at 1600 by 1000, `/e/Q27893`), by no person: whether the trees read
+at the zoom that shows the map whole, and on a phone. The disc
 before it was seen by the user in the page (2026-12-07): « bonne
 direction », some parts too dense; its bubbles were looked at only as a
 static drawing of straight lines. Not looked at closely:
@@ -138,9 +148,9 @@ static drawing of straight lines. Not looked at closely:
   it has run in no browser.
 - The `map-layout` skill (`.claude/skills/map-layout/`): written, its
   measuring script run on a copy of the real database; the loop of
-  touching up `curation/layout.json` was run once (2026-12-13), and
-  `npm run layout` on `data/`; the result has been seen only as the
-  skill's static drawing.
+  touching up `curation/layout.json` was run twice (2026-12-13, the
+  second after P18b left no nudge), and `npm run layout` on `data/`; the
+  result has been seen only as the skill's static drawing.
 
 ## Quiz API
 

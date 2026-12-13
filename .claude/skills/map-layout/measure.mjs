@@ -2,7 +2,7 @@
 // hints, and draws it: the counters of the success criterion, the worst spots,
 // an SVG and, when Chrome is found, a PNG. Writes nothing to the database.
 //
-//   node .claude/skills/map-layout/measure.mjs <copy.sqlite> <out-dir> [--around <ref>] [--radius <px>]
+//   node .claude/skills/map-layout/measure.mjs <copy.sqlite> <out-dir> [--around <ref>] [--radius <px>] [--no-nudges]
 //
 // --around crops the drawing round a node (default radius 700), to look at a
 // dense spot closely. CHROME names Chrome's executable when it is not at the
@@ -20,7 +20,7 @@ import { foldFamily, strokeOf } from "../../../src/shared/map.js";
 const [dbFile, outDir, ...rest] = process.argv.slice(2);
 if (!dbFile || !outDir) {
   console.error(
-    "usage: measure.mjs <copy.sqlite> <out-dir> [--around <ref>] [--radius <px>]",
+    "usage: measure.mjs <copy.sqlite> <out-dir> [--around <ref>] [--radius <px>] [--no-nudges]",
   );
   process.exit(2);
 }
@@ -35,7 +35,9 @@ mkdirSync(outDir, { recursive: true });
 const db = openDatabase(dbFile, { readOnly: true });
 const { nodes: all, edges: sent } = createMapReader(db)();
 db.close();
-const hints = await readHints();
+const read = await readHints();
+// --no-nudges keeps the order but not the nudges, to judge the algorithm alone.
+const hints = rest.includes("--no-nudges") ? { order: read.order } : read;
 const input = all.map(({ ref, r, fortune, fortunes }) => ({
   id: ref,
   r,
@@ -105,6 +107,54 @@ for (let i = 0; i < edges.length; i++) {
     });
   }
 }
+// Two lines that hug: nearly parallel and closer than HUG.near over at
+// least HUG.length, outside the discs at their ends (two lines leaving the
+// same node always meet there). They do not cross, yet read as one.
+const HUG = { near: 6, length: 30, angle: (15 * Math.PI) / 180, step: 2 };
+const hugs = {};
+const hugSpots = [];
+const directionOf = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
+for (let i = 0; i < edges.length; i++) {
+  for (let j = i + 1; j < edges.length; j++) {
+    const [e, f] = [edges[i], edges[j]];
+    const [a, b, c, d] = [e.from, e.to, f.from, f.to].map((ref) =>
+      byRef.get(ref),
+    );
+    const apart = Math.abs(directionOf(a, b) - directionOf(c, d)) % Math.PI;
+    if (Math.min(apart, Math.PI - apart) > HUG.angle) continue;
+    const [p, q, r, s] =
+      Math.hypot(b.x - a.x, b.y - a.y) <= Math.hypot(d.x - c.x, d.y - c.y)
+        ? [a, b, c, d]
+        : [c, d, a, b];
+    const length = Math.hypot(q.x - p.x, q.y - p.y);
+    const ends = [a, b, c, d];
+    let close = 0;
+    for (let t = 0; t <= length; t += HUG.step) {
+      const at = {
+        x: p.x + ((q.x - p.x) * t) / (length || 1),
+        y: p.y + ((q.y - p.y) * t) / (length || 1),
+      };
+      if (ends.some((n) => Math.hypot(n.x - at.x, n.y - at.y) < n.r + 12)) {
+        continue;
+      }
+      if (nearest(r, s, at) < HUG.near) close += HUG.step;
+    }
+    if (close < HUG.length) continue;
+    const kind = [e.type, f.type].sort().join(" x ");
+    hugs[kind] = (hugs[kind] ?? 0) + 1;
+    hugSpots.push({
+      kind,
+      length: close,
+      at: { x: Math.round((p.x + q.x) / 2), y: Math.round((p.y + q.y) / 2) },
+      lines: [
+        `${label(e.from)} → ${label(e.to)}`,
+        `${label(f.from)} → ${label(f.to)}`,
+      ],
+    });
+  }
+}
+hugSpots.sort((x, y) => y.length - x.length);
+
 const overDisc = [];
 for (const e of edges) {
   const [a, b] = [byRef.get(e.from), byRef.get(e.to)];
@@ -138,6 +188,7 @@ const report = {
     height: Math.round(Math.max(...ys) - Math.min(...ys)),
   },
   crossings,
+  hugs,
   overDisc: overDisc.length,
   overlaps: overlaps.length,
   criterion: {
@@ -145,6 +196,7 @@ const report = {
     familyCrossings:
       (crossings["family x family"] ?? 0) + (crossings["family x tree"] ?? 0),
     overDisc: overDisc.length,
+    treeHugs: hugs["tree x tree"] ?? 0,
   },
 };
 // The fortunes round the frame, clockwise on screen from the right: the
@@ -160,7 +212,14 @@ const order = nodes
 writeFileSync(
   path.join(outDir, "report.json"),
   JSON.stringify(
-    { ...report, order, spots, overDiscs: overDisc, overlapping: overlaps },
+    {
+      ...report,
+      order,
+      spots,
+      hugSpots,
+      overDiscs: overDisc,
+      overlapping: overlaps,
+    },
     null,
     1,
   ),
@@ -193,6 +252,8 @@ for (const n of nodes)
   svg += `<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.fortune ? "#222" : "#e8a33d"}" opacity="0.85"/>`;
 for (const s of spots)
   svg += `<circle cx="${s.at.x}" cy="${s.at.y}" r="14" fill="none" stroke="#d00" stroke-width="2"/>`;
+for (const h of hugSpots)
+  svg += `<rect x="${h.at.x - 12}" y="${h.at.y - 12}" width="24" height="24" fill="none" stroke="#a0c" stroke-width="2"/>`;
 for (const n of nodes) {
   const size = n.fortune ? font + 3 : font;
   svg += `<text x="${n.x}" y="${n.y - n.r - 2}" font-size="${size}" text-anchor="middle" fill="${n.fortune ? "#000" : "#555"}">${esc(n.label)}</text>`;
